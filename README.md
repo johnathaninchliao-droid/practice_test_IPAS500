@@ -1,11 +1,12 @@
 # AI 應用規劃師_初等考古題_網站練習
 
 純靜態網站，提供 AI 應用規劃師歷屆試題練習、原始試題 PDF。
-agents提供圖解，分析與推論，固定時間逐步更新。
+agents提供圖解，分析與推論，不定期逐步更新。
 agents如下:
-Gemini notebook
-Opencode
-Antigravity(手機版)
+Gemini notebook/
+Opencode/
+Antigravity(手機版)/
+未來會逐步增加.
 
 
 
