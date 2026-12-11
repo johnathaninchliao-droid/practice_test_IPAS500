@@ -16,8 +16,10 @@ Antigravity(手機版)/
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-開啟 `http://127.0.0.1:8000/src/index.html`。
+開啟 `http://127.0.0.1:8000/docs/src/index.html`。
 
 ## 公開試用
 
-https://johnathaninchliao-droid.github.io/johnathaninchliao/
+https://johnathaninchliao-droid.github.io/practice_test_IPAS500/
+
+> 儲存庫已更名為 `practice_test_IPAS500`；舊網址 `https://johnathaninchliao-droid.github.io/johnathaninchliao/` 會回 404。
