@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>初級 115.4-2.第二科.(28) 題目解析與架構圖：某金融機構部署一套對外服務的 AI 理財問答機器人</title>
+  <style>
+:root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --navy: #173464;
+      --navy-2: #1e4280;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #047857;
+      --green-bright: #16a34a;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --slate-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .board {
+      max-width: 1560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-banner {
+      background: linear-gradient(95deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .top-meta {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 22px
+        minmax(0, 1.08fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(240px, 1.02fr);
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .col-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 44px;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stage-head {
+      border-radius: 7px 7px 0 0;
+      padding: 8px 10px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .stage-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .stage-head p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .head-navy { background: var(--navy); }
+    .head-green { background: var(--green); }
+    .head-amber { background: #f59e0b; color: #ffffff; }
+
+    .tall-card {
+      flex: 1 1 auto;
+      background: var(--slate-bg);
+      border: 1.8px solid var(--navy);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .col2-split {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .box-green {
+      flex: 0.95 1 auto;
+      background: var(--green-bg);
+      border: 2px solid var(--green-bright);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .box-red {
+      flex: 1.15 1 auto;
+      background: var(--red-bg);
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 11.8px;
+      overflow-wrap: anywhere;
+    }
+
+    .steps-card {
+      flex: 1 1 auto;
+      background: var(--amber-bg);
+      border: 1.8px solid var(--amber-border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .step-item {
+      background: #fef3c7;
+      border: 1.3px solid #d97706;
+      border-radius: 6px;
+      padding: 8px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      text-align: center;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    .step-down {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 16px;
+    }
+
+    .loop-rail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loop-note {
+      display: none;
+    }
+
+    .sec-title {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .box-green .sec-title { color: #065f46; }
+    .box-red .sec-title { color: #991b1b; }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    ul.clean li {
+      margin-bottom: 5px;
+    }
+
+    .kw-mark {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-blue {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-red {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
+    .rule-callout {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px dashed #16a34a;
+      font-size: 11.5px;
+      color: #064e3b;
+    }
+
+    .opt-block {
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #fca5a5;
+    }
+
+    .opt-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .opt-tag {
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .mini-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      width: 44%;
+    }
+
+    .mini-table td:first-child strong {
+      font-size: 10.6px;
+    }
+
+    .mini-table .en {
+      display: block;
+      margin-top: 1px;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .formula-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--navy);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 11.3px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .foot-card {
+      background: var(--slate-bg);
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 11.8px;
+    }
+
+    .foot-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .foot-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .foot-body p {
+      margin: 0;
+    }
+
+    .src-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .src-item a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .src-item a:hover {
+      text-decoration: underline;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .hash-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1240px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .col-arrow {
+        padding-top: 0;
+        transform: rotate(90deg);
+        height: 24px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-banner h1 {
+        font-size: 17px;
+      }
+      .top-meta {
+        white-space: normal;
+      }
+      .steps-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .loop-rail {
+        display: none;
+      }
+      .loop-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        padding: 9px 10px;
+        border: 1.5px dashed #b45309;
+        border-radius: 6px;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.45;
+        text-align: left;
+      }
+      .loop-note svg {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .board {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+    .invert-note {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      background: #fff7ed;
+      border-left: 3px solid #dc2626;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .mini-table {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      width: 34%;
+    }
+
+    .mini-table td {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stem-quote {
+      margin: 0;
+      padding: 6px 8px;
+      background: #f1f5f9;
+      border-left: 3px solid #173464;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .opt-type {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .rule-list,
+    .reason-list {
+      margin: 2px 0 0;
+      padding-left: 17px;
+    }
+
+    .rule-list li,
+    .reason-list li {
+      margin: 0 0 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .src-mini {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .src-mini li {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-mini a {
+      color: #1d4ed8;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-file {
+      color: #475569;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 620px) {
+      .mini-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        background: transparent;
+      }
+      .mini-table thead {
+        display: none;
+      }
+      .mini-table,
+      .mini-table tbody,
+      .mini-table tr,
+      .mini-table th,
+      .mini-table td {
+        display: block;
+        width: auto;
+      }
+      .mini-table tr {
+        margin: 0 0 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .mini-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .mini-table td:last-child {
+        border-bottom: none;
+      }
+      .mini-table td:first-child {
+        background: #f1f5f9;
+        font-weight: 700;
+      }
+      .mini-table td:last-child::before {
+        content: "公開依據：";
+        font-weight: 800;
+        color: #173464;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="top-banner">
+      <h1>初級 115.4-2.第二科.(28) 題目解析與架構圖：某金融機構部署一套對外服務的 AI 理財問答機器人</h1>
+      <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+    </header>
+
+    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 1：場景與需求</h2>
+          <p>（考卷 PDF 第 8 頁）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【業務場景與痛點】</h3>
+            <ul class="clean">
+              <li>場景：金融機構對外 AI 理財問答機器人，滲透測試發現<strong>自然語言輸入可繞過限制、誘導洩漏內部評分規則</strong>；問的是降低<strong>提示詞注入（Prompt Injection）整體風險</strong>的「最適當防護策略」。</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題幹重點】</h3>
+            <p class="stem-quote">某金融機構部署一套對外服務的 AI 理財問答機器人。於滲透測試中，安全團隊發現攻擊者可透過精心設計的自然語言輸入，繞過系統限制並誘導 AI 洩漏內部評分規則。為有效降低此類提示詞注入攻擊（Prompt Injection）的整體風險，下列何者為最適當的防護策略？</p>
+          </div>
+          <div>
+            <h3 class="sec-title">【四個選項】</h3>
+            <ul class="clean"><li>(A) 僅在輸入端部署關鍵字黑名單過濾機制，封鎖常見攻擊詞彙的請求；</li><li>(B) 放寬輸入限制以提升使用體驗，並改由人工定期審查 AI 輸出內容是否異常；</li><li>(C) 在系統初始化時設定嚴格的系統提示並限制敏感資訊回應，但未搭配其他輸入與輸出層防護機制；</li><li>(D) 採用多層防禦架構，整合輸入驗證、輸出行為監控、系統提示保護與最小權限控管機制</li></ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
+            <div class="kw-pills">
+              <span class="pill">Prompt Injection（OWASP LLM01）</span>
+              <span class="pill">多層防禦（defense in depth）</span>
+              <span class="pill">輸入驗證／過濾</span>
+              <span class="pill">輸出行為監控</span>
+              <span class="pill">系統提示保護</span>
+              <span class="pill">最小權限（least privilege）</span>
+              <span class="pill">單一防護不足</span>
+              <span class="pill">黑名單可被繞過</span>
+              <span class="pill">人工定期審查屬事後補救</span>
+            </div>
+          </div>
+          <div class="formula-box">
+            <strong>核心診斷命題：</strong>先確認題幹要求的判準（Prompt Injection（OWASP LLM01）、多層防禦（defense in depth）），再逐項比對四個選項。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-green">
+          <h2>階段 2：機制與選型</h2>
+          <p>（正解 vs 錯置選項）</p>
+        </header>
+        <div class="col2-split">
+          <section class="box-green">
+            <h3 class="sec-title">★ 最適正解：(D)</h3>
+            <ul class="clean">
+              <li><strong>正解 D 多層防禦：驗證＋監控＋提示保護＋最小權限（最正確）：</strong>同時覆蓋輸入端、輸出端、指令層與權限層，正是 OWASP LLM01 緩解建議的「限制模型能力、驗證輸出、最小權限、人為把關、持續測試」之整合。</li>
+            </ul>
+            <div class="rule-callout">
+              <strong>未來如何秒選正解？</strong>
+              <ol class="rule-list"><li>看到「提示詞注入的整體風險／最適當防護」→ 選多層防禦（輸入＋輸出＋提示＋最小權限）</li><li>出現「僅」「放寬」「未搭配其他」「事後定期審查」等字樣，都是單層或逆向的排除訊號</li><li>記住 OWASP 的原則：沒有單一防護能完全阻止注入，因此要限制影響（limit impact）而非只擋輸入</li></ol>
+            </div>
+          </section>
+
+          <section class="box-red">
+            <h3 class="sec-title">【為何其他選項不是正解？（標示關鍵字）】</h3>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] A 僅輸入端關鍵字黑名單（錯誤）：</span>
+              「僅」字已暴露單點防禦；OWASP 指出沒有單一 Prevention 是萬無一失，黑名單易被改寫／編碼繞過，且未處理輸出與權限面。
+              
+              <span class="opt-type">錯置類型：單點防護＋可被繞過｜黑名單是脆弱的輸入過濾，且「僅」表示沒有縱深。</span>
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] B 放寬限制＋人工定期審查（錯誤）：</span>
+              放寬輸入限制反而擴大攻擊面；人工「定期」審查是被動、事後、低覆蓋率，不符即時風險降低。
+              
+              <span class="opt-type">錯置類型：方向相反＋事後補救｜放寬限制增加風險，人工定期審查無法即時攔阻。</span>
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] C 嚴格系統提示但未搭配其他防護（錯誤）：</span>
+              僅靠系統提示（instruction hierarchy）仍可能被注入覆寫；OWASP 明確建議搭配輸入、輸出、權限等多層措施。
+              
+              <span class="opt-type">錯置類型：防護不完整｜有系統提示是好事，但「未搭配其他」使其淪為單層。</span>
+            </div>
+
+          </section>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 3：推論與原理</h2>
+          <p>（公開依據逐步核對）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【推論步驟與公開依據】</h3>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>推論步驟</th>
+                  <th>公開依據</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>題目情境屬 prompt injection</td>
+                  <td>OWASP LLM01：透過特定輸入操縱模型回應、繞過安全措施</td>
+                </tr>
+                <tr>
+                  <td>單一黑名單不足</td>
+                  <td>OWASP 指出沒有單一防護萬無一失；黑名單易被改寫繞過</td>
+                </tr>
+                <tr>
+                  <td>放寬限制＋事後人工審查不合適</td>
+                  <td>OWASP 緩解建議強調限制影響、即時驗證輸出與最小權限，非事後被動審查</td>
+                </tr>
+                <tr>
+                  <td>僅系統提示仍不足</td>
+                  <td>OWASP 建議搭配輸入／輸出／權限等多項措施，不可只靠 instruction hierarchy</td>
+                </tr>
+                <tr>
+                  <td>多層防禦最完整</td>
+                  <td>OWASP／Safeguard：限制模型、驗證輸出、最小權限、人為核准、持續測試</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <strong>差異總結：</strong>故 D 正確
+          </div>
+          <div class="formula-box">
+            <strong>易錯點：</strong>把「A 僅輸入端關鍵字黑名單」誤判為正解（實為單點防護＋可被繞過）。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 4：驗證與來源</h2>
+          <p>（查證來源與查核日期）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【查證來源（點擊可開）】</h3>
+            <ul class="src-mini">
+              <li><strong>Prompt Injection 定義與 OWASP LLM01 歸屬</strong>：<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">genai.owasp.org</a>（一致）</li>
+              <li><strong>沒有萬無一失的單一防護；縱深與最小權限</strong>：<a href="https://safeguard.sh/resources/blog/owasp-llm01-prompt-injection-checklist" target="_blank" rel="noopener">safeguard.sh +1</a>（一致）</li>
+              <li><strong>外部內容造成間接注入</strong>：<a href="https://genai.owasp.org/llmrisk2023-24/llm01-24-prompt-injection" target="_blank" rel="noopener">genai.owasp.org +1</a>（一致）</li>
+            </ul>
+          </div>
+          <div class="formula-box">
+            <strong>交付結論：</strong>本題應選 (D)；同時覆蓋輸入端、輸出端、指令層與權限層，正是 OWASP LLM01 緩解建議的「限制模型能力、驗證輸出、最小權限、人為把關、持續測試」之整合。
+          </div>
+          <div class="formula-box">
+            <strong>對照提醒：</strong>官方答案 D 僅供對照；來源查核日期 2026-11-26。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-amber">
+          <h2>★ 最優先步驟</h2>
+          <p>（未來作答的優先順序）</p>
+        </header>
+        <div class="steps-card">
+          <div class="steps-stack">
+            <div class="step-item">
+              Step 1 先抓判準
+              <span>題幹要求：Prompt Injection（OWASP LLM01）、多層防禦（defense in depth）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 2 排除不符選項
+              <span>看到「提示詞注入的整體風險／最適當防護」→ 選多層防禦（輸入＋輸出＋提示＋最小權限）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 3 排除不符選項
+              <span>出現「僅」「放寬」「未搭配其他」「事後定期審查」等字樣，都是單層或逆向的排除訊號</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 4 排除不符選項
+              <span>記住 OWASP 的原則：沒有單一防護能完全阻止注入，因此要限制影響（limit impact）而非只擋輸入</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 5 確認正解
+              <span>故 D 正確</span>
+            </div>
+
+          </div>
+
+          <div class="loop-rail" role="img" aria-label="回饋迴路：查證結果回頭修正判準">
+            <svg width="34" height="360" viewBox="0 0 34 360">
+              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">查證回饋判準修正</text>
+            </svg>
+          </div>
+          <div class="loop-note">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>回饋迴路：查證結果回頭修正判準，下一次作答更快鎖定正解。</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
+      <article class="foot-card">
+        <header class="foot-head">初級 115.4-2.第二科.(28) 能力範疇評估</header>
+        <div class="foot-body">
+          <p><strong>考題編號：</strong>初級 115.4-2.第二科.(28)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>【初級】</p>
+          <p><strong>評估理由：</strong>試題安全素養題，三個錯項都有「僅」「放寬」「未搭配」等明顯排除訊號；只要知道縱深防禦概念即可選出 D。</p>
+          <p><strong>詳細理由說明：</strong></p>
+<ol class="reason-list"><li>概念定義與辨識：試題安全素養題，三個錯項都有「僅」「放寬」「未搭配」等明顯排除訊號</li><li>解題程序與推演：只要知道縱深防禦概念即可選出 D</li><li>AI 應用規劃能力：核心判準為「Prompt Injection（OWASP LLM01）、多層防禦（defense in depth）、輸入驗證／過濾」，屬初級範圍的技術選型判斷。</li></ol>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">題目設計目的說明與確定關鍵字</header>
+        <div class="foot-body">
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「注入風險不能靠單一黑名單或單一系統提示解決」，並能辨識多層防禦（縱深防禦）的四個面向；金融場景加上「洩漏內部規則」強化最小權限的重要性。</p>
+          <p><strong>確定關鍵字：</strong></p>
+          <div class="tag-row">
+            <span class="hash-tag">#PromptInjection</span>
+            <span class="hash-tag">#OWASP_LLM01</span>
+            <span class="hash-tag">#多層防禦</span>
+            <span class="hash-tag">#最小權限</span>
+            <span class="hash-tag">#輸入驗證</span>
+            <span class="hash-tag">#輸出監控</span>
+            <span class="hash-tag">#系統提示保護</span>
+            <span class="hash-tag">#初級第二科</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
+        <div class="foot-body">
+          <div class="src-item">
+            <strong>Prompt Injection（LLM01）</strong><br>
+            OWASP Gen AI Security Project《LLM01:2025 Prompt Injection》（查核 2026-11-26）<br>
+            <em>設計目的：</em>定義注入風險：輸入（含外部內容）操縱模型行為、繞過安全措施
+          </div>
+          <div class="src-item">
+            <strong>多層緩解與最小權限</strong><br>
+            OWASP《LLM01:2025》緩解建議；Safeguard《OWASP LLM01 prompt injection checklist》（查核 2026-11-26）<br>
+            <em>設計目的：</em>沒有任何 Prevention 萬無一失；限制模型能力、驗證輸出、最小權限、人為核准、測試
+          </div>
+          <div class="src-item">
+            <strong>間接注入與外部內容</strong><br>
+            OWASP《LLM01:2023-24》；OWASP Cheat Sheet《LLM Prompt Injection Prevention》（查核 2026-11-26）<br>
+            <em>設計目的：</em>惡意指令可藏在網站／檔案等外部內容，模型讀取時被間接操控
+          </div>
+          <div class="src-item">
+            <strong>輸入驗證與異常監控</strong><br>
+            Securiti《LLM01 OWASP Prompt Injection》（查核 2026-11-26）<br>
+            <em>設計目的：</em>監控使用者資料存取、執行最小權限、跨資料型別做驗證與異常行為監測
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

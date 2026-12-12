@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>初級 115.4-2.第二科.(40) 題目解析與架構圖：某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案…</title>
+  <style>
+:root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --navy: #173464;
+      --navy-2: #1e4280;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #047857;
+      --green-bright: #16a34a;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --slate-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .board {
+      max-width: 1560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-banner {
+      background: linear-gradient(95deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .top-meta {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 22px
+        minmax(0, 1.08fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(240px, 1.02fr);
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .col-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 44px;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stage-head {
+      border-radius: 7px 7px 0 0;
+      padding: 8px 10px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .stage-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .stage-head p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .head-navy { background: var(--navy); }
+    .head-green { background: var(--green); }
+    .head-amber { background: #f59e0b; color: #ffffff; }
+
+    .tall-card {
+      flex: 1 1 auto;
+      background: var(--slate-bg);
+      border: 1.8px solid var(--navy);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .col2-split {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .box-green {
+      flex: 0.95 1 auto;
+      background: var(--green-bg);
+      border: 2px solid var(--green-bright);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .box-red {
+      flex: 1.15 1 auto;
+      background: var(--red-bg);
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 11.8px;
+      overflow-wrap: anywhere;
+    }
+
+    .steps-card {
+      flex: 1 1 auto;
+      background: var(--amber-bg);
+      border: 1.8px solid var(--amber-border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .step-item {
+      background: #fef3c7;
+      border: 1.3px solid #d97706;
+      border-radius: 6px;
+      padding: 8px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      text-align: center;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    .step-down {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 16px;
+    }
+
+    .loop-rail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loop-note {
+      display: none;
+    }
+
+    .sec-title {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .box-green .sec-title { color: #065f46; }
+    .box-red .sec-title { color: #991b1b; }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    ul.clean li {
+      margin-bottom: 5px;
+    }
+
+    .kw-mark {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-blue {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-red {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
+    .rule-callout {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px dashed #16a34a;
+      font-size: 11.5px;
+      color: #064e3b;
+    }
+
+    .opt-block {
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #fca5a5;
+    }
+
+    .opt-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .opt-tag {
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .mini-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      width: 44%;
+    }
+
+    .mini-table td:first-child strong {
+      font-size: 10.6px;
+    }
+
+    .mini-table .en {
+      display: block;
+      margin-top: 1px;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .formula-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--navy);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 11.3px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .foot-card {
+      background: var(--slate-bg);
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 11.8px;
+    }
+
+    .foot-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .foot-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .foot-body p {
+      margin: 0;
+    }
+
+    .src-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .src-item a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .src-item a:hover {
+      text-decoration: underline;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .hash-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1240px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .col-arrow {
+        padding-top: 0;
+        transform: rotate(90deg);
+        height: 24px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-banner h1 {
+        font-size: 17px;
+      }
+      .top-meta {
+        white-space: normal;
+      }
+      .steps-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .loop-rail {
+        display: none;
+      }
+      .loop-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        padding: 9px 10px;
+        border: 1.5px dashed #b45309;
+        border-radius: 6px;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.45;
+        text-align: left;
+      }
+      .loop-note svg {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .board {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+    .invert-note {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      background: #fff7ed;
+      border-left: 3px solid #dc2626;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .mini-table {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      width: 34%;
+    }
+
+    .mini-table td {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stem-quote {
+      margin: 0;
+      padding: 6px 8px;
+      background: #f1f5f9;
+      border-left: 3px solid #173464;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .opt-type {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .rule-list,
+    .reason-list {
+      margin: 2px 0 0;
+      padding-left: 17px;
+    }
+
+    .rule-list li,
+    .reason-list li {
+      margin: 0 0 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .src-mini {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .src-mini li {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-mini a {
+      color: #1d4ed8;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-file {
+      color: #475569;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 620px) {
+      .mini-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        background: transparent;
+      }
+      .mini-table thead {
+        display: none;
+      }
+      .mini-table,
+      .mini-table tbody,
+      .mini-table tr,
+      .mini-table th,
+      .mini-table td {
+        display: block;
+        width: auto;
+      }
+      .mini-table tr {
+        margin: 0 0 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .mini-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .mini-table td:last-child {
+        border-bottom: none;
+      }
+      .mini-table td:first-child {
+        background: #f1f5f9;
+        font-weight: 700;
+      }
+      .mini-table td:last-child::before {
+        content: "公開依據：";
+        font-weight: 800;
+        color: #173464;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="top-banner">
+      <h1>初級 115.4-2.第二科.(40) 題目解析與架構圖：某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案…</h1>
+      <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+    </header>
+
+    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 1：場景與需求</h2>
+          <p>（考卷 PDF 第 11 頁）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【業務場景與痛點】</h3>
+            <ul class="clean">
+              <li>場景：Agentic AI 專案管理系統，架構師提到 <strong>Solution Graph（解決方案圖譜）</strong>是規劃階段核心表示結構；問其實際用途。</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題幹重點】</h3>
+            <p class="stem-quote">某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案管理系統，用於協助 AI 代理（AI Agent）自主完成跨部門的任務協調。技術架構師在簡報中提到解決方案圖譜（Solution Graph）是此系統規劃階段的核心表示結構。專案經理希望了解 Solution Graph 的實際用途。下列何者最準確敘述了 Solution Gra…</p>
+          </div>
+          <div>
+            <h3 class="sec-title">【四個選項】</h3>
+            <ul class="clean"><li>(A) LLM 的參數記憶結構，用於保存大型語言模型的權重配置；</li><li>(B) 一種儲存知識概念和關係的資料庫，並可自動生成完整解決步驟以完成任務；</li><li>(C) 一種強化學習模型，用於圖形模式的辨識與預測；</li><li>(D) 一種將問題解決步驟表示為節點和連結的有向無環圖，使 AI 能夠逐步推理解決問題的結構</li></ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
+            <div class="kw-pills">
+              <span class="pill">有向無環圖（DAG）</span>
+              <span class="pill">節點與連結表示步驟／依賴</span>
+              <span class="pill">逐步推理與任務排序</span>
+              <span class="pill">Graph-of-Thought／Graph-based Agent Planning</span>
+              <span class="pill">B 的「知識資料庫」是相近項但非本題定義</span>
+              <span class="pill">權重記憶（LLM 參數）</span>
+              <span class="pill">強化學習模型皆非</span>
+            </div>
+          </div>
+          <div class="formula-box">
+            <strong>核心診斷命題：</strong>先確認題幹要求的判準（有向無環圖（DAG）、節點與連結表示步驟／依賴），再逐項比對四個選項。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-green">
+          <h2>階段 2：機制與選型</h2>
+          <p>（正解 vs 錯置選項）</p>
+        </header>
+        <div class="col2-split">
+          <section class="box-green">
+            <h3 class="sec-title">★ 最適正解：(D)</h3>
+            <ul class="clean">
+              <li><strong>正解 D 將解決步驟表示為節點與連結的 DAG，使 AI 逐步推理（最正確）：</strong>Graph-based agent planning／Graph-of-Thought 研究正是把子任務與依賴表示為 DAG 的節點與邊，支援逐步推理、排序與平行執行；與題幹「規劃階段核心表示結構」完全對應。</li>
+            </ul>
+            <div class="rule-callout">
+              <strong>未來如何秒選正解？</strong>
+              <ol class="rule-list"><li>看到「Solution Graph／步驟表示／依賴關係／逐步推理」→ 找 DAG＋節點與連結</li><li>看到「知識概念和關係資料庫」→ 那是 Knowledge Graph，不是 Solution Graph</li><li>看到「保存權重」「強化學習模型」→ 屬模型內部，非規劃表示結構</li></ol>
+            </div>
+          </section>
+
+          <section class="box-red">
+            <h3 class="sec-title">【為何其他選項不是正解？（標示關鍵字）】</h3>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] A LLM 參數記憶結構、保存權重配置（錯誤）：</span>
+              描述的是模型權重（parameters／weights），不是「圖譜」；Solution Graph 是外部的任務表示結構，不是神經網路權重。
+              
+              <span class="opt-type">錯置類型：層級錯置｜把外部表示結構當成模型內部權重。</span>
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] B 儲存知識概念和關係的資料庫，並自動生成完整解決步驟（⚠️ 高度相近但偏離）：</span>
+              「知識概念和關係的資料庫」較接近知識圖譜（Knowledge Graph），而 Solution Graph 在 Agentic 規劃中特指<strong>解決步驟／子任務的依賴結構（DAG）</strong>，不是靜態知識庫；且「自動生成完整步驟」屬 LLM 推理的角色。已如實列為相近項，見第 3 節。
+              
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] C 強化學習模型，用於圖形模式辨識與預測（錯誤）：</span>
+              把圖結構誤當成 RL 模型；Solution Graph 是表示結構，不是學習模型。
+              
+              <span class="opt-type">錯置類型：技術類別錯置｜把資料結構當成 RL 模型。</span>
+            </div>
+
+          </section>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 3：推論與原理</h2>
+          <p>（公開依據逐步核對）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【推論步驟與公開依據】</h3>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>推論步驟</th>
+                  <th>公開依據</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>題幹：Solution Graph 是規劃階段的核心表示結構</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Graph-based agent planning 以 DAG 表示子任務與依賴</td>
+                  <td>arXiv:2605.13848；arXiv:2608.21156</td>
+                </tr>
+                <tr>
+                  <td>Graph-of-Thought 以節點表示解題步驟，支援逐步推理</td>
+                  <td>Graph-of-Thought 說明</td>
+                </tr>
+                <tr>
+                  <td>A 是模型權重，非外部表示結構</td>
+                  <td>與上述來源比對</td>
+                </tr>
+                <tr>
+                  <td>B 較接近 Knowledge Graph（知識概念關係），非步驟依賴圖</td>
+                  <td>與上述來源比對；列為相近項</td>
+                </tr>
+                <tr>
+                  <td>C 是 RL 模型，非資料結構</td>
+                  <td>與上述來源比對</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <strong>差異總結：</strong>故 D 正確
+          </div>
+          <div class="formula-box">
+            <strong>易錯點：</strong>把「A LLM 參數記憶結構、保存權重配置」誤判為正解（實為層級錯置）。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 4：驗證與來源</h2>
+          <p>（查證來源與查核日期）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【查證來源（點擊可開）】</h3>
+            <ul class="src-mini">
+              <li><strong>Graph-of-Thought 以 DAG 節點表示推理步驟</strong>：<a href="https://www.emergentmind.com/topics/graph-of-thought-got" target="_blank" rel="noopener">emergentmind.com</a>（一致）</li>
+              <li><strong>圖式代理編排以 DAG 表示節點與依賴</strong>：<a href="https://arxiv.org/html/2605.13848v1" target="_blank" rel="noopener">arxiv.org</a>（一致）</li>
+              <li><strong>目標表示為子目標與依賴圖</strong>：<a href="https://arxiv.org/html/2608.21156v1" target="_blank" rel="noopener">arxiv.org</a>（一致）</li>
+              <li><strong>圖式規劃支援平行／序列工具使用</strong>：<a href="https://arxiv.org/html/2510.25320v1" target="_blank" rel="noopener">arxiv.org</a>（一致）</li>
+            </ul>
+          </div>
+          <div class="formula-box">
+            <strong>交付結論：</strong>本題應選 (D)；Graph-based agent planning／Graph-of-Thought 研究正是把子任務與依賴表示為 DAG 的節點與邊，支援逐步推理、排序與平行執行；與題幹「規劃階段核心表…
+          </div>
+          <div class="formula-box">
+            <strong>對照提醒：</strong>官方答案 D 僅供對照；來源查核日期 2026-11-26。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-amber">
+          <h2>★ 最優先步驟</h2>
+          <p>（未來作答的優先順序）</p>
+        </header>
+        <div class="steps-card">
+          <div class="steps-stack">
+            <div class="step-item">
+              Step 1 先抓判準
+              <span>題幹要求：有向無環圖（DAG）、節點與連結表示步驟／依賴</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 2 排除不符選項
+              <span>看到「Solution Graph／步驟表示／依賴關係／逐步推理」→ 找 DAG＋節點與連結</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 3 排除不符選項
+              <span>看到「知識概念和關係資料庫」→ 那是 Knowledge Graph，不是 Solution Graph</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 4 排除不符選項
+              <span>看到「保存權重」「強化學習模型」→ 屬模型內部，非規劃表示結構</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Step 5 確認正解
+              <span>故 D 正確</span>
+            </div>
+
+          </div>
+
+          <div class="loop-rail" role="img" aria-label="回饋迴路：查證結果回頭修正判準">
+            <svg width="34" height="360" viewBox="0 0 34 360">
+              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">查證回饋判準修正</text>
+            </svg>
+          </div>
+          <div class="loop-note">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>回饋迴路：查證結果回頭修正判準，下一次作答更快鎖定正解。</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
+      <article class="foot-card">
+        <header class="foot-head">初級 115.4-2.第二科.(40) 能力範疇評估</header>
+        <div class="foot-body">
+          <p><strong>考題編號：</strong>初級 115.4-2.第二科.(40)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>【初級偏中級】</p>
+          <p><strong>評估理由：</strong>需理解 DAG 做為任務表示結構的概念，且 B 的「知識資料庫」描述高度相近，需比較「步驟依賴」與「知識概念」的差異。</p>
+          <p><strong>詳細理由說明：</strong></p>
+<ol class="reason-list"><li>概念定義與辨識：需理解 DAG 做為任務表示結構的概念，且 B 的「知識資料庫」描述高度相近，需比較「步驟依賴」與「知識概念」的差異</li><li>解題程序與推演：本題只需逐項比對定義與知識來源，不涉及公式計算或程式實作。</li><li>AI 應用規劃能力：核心判準為「有向無環圖（DAG）、節點與連結表示步驟／依賴、逐步推理與任務排序」，屬初級偏中級範圍的技術選型判斷。</li></ol>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">題目設計目的說明與確定關鍵字</header>
+        <div class="foot-body">
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Agentic 規劃中「圖譜」是用來表示問題解決步驟與依賴的結構（DAG），並能與知識圖譜、模型權重、強化學習模型區分；B 的高相近性是本題主要鑑別點。</p>
+          <p><strong>確定關鍵字：</strong></p>
+          <div class="tag-row">
+            <span class="hash-tag">#SolutionGraph</span>
+            <span class="hash-tag">#DAG</span>
+            <span class="hash-tag">#節點與連結</span>
+            <span class="hash-tag">#逐步推理</span>
+            <span class="hash-tag">#GraphOfThought</span>
+            <span class="hash-tag">#KnowledgeGraph辨別</span>
+            <span class="hash-tag">#AgenticAI</span>
+            <span class="hash-tag">#初級第二科</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
+        <div class="foot-body">
+          <div class="src-item">
+            <strong>Graph-of-Thought（DAG 推理）</strong><br>
+            *Graph-of-Thought: A New Reasoning Paradigm*（Emergent Mind，查核 2026-11-26）<br>
+            <em>設計目的：</em>把中介解題步驟表示為有向無環圖的節點，支援非線性推理
+          </div>
+          <div class="src-item">
+            <strong>圖式代理編排</strong><br>
+            *GraphBit: A Graph-based Agentic Framework for Non-Linear Agent Orchestration*（arXiv:2605.13848）<br>
+            <em>設計目的：</em>以 DAG 表示計算單元（節點）與資料／控制依賴（邊），編排代理協作
+          </div>
+          <div class="src-item">
+            <strong>圖工程與 LLM agents</strong><br>
+            *Graph Engineering in the Era of LLM Agents*（arXiv:2608.21156）<br>
+            <em>設計目的：</em>把目標表示為子目標與依賴圖，節點代表子任務、邊代表先後／資料／邏輯關係
+          </div>
+          <div class="src-item">
+            <strong>平行與序列規劃</strong><br>
+            *GAP: Graph-based Agent Planning with Parallel Tool Use and Reinforcement Learning*（arXiv:2510.25320）<br>
+            <em>設計目的：</em>以圖明確建模任務依賴，支援平行／序列工具使用
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
