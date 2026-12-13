@@ -407,8 +407,19 @@ h2 {
 }
 
 .feedback p {
-  margin: 0 0 12px;
+  margin: 0;
   font-weight: 700;
+}
+
+.feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.feedback-head a {
+  white-space: nowrap;
 }
 
 .feedback a {

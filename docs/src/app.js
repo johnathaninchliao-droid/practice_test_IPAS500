@@ -749,8 +749,6 @@ function showAnswerFeedback(question) {
     answerActions.append(link);
   }
 
-  answerActions.append(sourceLink);
-
   if (frameworkContainer && frameworkTarget) {
     if (
       typeof window.renderAnswerFramework === "function" &&
