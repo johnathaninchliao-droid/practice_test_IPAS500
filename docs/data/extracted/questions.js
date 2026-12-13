@@ -649,7 +649,7 @@ window.QUESTION_BANK = {
       "question": "對非常長的輸入序列進行推理（Inference）， Transformer模型推理的主要計算瓶頸通常是什麼？",
       "choices": {
         "A": "模型輸出層產生文本的過程，因為每生成一個詞都必須重新訓練整個模型一次；",
-        "B": "詞嵌入(Embedding)查找操作，因為其時間複雜度隨詞彙表大小指數級增長；",
+        "B": "詞嵌入（Embedding）查找操作，因為其時間複雜度隨詞彙表大小指數級增長；",
         "C": "Softmax函數的計算，因為對每個Token都需要執行繁重的運算；",
         "D": "自注意力層的計算和其記憶體使用，因為注意力矩陣的大小隨序列長度呈平方級增長"
       },
@@ -898,7 +898,7 @@ window.QUESTION_BANK = {
         "A": "在模型檢核時，同時呈現平均絕對誤差（MAE）與重症子群的誤差指標；",
         "B": "僅針對一般病人樣本進行交叉驗證，以避免重症個案拉高誤差；",
         "C": "將所有病人的住院日數進行標準化處理，以減少數值範圍差異的影響；",
-        "D": "只採用單一的整體決定係數(R²)作為模型優劣的判斷依據"
+        "D": "只採用單一的整體決定係數（R²）作為模型優劣的判斷依據"
       },
       "answer": "A",
       "source_file": "114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf",
@@ -984,7 +984,7 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 43,
-      "question": "某公司欲建立員工離職風險預測模型，資料集中包含「年度績效分數」、 「平均每月加班時數」、「年齡」等數值型特徵。由於各特徵的數值範圍差異極大（例如績效分數1–5、加班時數0–80、年齡20–65），若直接輸入至使用梯度下降的邏輯迴歸(Logistic Regression)模型，可能導致模型收斂緩慢或權重偏斜。為提升模型訓練效率與準確度，下列哪一種特徵工程方法最適合應用於這些數值特徵？",
+      "question": "某公司欲建立員工離職風險預測模型，資料集中包含「年度績效分數」、 「平均每月加班時數」、「年齡」等數值型特徵。由於各特徵的數值範圍差異極大（例如績效分數1–5、加班時數0–80、年齡20–65），若直接輸入至使用梯度下降的邏輯迴歸（Logistic Regression）模型，可能導致模型收斂緩慢或權重偏斜。為提升模型訓練效率與準確度，下列哪一種特徵工程方法最適合應用於這些數值特徵？",
       "choices": {
         "A": "布林轉換（Boolean Conversion）；",
         "B": "時間序列分解（Time Series Decomposition）；",
@@ -2810,7 +2810,7 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 23,
-      "question": "在AI推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real- time Inference）」常依任務特性選擇不同機制。下列關於兩者特性的敘述何者最正確？",
+      "question": "在AI推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常依任務特性選擇不同機制。下列關於兩者特性的敘述何者最正確？",
       "choices": {
         "A": "批次推論通常以同步請求方式回傳結果，以確保資料一致性；即時推論則多採非同步機制以提升系統吞吐量（Throughput）；",
         "B": "批次推論多用於延遲容忍度較高的大規模資料處理，通常以吞吐量（Throughput）最佳化為優先；即時推論則著重於請求回應時間的穩定性與低延遲特性；",
@@ -3470,7 +3470,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 2,
-      "question": "在進行大型語言模型(LLM)企業專屬知識的Fine-tuning時，若內部GPU運算資源與記憶體嚴重受限，下列哪一種參數高效微調（PEFT, Parameter Efficient Fine- Tuning）技術最能在維持模型效能的前提下，顯著降低需更新的參數數量？",
+      "question": "在進行大型語言模型(LLM)企業專屬知識的Fine-tuning時，若內部GPU運算資源與記憶體嚴重受限，下列哪一種參數高效微調（PEFT, Parameter Efficient Fine-Tuning）技術最能在維持模型效能的前提下，顯著降低需更新的參數數量？",
       "choices": {
         "A": "知識蒸餾（Knowledge Distillation）；",
         "B": "提示詞工程（Prompt Engineering）；",
@@ -3612,7 +3612,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 8,
-      "question": "某製造企業規劃於設備端建置邊緣運算（Edge Computing）架構，並以No- Code/Low-Code平台開發即時監控應用。測試顯示，系統在雲端環境執行順暢，但部署至邊緣裝置後出現回應延遲與效能下降。依此情境判斷，下列何者最合理解釋該現象？",
+      "question": "某製造企業規劃於設備端建置邊緣運算（Edge Computing）架構，並以No-Code/Low-Code平台開發即時監控應用。測試顯示，系統在雲端環境執行順暢，但部署至邊緣裝置後出現回應延遲與效能下降。依此情境判斷，下列何者最合理解釋該現象？",
       "choices": {
         "A": "邊緣運算架構可降低系統對效能的需求；",
         "B": "No-Code/Low-Code平台僅能在雲端環境執行；",
@@ -3865,7 +3865,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 19,
-      "question": "某新創公司採用MVP （Minimum Viable Product）策略，導入Vibe Coding以加速開發，雖然初期能快速產出可運作功能，但技術主管提醒，在正式上線前仍可能存在程式碼品質與安全風險。下列哪一項措施最合理，以降低品質與安全問題？",
+      "question": "某新創公司採用MVP（Minimum Viable Product）策略，導入Vibe Coding以加速開發，雖然初期能快速產出可運作功能，但技術主管提醒，在正式上線前仍可能存在程式碼品質與安全風險。下列哪一項措施最合理，以降低品質與安全問題？",
       "choices": {
         "A": "直接沿用AI生成程式碼至正式環境，以降低開發成本；",
         "B": "持續優化提示詞，即可避免大部分品質問題；",
@@ -4363,7 +4363,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 40,
-      "question": "某企業導入大型語言模型（LLM）進行客服自動化，並已透過Fine-Tuning學習企業標準問答範例，但在實務運作中仍出現回應策略未符合服務優先順序及語氣與品牌風格不一致的情況，因此技術團隊建議再導入Reinforcement Fine-tuning （RFT）機制進行優化，其主要目的為何？",
+      "question": "某企業導入大型語言模型（LLM）進行客服自動化，並已透過Fine-Tuning學習企業標準問答範例，但在實務運作中仍出現回應策略未符合服務優先順序及語氣與品牌風格不一致的情況，因此技術團隊建議再導入Reinforcement Fine-tuning（RFT）機制進行優化，其主要目的為何？",
       "choices": {
         "A": "擴展模型的知識涵蓋範圍與資料記憶能力；",
         "B": "透過reward訊號調整模型回應策略與行為偏好；",
@@ -5281,7 +5281,7 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 27,
-      "question": "某製造業評估在不同場景導入AI，包含： （甲）依據設備感測器數值判斷是否出現異常； （乙）依據客服對話內容判斷客戶情緒； （丙）依據產品影像輪廓直接進行瑕疵分類。下列哪一種情境最適合以自編碼器（Autoencoder）作為主要模型架構？",
+      "question": "某製造業評估在不同場景導入AI，包含：（甲）依據設備感測器數值判斷是否出現異常；（乙）依據客服對話內容判斷客戶情緒；（丙）依據產品影像輪廓直接進行瑕疵分類。下列哪一種情境最適合以自編碼器（Autoencoder）作為主要模型架構？",
       "choices": {
         "A": "甲；",
         "B": "乙；",
@@ -5655,7 +5655,7 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 42,
-      "question": "下列哪一項是可解釋人工智慧（XAI）領域，LIME（Local Interpretable Model- agnostic Explanations）最可能被用於的情境？",
+      "question": "下列哪一項是可解釋人工智慧（XAI）領域，LIME（Local Interpretable Model-agnostic Explanations）最可能被用於的情境？",
       "choices": {
         "A": "分析即時通訊系統中訊息傳輸效率的瓶頸；",
         "B": "建立機制以強化系統中的資料安全與隱私保護；",
@@ -6237,7 +6237,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 15,
-      "question": "某新創公司希望針對特定醫療診斷任務微調語言模型，但受限於資料取得困難，目前僅收集到少量已標註的診斷病例。在標註資料極為有限的條件下，強化微調（Reinforcement Fine-Tuning, RFT）相較於監督式微調（Supervised Fine- Tuning, SFT)）最主要的優勢為何？",
+      "question": "某新創公司希望針對特定醫療診斷任務微調語言模型，但受限於資料取得困難，目前僅收集到少量已標註的診斷病例。在標註資料極為有限的條件下，強化微調（Reinforcement Fine-Tuning, RFT）相較於監督式微調（Supervised Fine-Tuning, SFT）最主要的優勢為何？",
       "choices": {
         "A": "RFT需仰賴大量高品質標註資料進行訓練，因此在資料有限時仍能維持較佳穩定性；",
         "B": "RFT透過獎懲回饋機制引導模型優化，對大量標註資料的依賴相對較低，較適用於資料有限的情境；",
@@ -6514,7 +6514,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 26,
-      "question": "在大型語言模型的提示詞設計中，下列何者不是基於思維鏈（Chain-of- Thought）推理所發展而來？",
+      "question": "在大型語言模型的提示詞設計中，下列何者不是基於思維鏈（Chain-of-Thought）推理所發展而來？",
       "choices": {
         "A": "ReAct prompting；",
         "B": "Tree-of-Thought；",
@@ -8440,7 +8440,7 @@ window.QUESTION_BANK = {
       "choices": {
         "A": "Multi-Cloud架構僅影響基礎設施配置，不會影響No-Code／Low-Code平台的部署能力，因此評選平台時無須將多雲架構納入考量；",
         "B": "採用Multi-Cloud架構時，No-Code／Low-Code平台可能面臨部署與整合限制，因此企業應改採傳統程式開發（Pro-Code）；",
-        "C": "只要平台支援跨雲資料連線（Cross-cloud Connectivity），即可滿足多數Multi- Cloud架構需求，不需再評估應用程式部署限制；",
+        "C": "只要平台支援跨雲資料連線（Cross-cloud Connectivity），即可滿足多數Multi-Cloud架構需求，不需再評估應用程式部署限制；",
         "D": "導入No-Code／Low-Code平台前，應確認其是否支援企業規劃的多雲部署需求，並符合資安及法規遵循要求，而非僅比較開發效率"
       },
       "answer": "D",
@@ -9102,7 +9102,7 @@ window.QUESTION_BANK = {
       "number": 27,
       "question": "某產險公司開發智慧車險估損系統，需利用AI產生特定車損照片，以擴充模型的訓練資料；此外，系統須依據每位客戶專屬的保單條款，自動產生具備條款依據的理賠評估書，並盡可能避免產生數字或法規引用錯誤。下列哪一種技術架構最適合？",
       "choices": {
-        "A": "使用專屬影像生成AI建立車損照片；將客戶保單內容用於模型微調（Fine- tuning），再由微調後模型產生理賠評估書；",
+        "A": "使用專屬影像生成AI建立車損照片；將客戶保單內容用於模型微調（Fine-tuning），再由微調後模型產生理賠評估書；",
         "B": "使用具備多模態能力的大型語言模型，同時產生車損照片及理賠評估書，不另外讀取客戶保單內容；",
         "C": "使用專屬影像生成AI建立車損照片；搭配檢索增強生成（RAG）讀取客戶保單內容，再由大型語言模型產生理賠評估書；",
         "D": "使用AI搜尋工具查詢公開車險條款及相關法規；再交由大型語言模型依據一般性規範產生標準化理賠說明文件"
@@ -9209,7 +9209,7 @@ window.QUESTION_BANK = {
         "A": "思維鏈提示（Chain-of-Thought Prompting）；",
         "B": "情境設定提示（Context Prompting）；",
         "C": "零樣本提示（Zero-Shot Prompting）；",
-        "D": "少樣本提示（Few-Ｓhot Prompting）"
+        "D": "少樣本提示（Few-Shot Prompting）"
       },
       "answer": "B",
       "source_file": "115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf",
@@ -9435,7 +9435,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 40,
-      "question": "某市政府環保局計劃導入生成式AI系統，自動分析空氣品質監測報告並產生通知文件。該局每月需處理約500份監測報告，每份通知約2,000字。僅考慮AI生成通知文件所輸出的Token成本，忽略輸入Token與其他費用。若使用外部API服務，每1,000個Token收費0.02美元，且平均每字約需1.5個Token。從Token Economics （Token成本估算）的角度評估，下列何者最接近每月的Token成本？",
+      "question": "某市政府環保局計劃導入生成式AI系統，自動分析空氣品質監測報告並產生通知文件。該局每月需處理約500份監測報告，每份通知約2,000字。僅考慮AI生成通知文件所輸出的Token成本，忽略輸入Token與其他費用。若使用外部API服務，每1,000個Token收費0.02美元，且平均每字約需1.5個Token。從Token Economics（Token成本估算）的角度評估，下列何者最接近每月的Token成本？",
       "choices": {
         "A": "每月約需30美元的Token成本；",
         "B": "每月約需60美元的Token成本；",
@@ -9931,12 +9931,12 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 11,
-      "question": "資料分析依目的可分為敘述性（Descriptive）、診斷性（Diagnostic）、預測性（Predictive)）與指示性（Prescriptive)）四個層次。某零售企業近期完成下列四項工作：(1)建立模型推估下一季各門市的來客數； (2)統計上季各門市的營收與客單價； (3)在既定行銷預算下，以最佳化演算法建議各門市的促銷資源配置； (4)交叉比對營收下滑門市與競品開幕、天氣及促銷檔期之間的關聯。上述四項工作與分析層次的對應，何者正確？",
+      "question": "資料分析依目的可分為敘述性（Descriptive）、診斷性（Diagnostic）、預測性（Predictive）與指示性（Prescriptive）四個層次。某零售企業近期完成下列四項工作：(1)建立模型推估下一季各門市的來客數；(2)統計上季各門市的營收與客單價；(3)在既定行銷預算下，以最佳化演算法建議各門市的促銷資源配置；(4)交叉比對營收下滑門市與競品開幕、天氣及促銷檔期之間的關聯。上述四項工作與分析層次的對應，何者正確？",
       "choices": {
-        "A": "(1)指示性、(2)敘述性、(3)預測性、 (4)診斷性；",
-        "B": "(1)預測性、(2)敘述性、(3)診斷性、 (4)指示性；",
-        "C": "(1)預測性、(2)診斷性、(3)敘述性、 (4)指示性；",
-        "D": "(1)預測性、(2)敘述性、(3)指示性、 (4)診斷性"
+        "A": "(1)指示性、(2)敘述性、(3)預測性、(4)診斷性；",
+        "B": "(1)預測性、(2)敘述性、(3)診斷性、(4)指示性；",
+        "C": "(1)預測性、(2)診斷性、(3)敘述性、(4)指示性；",
+        "D": "(1)預測性、(2)敘述性、(3)指示性、(4)診斷性"
       },
       "answer": "D",
       "source_file": "115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf",
@@ -10141,7 +10141,7 @@ window.QUESTION_BANK = {
       "subject": "first",
       "subject_label": "第一科｜人工智慧基礎概論",
       "number": 21,
-      "question": "某公司使用深度學習模型辨識產品瑕疵。訓練模型時，團隊選用框架內建的Adam （Adaptive Moment Estimation）最佳化器（Optimizer）。從模型訓練的基本概念來看，主要考量為何？",
+      "question": "某公司使用深度學習模型辨識產品瑕疵。訓練模型時，團隊選用框架內建的Adam（Adaptive Moment Estimation）最佳化器（Optimizer）。從模型訓練的基本概念來看，主要考量為何？",
       "choices": {
         "A": "協助瑕疵影像資料自動完成資料標記，減少人工分類；",
         "B": "協助瑕疵辨識模型自動選定網路架構，減少模型設計；",
@@ -10939,7 +10939,7 @@ window.QUESTION_BANK = {
       "subject": "second",
       "subject_label": "第二科｜生成式 AI 應用與規劃",
       "number": 9,
-      "question": "某製造公司使用生成式AI，依據工程師撰寫的設備控制規格，例如機台啟停條件、警報門檻及異常處理方式，自動生成產線控制系統使用的領域專用語言（Domain- Specific Language, DSL）程式碼草稿。雖然已在提示詞中提供DSL語法說明及範例，但當控制規格包含多項條件與例外情況時，模型仍經常遺漏部分規則。下列哪一種提示詞設計最適當？",
+      "question": "某製造公司使用生成式AI，依據工程師撰寫的設備控制規格，例如機台啟停條件、警報門檻及異常處理方式，自動生成產線控制系統使用的領域專用語言（Domain-Specific Language, DSL）程式碼草稿。雖然已在提示詞中提供DSL語法說明及範例，但當控制規格包含多項條件與例外情況時，模型仍經常遺漏部分規則。下列哪一種提示詞設計最適當？",
       "choices": {
         "A": "指定模型扮演控制系統工程師，並要求直接依完整規格一次生成程式碼草稿；",
         "B": "將完整規格分成數個處理步驟，要求模型依序完成各部分，再整合並檢查程式碼草稿；",
