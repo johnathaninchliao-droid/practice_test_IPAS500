@@ -745,7 +745,7 @@ function showAnswerFeedback(question) {
     link.href = new URL(`../${diagramPath}`, document.baseURI).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `查看 Antigravity 手機版圖解（第 ${question.number} 題） ↗`;
+    link.textContent = `查看 Antigravity 詳解圖（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   }
 
