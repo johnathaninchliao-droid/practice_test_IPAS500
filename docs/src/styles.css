@@ -539,10 +539,6 @@ h2 {
   margin-top: 10px;
 }
 
-html[data-view-mode="desktop"] .feedback .mobile-explanation-link {
-  display: none;
-}
-
 @media (max-width: 640px) {
   html[data-view-mode="mobile"] .feedback .gemini-desktop-explanation.has-mobile-version {
     display: none;

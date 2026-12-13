@@ -741,7 +741,7 @@ function showAnswerFeedback(question) {
     window.ANTIGRAVITY_DIAGRAMS[question.id];
   if (diagramPath) {
     const link = document.createElement("a");
-    link.className = "antigravity-diagram-link mobile-explanation-link";
+    link.className = "antigravity-diagram-link";
     link.href = new URL(`../${diagramPath}`, document.baseURI).href;
     link.target = "_blank";
     link.rel = "noopener";
