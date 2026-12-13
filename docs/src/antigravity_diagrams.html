@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant" data-view-mode="desktop">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1280, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Antigravity 圖解目錄｜AI 應用規劃師</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./view_mode.js" defer></script>
+    <script src="../data/extracted/antigravity_diagram_index.js" defer></script>
+    <script src="./antigravity_diagrams.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">ANTIGRAVITY EXPLANATION DIAGRAMS</p>
+        <h1>Antigravity<br><span>圖解目錄</span></h1>
+        <p class="intro">依考試題組瀏覽目前索引中的 Antigravity 圖解。</p>
+        <button class="view-mode-toggle" type="button" data-view-mode-toggle>
+          切換為手機版
+        </button>
+        <nav class="agent-navigation" aria-label="代理產出頁面">
+          <a class="agent-navigation-link agent-navigation-link--opencode" href="./opencode_text_confirmation.html">瀏覽 OpenCode 文字確認 ↗</a>
+          <a class="agent-navigation-link agent-navigation-link--antigravity" href="./index.html">← 回歷屆試題</a>
+        </nav>
+      </header>
+
+      <section class="library" aria-labelledby="diagram-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AVAILABLE DIAGRAMS</p>
+            <h2 id="diagram-title">已索引圖解</h2>
+          </div>
+          <p class="result-count" id="diagram-count" aria-live="polite"></p>
+        </div>
+        <p class="data-error" id="diagram-error" role="alert" hidden></p>
+        <div class="diagram-groups" id="diagram-groups"></div>
+      </section>
+    </main>
+  </body>
+</html>
