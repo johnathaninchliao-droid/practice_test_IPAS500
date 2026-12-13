@@ -407,7 +407,7 @@ h2 {
 }
 
 .feedback p {
-  margin: 0 0 6px;
+  margin: 0 0 12px;
   font-weight: 700;
 }
 
@@ -416,9 +416,43 @@ h2 {
   font-size: 0.88rem;
 }
 
+.answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 12px;
+}
+
+.answer-actions:empty {
+  display: none;
+}
+
+.feedback .answer-actions > a {
+  margin-top: 0;
+}
+
+.feedback .opencode-diagram-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid #047857;
+  border-radius: 999px;
+  background: #047857;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.feedback .opencode-diagram-link:hover,
+.feedback .opencode-diagram-link:focus-visible {
+  border-color: #065f46;
+  background: #065f46;
+}
+
 .feedback .antigravity-diagram-link {
-  display: table;
-  margin-top: 8px;
+  display: inline-flex;
+  margin-top: 0;
   padding: 7px 12px;
   border: 1px solid #c7d2fe;
   border-radius: 999px;
@@ -468,7 +502,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
-  margin-top: 4px;
+  margin-top: 12px;
 }
 
 .feedback .gemini-desktop-explanation {

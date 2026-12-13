@@ -98,6 +98,7 @@ const choices = document.querySelector("#choices");
 const feedback = document.querySelector("#feedback");
 const feedbackText = document.querySelector("#feedback-text");
 const sourceLink = document.querySelector("#source-link");
+const answerActions = document.querySelector("#answer-actions");
 const explanationLinks = document.querySelector("#explanation-links");
 const frameworkContainer = document.querySelector("#framework-container");
 const frameworkTarget = document.querySelector("#framework-target");
@@ -595,6 +596,7 @@ function renderQuestion() {
     showAnswerFeedback(question);
   } else {
     sourceLink.hidden = true;
+    answerActions.replaceChildren();
     explanationLinks.replaceChildren();
     if (frameworkContainer && frameworkTarget) {
       frameworkTarget.replaceChildren();
@@ -624,7 +626,9 @@ function updateQuizProgress() {
 
 function clearAntigravityDiagramLink() {
   feedback
-    .querySelectorAll(".antigravity-diagram-link, .opencode-confirmation-link")
+    .querySelectorAll(
+      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-diagram-link"
+    )
     .forEach((link) => link.remove());
 }
 
@@ -671,6 +675,7 @@ function addGeminiDesktopExplanations(question) {
 
 function showAnswerFeedback(question) {
   clearAntigravityDiagramLink();
+  answerActions.replaceChildren();
   const isCorrect = selectedAnswers.get(question.id) === question.answer;
   feedback.classList.toggle("is-correct", isCorrect);
   feedbackText.textContent = isCorrect
@@ -699,17 +704,22 @@ function showAnswerFeedback(question) {
 
   addGeminiDesktopExplanations(question);
 
-  const diagramPath =
-    window.ANTIGRAVITY_DIAGRAMS &&
-    window.ANTIGRAVITY_DIAGRAMS[question.id];
-  if (diagramPath) {
+  const opencodeDiagramPath =
+    window.OPENCODE_DIAGRAMS && window.OPENCODE_DIAGRAMS[question.id];
+  if (opencodeDiagramPath) {
     const link = document.createElement("a");
-    link.className = "antigravity-diagram-link mobile-explanation-link";
-    link.href = new URL(`../${diagramPath}`, document.baseURI).href;
+    link.className = "opencode-diagram-link";
+    link.href = new URL(
+      `../${opencodeDiagramPath
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/")}`,
+      document.baseURI
+    ).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `查看 Antigravity 手機版圖解（第 ${question.number} 題） ↗`;
-    sourceLink.insertAdjacentElement("afterend", link);
+    link.textContent = `查看 OpenCode 詳解圖（第 ${question.number} 題） ↗`;
+    answerActions.append(link);
   }
 
   const textConfirmationIndex =
@@ -723,8 +733,23 @@ function showAnswerFeedback(question) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
-    sourceLink.insertAdjacentElement("afterend", link);
+    answerActions.append(link);
   }
+
+  const diagramPath =
+    window.ANTIGRAVITY_DIAGRAMS &&
+    window.ANTIGRAVITY_DIAGRAMS[question.id];
+  if (diagramPath) {
+    const link = document.createElement("a");
+    link.className = "antigravity-diagram-link mobile-explanation-link";
+    link.href = new URL(`../${diagramPath}`, document.baseURI).href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = `查看 Antigravity 手機版圖解（第 ${question.number} 題） ↗`;
+    answerActions.append(link);
+  }
+
+  answerActions.append(sourceLink);
 
   if (frameworkContainer && frameworkTarget) {
     if (
@@ -770,6 +795,7 @@ function checkAnswer() {
     feedback.classList.remove("is-correct");
     feedbackText.textContent = "請先選擇一個答案。";
     sourceLink.hidden = true;
+    answerActions.replaceChildren();
     explanationLinks.replaceChildren();
     if (frameworkContainer && frameworkTarget) {
       frameworkTarget.replaceChildren();
