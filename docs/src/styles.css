@@ -509,6 +509,18 @@ h2 {
   background: #d1fae5;
 }
 
+.confirmation-home-link.video-guide-link {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.confirmation-home-link.video-guide-link:hover,
+.confirmation-home-link.video-guide-link:focus-visible {
+  border-color: #fbbf24;
+  background: #fef3c7;
+}
+
 .explanation-links {
   display: flex;
   flex-wrap: wrap;
