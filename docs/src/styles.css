@@ -87,6 +87,27 @@ h1 span {
   font-size: 1.02rem;
 }
 
+.usage-video {
+  max-width: 720px;
+  margin: 0 0 26px;
+}
+
+.usage-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #0f172a;
+  box-shadow: 0 12px 32px rgba(32, 54, 100, 0.08);
+}
+
+.usage-video-caption {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .summary {
   display: flex;
   gap: 12px;
@@ -507,18 +528,6 @@ h2 {
 .confirmation-back-link:focus-visible {
   border-color: #34d399;
   background: #d1fae5;
-}
-
-.confirmation-home-link.video-guide-link {
-  border-color: #fde68a;
-  background: #fffbeb;
-  color: #92400e;
-}
-
-.confirmation-home-link.video-guide-link:hover,
-.confirmation-home-link.video-guide-link:focus-visible {
-  border-color: #fbbf24;
-  background: #fef3c7;
 }
 
 .explanation-links {
