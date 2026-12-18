@@ -695,20 +695,6 @@ function showAnswerFeedback(question) {
   sourceLink.textContent = `查看原始試題第 ${question.source_page} 頁`;
   sourceLink.hidden = false;
   explanationLinks.replaceChildren();
-  for (const [index, imagePath] of (question.explanation_images || []).entries()) {
-    const link = document.createElement("a");
-    link.href = `../${imagePath
-      .split("/")
-      .map((part) => encodeURIComponent(part))
-      .join("/")}`;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent =
-      (question.explanation_images.length === 1
-        ? "查看詳解圖"
-        : `查看詳解圖 ${index + 1}`);
-    explanationLinks.append(link);
-  }
 
   addGeminiDesktopExplanations(question);
 
