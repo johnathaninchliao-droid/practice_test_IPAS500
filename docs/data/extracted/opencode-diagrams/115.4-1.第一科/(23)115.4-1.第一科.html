@@ -848,6 +848,122 @@
       }
     }
 
+
+    .scenario-constraints {
+      margin: 0 0 10px;
+    }
+
+    .scenario-constraints h3,
+    .scenario-steps-title {
+      margin: 0 0 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+    }
+
+    .constraint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .constraint-chips span {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+      color: #0c4a6e;
+      font-size: 10.8px;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-steps {
+      margin-top: 10px;
+    }
+
+    .scenario-mini-note {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #075985;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .scenario-steps ol {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .scenario-steps li {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #0c4a6e;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-steps li p {
+      margin: 3px 0 0;
+    }
+
+    .scenario-steps li strong {
+      display: block;
+      font-size: 11.4px;
+      font-weight: 800;
+      color: #075985;
+    }
+
+    .step-no {
+      display: inline-block;
+      margin-bottom: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .scenario-dynamic {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border: 1.5px dashed #c2410c;
+      border-radius: 8px;
+      background: #fff7ed;
+      color: #9a3412;
+      font-size: 11.2px;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 1240px) {
+      .scenario-steps ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .scenario-steps ol {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     @media (max-width: 1240px) {
       .scenario-flow {
         grid-template-columns: minmax(0, 1fr);
@@ -1047,12 +1163,16 @@
 
     </section>
 
-    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的輸入、處理、產出與回饋循環">
+    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的約束、流程步驟與動態回饋">
       <div class="scenario-head">
         <h2>場景反饋迴路圖（題目情境）</h2>
         <span class="scenario-badge">場景狀況，不是解題步驟</span>
       </div>
-      <p class="scenario-sub">呈現題目場景中「輸入 → 處理 → 產出 → 回饋 → 回到輸入」的系統循環；解題說明請看上方四階段。</p>
+      <p class="scenario-sub">呈現題目場景的硬性約束、運作流程與動態回饋；此為場景狀況（非解題 SOP），解題說明請看上方四階段。</p>
+      <div class="scenario-constraints">
+        <h3>場景硬性約束</h3>
+        <div class="constraint-chips"><span>AI 推論服務選型；比較批次推論（離線、大量、可容忍延遲）與即時推論（線上、低延遲…</span></div>
+      </div>
       <div class="scenario-flow">
         <div class="scenario-node">
           <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
@@ -1074,6 +1194,11 @@
           <p>將產出結果回送輸入端，持續以「Batch Inference／Batch Transfor…」檢核並調整下一輪流程。</p>
         </div>
       </div>
+      <div class="scenario-steps">
+        <h3 class="scenario-steps-title">具體場景流程步驟 <span class="scenario-mini-note">場景運作流程，非解題 SOP</span></h3>
+        <ol><li><span class="step-no">Step 1</span><div><strong>收集場景輸入</strong><p>AI 推論服務選型；比較批次推論（離線、大量、可容忍延遲）與即時推論（線上、低延遲、穩定回應）</p></div></li><li><span class="step-no">Step 2</span><div><strong>前處理與特徵</strong><p>整理輸入並依「Batch Inference／Batch Transform、Real-time／On…」等關鍵字萃取特徵與判斷條件。</p></div></li><li><span class="step-no">Step 3</span><div><strong>核心機制處理</strong><p>批次強調吞吐量、即時強調低延遲且穩定：AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time I…</p></div></li><li><span class="step-no">Step 4</span><div><strong>產出場景結果</strong><p>完成場景目標：Batch Inference／Batch Transform、Real-time／On…</p></div></li><li><span class="step-no">Step 5</span><div><strong>監控與動態回饋</strong><p>將產出結果回送輸入端，持續以「Batch Inference／Batch Transfor…」檢核並調整下一輪流程。</p></div></li></ol>
+      </div>
+      <div class="scenario-dynamic"><strong>↺ 動態回饋：</strong>Step 5 的監控與檢核結果回送 Step 1～Step 2，更新輸入資料與特徵，形成題目場景的閉環（此為場景狀況，不是解題流程）。</div>
       <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 場景迴路：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環（此為場景狀況，不是解題流程）。</span></div>
     </section>
 
