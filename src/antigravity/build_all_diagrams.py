@@ -148,6 +148,13 @@ def build_q_dict(parsed: dict, q_num: int, set_name: str) -> dict:
     reason_raw = parsed.get("reason") or f"官方答案對照：({ans})"
     motive_raw = parsed.get("motive") or "測驗對核心概念與應用情境的理解。"
 
+    first_step_title = s5_steps[0]["title"] if s5_steps else "Step 1"
+    last_step_title = s5_steps[-1]["title"] if s5_steps else "最後一步"
+    loop_label = f"反饋迴路：{last_step_title} → {first_step_title}"
+    if len(loop_label) > 28:
+        loop_label = f"{last_step_title[:10]} → {first_step_title[:10]}"
+    loop_aria = f"動態反饋迴路：起點為「{last_step_title}」，終點回饋至「{first_step_title}」"
+
     return {
         "num": num_str,
         "answer": ans,
@@ -172,8 +179,8 @@ def build_q_dict(parsed: dict, q_num: int, set_name: str) -> dict:
         "s4_callout": esc(rule_text),
         "s5_sub": "解題步驟與回饋迴路",
         "s5_steps": s5_steps,
-        "s5_loop_label": "情境 → 判斷 → 驗證",
-        "s5_loop_aria": "情境 → 判斷 → 驗證",
+        "s5_loop_label": loop_label,
+        "s5_loop_aria": loop_aria,
         "level_label": esc(level_raw),
         "level_reason": esc(reason_raw),
         "motive": esc(motive_raw),
