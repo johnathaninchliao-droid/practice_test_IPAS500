@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(01) 題目解析與架構圖｜混合式 AI 的模型與規則雙軌判斷</title>
+  <title>初級 115.4-4.第一科.(01) 題目解析與架構圖：某銀行的交易風險系統先利用歷史資料建立模型</title>
   <style>
-    :root {
+:root {
       --bg: #eef2f7;
       --card: #ffffff;
       --ink: #0f172a;
@@ -83,11 +83,10 @@
     .main-grid {
       display: grid;
       grid-template-columns:
-        minmax(0, 1fr) 22px
-        minmax(0, 1.08fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(240px, 1.02fr);
+        minmax(0, 1fr) 20px
+        minmax(0, 1.08fr) 20px
+        minmax(0, 1fr) 20px
+        minmax(0, 1fr);
       align-items: stretch;
       margin-bottom: 16px;
     }
@@ -498,49 +497,422 @@
         border: 1px solid #94a3b8;
       }
     }
+
+    /* ---------- 2026-12-18 step labels & feedback loop redesign ---------- */
+    .steps-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .answer-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      white-space: nowrap;
+    }
+
+    .step-item {
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-item .step-detail {
+      display: block;
+      margin: 4px 0 0 27px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .step-down {
+      gap: 4px;
+      height: 18px;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .scenario-panel {
+      margin: 0 0 16px;
+      padding: 13px 15px 14px;
+      background: #f0f9ff;
+      border: 1.8px solid #0284c7;
+      border-radius: 10px;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .scenario-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .scenario-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #075985;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .scenario-sub {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: #0c4a6e;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .scenario-flow {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .scenario-node {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.4px;
+      line-height: 1.5;
+      color: #0c4a6e;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-node-feedback {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .scenario-node h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+      line-height: 1.35;
+    }
+
+    .scenario-node p {
+      margin: 0;
+    }
+
+    .node-tag {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #bae6fd;
+      color: #0c4a6e;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .scenario-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #0369a1;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .scenario-arrow svg {
+      display: block;
+    }
+
+    .scenario-return {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border: 1.5px dashed #0284c7;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 11.4px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .scenario-return svg {
+      flex: 0 0 auto;
+    }
+
+    .scenario-return span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .s3-notes {
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    .s3-notes .reason-list {
+      margin-top: 3px;
+    }
+
+    .src-note {
+      margin: 0;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .invert-note {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      background: #fff7ed;
+      border-left: 3px solid #dc2626;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .mini-table {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .mini-table td {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stem-quote {
+      margin: 0;
+      padding: 6px 8px;
+      background: #f1f5f9;
+      border-left: 3px solid #173464;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .opt-type {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .rule-list,
+    .reason-list {
+      margin: 2px 0 0;
+      padding-left: 17px;
+    }
+
+    .rule-list li,
+    .reason-list li {
+      margin: 0 0 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .src-mini {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .src-mini li {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-mini a {
+      color: #1d4ed8;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-file {
+      color: #475569;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 620px) {
+      .mini-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        background: transparent;
+      }
+      .mini-table thead {
+        display: none;
+      }
+      .mini-table,
+      .mini-table tbody,
+      .mini-table tr,
+      .mini-table th,
+      .mini-table td {
+        display: block;
+        width: auto;
+      }
+      .mini-table tr {
+        margin: 0 0 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .mini-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .mini-table td:last-child {
+        border-bottom: none;
+      }
+      .mini-table td:first-child {
+        background: #f1f5f9;
+        font-weight: 700;
+      }
+      .mini-table td:last-child::before {
+        content: "公開依據：";
+        font-weight: 800;
+        color: #173464;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .scenario-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scenario-arrow {
+        flex-direction: row;
+        padding: 5px 0;
+      }
+      .scenario-arrow svg {
+        transform: rotate(90deg);
+      }
+    }
+
+
   </style>
 </head>
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(01) 題目解析與架構圖：混合式 AI 的模型與規則雙軌判斷</h1>
-      <span class="top-meta">OpenCode 試作版面｜參考 115.4-1.(08) 標準配置</span>
+      <h1>初級 115.4-4.第一科.(01) 題目解析與架構圖：某銀行的交易風險系統先利用歷史資料建立模型</h1>
+      <div class="top-badges">
+        <span class="answer-badge">正解標竿：(D)</span>
+        <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      </div>
     </header>
 
-    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+    <section class="main-grid" aria-label="四階段解題解析：場景與需求、機制與選型、推論與原理、對照與交付">
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 1：場景與需求</h2>
-          <p>（銀行交易風險系統／模型＋人工規則）</p>
+          <h2>階段 1：場景與需求（Input）</h2>
+          <p>（考卷 PDF 第 1 頁）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>系統做法：</strong>某銀行的交易風險系統先以<mark class="kw-mark">歷史資料建立模型</mark>，判斷每筆交易的異常風險。</li>
-              <li><strong>再疊規則：</strong>再依<mark class="kw-mark">「高風險地區」及「短時間多次交易」</mark>等人工設定規則，調整風險等級。</li>
-              <li><strong>題幹提問：</strong>依系統採用的方法判斷，下列何者<mark class="kw-mark-blue">最適切</mark>？</li>
+              <li>某銀行交易風險系統：先用歷史資料訓練模型判斷每筆交易異常風險（資料驅動），再疊加人工規則（高風險地區、短時間多次交易）調整風險等級。問此混合架構屬於哪種 AI。</li>
             </ul>
           </div>
-
+          <div>
+            <h3 class="sec-title">【題幹重點】</h3>
+            <p class="stem-quote">某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依 「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用 的方法判斷，下列何者最適切？</p>
+          </div>
+          <div>
+            <h3 class="sec-title">【四個選項】</h3>
+            <ul class="clean"><li>(A) 僅屬規則式 AI（Rule-based AI），因為最終結果須經人工規則調整；</li><li>(B) 僅屬資料驅動 AI（Data-driven AI），因為初始風險由模型進行判斷；</li><li>(C) 屬於生成式 AI（Generative AI），根據交易資料產生新的風險等級；</li><li>(D) 屬於混合式 AI（Hybrid AI），結合資料學習與人工設定規則</li></ul>
+          </div>
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
               <span class="pill">混合式 AI</span>
               <span class="pill">Hybrid AI</span>
               <span class="pill">規則式 AI</span>
+              <span class="pill">Rule-based AI</span>
               <span class="pill">資料驅動 AI</span>
+              <span class="pill">Data-driven AI</span>
               <span class="pill">生成式 AI</span>
+              <span class="pill">Generative AI</span>
+              <span class="pill">歷史資料</span>
+              <span class="pill">人工設定規則</span>
               <span class="pill">風險等級</span>
             </div>
           </div>
-
           <div class="formula-box">
-            <strong>核心診斷命題：</strong>系統同時具備<strong>資料學習模型</strong>與<strong>人工設定規則</strong>，屬雙軌並用的<strong>混合式 AI（Hybrid AI）</strong>；「最終經人工規則調整」不等於「僅屬規則式」。
-          </div>
-
-          <div class="formula-box">
-            <strong>本題定位：</strong>AI 類型概念辨析；不需計算模型參數，重點在確認「哪些機制實際參與最終結果」。
+            <strong>核心診斷命題：</strong>先確認題幹要求的判準（混合式 AI、Hybrid AI），再逐項比對四個選項。
           </div>
         </div>
       </article>
@@ -553,36 +925,40 @@
 
       <article class="stage-col">
         <header class="stage-head head-green">
-          <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <h2>階段 2：機制與選型（Mechanism）</h2>
+          <p>（正解 vs 錯置選項）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 屬於混合式 AI（Hybrid AI），結合資料學習與人工設定規則</h3>
+            <h3 class="sec-title">★ 最適正解：(D)</h3>
             <ul class="clean">
-              <li><strong>根因判定：</strong>系統先由<mark class="kw-mark">歷史資料訓練模型</mark>產生初始風險判斷，再以<mark class="kw-mark">人工規則</mark>調整風險等級，兩個機制都實際參與最終結果。</li>
-              <li><strong>符合定義：</strong>同時具備資料驅動與符號規則，即為混合式／混合架構；這也是金融風控常見的模型＋規則設計。</li>
+              <li><strong>正解 (D) 屬於混合式 AI（Hybrid AI），結合資料學習與人工設定規則（正解）：</strong>同時具備資料驅動模型與人工規則，屬混合式／混合架構。</li>
             </ul>
             <div class="rule-callout">
-              <strong>未來如何秒選正解？</strong><br>
-              看到「<strong>模型判斷＋人工規則調整</strong>」同時存在 → 直接鎖定 <strong>Hybrid／混合式</strong>；題幹出現「僅」時，先檢查是否漏掉另一半機制。
+              <strong>未來如何秒選正解？</strong>
+              <ol class="rule-list"><li>若系統同時用「學得的模型」+「人工規則」，選 Hybrid；只有人工規則、無學習才選 Rule-based；只有學習、無規則才選 Data-driven；產生新內容才選 Generative。「最終經人工調整」不等於「僅規則式」</li></ol>
             </div>
           </section>
 
           <section class="box-red">
-            <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
+            <h3 class="sec-title">【為何其他選項不是正解？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 僅屬規則式 AI，因為最終結果須經人工規則調整：</span>
-              系統並非<mark class="kw-mark-red">「僅」規則式</mark>；初始風險由歷史資料訓練的模型判斷，模型學習也是核心機制。
+              <span class="opt-tag">[非正解] (A) 僅屬規則式 AI（Rule-based AI），因為最終結果須經人工規則調整（錯誤）：</span>
+              系統並非「僅」規則式；先用歷史資料訓練模型（資料驅動），再疊加規則。「最終結果須經人工規則調整」不等於僅屬規則式。
+              
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 僅屬資料驅動 AI，因為初始風險由模型進行判斷：</span>
-              系統並非<mark class="kw-mark-red">「僅」資料驅動</mark>；人工規則（高風險地區、短時間多次交易）參與最終調整。
+              <span class="opt-tag">[非正解] (B) 僅屬資料驅動 AI（Data-driven AI），因為初始風險由模型進行判斷（錯誤）：</span>
+              系統並非「僅」資料驅動；人工規則（高風險地區、短時間多次交易）參與調整。資料模型輸出不是最終判斷。
+              
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 屬於生成式 AI，根據交易資料產生新的風險等級：</span>
-              風險等級是<mark class="kw-mark-red">分類與規則調整</mark>的結果，並非產生新內容，不屬生成式 AI。
+              <span class="opt-tag">[非正解] (C) 屬於生成式 AI（Generative AI），根據交易資料產生新的風險等級（錯誤）：</span>
+              無生成新內容；風險等級調整是規則＋分類，不是生成式模型。
+              
             </div>
+            <div class="s3-notes"><strong>錯項辨析／補充：</strong><ul class="reason-list"><li>錯置選項： (A)、(B)、(C)。(A)、(B) 的「僅」排除另一半機制；(C) 把風險調整誤認為生成。</li></ul></div>
+
           </section>
         </div>
       </article>
@@ -595,49 +971,49 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 3：推論與原理</h2>
-          <p>（四類 AI 的機制對照）</p>
+          <h2>階段 3：推論與原理（Inference）</h2>
+          <p>（公開依據逐步核對）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【四類 AI 的核心機制】</h3>
-            <div class="formula-box">
-              <strong>判準：</strong>先問「有沒有從資料學習」與「有沒有人工規則」，再問「有沒有產生新內容」。兩者兼具就是 Hybrid；只有規則才是 Rule-based；只有學習才是 Data-driven；產生新內容才是 Generative。
-            </div>
-          </div>
-
-          <div>
-            <h3 class="sec-title">【本案四類定位比對】</h3>
+            <h3 class="sec-title">【推論步驟與公開依據】</h3>
             <table class="mini-table">
               <thead>
                 <tr>
-                  <th>類型</th>
-                  <th>核心機制與本案對應</th>
+                  <th>推論步驟</th>
+                  <th>公開依據</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Rule-based</strong><br><span class="en">規則式</span></td>
-                  <td>人工符號規則推理；只有規則、無模型學習時才成立</td>
+                  <td>1. 系統先用歷史資料訓練模型 → 含資料驅動成分</td>
+                  <td>混合／神經符號 AI 結合學習與規則（Neuro-symbolic AI；Symbolic AI）</td>
                 </tr>
                 <tr>
-                  <td><strong>Data-driven</strong><br><span class="en">資料驅動</span></td>
-                  <td>由資料學習模式；只有模型、無人工規則時才成立</td>
+                  <td>2. 再疊加人工規則（高風險地區、短時間多次交易）→ 含規則式成分</td>
+                  <td>Rule-based AI 以人工規則；Hybrid 同時具備兩者</td>
                 </tr>
                 <tr>
-                  <td><strong>Generative</strong><br><span class="en">生成式</span></td>
-                  <td>產生新的內容；本案僅調整風險等級，未生成新內容</td>
+                  <td>3. 排除「僅規則式」(A)</td>
+                  <td>有學習成分，非僅規則</td>
                 </tr>
                 <tr>
-                  <td><strong>Hybrid</strong><br><span class="en">混合式</span></td>
-                  <td><strong>學習模型＋符號規則；模型初判＋人工規則調整＝正確定位</strong></td>
+                  <td>4. 排除「僅資料驅動」(B)</td>
+                  <td>有人工規則，非僅學習</td>
                 </tr>
+                <tr>
+                  <td>5. 排除「生成式」(C)</td>
+                  <td>未產生新內容；風險等級調整非生成任務</td>
+                </tr>
+
               </tbody>
             </table>
           </div>
-
           <div class="formula-box">
-            <strong>易錯點：</strong>把「最終結果經人工規則調整」誤解為「僅屬規則式」，忽略模型學習也是核心機制。
+            <strong>差異總結：</strong>交叉比對後，正解為 (D)。
+          </div>
+          <div class="formula-box">
+            <strong>易錯點：</strong>把「(A) 僅屬規則式 AI（Rule-based AI…」誤判為正解。
           </div>
         </div>
       </article>
@@ -650,97 +1026,60 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 4：驗證與交付</h2>
-          <p>（選答前的四項檢核）</p>
+          <h2>階段 4：對照與交付（Comparison &amp; Delivery）</h2>
+          <p>（查證來源、對照答案與交付結論）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【判別檢核清單】</h3>
-            <ul class="clean">
-              <li><strong>檢核 1 是否有學習：</strong>系統是否用歷史資料訓練模型？本案有，排除「僅規則式」。</li>
-              <li><strong>檢核 2 是否有規則：</strong>最終結果是否再經人工規則調整？本案有，排除「僅資料驅動」。</li>
-              <li><strong>檢核 3 是否生成內容：</strong>輸出是新文章、新圖像或新摘要嗎？本案不是，排除生成式。</li>
-              <li><strong>檢核 4 「僅」字陷阱：</strong>選項若用「僅屬」單一類型，需確認是否忽略另一個實際參與的機制。</li>
+            <h3 class="sec-title">【查證來源（點擊可開）】</h3>
+            <ul class="src-mini">
+              <li><strong>Hybrid／神經符號 AI 結合學習與符號規則</strong>：<a href="https://en.wikipedia.org/wiki/Neuro-symbolic_AI" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>Symbolic／Rule-based AI 以符號規則</strong>：<a href="https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>Generative AI 定義（產生新內容）</strong>：<a href="https://en.wikipedia.org/wiki/Generative_artificial_intelligence" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>GAN 為生成式代表（2014）</strong>：<a href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">arxiv.org</a>（已查證）</li>
             </ul>
-            <div class="formula-box">
-              <strong>交付重點：</strong>先確認模型與規則雙軌都存在，再逐一核對選項的「僅」字用語。
-            </div>
+          </div>
+          <div class="formula-box">
+            <strong>交付結論：</strong>本題應選 (D)；同時具備資料驅動模型與人工規則，屬混合式／混合架構。
+          </div>
+          <div class="formula-box">
+            <strong>對照提醒：</strong>官方答案 D 僅供對照；來源查核日期 2026-12-04。
           </div>
         </div>
       </article>
 
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-amber">
-          <h2>★ 最優先步驟</h2>
-          <p>（五步鎖定混合式）</p>
-        </header>
-        <div class="steps-card">
-          <div class="steps-stack">
-            <div class="step-item">
-              Step 1 先看有沒有「模型學習」
-              <span>歷史資料訓練模型＝資料驅動成分</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 2 再看有沒有「人工規則」
-              <span>高風險地區、短時間多次交易＝規則成分</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 3 確認是否產生新內容
-              <span>沒有生成新內容→排除生成式</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 用「僅」字排除單一歸類
-              <span>「僅規則」與「僅資料」都不完整</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 鎖定 Hybrid／混合式
-              <span>模型＋規則雙軌，答案 D</span>
-            </div>
-          </div>
-
-          <div class="loop-rail" role="img" aria-label="回饋迴路：規則調整後的新資料可再回饋模型訓練">
-            <svg width="34" height="360" viewBox="0 0 34 360">
-              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">規則調整回饋模型</text>
-            </svg>
-          </div>
-          <div class="loop-note">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>回饋迴路：規則調整後的新資料再回饋模型訓練，形成持續修正的循環。</span>
-          </div>
-        </div>
-      </article>
     </section>
+
+    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的輸入、處理、產出與回饋循環">
+      <div class="scenario-head">
+        <h2>場景反饋迴路圖（題目情境）</h2>
+        <span class="scenario-badge">場景狀況，不是解題步驟</span>
+      </div>
+      <p class="scenario-sub">呈現題目場景中「輸入 → 處理 → 產出 → 回饋 → 回到輸入」的系統循環；解題說明請看上方四階段。</p>
+      <div class="scenario-flow">
+        <div class="scenario-node">
+          <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
+          <p>某銀行交易風險系統：先用歷史資料訓練模型判斷每筆交易異常風險（資料驅動），再疊加人工規則（高風險地區、短時間多次交易）調整風險等級。問此混合架構屬於…</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>投入</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">② 處理</span>核心機制</h3>
+          <p>屬於混合式 AI（Hybrid AI），結合資料學習與人…：同時具備資料驅動模型與人工規則，屬混合式／混合架構</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>產出</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">③ 產出</span>結果／目標</h3>
+          <p>建立模型，判斷每筆交易的異常風險，再依 「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回饋</span></div>
+        <div class="scenario-node scenario-node-feedback">
+          <h3><span class="node-tag">④ 回饋</span>檢核與調整</h3>
+          <p>將產出結果回送輸入端，持續以「混合式 AI」檢核並調整下一輪流程。</p>
+        </div>
+      </div>
+      <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 場景迴路：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環（此為場景狀況，不是解題流程）。</span></div>
+    </section>
+
 
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
       <article class="foot-card">
@@ -748,8 +1087,10 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(01)</p>
           <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生能否依系統實際採用的方法，區分規則式、資料驅動、生成式與混合式 AI，特別是辨識「模型＋人工規則」的雙軌架構，屬初級概念辨析。</p>
+          <p><strong>評定等級：</strong>【初級】</p>
+          <p><strong>評估理由：</strong>概念辨析，需區分四類 AI 與「僅」的排他語意，無需計算或深入原理。</p>
+          <p><strong>詳細理由說明：</strong></p>
+<ol class="reason-list"><li>概念定義與辨識：概念辨析，需區分四類 AI 與「僅」的排他語意，無需計算或深入原理</li><li>解題程序與推演：本題只需逐項比對定義與知識來源，不涉及公式計算或程式實作。</li><li>AI 應用規劃能力：核心判準為「混合式 AI、Hybrid AI、規則式 AI」，屬初級範圍的技術選型判斷。</li></ol>
         </div>
       </article>
 
@@ -759,12 +1100,14 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者能否區分規則式、資料驅動、生成式與混合式 AI，特別是辨識「混合」不是「僅規則」也不是「僅資料」。金融風控常見模型＋規則混合，故以銀行風險系統為情境。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#Hybrid_AI</span>
-            <span class="hash-tag">#Rule-based_AI</span>
-            <span class="hash-tag">#Data-driven_AI</span>
-            <span class="hash-tag">#Generative_AI</span>
-            <span class="hash-tag">#人工規則</span>
-            <span class="hash-tag">#初級第一科(01)</span>
+            <span class="hash-tag">#Hybrid</span>
+            <span class="hash-tag">#AI</span>
+            <span class="hash-tag">#Rule-based</span>
+            <span class="hash-tag">#AI</span>
+            <span class="hash-tag">#Data-driven</span>
+            <span class="hash-tag">#AI</span>
+            <span class="hash-tag">#Generative</span>
+            <span class="hash-tag">#AI</span>
           </div>
         </div>
       </article>
@@ -772,17 +1115,26 @@
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
+          <p class="src-note">沒有單一 inventor，以代表來源呈現：混合式／神經符號 AI 無單一發明者，下表以公開定義與分類來源呈現。 來源 URL 見第 7 節「查證來源」。</p>
           <div class="src-item">
-            <strong>1. Hybrid／神經符號 AI（無單一發明人）</strong><br>
-            結合神經網路學習與符號規則推理，提升可解釋與可控。<br><a href="https://en.wikipedia.org/wiki/Neuro-symbolic_AI" target="_blank" rel="noopener">Neuro-symbolic AI ↗</a>（查核：2026-12-04）
+            <strong>Hybrid AI / 混合式</strong><br>
+            無單一 inventor；代表：Neuro-symbolic AI（維基百科，持續更新）<br>
+            <em>設計目的：</em>結合子符號學習與符號規則以提升可解釋與可控
           </div>
           <div class="src-item">
-            <strong>2. Symbolic／Rule-based AI（無單一發明人）</strong><br>
-            以人工符號與明確規則進行推理。<br><a href="https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence" target="_blank" rel="noopener">Symbolic AI ↗</a>（查核：2026-12-04）
+            <strong>Rule-based AI / 規則式</strong><br>
+            無單一 inventor；Symbolic artificial intelligence（維基百科）<br>
+            <em>設計目的：</em>以人工符號規則推理
           </div>
           <div class="src-item">
-            <strong>3. Generative AI 與 GAN（Goodfellow et al., 2014）</strong><br>
-            生成式 AI 產生新內容；GAN 為代表方法之一。<br><a href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">GAN 2014 ↗</a>（查核：2026-12-04）
+            <strong>Data-driven AI / 資料驅動</strong><br>
+            無單一 inventor；Statistical learning（維基百科）<br>
+            <em>設計目的：</em>由資料學習模式
+          </div>
+          <div class="src-item">
+            <strong>Generative AI / 生成式</strong><br>
+            Goodfellow et al., GAN（2014）；Generative artificial intelligence（維基百科）<br>
+            <em>設計目的：</em>產生新內容
           </div>
         </div>
       </article>

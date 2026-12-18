@@ -83,11 +83,10 @@
     .main-grid {
       display: grid;
       grid-template-columns:
-        minmax(0, 1fr) 22px
-        minmax(0, 1.08fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(240px, 1.02fr);
+        minmax(0, 1fr) 20px
+        minmax(0, 1.08fr) 20px
+        minmax(0, 1fr) 20px
+        minmax(0, 1fr);
       align-items: stretch;
       margin-bottom: 16px;
     }
@@ -498,6 +497,236 @@
         border: 1px solid #94a3b8;
       }
     }
+
+    /* ---------- 2026-12-18 step labels & feedback loop redesign ---------- */
+    .steps-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .answer-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      white-space: nowrap;
+    }
+
+    .step-item {
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-item .step-detail {
+      display: block;
+      margin: 4px 0 0 27px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .step-down {
+      gap: 4px;
+      height: 18px;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .scenario-panel {
+      margin: 0 0 16px;
+      padding: 13px 15px 14px;
+      background: #f0f9ff;
+      border: 1.8px solid #0284c7;
+      border-radius: 10px;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .scenario-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .scenario-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #075985;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .scenario-sub {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: #0c4a6e;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .scenario-flow {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .scenario-node {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.4px;
+      line-height: 1.5;
+      color: #0c4a6e;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-node-feedback {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .scenario-node h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+      line-height: 1.35;
+    }
+
+    .scenario-node p {
+      margin: 0;
+    }
+
+    .node-tag {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #bae6fd;
+      color: #0c4a6e;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .scenario-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #0369a1;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .scenario-arrow svg {
+      display: block;
+    }
+
+    .scenario-return {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border: 1.5px dashed #0284c7;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 11.4px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .scenario-return svg {
+      flex: 0 0 auto;
+    }
+
+    .scenario-return span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .s3-notes {
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    .s3-notes .reason-list {
+      margin-top: 3px;
+    }
+
+    .src-note {
+      margin: 0;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
     .invert-note {
       margin: 0 0 8px;
       padding: 6px 8px;
@@ -510,11 +739,6 @@
     .mini-table {
       table-layout: fixed;
       width: 100%;
-    }
-
-    .mini-table th:first-child,
-    .mini-table td:first-child {
-      width: 34%;
     }
 
     .mini-table td {
@@ -624,19 +848,36 @@
       }
     }
 
+    @media (max-width: 1240px) {
+      .scenario-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scenario-arrow {
+        flex-direction: row;
+        padding: 5px 0;
+      }
+      .scenario-arrow svg {
+        transform: rotate(90deg);
+      }
+    }
+
+
   </style>
 </head>
 <body>
   <main class="board">
     <header class="top-banner">
       <h1>初級 114.4-4.第一科.(01) 題目解析與架構圖：在人工智慧系統的決策流程中</h1>
-      <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      <div class="top-badges">
+        <span class="answer-badge">正解標竿：(B)</span>
+        <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      </div>
     </header>
 
-    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+    <section class="main-grid" aria-label="四階段解題解析：場景與需求、機制與選型、推論與原理、對照與交付">
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 1：場景與需求</h2>
+          <h2>階段 1：場景與需求（Input）</h2>
           <p>（考卷 PDF 第 1 頁）</p>
         </header>
         <div class="tall-card">
@@ -680,7 +921,7 @@
 
       <article class="stage-col">
         <header class="stage-head head-green">
-          <h2>階段 2：機制與選型</h2>
+          <h2>階段 2：機制與選型（Mechanism）</h2>
           <p>（正解 vs 錯置選項）</p>
         </header>
         <div class="col2-split">
@@ -712,6 +953,7 @@
               AI 每次執行前皆須人類逐一審核與批准，是「人在迴圈內」(Human-in-the-loop) 每步審核，而非「人在迴圈上」的上層監督。
               
             </div>
+            <div class="s3-notes"><strong>錯項辨析／補充：</strong><ul class="reason-list"><li>錯置選項：A、C、D</li><li>正解：B</li></ul></div>
 
           </section>
         </div>
@@ -725,7 +967,7 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 3：推論與原理</h2>
+          <h2>階段 3：推論與原理（Inference）</h2>
           <p>（公開依據逐步核對）</p>
         </header>
         <div class="tall-card">
@@ -772,8 +1014,8 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 4：驗證與來源</h2>
-          <p>（查證來源與查核日期）</p>
+          <h2>階段 4：對照與交付（Comparison &amp; Delivery）</h2>
+          <p>（查證來源、對照答案與交付結論）</p>
         </header>
         <div class="tall-card">
           <div>
@@ -792,61 +1034,38 @@
         </div>
       </article>
 
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-amber">
-          <h2>★ 最優先步驟</h2>
-          <p>（未來作答的優先順序）</p>
-        </header>
-        <div class="steps-card">
-          <div class="steps-stack">
-            <div class="step-item">
-              Step 1 先抓判準
-              <span>題幹要求：人在迴圈上、Human-over-the-loop</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 2 排除不符選項
-              <span>選 A/B/C/D 之前，先分辨：每步審核=人在迴圈內；AI 輔助人下令=人決策；日常監督＋可隨時干預=人在迴圈上；只在異常時介入或完全自主=人在迴圈外。本題關鍵在「日常監督＋必要時立即介入」</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 3 確認正解
-              <span>交叉比對後，正解為 (B)。</span>
-            </div>
-
-          </div>
-
-          <div class="loop-rail" role="img" aria-label="回饋迴路：查證結果回頭修正判準">
-            <svg width="34" height="360" viewBox="0 0 34 360">
-              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">查證回饋判準修正</text>
-            </svg>
-          </div>
-          <div class="loop-note">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>回饋迴路：查證結果回頭修正判準，下一次作答更快鎖定正解。</span>
-          </div>
-        </div>
-      </article>
     </section>
+
+    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的輸入、處理、產出與回饋循環">
+      <div class="scenario-head">
+        <h2>場景反饋迴路圖（題目情境）</h2>
+        <span class="scenario-badge">場景狀況，不是解題步驟</span>
+      </div>
+      <p class="scenario-sub">呈現題目場景中「輸入 → 處理 → 產出 → 回饋 → 回到輸入」的系統循環；解題說明請看上方四階段。</p>
+      <div class="scenario-flow">
+        <div class="scenario-node">
+          <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
+          <p>在人工智慧系統的決策流程中，辨別不同的「人在迴圈」監督模式（Human-in/on/over/out-of-the-loop）</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>投入</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">② 處理</span>核心機制</h3>
+          <p>人類對 AI 的運行進行日常監督（over-the-loop 的上層監督），必要時可立即介入修正或干預；人仍保有最終控制權，符合題目所強調的監督機制</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>產出</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">③ 產出</span>結果／目標</h3>
+          <p>完成場景目標：人在迴圈上、Human-over-the-loop</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回饋</span></div>
+        <div class="scenario-node scenario-node-feedback">
+          <h3><span class="node-tag">④ 回饋</span>檢核與調整</h3>
+          <p>將產出結果回送輸入端，持續以「人在迴圈上」檢核並調整下一輪流程。</p>
+        </div>
+      </div>
+      <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 場景迴路：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環（此為場景狀況，不是解題流程）。</span></div>
+    </section>
+
 
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
       <article class="foot-card">
@@ -881,6 +1100,7 @@
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
+          <p class="src-note">- inventor 標註：沒有單一 inventor，以代表來源呈現：Human-in-the-loop／自動化監督概念源於人機互動與自動化研究；EU AI Act 第 14 條為法規代表來源。</p>
           <div class="src-item">
             <strong>人在迴圈 (Human-in-the-loop／Human-on-the-loop／Human-over-the-loop) 監督分級</strong><br>
             <a href="https://en.wikipedia.org/wiki/Human-in-the-loop" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Human-in-the-loop</a><br>

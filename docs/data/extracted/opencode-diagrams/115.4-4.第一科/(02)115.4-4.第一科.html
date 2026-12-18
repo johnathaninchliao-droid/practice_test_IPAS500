@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(02) 題目解析與架構圖｜四項理賠 AI 功能的任務類型配對</title>
+  <title>初級 115.4-4.第一科.(02) 題目解析與架構圖：某保險公司規劃在理賠流程導入四項 AI 應用功能</title>
   <style>
-    :root {
+:root {
       --bg: #eef2f7;
       --card: #ffffff;
       --ink: #0f172a;
@@ -83,11 +83,10 @@
     .main-grid {
       display: grid;
       grid-template-columns:
-        minmax(0, 1fr) 22px
-        minmax(0, 1.08fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(240px, 1.02fr);
+        minmax(0, 1fr) 20px
+        minmax(0, 1.08fr) 20px
+        minmax(0, 1fr) 20px
+        minmax(0, 1fr);
       align-items: stretch;
       margin-bottom: 16px;
     }
@@ -498,50 +497,421 @@
         border: 1px solid #94a3b8;
       }
     }
+
+    /* ---------- 2026-12-18 step labels & feedback loop redesign ---------- */
+    .steps-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .answer-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      white-space: nowrap;
+    }
+
+    .step-item {
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-item .step-detail {
+      display: block;
+      margin: 4px 0 0 27px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .step-down {
+      gap: 4px;
+      height: 18px;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .scenario-panel {
+      margin: 0 0 16px;
+      padding: 13px 15px 14px;
+      background: #f0f9ff;
+      border: 1.8px solid #0284c7;
+      border-radius: 10px;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .scenario-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .scenario-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #075985;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .scenario-sub {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: #0c4a6e;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .scenario-flow {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .scenario-node {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.4px;
+      line-height: 1.5;
+      color: #0c4a6e;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-node-feedback {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .scenario-node h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+      line-height: 1.35;
+    }
+
+    .scenario-node p {
+      margin: 0;
+    }
+
+    .node-tag {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #bae6fd;
+      color: #0c4a6e;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .scenario-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #0369a1;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .scenario-arrow svg {
+      display: block;
+    }
+
+    .scenario-return {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border: 1.5px dashed #0284c7;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 11.4px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .scenario-return svg {
+      flex: 0 0 auto;
+    }
+
+    .scenario-return span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .s3-notes {
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    .s3-notes .reason-list {
+      margin-top: 3px;
+    }
+
+    .src-note {
+      margin: 0;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .invert-note {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      background: #fff7ed;
+      border-left: 3px solid #dc2626;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .mini-table {
+      table-layout: fixed;
+      width: 100%;
+    }
+
+    .mini-table td {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .stem-quote {
+      margin: 0;
+      padding: 6px 8px;
+      background: #f1f5f9;
+      border-left: 3px solid #173464;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #1f2937;
+    }
+
+    .opt-type {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .rule-list,
+    .reason-list {
+      margin: 2px 0 0;
+      padding-left: 17px;
+    }
+
+    .rule-list li,
+    .reason-list li {
+      margin: 0 0 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .src-mini {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .src-mini li {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-mini a {
+      color: #1d4ed8;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .src-file {
+      color: #475569;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 620px) {
+      .mini-table {
+        border-collapse: separate;
+        border-spacing: 0;
+        background: transparent;
+      }
+      .mini-table thead {
+        display: none;
+      }
+      .mini-table,
+      .mini-table tbody,
+      .mini-table tr,
+      .mini-table th,
+      .mini-table td {
+        display: block;
+        width: auto;
+      }
+      .mini-table tr {
+        margin: 0 0 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .mini-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .mini-table td:last-child {
+        border-bottom: none;
+      }
+      .mini-table td:first-child {
+        background: #f1f5f9;
+        font-weight: 700;
+      }
+      .mini-table td:last-child::before {
+        content: "公開依據：";
+        font-weight: 800;
+        color: #173464;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .scenario-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scenario-arrow {
+        flex-direction: row;
+        padding: 5px 0;
+      }
+      .scenario-arrow svg {
+        transform: rotate(90deg);
+      }
+    }
+
+
   </style>
 </head>
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(02) 題目解析與架構圖：四項理賠 AI 功能的任務類型配對</h1>
-      <span class="top-meta">OpenCode 試作版面｜參考 115.4-1.(08) 標準配置</span>
+      <h1>初級 115.4-4.第一科.(02) 題目解析與架構圖：某保險公司規劃在理賠流程導入四項 AI 應用功能</h1>
+      <div class="top-badges">
+        <span class="answer-badge">正解標竿：(B)</span>
+        <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      </div>
     </header>
 
-    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+    <section class="main-grid" aria-label="四階段解題解析：場景與需求、機制與選型、推論與原理、對照與交付">
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 1：場景與需求</h2>
-          <p>（保險理賠流程／四項 AI 功能配對）</p>
+          <h2>階段 1：場景與需求（Input）</h2>
+          <p>（考卷 PDF 第 1 頁）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>甲：</strong>依<mark class="kw-mark">車損影像</mark>判定案件應歸入輕微、中度或重大損害。</li>
-              <li><strong>乙：</strong>根據已結案案件<mark class="kw-mark">預測新案件可能發生的修復費用</mark>。</li>
-              <li><strong>丙：</strong>在<mark class="kw-mark">未預先設定案件類型</mark>的情況下，依案件特徵找出相似的案件集合。</li>
-              <li><strong>丁：</strong>根據案件內容<mark class="kw-mark">自動產出理賠摘要</mark>。</li>
+              <li>某保險公司在理賠流程導入四項 AI 功能，要求與「主要 AI 任務類型」正確配對：甲 車損影像→判定輕微/中度/重大（分類）；乙 已結案案件→預測修復費用（迴歸，數值）；丙 未預設類型→依特徵找相似案件集合（分群）；丁 案件內容→自動產出理賠摘要（生成）。</li>
             </ul>
           </div>
-
+          <div>
+            <h3 class="sec-title">【題幹重點】</h3>
+            <p class="stem-quote">某保險公司規劃在理賠流程導入四項 AI 應用功能：甲依車損影像判定案件應歸入 輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在 未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案 件內容自動產出理賠摘要。下列各功能與主要 AI 任務類型的配對，何者最適當？</p>
+          </div>
+          <div>
+            <h3 class="sec-title">【四個選項】</h3>
+            <ul class="clean"><li>(A) 甲為分群（Clustering）、乙為分類（Classification）、丙為迴歸（Regression）、丁 為生成（Generation）；</li><li>(B) 甲為分類（Classification）、乙為迴歸（Regression）、丙為分群（Clustering）、丁 為生成（Generation）；</li><li>(C) 甲為迴歸（Regression）、乙為分群（Clustering）、丙為生成（Generation）、丁為 分類（Classification）；</li><li>(D) 甲為分類（Classification）、乙為生成（Generation）、丙為迴歸（Regression）、丁 為分群（Clustering）</li></ul>
+          </div>
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Classification</span>
-              <span class="pill">Regression</span>
-              <span class="pill">Clustering</span>
-              <span class="pill">Generation</span>
-              <span class="pill">監督式</span>
-              <span class="pill">非監督式</span>
+              <span class="pill">分類 Classification</span>
+              <span class="pill">迴歸 Regression</span>
+              <span class="pill">分群 Clustering</span>
+              <span class="pill">生成 Generation</span>
+              <span class="pill">監督式學習</span>
+              <span class="pill">非監督式學習</span>
+              <span class="pill">車損影像</span>
+              <span class="pill">修復費用</span>
+              <span class="pill">相似案件</span>
+              <span class="pill">理賠摘要</span>
             </div>
           </div>
-
           <div class="formula-box">
-            <strong>核心診斷命題：</strong>配對題要<strong>逐項看輸出型態</strong>：既定離散類別＝分類、連續數值＝迴歸、未預設類別的相似群＝分群、新內容或摘要＝生成。
-          </div>
-
-          <div class="formula-box">
-            <strong>本題定位：</strong>四項功能配對題；四個功能都要各自判定，不能整體猜。
+            <strong>核心診斷命題：</strong>先確認題幹要求的判準（分類 Classification、迴歸 Regression），再逐項比對四個選項。
           </div>
         </div>
       </article>
@@ -554,38 +924,40 @@
 
       <article class="stage-col">
         <header class="stage-head head-green">
-          <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <h2>階段 2：機制與選型（Mechanism）</h2>
+          <p>（正解 vs 錯置選項）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 甲分類、乙迴歸、丙分群、丁生成</h3>
+            <h3 class="sec-title">★ 最適正解：(B)</h3>
             <ul class="clean">
-              <li><strong>甲→分類：</strong>輸出是<mark class="kw-mark">輕微／中度／重大</mark>的既定類別。</li>
-              <li><strong>乙→迴歸：</strong>輸出是<mark class="kw-mark">修復費用</mark>這個連續數值。</li>
-              <li><strong>丙→分群：</strong><mark class="kw-mark">未預設類別</mark>，依特徵找出相似案件集合，屬非監督式。</li>
-              <li><strong>丁→生成：</strong>自動產出<mark class="kw-mark">理賠摘要</mark>，屬於產生新內容。</li>
+              <li><strong>正解 (B) 甲為分類、乙為迴歸、丙為分群、丁為生成（正解）：</strong>甲→分類；乙→迴歸（預測數值費用）；丙→分群（無預設類別找相似）；丁→生成（產出摘要）。</li>
             </ul>
             <div class="rule-callout">
-              <strong>未來如何秒選正解？</strong><br>
-              先看每個功能的<strong>輸出</strong>：類別、數值、相似群、新內容，再逐一對應 Classification、Regression、Clustering、Generation。配對題<strong>逐項獨立判斷</strong>，不可整體猜。
+              <strong>未來如何秒選正解？</strong>
+              <ol class="rule-list"><li>輸出為「既定離散類別」→ Classification</li><li>輸出為「連續數值」→ Regression</li><li>輸出為「未預設類別的相似群」→ Clustering（非監督）</li><li>輸出為「新內容/摘要」→ Generation</li><li>配對題逐項獨立判斷，不可整體猜</li></ol>
             </div>
           </section>
 
           <section class="box-red">
-            <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
+            <h3 class="sec-title">【為何其他選項不是正解？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 甲分群、乙分類、丙迴歸、丁生成：</span>
-              甲錯：判定既定損害類別是<mark class="kw-mark-red">分類非分群</mark>；乙錯：預測費用是<mark class="kw-mark-red">迴歸非分類</mark>；丙錯：找相似集合是<mark class="kw-mark-red">分群非迴歸</mark>。
+              <span class="opt-tag">[非正解] (A) 甲為分群、乙為分類、丙為迴歸、丁為生成（錯誤）：</span>
+              甲錯：判定既定損害類別是分類非分群；乙錯：預測費用是迴歸非分類；丙錯：找相似集合是分群非迴歸。
+              
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 甲迴歸、乙分群、丙生成、丁分類：</span>
-              四項<mark class="kw-mark-red">全部錯配</mark>：甲非迴歸、乙非分群、丙非生成、丁非分類。
+              <span class="opt-tag">[非正解] (C) 甲為迴歸、乙為分群、丙為生成、丁為分類（錯誤）：</span>
+              四項皆錯配：甲非迴歸、乙非分群、丙非生成、丁非分類。
+              
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 甲分類、乙生成、丙迴歸、丁分群：</span>
-              甲對，但乙、丙、丁錯：乙預測費用<mark class="kw-mark-red">非生成</mark>；丙分群<mark class="kw-mark-red">非迴歸</mark>；丁生成<mark class="kw-mark-red">非分群</mark>。
+              <span class="opt-tag">[非正解] (D) 甲為分類、乙為生成、丙為迴歸、丁為分群（錯誤）：</span>
+              甲對但乙、丙、丁錯：乙預測費用非生成；丙分群非迴歸；丁生成非分群。
+              
             </div>
+            <div class="s3-notes"><strong>錯項辨析／補充：</strong><ul class="reason-list"><li>錯置選項： (A)、(C)、(D)。</li></ul></div>
+
           </section>
         </div>
       </article>
@@ -598,49 +970,49 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 3：推論與原理</h2>
-          <p>（四項功能與四類任務對照）</p>
+          <h2>階段 3：推論與原理（Inference）</h2>
+          <p>（公開依據逐步核對）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【輸出型態決定任務類型】</h3>
-            <div class="formula-box">
-              <strong>判準：</strong>輸出是「既定類別」→ Classification；「連續數值」→ Regression；「未預設類別的相似群」→ Clustering；「新內容」→ Generation。
-            </div>
-          </div>
-
-          <div>
-            <h3 class="sec-title">【四項功能逐項對照】</h3>
+            <h3 class="sec-title">【推論步驟與公開依據】</h3>
             <table class="mini-table">
               <thead>
                 <tr>
-                  <th>功能與類型</th>
-                  <th>輸出與判準</th>
+                  <th>推論步驟</th>
+                  <th>公開依據</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>甲</strong><span class="en">Classification</span>分類</td>
-                  <td>車損影像→輕微／中度／重大（既定離散類別）</td>
+                  <td>1. 甲 車損影像→既定損害類別（輕微/中度/重大）= Classification</td>
+                  <td>scikit-learn 監督式分類；Statistical classification</td>
                 </tr>
                 <tr>
-                  <td><strong>乙</strong><span class="en">Regression</span>迴歸</td>
-                  <td>已結案案件→修復費用（連續數值）</td>
+                  <td>2. 乙 已結案案件→預測修復費用（數值）= Regression</td>
+                  <td>Regression analysis；scikit-learn 迴歸</td>
                 </tr>
                 <tr>
-                  <td><strong>丙</strong><span class="en">Clustering</span>分群</td>
-                  <td>未預設類型→相似案件集合（非監督）</td>
+                  <td>3. 丙 未預設類型→找相似案件集合= Clustering</td>
+                  <td>Cluster analysis；非監督式學習</td>
                 </tr>
                 <tr>
-                  <td><strong>丁</strong><span class="en">Generation</span>生成</td>
-                  <td>案件內容→理賠摘要（產生新內容）</td>
+                  <td>4. 丁 案件內容→自動產出摘要= Generation</td>
+                  <td>Generative AI 產生新內容</td>
                 </tr>
+                <tr>
+                  <td>5. 唯有 B 四項全對</td>
+                  <td>逐項比對</td>
+                </tr>
+
               </tbody>
             </table>
           </div>
-
           <div class="formula-box">
-            <strong>易錯點：</strong>把「未預設類別」誤判為迴歸或生成；分群的重點是相似性，不是預測數值。
+            <strong>差異總結：</strong>交叉比對後，正解為 (B)。
+          </div>
+          <div class="formula-box">
+            <strong>易錯點：</strong>把「(A) 甲為分群、乙為分類、丙為迴歸、丁為生成」誤判為正解。
           </div>
         </div>
       </article>
@@ -653,97 +1025,62 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 4：驗證與交付</h2>
-          <p>（常見錯配的三項檢核）</p>
+          <h2>階段 4：對照與交付（Comparison &amp; Delivery）</h2>
+          <p>（查證來源、對照答案與交付結論）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【配對題檢核清單】</h3>
-            <ul class="clean">
-              <li><strong>檢核 1 分類 vs 分群：</strong>類別是題目事先定義好的（輕微／中度／重大）→ 分類；沒有預設類別、只是找相似群 → 分群。</li>
-              <li><strong>檢核 2 迴歸 vs 分類：</strong>輸出是金額、費用、分數等連續數值 → 迴歸；輸出是固定標籤 → 分類。</li>
-              <li><strong>檢核 3 生成 vs 其他：</strong>輸出是文章、摘要、圖像等新內容 → 生成；不是把既有資料歸類或估數值。</li>
-              <li><strong>檢核 4 逐項核對：</strong>四個功能要全部正確才算正解，不能只確認其中一項。</li>
+            <h3 class="sec-title">【查證來源（點擊可開）】</h3>
+            <ul class="src-mini">
+              <li><strong>Classification vs Regression vs Clustering</strong>：<a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener">scikit-learn.org</a>（已查證）</li>
+              <li><strong>分群（非監督）定義</strong>：<a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">scikit-learn.org</a>（已查證）</li>
+              <li><strong>Cluster analysis</strong>：<a href="https://en.wikipedia.org/wiki/Cluster_analysis" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>Statistical classification</strong>：<a href="https://en.wikipedia.org/wiki/Statistical_classification" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>Regression analysis</strong>：<a href="https://en.wikipedia.org/wiki/Regression_analysis" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
+              <li><strong>Generative AI</strong>：<a href="https://en.wikipedia.org/wiki/Generative_artificial_intelligence" target="_blank" rel="noopener">en.wikipedia.org</a>（已查證）</li>
             </ul>
-            <div class="formula-box">
-              <strong>交付重點：</strong>依甲→乙→丙→丁順序逐項確認，再核對哪一個選項四項全對。
-            </div>
+          </div>
+          <div class="formula-box">
+            <strong>交付結論：</strong>本題應選 (B)；甲→分類；乙→迴歸（預測數值費用）；丙→分群（無預設類別找相似）；丁→生成（產出摘要）。
+          </div>
+          <div class="formula-box">
+            <strong>對照提醒：</strong>官方答案 B 僅供對照；來源查核日期 2026-12-04。
           </div>
         </div>
       </article>
 
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-amber">
-          <h2>★ 最優先步驟</h2>
-          <p>（五步完成四項配對）</p>
-        </header>
-        <div class="steps-card">
-          <div class="steps-stack">
-            <div class="step-item">
-              Step 1 先判斷輸出型態
-              <span>類別／數值／相似群／新內容</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 2 甲：既定損害類別
-              <span>輕微／中度／重大→Classification</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 3 乙：預測修復費用
-              <span>連續數值→Regression</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 丙：未預設類別找相似群
-              <span>非監督式→Clustering</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 丁：產出理賠摘要
-              <span>新內容→Generation；四項全對才選 B</span>
-            </div>
-          </div>
-
-          <div class="loop-rail" role="img" aria-label="回饋迴路：新案件與理賠結果可再回饋模型與分群">
-            <svg width="34" height="360" viewBox="0 0 34 360">
-              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">新案件回饋模型與分群</text>
-            </svg>
-          </div>
-          <div class="loop-note">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>回饋迴路：新案件與理賠結果再回饋模型與分群，持續改善判斷。</span>
-          </div>
-        </div>
-      </article>
     </section>
+
+    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的輸入、處理、產出與回饋循環">
+      <div class="scenario-head">
+        <h2>場景反饋迴路圖（題目情境）</h2>
+        <span class="scenario-badge">場景狀況，不是解題步驟</span>
+      </div>
+      <p class="scenario-sub">呈現題目場景中「輸入 → 處理 → 產出 → 回饋 → 回到輸入」的系統循環；解題說明請看上方四階段。</p>
+      <div class="scenario-flow">
+        <div class="scenario-node">
+          <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
+          <p>某保險公司在理賠流程導入四項 AI 功能，要求與「主要 AI 任務類型」正確配對：甲 車損影像→判定輕微/中度/重大（分類）；乙 已結案案件→預測修…</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>投入</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">② 處理</span>核心機制</h3>
+          <p>甲為分類、乙為迴歸、丙為分群、丁為生成：甲→分類；乙→迴歸（預測數值費用）；丙→分群（無預設類別找相似）；丁→生成（產出摘要）</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>產出</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">③ 產出</span>結果／目標</h3>
+          <p>預測新案件可能發生的修復費用</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回饋</span></div>
+        <div class="scenario-node scenario-node-feedback">
+          <h3><span class="node-tag">④ 回饋</span>檢核與調整</h3>
+          <p>將產出結果回送輸入端，持續以「分類 Classification」檢核並調整下一輪流程。</p>
+        </div>
+      </div>
+      <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 場景迴路：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環（此為場景狀況，不是解題流程）。</span></div>
+    </section>
+
 
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
       <article class="foot-card">
@@ -751,23 +1088,27 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(02)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生能否將實際商業功能映射到四種核心任務類型，特別是分類、分群、迴歸與生成的邊界，以及「未預先設定類型」即非監督分群，屬初級概念配對。</p>
+          <p><strong>評定等級：</strong>【初級】</p>
+          <p><strong>評估理由：</strong>概念配對，需辨識四類任務；無複雜計算。</p>
+          <p><strong>詳細理由說明：</strong></p>
+<ol class="reason-list"><li>概念定義與辨識：概念配對，需辨識四類任務</li><li>解題程序與推演：無複雜計算</li><li>AI 應用規劃能力：核心判準為「分類 Classification、迴歸 Regression、分群 Clustering」，屬初級範圍的技術選型判斷。</li></ol>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗受試者能否將實際商業功能映射到四種核心任務類型，特別是分類 vs 分群 vs 迴歸 vs 生成的邊界，以及「未預先設定類型」＝非監督分群。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗受試者能否將實際商業功能映射到四種核心任務類型，特別是分類 vs 分群 vs 迴歸 vs 生成的邊界，以及「未預先設定類型」=非監督分群。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
             <span class="hash-tag">#Classification</span>
             <span class="hash-tag">#Regression</span>
             <span class="hash-tag">#Clustering</span>
             <span class="hash-tag">#Generation</span>
-            <span class="hash-tag">#監督式學習</span>
-            <span class="hash-tag">#初級第一科(02)</span>
+            <span class="hash-tag">#監督式</span>
+            <span class="hash-tag">#非監督式</span>
+            <span class="hash-tag">#配對</span>
+            <span class="hash-tag">#任務類型。</span>
           </div>
         </div>
       </article>
@@ -775,17 +1116,26 @@
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
+          <p class="src-note">沒有單一 inventor，以代表來源呈現：各任務類型無單一發明者。 來源 URL 見第 7 節「查證來源」。</p>
           <div class="src-item">
-            <strong>1. Classification／Regression（無單一發明人）</strong><br>
-            監督式學習預測離散類別或連續數值。<br><a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener">scikit-learn: Supervised learning ↗</a>（查核：2026-12-04）
+            <strong>Classification</strong><br>
+            scikit-learn Supervised learning（持續更新）；Statistical classification（維基百科）<br>
+            <em>設計目的：</em>預測離散類別
           </div>
           <div class="src-item">
-            <strong>2. Clustering（無單一發明人）</strong><br>
-            非監督式學習，未預設類別下依特徵分群。<br><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">scikit-learn: Clustering ↗</a>（查核：2026-12-04）
+            <strong>Regression</strong><br>
+            Regression analysis（維基百科）；scikit-learn<br>
+            <em>設計目的：</em>預測連續數值
           </div>
           <div class="src-item">
-            <strong>3. Generative AI（GAN, Goodfellow et al., 2014）</strong><br>
-            產生新的內容，如摘要、文章或圖像。<br><a href="https://en.wikipedia.org/wiki/Generative_artificial_intelligence" target="_blank" rel="noopener">Generative AI ↗</a>（查核：2026-12-04）
+            <strong>Clustering</strong><br>
+            Cluster analysis（維基百科）；scikit-learn Unsupervised learning<br>
+            <em>設計目的：</em>未預設類別分群
+          </div>
+          <div class="src-item">
+            <strong>Generation</strong><br>
+            Generative artificial intelligence（維基百科）；GAN 2014<br>
+            <em>設計目的：</em>產生新內容
           </div>
         </div>
       </article>

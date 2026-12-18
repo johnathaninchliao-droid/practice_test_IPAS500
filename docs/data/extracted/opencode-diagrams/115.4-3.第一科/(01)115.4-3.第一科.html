@@ -83,11 +83,10 @@
     .main-grid {
       display: grid;
       grid-template-columns:
-        minmax(0, 1fr) 22px
-        minmax(0, 1.08fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(240px, 1.02fr);
+        minmax(0, 1fr) 20px
+        minmax(0, 1.08fr) 20px
+        minmax(0, 1fr) 20px
+        minmax(0, 1fr);
       align-items: stretch;
       margin-bottom: 16px;
     }
@@ -498,6 +497,236 @@
         border: 1px solid #94a3b8;
       }
     }
+
+    /* ---------- 2026-12-18 step labels & feedback loop redesign ---------- */
+    .steps-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .answer-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      white-space: nowrap;
+    }
+
+    .step-item {
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-item .step-detail {
+      display: block;
+      margin: 4px 0 0 27px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .step-down {
+      gap: 4px;
+      height: 18px;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .scenario-panel {
+      margin: 0 0 16px;
+      padding: 13px 15px 14px;
+      background: #f0f9ff;
+      border: 1.8px solid #0284c7;
+      border-radius: 10px;
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .scenario-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    .scenario-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #075985;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .scenario-sub {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: #0c4a6e;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .scenario-flow {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr) 36px
+        minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .scenario-node {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.4px;
+      line-height: 1.5;
+      color: #0c4a6e;
+      overflow-wrap: anywhere;
+    }
+
+    .scenario-node-feedback {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .scenario-node h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #075985;
+      line-height: 1.35;
+    }
+
+    .scenario-node p {
+      margin: 0;
+    }
+
+    .node-tag {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #bae6fd;
+      color: #0c4a6e;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .scenario-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #0369a1;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .scenario-arrow svg {
+      display: block;
+    }
+
+    .scenario-return {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border: 1.5px dashed #0284c7;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 11.4px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .scenario-return svg {
+      flex: 0 0 auto;
+    }
+
+    .scenario-return span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .s3-notes {
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    .s3-notes .reason-list {
+      margin-top: 3px;
+    }
+
+    .src-note {
+      margin: 0;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
     .invert-note {
       margin: 0 0 8px;
       padding: 6px 8px;
@@ -510,11 +739,6 @@
     .mini-table {
       table-layout: fixed;
       width: 100%;
-    }
-
-    .mini-table th:first-child,
-    .mini-table td:first-child {
-      width: 34%;
     }
 
     .mini-table td {
@@ -624,19 +848,36 @@
       }
     }
 
+    @media (max-width: 1240px) {
+      .scenario-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scenario-arrow {
+        flex-direction: row;
+        padding: 5px 0;
+      }
+      .scenario-arrow svg {
+        transform: rotate(90deg);
+      }
+    }
+
+
   </style>
 </head>
 <body>
   <main class="board">
     <header class="top-banner">
       <h1>初級 115.4-3.第一科.(01) 題目解析與架構圖：某製造工廠計劃導入 AI 預測產線設備的故障風險</h1>
-      <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      <div class="top-badges">
+        <span class="answer-badge">正解標竿：(A)</span>
+        <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      </div>
     </header>
 
-    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+    <section class="main-grid" aria-label="四階段解題解析：場景與需求、機制與選型、推論與原理、對照與交付">
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 1：場景與需求</h2>
+          <h2>階段 1：場景與需求（Input）</h2>
           <p>（考卷 PDF 第 1 頁）</p>
         </header>
         <div class="tall-card">
@@ -680,7 +921,7 @@
 
       <article class="stage-col">
         <header class="stage-head head-green">
-          <h2>階段 2：機制與選型</h2>
+          <h2>階段 2：機制與選型（Mechanism）</h2>
           <p>（正解 vs 錯置選項）</p>
         </header>
         <div class="col2-split">
@@ -712,6 +953,7 @@
               半監督式學習的適用前提是<strong>少量標註＋大量未標註</strong>混合（scikit-learn 官方文件即以小量 labeled、大量 unlabeled 描述）；本題強調「逐一完成人工標註」，全部有標籤，無需半監督機制。
               
             </div>
+            <div class="s3-notes"><strong>錯項辨析／補充：</strong><ul class="reason-list"><li>B/C/D 的錯在於「標註狀態」或「學習訊號」與題幹不符：B 要無標籤、C 要獎勵訊號、D 要部分未標籤。</li></ul></div>
 
           </section>
         </div>
@@ -725,7 +967,7 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 3：推論與原理</h2>
+          <h2>階段 3：推論與原理（Inference）</h2>
           <p>（公開依據逐步核對）</p>
         </header>
         <div class="tall-card">
@@ -784,8 +1026,8 @@
 
       <article class="stage-col">
         <header class="stage-head head-navy">
-          <h2>階段 4：驗證與來源</h2>
-          <p>（查證來源與查核日期）</p>
+          <h2>階段 4：對照與交付（Comparison &amp; Delivery）</h2>
+          <p>（查證來源、對照答案與交付結論）</p>
         </header>
         <div class="tall-card">
           <div>
@@ -806,79 +1048,38 @@
         </div>
       </article>
 
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-amber">
-          <h2>★ 最優先步驟</h2>
-          <p>（未來作答的優先順序）</p>
-        </header>
-        <div class="steps-card">
-          <div class="steps-stack">
-            <div class="step-item">
-              Step 1 先抓判準
-              <span>題幹要求：人工標註、每筆資料都有標籤</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 2 排除不符選項
-              <span>先看有沒有標籤：每筆都有正確答案 → 監督式；完全沒有 → 非監督式；只有一部分有 → 半監督式</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 3 排除不符選項
-              <span>再看想要的輸出：分類／預測數值 → 監督式；分群／關聯探索 → 非監督式；決策策略與累積報酬 → 強化學習</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 排除不符選項
-              <span>題幹出現「人工標註」「標示為……」是監督式的強訊號</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 確認正解
-              <span>結論：A</span>
-            </div>
-
-          </div>
-
-          <div class="loop-rail" role="img" aria-label="回饋迴路：查證結果回頭修正判準">
-            <svg width="34" height="360" viewBox="0 0 34 360">
-              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">查證回饋判準修正</text>
-            </svg>
-          </div>
-          <div class="loop-note">
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
-              <path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>回饋迴路：查證結果回頭修正判準，下一次作答更快鎖定正解。</span>
-          </div>
-        </div>
-      </article>
     </section>
+
+    <section class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的輸入、處理、產出與回饋循環">
+      <div class="scenario-head">
+        <h2>場景反饋迴路圖（題目情境）</h2>
+        <span class="scenario-badge">場景狀況，不是解題步驟</span>
+      </div>
+      <p class="scenario-sub">呈現題目場景中「輸入 → 處理 → 產出 → 回饋 → 回到輸入」的系統循環；解題說明請看上方四階段。</p>
+      <div class="scenario-flow">
+        <div class="scenario-node">
+          <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
+          <p>製造廠預測設備故障風險；五年歷史資料已由資深工程師逐一人工標註為「正常運作／發生故障」，要用這批有標籤資料訓練分類模型</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>投入</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">② 處理</span>核心機制</h3>
+          <p>監督式學習：IBM 與 AWS 官方定義：監督式學習使用「已標註資料集」，每筆輸入配對正確輸出，用來分類或預測結果；本題每筆設備資料已有「正常／故障」標…</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>產出</span></div>
+        <div class="scenario-node">
+          <h3><span class="node-tag">③ 產出</span>結果／目標</h3>
+          <p>預測產線設備的故障風險</p>
+        </div>
+        <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回饋</span></div>
+        <div class="scenario-node scenario-node-feedback">
+          <h3><span class="node-tag">④ 回饋</span>檢核與調整</h3>
+          <p>將產出結果回送輸入端，持續以「人工標註」檢核並調整下一輪流程。</p>
+        </div>
+      </div>
+      <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 場景迴路：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環（此為場景狀況，不是解題流程）。</span></div>
+    </section>
+
 
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
       <article class="foot-card">
@@ -914,6 +1115,7 @@
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
+          <p class="src-note">誠實標註：監督式學習沒有單一 inventor；此處以可追溯的官方技術文件與查核年份呈現，不把任何機構或個人寫成唯一發明人。</p>
           <div class="src-item">
             <strong>監督式學習定義</strong><br>
             IBM Think《What is supervised learning?》（官方技術文件，查核 2026-11-26）<br>
