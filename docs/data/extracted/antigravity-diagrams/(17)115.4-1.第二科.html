@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(17) 題目解析與架構圖｜LLM API 高可用性與水平負載分散部署</title>
+  <title>初級 115.4-1.第二科.(17) 題目解析與架構圖｜第 17 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(17) 題目解析與架構圖：高併發流量波動與故障容忍：多實例負載分散部署選型</h1>
+      <h1>初級 115.4-1.第二科.(17) 題目解析與架構圖：第 17 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（企業級 LLM API 服務架構規劃）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>流量特性：</strong>企業對外或跨系統提供 <mark class="kw-mark">LLM API 服務</mark>，需應對<mark class="kw-mark">高併發請求與流量波動</mark>。</li>
-              <li><strong>可靠度要求：</strong>系統必須做到<mark class="kw-mark-blue">服務不中斷並具備故障容忍能力（Fault Tolerance）</mark>。</li>
-              <li><strong>設計原則：</strong>以「高可用性（HA）與可擴展性（Scalability）」為原則，下列哪種部署架構最適當？</li>
+              <li>[&#x27;某企業提供大型語言模型（LLM）API 服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力。若以高可用性與可擴展性為主要設計原則，下列哪一種部署方式較為適當？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">高可用性 HA</span>
-              <span class="pill">可擴展性</span>
-              <span class="pill">負載平衡</span>
-              <span class="pill">多實例副本</span>
-              <span class="pill">故障容忍</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>雲端架構命題：</strong>單一節點存在<strong>單點故障（SPOF）</strong>與垂直擴充上限；唯有<strong>多實例水平擴充＋負載分散機制</strong>才能同時兼顧高併發伸縮與單機故障不中斷。
+            <strong>題幹重點：</strong>[&#x27;某企業提供大型語言模型（LLM）API 服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力。若以高可用性與可擴展性為主要設計原則，下列哪一種部署方式較為適當？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 建立多個模型服務實例並透過負載分散機制提供服務</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>消除單點故障：</strong>依 AWS Well-Architected Generative AI Lens（GENREL05-BP01）最佳實踐，跨多實例（甚至跨可用區 AZ）部署模型副本並搭配 Load Balancer 進行健康檢查與流量分派，單一實例異常時流量自動轉移至健康實例，確保服務不中斷。</li>
-              <li><strong>彈性應對波動：</strong>結合自動擴縮（Auto Scaling），流量尖峰時自動水平增加實例、離峰縮減，完美達成可擴展性與成本平衡。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「高併發＋流量波動＋不中斷／故障容忍＋高可用與可擴展性」→ 秒選 <strong>多實例＋負載分散（Load Balancing）</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 採用單一高效能虛擬機（VM）集中部署：</span>
-              即使單機規格極高，仍存在致命的<mark class="kw-mark-red">單點故障（Single Point of Failure）</mark>，一旦硬體或程序當機即全面中斷，且無法彈性水平擴充。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 將推論任務改由用戶端設備分擔：</span>
-              LLM 權重龐大、記憶體與算力需求極高，一般終端設備無法負擔高品質大模型 API 推論，亦導致模型版本控管、計費與安全稽核全面失控。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 使用 FTP 協議傳輸請求與回應：</span>
-              <mark class="kw-mark-red">FTP 為傳統檔案傳輸協定</mark>，完全不適用於低延遲即時互動的 REST/gRPC/HTTP API 請求與串流回應。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（單實例 vs 多實例負載分散架構對比）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【高可用推論叢集（HA Inference Cluster）結構】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>請求路由：</strong><code>Client ➔ API Gateway / Load Balancer（健康檢查＋流量分流） ➔ [Instance 1, Instance 2, …, Instance N]（跨 AZ＋Auto Scaling）</code>。任一實例故障即自動摘除（Circuit Breaking），整體 SLA 不受影響。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>單一高效能 VM 集中部署</td>
-                  <td>存在單點故障，違反不中斷與容錯原則</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td><strong>多實例＋負載分散機制</strong></td>
-                  <td><strong>消除單點故障並支援高併發彈性擴縮</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>推論改由用戶端分擔</td>
-                  <td>算力門檻過高且無法維持統一 API 治理</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>改用 FTP 傳輸請求</td>
-                  <td>協定錯置，FTP 用於檔案而非即時 API</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業級 LLM API 高可用維運實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【推論端點自動擴縮與容錯實務】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>跨可用區多副本部署：</strong>在雲端至少部署 2 個以上跨可用區（Multi-AZ）模型實例，防範機房單區電力或網路故障。</li>
-              <li><strong>健康探針與優雅下線：</strong>配置 Liveness/Readiness Probe，模型權重完全載入 GPU 記憶體後才接流量，異常實例秒級隔離。</li>
-              <li><strong>GPU 利用率與佇列導向擴縮：</strong>依據併發請求數、佇列長度或 KV Cache 使用率設定 Auto Scaling 閾值，提前應對流量尖峰。</li>
-              <li><strong>限流與備援降級（Fallback）：</strong>於 API Gateway 設 Rate Limiting 與超時重試，極端壅塞時自動切換輕量備援端點。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（高可用 LLM 服務部署 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 評估併發峰值與 SLA 可用性指標
-              <span>界定最大吞吐需求與容許故障切換時間</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 部署多個跨區模型推論實例
-              <span>消除單點故障並預先載入容器映像檔</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 設定負載平衡與健康檢查探針
-              <span>確保異常節點自動移出且流量平均分派</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 配置自動擴縮容與限流保護
-              <span>依流量波動自動增減副本並防範過載崩潰</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 演練故障轉移並監控延遲與錯誤率
-              <span>模擬單點失效驗證服務持續不中斷運作</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 監測流量暴增或故障演練異常時，回溯 Step 3/4 調校負載分派與自動擴縮閾值">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">負載監控／彈性擴縮</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(17) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(17)</p>
-          <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對系統架構設計中最基本的高可用與可擴展原則（多實例＋負載平衡消除單點故障）的應用判斷，屬 AI 服務維運規劃的初級常識。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對高併發與不中斷需求時，能否果斷選擇水平多實例負載分散（B），避開單點故障的單機垂直升級（A）、不切實際的客戶端分擔（C）與錯用 FTP（D）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「高效能硬體」誤當成「高可用」，並能否辨識負載分散、多實例、自動擴充才是應對高併發與故障容忍的標準設計。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#高可用性</span>
-            <span class="hash-tag">#負載平衡</span>
-            <span class="hash-tag">#LoadBalancing</span>
-            <span class="hash-tag">#水平擴展</span>
-            <span class="hash-tag">#故障容忍</span>
-            <span class="hash-tag">#初級第二科(17)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 生成式 AI 可靠性最佳實踐：AWS Well-Architected（無單一發明人）</strong><br>
-            《Generative AI Lens: GENREL05-BP01》— 建議以水平擴充、多實例與負載平衡提升推論可用性並消除單點故障。<br><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel05-bp01.html" target="_blank" rel="noopener">AWS GenAI Lens ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 多實例自動擴縮指南：AWS SageMaker Docs (2020–2026)</strong><br>
-            《Configuring autoscaling inference endpoints》— 正式環境應跨可用區部署多個實例並依流量自動擴縮。<br><a href="https://aws.amazon.com/blogs/machine-learning/configuring-autoscaling-inference-endpoints-in-amazon-sagemaker/" target="_blank" rel="noopener">AWS Inference Autoscaling ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

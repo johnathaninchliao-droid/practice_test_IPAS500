@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(27) 題目解析與架構圖｜n8n 工作流自動化整合 AI API 與通訊通知</title>
+  <title>初級 115.4-1.第二科.(27) 題目解析與架構圖｜第 27 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(27) 題目解析與架構圖：紡織品管自動拍照存檔與通知：n8n 工作流（Workflow）快速整合選型</h1>
+      <h1>初級 115.4-1.第二科.(27) 題目解析與架構圖：第 27 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（工廠自動化跨系統串接需求）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>業務流程：</strong>紡織公司既有 AI 系統檢測到布料瑕疵時，須自動觸發「<mark class="kw-mark">拍照存檔 → 發送通知給品管人員</mark>」。</li>
-              <li><strong>團隊條件：</strong>公司具有<mark class="kw-mark">一定開發人力</mark>，希望<mark class="kw-mark-blue">快速建置此工作流程，並保有彈性調整空間</mark>。</li>
-              <li><strong>方案選型：</strong>下列哪一種解決方案最適合快速串接既有 AI API 與內部系統？</li>
+              <li>[&#x27;某紡織公司希望建立自動化品質檢測流程，既有的 AI 系統檢測到布料瑕疵時，需自動拍照存檔、發送通知給品管人員。該公司具有一定開發人力，希望快速建置此工作流程，並保有彈性調整空間，下列哪一種解決方案最適合？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">n8n 工作流</span>
-              <span class="pill">Workflow 自動化</span>
-              <span class="pill">API 整合</span>
-              <span class="pill">快速建置</span>
-              <span class="pill">彈性調整</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>整合工具命題：</strong>既有 AI 系統已存在，重點在「<strong>跨系統事件串接與後續調整彈性</strong>」；開源／可自架的節點式工作流引擎 <strong>n8n</strong> 兼具快速串接與程式碼級擴充彈性。
+            <strong>題幹重點：</strong>[&#x27;某紡織公司希望建立自動化品質檢測流程，既有的 AI 系統檢測到布料瑕疵時，需自動拍照存檔、發送通知給品管人員。該公司具有一定開發人力，希望快速建置此工作流程，並保有彈性調整空間，下列哪一種解決方案最適合？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 使用 n8n 建立工作流（Workflow），整合 AI 檢測 API、檔案系統、通訊軟體</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>精準匹配三大條件：</strong>依 n8n 官方文件定位，n8n 透過視覺化節點（Webhook / HTTP Request / IF / 檔案儲存 / LINE・Slack・Teams 通知節點）可快速串聯既有 AI 檢測 API；且支援自訂 JavaScript/Python 節點與地端自架（Self-hosted），滿足公司「有一定開發人力」且需「保有彈性調整空間」的訴求。</li>
-              <li><strong>無縫串接既有資產：</strong>不必推翻現有 AI 檢測模組，只需將通知與存檔編排成獨立可維護的工作流。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「整合既有 AI API + 存檔／發通知自動化 + 快速建置 + 保有彈性調整空間」→ 秒選 <strong>n8n 建立工作流（Workflow）</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 委外開發客製化程式，完全符合公司需求規格：</span>
-              委外客製開發週期長、溝通與後續修改成本高，違反「<mark class="kw-mark-red">快速建置</mark>」與內部保有即時「<mark class="kw-mark-red">彈性調整空間</mark>」的目標。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 採購現成的品質管理軟體，直接導入使用：</span>
-              套裝軟體不易貼合既有自建 AI 檢測 API 與特定產線檔案/通訊流程，且「直接導入使用」往往<mark class="kw-mark-red">缺乏後續客製彈性</mark>。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 使用 Excel 巨集搭配人工作業處理檢測結果：</span>
-              無法即時串接攝影機拍照存檔與跨系統通訊 API，且仰賴人工作業完全違背「<mark class="kw-mark-red">自動化品質檢測流程</mark>」初衷。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（跨系統 Workflow 編排與四方案比對）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【n8n 事件驅動品管自動化管線】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>節點流：</strong><code>Webhook / AI 瑕疵偵測事件 ➔ IF 判定瑕疵等級 ➔ 儲存照片至檔案系統 / NAS ➔ 附圖推播通訊軟體通知品管人員</code>；可隨時插入自訂腳本或換接通知管道。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td><strong>n8n 工作流整合 API</strong></td>
-                  <td><strong>建置快、免重造 AI、保有代碼級調整彈性</strong></td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>委外客製化從零開發</td>
-                  <td>時程慢且後續微調須仰賴外包，不符快建</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>採購現成套裝 QMS 軟體</td>
-                  <td>與既有 AI API 整合僵化、客製彈性低</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>Excel 巨集加人工處理</td>
-                  <td>非即時自動化，無法串接拍照與通訊軟體</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（工廠產線工作流自動化落地實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【地端／私有雲 n8n 品管整合架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>地端自架（Self-Hosted）保機敏：</strong>布料瑕疵影像與產線良率屬工廠機密，採 Docker 地端部署 n8n 可留在內網串接攝影機與 NAS。</li>
-              <li><strong>失敗重試與死信告警：</strong>在檔案寫入與通訊軟體 API 節點設定自動 Retry 與 Error Trigger，確保品管通知絕不漏接。</li>
-              <li><strong>利用開發人力寫微調節點：</strong>當需加上複雜批號解析或特殊排班派工邏輯時，直接在 n8n Code Node 撰寫少量腳本擴充。</li>
-              <li><strong>流程版本控管與日誌：</strong>留存每次瑕疵觸發執行紀錄（Execution Log）與照片路徑，供日後品管稽核追蹤。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（n8n 品管工作流建置 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 設定 AI 瑕疵偵測觸發端點
-              <span>以 Webhook 或排程接收既有檢測 API 結果</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 編排條件判斷與拍照存檔節點
-              <span>依瑕疵門檻擷取影像並依批號寫入檔案庫</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 串接內部通訊軟體即時告警
-              <span>傳送瑕疵等級、機台位置與影像連結給品管</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 測試異常重試與權限金鑰管理
-              <span>確保網路瞬斷可重試且 API 憑證安全隔離</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 上線監控並依產線回饋彈性微調
-              <span>隨時增減節點或調整通知對象與門檻規則</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 品管人員使用回饋發現告警過多或需新增通知欄位時，回溯 Step 2/3 快速調整 n8n 節點流程">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">品管回饋／流程微調</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -676,23 +651,18 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(27)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對工作流自動化工具（n8n）於串接既有 AI API、檔案系統與通訊通知之典型定位認知，能在快建與彈性之間選出最佳方案，屬初級工具規劃常識。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否認識業界常用開源／fair-code 工作流編排工具 n8n 的核心優勢（A），並排除緩慢外包（B）、僵化套裝軟體（C）及半人工巨集（D）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「事件觸發→API 呼叫→檔案存檔→訊息通知」識別為工作流自動化的典型場景，並比較委外、套裝軟體與人工處理的取捨。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#n8n</span>
-            <span class="hash-tag">#工作流自動化</span>
-            <span class="hash-tag">#Workflow</span>
-            <span class="hash-tag">#API整合</span>
-            <span class="hash-tag">#品質檢測</span>
-            <span class="hash-tag">#初級第二科(27)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. n8n 官方定位與節點管理：n8n Docs（開源社群與團隊產品，無單一發明人）</strong><br>
-            《n8n Documentation / Manage workflows》— 說明結合 AI、HTTP API、條件邏輯與通知節點的彈性自動化編排能力。<br><a href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n Official Docs ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. n8n 整合工作流範例庫：n8n Workflows（2026 查核）</strong><br>
-            展示如何快速串接外部檢測 API、儲存系統與通訊工具，並保留 Code 節點彈性調整空間。<br><a href="https://n8n.io/workflows/" target="_blank" rel="noopener">n8n Workflows ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

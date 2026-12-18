@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(08) 題目解析與架構圖｜邊緣運算裝置資源限制與效能下降</title>
+  <title>初級 115.4-1.第二科.(08) 題目解析與架構圖｜第 08 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(08) 題目解析與架構圖：雲端順暢但部署至邊緣裝置卻效能下降：Edge 運算資源限制解析</h1>
+      <h1>初級 115.4-1.第二科.(08) 題目解析與架構圖：第 08 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（製造業設備端邊緣部署情境）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>系統規劃：</strong>製造企業於設備端建置<mark class="kw-mark">邊緣運算（Edge Computing）</mark>架構，以 No-Code/Low-Code 開發即時監控應用。</li>
-              <li><strong>測試對比：</strong>系統在<mark class="kw-mark">雲端環境執行順暢</mark>，但部署至<mark class="kw-mark-blue">邊緣裝置後卻出現回應延遲與效能下降</mark>。</li>
-              <li><strong>原因診斷：</strong>下列何者最合理地解釋「雲端順暢、邊緣變慢」的現象？</li>
+              <li>[&#x27;某製造企業規劃於設備端建置邊緣運算（Edge Computing）架構，並以 No-Code/Low-Code 平台開發即時監控應用。測試顯示，系統在雲端環境執行順暢，但部署至邊緣裝置後出現回應延遲與效能下降。依此情境判斷，下列何者最合理解釋該現象？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">邊緣運算 Edge</span>
-              <span class="pill">運算能力受限</span>
-              <span class="pill">可用資源瓶頸</span>
-              <span class="pill">雲端 vs 邊緣</span>
-              <span class="pill">設備端即時監控</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>架構對比命題：</strong>邊緣運算雖能減少網路往返延遲，但設備端硬體（CPU/RAM/散熱/功耗）遠遜於雲端資料中心，高負載應用直接下放易遇<strong>算力與記憶體瓶頸</strong>。
+            <strong>題幹重點：</strong>[&#x27;某製造企業規劃於設備端建置邊緣運算（Edge Computing）架構，並以 No-Code/Low-Code 平台開發即時監控應用。測試顯示，系統在雲端環境執行順暢，但部署至邊緣裝置後出現回應延遲與效能下降。依此情境判斷，下列何者最合理解釋該現象？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 邊緣裝置通常受限於運算能力與可用資源</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心硬體落差：</strong>依 IBM Think 與 AWS 官方定義，邊緣裝置普遍具有<mark class="kw-mark">有限的運算力、記憶體與儲存資源</mark>（Limited compute and storage resources）；原本在雲端充裕資源下順暢執行的程式與模型，移至邊緣端即可能因資源吃緊而排隊、記憶體交換或過熱降頻。</li>
-              <li><strong>符合現象：</strong>「運算受限導致處理時間拉長」正直接解釋為何不經輕量化就直接部署會出現回應延遲與效能下降。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「雲端順暢，部署至邊緣裝置卻出現效能下降或延遲」→ 鎖定 <strong>邊緣裝置運算能力與可用資源受限</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 邊緣運算架構可降低系統對效能的需求：</span>
-              將資料留在地端處理並不會自動讓演算法計算量變少，<mark class="kw-mark-red">系統對算力與記憶體的實質需求並未消失</mark>。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) No-Code/Low-Code 平台僅能在雲端環境執行：</span>
-              過度絕對且不符題意；許多低代碼與自動化執行環境可打包容器或代理程式於地端／邊緣運行，<mark class="kw-mark-red">問題在資源不足而非絕對不能跑</mark>。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 雲端部署通常比邊緣部署更容易出現延遲：</span>
-              雲端雖有網路往返延遲（Network Latency），但題幹實際觀測結果恰恰是「雲端順暢、邊緣延遲」，此選項<mark class="kw-mark-red">與題幹現象及本題因果完全相反</mark>。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（雲端與邊緣算力／網路延遲權衡）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【總回應時間拆解：網路延遲 vs 本地計算延遲】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>端到端時間：</strong><code>T_total = T_network + T_compute</code>。<br>移至邊緣端雖縮減了 <code>T_network</code>，但若邊緣硬體過弱導致 <code>T_compute</code> 暴增（CPU/RAM 滿載），<code>T_total</code> 反而比雲端更慢。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>邊緣降低效能需求</td>
-                  <td>運算複雜度未減，錯把位置當算力</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>僅能於雲端執行</td>
-                  <td>低代碼執行器可支援容器／邊緣部署</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>雲端通常較慢</td>
-                  <td>僅指網路往返，無法解釋題幹邊緣變慢</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td><strong>邊緣算力與資源受限</strong></td>
-                  <td><strong>硬體限制導致本地處理延遲與效能下降</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（製造業邊緣端部署優化實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【邊緣監控應用輕量化架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>運算壓測與資源剖面分析：</strong>上線前於實際目標邊緣硬體（如工業閘道器／IPC）實測 CPU、記憶體峰值，切勿只以雲端測試充數。</li>
-              <li><strong>模型與流程輕量化：</strong>透過模型量化（INT8）、蒸餾或簡化低代碼輪詢頻率，降低邊緣裝置常駐記憶體與運算負擔。</li>
-              <li><strong>雲邊協同分流（Cloud-Edge Hybrid）：</strong>邊緣端只執行高即時性的異常過濾與規則觸發，繁重模型分析或歷史彙總回傳雲端處理。</li>
-              <li><strong>容器化資源配額：</strong>以獨立輕量執行時（Runtime）搭配記憶體上限保護，避免單一監控元件耗盡設備資源導致當機。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（雲轉邊緣效能調優 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點邊緣裝置硬體規格上限
-              <span>確認 CPU 核心數、RAM 與散熱功耗限制</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 實測並剖面分析邊緣端瓶頸
-              <span>定位延遲發生在記憶體交換、I/O 或計算</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 輕量化應用邏輯與推論模型
-              <span>執行模型量化剪枝並精簡低代碼輪詢</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 劃分雲邊協同運算任務邊界
-              <span>高即時規則留邊緣、重負載分析交雲端</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 持續監測邊緣資源水位與延遲
-              <span>確保長期運轉穩定不發生記憶體洩漏</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 邊緣資源水位監控發現效能退化時，回溯 Step 2/3 重新調整輕量化與雲邊分工">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">資源監測／輕量調優</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(08) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(08)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對邊緣運算基礎特性（低網路延遲但硬體運算資源有限）的理解，屬 AI 系統架構與部署規劃的初級常見考點。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能打破「邊緣運算永遠比較快」的迷思，正確指出邊緣裝置受限於運算能力與可用資源（D）才會造成雲順邊慢的現象。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解邊緣運算的效益（低延遲、貼近資料源）與限制（裝置資源有限）是一體兩面，並避免把低代碼平台的部署能力絕對化。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#邊緣運算</span>
-            <span class="hash-tag">#EdgeComputing</span>
-            <span class="hash-tag">#運算資源受限</span>
-            <span class="hash-tag">#雲邊協同</span>
-            <span class="hash-tag">#效能瓶頸</span>
-            <span class="hash-tag">#初級第二科(08)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 邊緣運算定義與限制：IBM Think（更新 2026-03-31，無單一發明人）</strong><br>
-            《What is edge computing?》— 明確指出邊緣裝置具備有限運算與儲存資源（limited compute and storage resources）之核心挑戰。<br><a href="https://www.ibm.com/think/topics/edge-computing" target="_blank" rel="noopener">IBM Think: Edge Computing ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 邊緣架構比較：AWS Edge Computing Docs (2026)</strong><br>
-            《What is Edge Computing?》— 說明雲端與邊緣在頻寬、延遲及硬體運算能力上的權衡與分工。<br><a href="https://aws.amazon.com/what-is/edge-computing/" target="_blank" rel="noopener">AWS Edge Computing ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

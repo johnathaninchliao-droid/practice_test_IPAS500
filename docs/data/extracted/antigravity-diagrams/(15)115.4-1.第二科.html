@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(15) 題目解析與架構圖｜情境感知代理（Context-aware Agent）核心特性</title>
+  <title>初級 115.4-1.第二科.(15) 題目解析與架構圖｜第 15 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(15) 題目解析與架構圖：情境感知代理（Context-aware Agent）定義與記憶狀態調適機制</h1>
+      <h1>初級 115.4-1.第二科.(15) 題目解析與架構圖：第 15 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（AI Agent 應用設計核心概念）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>名詞焦點：</strong>在生成式 AI 應用設計中，何謂「<mark class="kw-mark">情境感知代理（Context-aware Agent）</mark>」的核心特性？</li>
-              <li><strong>關鍵語意：</strong>「Context-aware（情境感知）」強調系統能掌握當下與先前的脈絡資訊（<mark class="kw-mark">對話歷史、任務狀態、環境變數</mark>）。</li>
-              <li><strong>識別目標：</strong>從四個選項中辨識代理如何利用上下文資訊來進行動態調整。</li>
+              <li>[&#x27;在生成式 AI 應用設計中，情境感知代理（Context-aware Agent）的核心特性為何？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Context-aware Agent</span>
-              <span class="pill">對話歷史</span>
-              <span class="pill">任務狀態</span>
-              <span class="pill">動態行為調整</span>
-              <span class="pill">記憶機制</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>代理特性命題：</strong>有別於無狀態（Stateless）單輪問答機器人，情境感知代理能<strong>記住前因後果與當前任務進度</strong>，進而調整下一步規劃與決策。
+            <strong>題幹重點：</strong>[&#x27;在生成式 AI 應用設計中，情境感知代理（Context-aware Agent）的核心特性為何？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 能利用對話歷史、任務狀態調整行為與決策</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>完全契合定義：</strong>依 Anthropic《Building effective agents》與 Google Cloud Agent Sessions 架構，Agent 的情境感知能力源自維持<mark class="kw-mark">對話歷史（Conversation History）</mark>、<mark class="kw-mark">任務狀態（Task State）</mark>與外部工具環境回饋，並據此動態決定後續行動或工具調用。</li>
-              <li><strong>動態決策閉環：</strong>例如訂票流程進行到一半使用者改口更改日期，代理能根據既有狀態改寫參數而非從頭重問。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「情境感知代理（Context-aware Agent）的核心特性」→ 直接鎖定 <strong>利用對話歷史、任務狀態調整行為與決策</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 能依任務需求即時重新訓練模型參數以優化結果：</span>
-              混淆線上上下文推理與模型訓練；AI Agent 是在推論階段更新記憶／狀態上下文，<mark class="kw-mark-red">不會在每次對話即時重訓神經網路權重</mark>。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 僅依使用者當前輸入指令執行任務，不保留歷程資訊：</span>
-              這恰是「<mark class="kw-mark-red">無狀態（Stateless）單輪指令</mark>」的表現，與「情境感知」完全相反。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 具備跨模態處理能力，可同時理解文字與影像內容：</span>
-              此描述的是「<mark class="kw-mark-red">多模態（Multimodal）能力</mark>」，屬於輸入資料型態範疇，而非情境感知代理的定義核心。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（無狀態問答 vs 情境感知代理架構對比）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Agent 狀態記憶驅動決策迴圈】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>決策公式：</strong><code>Action_t = Policy(Input_t, History_{1..t-1}, TaskState_t, ToolFeedback)</code>。<br>代理不必重訓底層 LLM 參數（<code>θ</code> 固定），而是透過持續維護 <code>History</code> 與 <code>TaskState</code> 實現跨步驟連貫推理。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>即時重訓模型參數</td>
-                  <td>成本極高且不安全，非代理推論期機制</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>不保留歷程僅看當下</td>
-                  <td>屬無狀態互動，完全違背情境感知</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>同時處理文字與影像</td>
-                  <td>此為 Multimodal 特性，非 Context-aware</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td><strong>依歷史與狀態調適決策</strong></td>
-                  <td><strong>情境感知核心：有記憶、有狀態、動態規劃</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業有狀態 AI 代理系統設計實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Session、State 與 Memory 管理架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>短期工作記憶（Session History）：</strong>保存同一對話工作階段的多輪互動與工具回傳觀察值（Observations），維持當前任務脈絡。</li>
-              <li><strong>顯式任務狀態機（Task State）：</strong>將跨步驟已蒐集到的欄位、核准進度與執行中步驟結構化儲存，避免對話一長就遺漏狀態。</li>
-              <li><strong>長期記憶檢索（Long-term Memory）：</strong>跨工作階段保存使用者偏好與歷史處置紀錄，於新對話啟動時自動載入關鍵情境。</li>
-              <li><strong>上下文裁剪與摘要壓縮：</strong>當對話過長逼近視窗上限時，對舊對話自動摘要並保留關鍵狀態變數，維持決策穩定。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（情境感知代理運作 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 接收輸入並載入對話歷史狀態
-              <span>讀取 Session 紀錄、用戶屬性與任務進度</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 綜合脈絡判斷當前目標與缺口
-              <span>分析是否需追問、檢索或呼叫外部工具</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 依狀態動態選擇行動或工具
-              <span>執行 API 查詢或產生符合當下情境回覆</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 更新任務狀態與觀察回饋紀錄
-              <span>將新進展與工具結果寫回狀態記憶體</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 檢核目標達成並決策下一步
-              <span>未完成則依更新後狀態繼續多輪循環</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 檢核尚未完成任務時，帶著更新後的狀態與歷史回溯 Step 2/3 繼續決策">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">狀態更新／動態決策</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(15) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(15)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對「Context-aware Agent」核心定義之辨識，能清楚區別有狀態記憶（D）與即時重訓（A）、無狀態（B）及多模態（C），屬 Agentic AI 初級基本觀念。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握 AI Agent 與一般單輪 LLM 問答的本質差異——在於能否記住歷史與任務狀態並據此動態決策（D）。</p>
+          <p><strong>題目設計目的／動機：</strong>導正「代理＝多模態／即時訓練」的常見誤解，檢驗考生是否掌握 agent 的核心是利用脈絡（歷史、狀態、工具回饋）調整行為。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#ContextAwareAgent</span>
-            <span class="hash-tag">#情境感知代理</span>
-            <span class="hash-tag">#對話歷史</span>
-            <span class="hash-tag">#任務狀態</span>
-            <span class="hash-tag">#AgenticAI</span>
-            <span class="hash-tag">#初級第二科(15)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Agent 工程架構指南：Anthropic Engineering (2024-12-19，無單一發明人)</strong><br>
-            《Building effective agents》— 闡明代理系統透過環境回饋、狀態維護與工具循環動態調整行動，而非改動模型權重。<br><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building Effective Agents ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 對話歷史與狀態管理：Google Cloud Agent Platform Docs (2026)</strong><br>
-            《Agent Platform Sessions》— 說明透過 Session、State 與 Memory 保存歷程並驅動情境化代理決策。<br><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions.md" target="_blank" rel="noopener">Google Cloud Agent Sessions ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

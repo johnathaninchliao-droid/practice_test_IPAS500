@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(14) 題目解析與架構圖｜上下文工程（Context Engineering）表格結構化</title>
+  <title>初級 115.4-1.第二科.(14) 題目解析與架構圖｜第 14 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(14) 題目解析與架構圖：Excel 報表輸入 LLM 解析不穩定：結構化 JSON / Markdown 轉換</h1>
+      <h1>初級 115.4-1.第二科.(14) 題目解析與架構圖：第 14 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（企業財務／銷售表格理解痛點）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>輸入現況：</strong>企業導入 LLM 分析內部報表，使用者常直接提供 <mark class="kw-mark">Excel 匯出的表格資料</mark>（如銷售數據與統計表）。</li>
-              <li><strong>實測異常：</strong>模型對原始匯出表格的<mark class="kw-mark">解析效果不穩定</mark>（容易看錯欄位對齊或漏讀數值）。</li>
-              <li><strong>優化課題：</strong>在「<mark class="kw-mark-blue">上下文工程（Context Engineering）</mark>」實務中，下列哪種資料前處理作法最為適當？</li>
+              <li>[&#x27;某企業導入大型語言模型（LLM）分析內部報表，使用者經常提供 Excel 匯出的表格資料（如銷售數據與統計表）。測試時發現，模型對原始表格解析效果不穩定。為提升模型理解與回應品質，下列哪一種上下文工程（Context Engineering）作法較為適當？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Context Engineering</span>
-              <span class="pill">JSON</span>
-              <span class="pill">Markdown Table</span>
-              <span class="pill">表格序列化</span>
-              <span class="pill">Excel 報表分析</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>上下文表示命題：</strong>Excel 直接複製或純文字匯出常喪失格線與合併儲存格結構；轉換為 <strong>JSON 或 Markdown 表格</strong>能明確鎖定「欄名 ↔ 數值」對應關係。
+            <strong>題幹重點：</strong>[&#x27;某企業導入大型語言模型（LLM）分析內部報表，使用者經常提供 Excel 匯出的表格資料（如銷售數據與統計表）。測試時發現，模型對原始表格解析效果不穩定。為提升模型理解與回應品質，下列哪一種上下文工程（Context Engineering）作法較為適當？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 將表格內容轉換為結構化 JSON 或 Markdown table</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>結構明確化：</strong>依 LLM 預訓練語料特性與 pandas 官方序列化實務（<code>to_markdown()</code> / <code>to_json()</code>），Markdown 表格以管線 <code>|</code> 嚴格對齊欄列，JSON 以鍵值對（Key-Value）顯式綁定每個欄位名稱與數值，可大幅減少跨行錯位。</li>
-              <li><strong>上下文工程核心：</strong>改善送入模型前的「資料表示形式（Representation）」，遠比靠模型硬猜空白與 Tab 分隔來得穩定可靠。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「LLM 解析 Excel／報表不穩定，如何做上下文工程（Context Engineering）提升理解品質？」→ 秒選 <strong>轉為結構化 JSON 或 Markdown table</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 在維持原始表格呈現方式下，補充欄位與數據說明：</span>
-              雖有輔助提示，但若<mark class="kw-mark-red">未修正原始鬆散／錯位排版</mark>（如不規則空白、合併儲存格斷行），模型對齊欄位仍易出錯。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 將表格資料隨機切割後分段輸入：</span>
-              <mark class="kw-mark-red">隨機切割會破壞表頭（Header）與列資料的關聯</mark>，導致後續片段失去欄位名稱而無法解讀，解析只會更混亂。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 直接提供原始表格內容以保留完整資訊：</span>
-              題幹已證實直接餵入原始匯出格式「解析效果不穩定」，<mark class="kw-mark-red">維持現狀無法解決問題</mark>。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（表格序列化表示法對模型解析度影響）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【為何 Markdown / JSON 能穩定提升 LLM 讀表能力？】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>序列化對比：</strong>純複製文字靠空白／換行隱含位置，極易因全半形或空值坍縮錯欄；<code>Markdown | 欄A | 欄B |</code> 或 <code>JSON [{"月":1,"額":500}]</code> 屬 LLM 訓練期大量接觸的高訊雜比結構語法，每個數值皆有顯式邊界。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td><strong>轉為 JSON 或 Markdown</strong></td>
-                  <td><strong>顯式鎖定鍵值與欄列對齊，解析最穩</strong></td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>維持原樣僅補文字說明</td>
-                  <td>未清除格式雜訊，錯欄風險仍存在</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>隨機切割分段輸入</td>
-                  <td>拆散表頭與數據，破壞表格完整語意</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>直接提供原始表格</td>
-                  <td>未做前處理，無法改善不穩定現象</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業報表前置處理管線實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Context Engineering 報表前處理架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>自動化轉檔腳本：</strong>透過 Python <code>openpyxl</code> / <code>pandas</code> 讀取 Excel，自動展開合併儲存格（Forward-fill）並清除裝飾性空白列。</li>
-              <li><strong>依任務挑選序列化格式：</strong>寬表與多巢狀屬性優先輸出 <code>JSON（records 格式）</code>；中小型對照分析表輸出 <code>Markdown table</code> 以節省 Token。</li>
-              <li><strong>大型報表保留表頭切分：</strong>若需分段送入，每段必須重複附帶完整表頭欄位名，切忌隨機截斷。</li>
-              <li><strong>數值計算交給工具執行：</strong>需要加總或交叉統計時，讓 LLM 呼叫 Python／SQL 工具計算，而非靠語言模型心算。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（報表上下文工程優化 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 檢查原始 Excel 報表排版結構
-              <span>辨識合併儲存格、多層表頭與空值格式</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 清洗並標準化欄位與資料型別
-              <span>統一日期、幣別單位並補齊階層標籤</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 序列化為結構化 JSON 或 Markdown
-              <span>確保每筆數值皆明確綁定對應欄位名稱</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 搭配欄位定義與分析任務提示
-              <span>以結構化上下文驗證 LLM 摘要與解讀一致度</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 封裝為自動轉檔前處理元件
-              <span>固定於使用者上傳報表後自動完成轉換</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 發現新型態報表格式導致解析誤差時，回溯 Step 1/2 擴充清洗與序列化規則">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">誤差抽檢／轉檔調優</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -676,23 +651,18 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(14)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對「上下文工程（Context Engineering）」實務技巧的基本認知——透過格式結構化（JSON/Markdown）改善 LLM 對表格資料的穩定解析，屬初級應用開發必備能力。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生遇到 LLM 讀表不穩時，能否選出最根本的資料表示優化（A），並排除保留原雜訊排版（B、D）或破壞結構的隨機切割（C）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Context Engineering 不只是「加說明」，而是包含重新組織輸入格式；能辨別「隨機切表」與「有語意依據的 Chunking」的差別。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#ContextEngineering</span>
-            <span class="hash-tag">#上下文工程</span>
-            <span class="hash-tag">#JSON</span>
-            <span class="hash-tag">#MarkdownTable</span>
-            <span class="hash-tag">#報表解析</span>
-            <span class="hash-tag">#初級第二科(14)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 結構化序列化工具：pandas 官方文件（v3.1.1，無單一發明人）</strong><br>
-            《DataFrame.to_markdown / to_json》— 提供標準化將表格式資料序列化為 Markdown 表格與 JSON 結構之介面。<br><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.html" target="_blank" rel="noopener">pandas to_markdown ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 上下文工程與資料序列化：Anthropic / 公開表格推理指引 (2024–2026)</strong><br>
-            說明向 LLM 傳遞結構化輸入（如 JSON / Markdown）可顯著提高模型對齊與解析穩定性。<br><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_json.html" target="_blank" rel="noopener">pandas to_json ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(30) 題目解析與架構圖｜Few-shot Learning（少樣本學習）核心特徵</title>
+  <title>初級 115.4-1.第二科.(30) 題目解析與架構圖｜第 30 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(30) 題目解析與架構圖：垃圾分類有限範例情境：Few-shot Learning 少樣本學習主要特徵解析</h1>
+      <h1>初級 115.4-1.第二科.(30) 題目解析與架構圖：第 30 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（多類別但訓練範例有限之分類需求）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>系統需求：</strong>環保局建置垃圾分類查詢系統，民眾輸入物品名稱後自動判斷所屬分類。</li>
-              <li><strong>資料限制：</strong>垃圾種類繁多，但<mark class="kw-mark">每種分類擁有的訓練範例非常有限</mark>（不敷傳統大規模監督訓練）。</li>
-              <li><strong>核心問題：</strong>工程師採用 <mark class="kw-mark-blue">Few-shot Learning（少樣本學習）</mark>，下列何者為其主要特徵？</li>
+              <li>[&#x27;某市政府環保局想建立一個垃圾分類查詢系統，讓民眾輸入物品名稱後自動判斷分類。由於垃圾種類繁多，但每種分類的訓練範例有限，工程師決定採用少樣本學習（Few-shot Learning）技術。下列何者為少樣本學習（Few-shot Learning）的主要特徵？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Few-shot Learning</span>
-              <span class="pill">少樣本學習</span>
-              <span class="pill">少量任務示例</span>
-              <span class="pill">適應新分類</span>
-              <span class="pill">垃圾分類</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>學習範式命題：</strong>面對「類別多、每類樣本極少」的長尾分類任務，<strong>Few-shot Learning</strong> 的核心就是利用模型既有預訓練知識，只給<strong>少量示例（K 個示範）</strong>便能快速泛化適應新分類。
+            <strong>題幹重點：</strong>[&#x27;某市政府環保局想建立一個垃圾分類查詢系統，讓民眾輸入物品名稱後自動判斷分類。由於垃圾種類繁多，但每種分類的訓練範例有限，工程師決定採用少樣本學習（Few-shot Learning）技術。下列何者為少樣本學習（Few-shot Learning）的主要特徵？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 透過少量任務示例，引導模型適應新情境或新分類需求</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>完全契合名實與定義：</strong>依 Brown et al. (2020)、Stanford HAI 與 IBM 定義，Few-shot Learning 意即模型僅接觸<mark class="kw-mark">少量（通常數筆）任務標註示例</mark>，即可引導並快速適應未見過的新分類規則或新業務情境。</li>
-              <li><strong>精準對齊垃圾分類：</strong>工程師無須為上千種垃圾重新蒐集海量標註集，只需為特殊品項（如電子廢棄物、複合材質）附上幾個分類示例，即可引導模型正確判讀。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「Few-shot Learning（少樣本學習）的主要特徵」→ 直接對應字義鎖定 <strong>透過少量任務示例，引導模型適應新情境或新分類需求</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 需重新蒐集大規模標註資料，以確保模型具備穩定表現：</span>
-              這是傳統監督式學習（Full Supervised Learning）或全參數微調的特徵，<mark class="kw-mark-red">與「少樣本（Few-shot）」完全相反</mark>。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 不需任何範例輸入，即可完成新任務推論：</span>
-              不需任何範例（0 個示範）直接推論稱為「<mark class="kw-mark-red">Zero-shot Learning（零樣本學習）</mark>」，而非 Few-shot（少量樣本）。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 僅適用於自然語言處理任務，對其他模態效果有限：</span>
-              不符事實；少樣本學習最早在<mark class="kw-mark-red">電腦視覺／影像分類（如 Siamese / Prototypical Networks、Omniglot）</mark>即有大量成熟應用，不限於文字任務。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（Zero-shot / Few-shot / Full Supervised 光譜對照）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【依標註樣本數區分三大推論與學習範式】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>範式比較：</strong><code>Zero-shot（0 範例：全靠指令定義）</code> ➔ <code>Few-shot（2~10 筆少量示例：錨定邊界與格式）</code> ➔ <code>Supervised Fine-tuning（數百至數萬筆大規模標註：更新權重）</code>。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>需大規模標註資料重訓</td>
-                  <td>傳統監督訓練做法，違背少樣本省資料初衷</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td><strong>少量示例適應新分類</strong></td>
-                  <td><strong>精準定義 Few-shot 少樣本核心特徵</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>完全不需任何範例輸入</td>
-                  <td>混淆 Zero-shot（零樣本）與 Few-shot</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>僅適用於 NLP 文字任務</td>
-                  <td>忽略其在影像／語音／跨模態之廣泛實證</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（公部門垃圾分類少樣本系統落地實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Few-shot 分類提示設計與持續維護】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>精選易混淆邊界示例：</strong>為「一般垃圾 vs 資源回收 vs 特殊廢棄物」挑選容易誤判的複合材質物品（如鋁箔包、髒污紙餐盒、鋰電池）作為示例。</li>
-              <li><strong>結合動態範例檢索：</strong>物品種類繁多時，先依民眾輸入物品詞向量檢索最相關的 5 個分類範例注入 Prompt，避免提示過長。</li>
-              <li><strong>固定結構化輸出：</strong>於示例示範標準 JSON 回應（分類結果＋丟棄前處理提醒＋依據說明），兼顧格式穩定與便民指引。</li>
-              <li><strong>新法規零停機增補：</strong>遇環保局新增分類項目（如新型態包材）時，只需更新少樣本範例清單即可即時生效。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（Few-shot 分類系統建置 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 定義垃圾分類準則與標籤清單
-              <span>明確列出一般、回收、廚餘及特殊回收類別</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 針對各類挑選少量高代表性示例
-              <span>涵蓋常見品項與複合材質易混淆邊界案例</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 組裝 Few-shot 提示與輸出格式
-              <span>引導模型依示例模式判別物品所屬分類</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 以民眾真實查詢集驗證分類準確度
-              <span>檢視各分類表現並補強易錯品項示例</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 上線蒐集未識別新品項並增補示例
-              <span>配合環保分類政策更新即時擴充少樣本庫</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 線上蒐集民眾查詢的新品項或誤分類案例，回溯 Step 2/3 增補少樣本示例持續校準">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">誤判回收／示例增補</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(30) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(30)</p>
-          <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對機器學習／生成式 AI 最基本的三種樣本學習範式（Zero-shot、Few-shot、大規模監督學習）之定義區別與跨模態認知，屬初級必考基本概念。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能準確把握「Few-shot＝以少量任務示例適應新情境（B）」，避免與大規模標註（A）、Zero-shot（C）或限縮 NLP（D）混淆。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否掌握 Few-shot 的「少量示例、推論時引導、不需重新訓練」核心，並與 zero-shot 及大規模標註做明確區隔。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#FewShotLearning</span>
-            <span class="hash-tag">#少樣本學習</span>
-            <span class="hash-tag">#ZeroShot對比</span>
-            <span class="hash-tag">#垃圾分類</span>
-            <span class="hash-tag">#新分類適應</span>
-            <span class="hash-tag">#初級第二科(30)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. LLM 少樣本代表論文：Brown et al. (2020, OpenAI / NeurIPS，方法家族無單一發明人)</strong><br>
-            《Language Models are Few-Shot Learners》(arXiv:2005.14165) — 展示語言模型僅透過 K 個少量示範即適應新任務分類。<br><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv:2005.14165 ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 通用定義與跨模態說明：Stanford HAI / IBM Think（2026 查核）</strong><br>
-            《What is Few-Shot Learning?》— 定義模型以少量標註示例泛化至新分類任務，並涵蓋電腦視覺與自然語言等多模態應用。<br><a href="https://hai.stanford.edu/ai-definitions/what-is-few-shot-learning" target="_blank" rel="noopener">Stanford HAI: Few-Shot ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

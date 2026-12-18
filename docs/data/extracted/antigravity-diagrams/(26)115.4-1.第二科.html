@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(26) 題目解析與架構圖｜RAG 結合洗錢歷史案例庫生成可疑交易報告</title>
+  <title>初級 115.4-1.第二科.(26) 題目解析與架構圖｜第 26 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(26) 題目解析與架構圖：支付平台洗錢模式分析與特徵描述報告生成：RAG 技術選型</h1>
+      <h1>初級 115.4-1.第二科.(26) 題目解析與架構圖：第 26 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（金融合規歷史案例庫應用場景）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>資料優勢：</strong>支付平台擁有<mark class="kw-mark">大量歷史交易記錄和已知洗錢案例資料</mark>（持續累積的內部專有案例庫）。</li>
-              <li><strong>產出目標：</strong>希望 AI 能輔助分析可疑交易模式，並<mark class="kw-mark">自動生成可疑交易的特徵描述報告</mark>。</li>
-              <li><strong>選型問題：</strong>下列哪一種 <mark class="kw-mark-blue">生成式 AI 技術</mark>最適合此「依歷史專有案例生成報告」之需求？</li>
+              <li>[&#x27;某支付平台為了強化洗錢行為檢測，計劃導入生成式 AI 技術來輔助分析可疑交易模式。該平台擁有大量歷史交易記錄和已知洗錢案例資料，希望 AI 能自動生成可疑交易的特徵描述報告。下列哪一種生成式 AI 技術最適合此需求？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">RAG 檢索增強生成</span>
-              <span class="pill">洗錢防制 AML</span>
-              <span class="pill">歷史案例資料庫</span>
-              <span class="pill">可疑交易報告</span>
-              <span class="pill">知識熱更新</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>金融合規選型命題：</strong>同時滿足「檢索龐大且不斷更新的<strong>內部歷史洗錢案例</strong>」與「<strong>生成文字特徵描述報告</strong>」兩大需求者，非 <strong>RAG</strong> 莫屬。
+            <strong>題幹重點：</strong>[&#x27;某支付平台為了強化洗錢行為檢測，計劃導入生成式 AI 技術來輔助分析可疑交易模式。該平台擁有大量歷史交易記錄和已知洗錢案例資料，希望 AI 能自動生成可疑交易的特徵描述報告。下列哪一種生成式 AI 技術最適合此需求？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) 運用 RAG 檢索增強生成技術結合歷史案例資料庫</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>雙重精準匹配：</strong>依 Lewis et al. (2020) RAG 架構（第 4.5 節 index hot-swapping），將已知洗錢手法與歷史案例建成外部索引資料庫，遇到新可疑交易先檢索高相似案例做為依據，再由 LLM 生成可追溯的文字特徵報告。</li>
-              <li><strong>合規可稽核性：</strong>金融洗錢防制（AML）報告高度重視「事實根據與先例比對」，RAG 可避免基礎模型憑空編造並支援新型態洗錢手法即時入庫更新。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「擁有大量歷史記錄／已知案例資料＋自動生成文字分析／描述報告」→ 秒選 <strong>RAG 檢索增強生成結合案例資料庫</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 使用 Midjourney 生成交易流程圖像：</span>
-              Midjourney 為<mark class="kw-mark-red">文生圖（Text-to-Image）視覺創作工具</mark>，完全不具備讀取金融交易案例庫與撰寫文字分析報告的功能。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 採用 Few-shot Learning 訓練圖像識別模型：</span>
-              題幹需求是分析交易資料並<mark class="kw-mark-red">生成文字特徵報告</mark>，既非影像識別任務，Few-shot 亦無法容納大量歷史洗錢案例庫。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 直接使用 ChatGPT 的基礎模型進行分析：</span>
-              通用基礎模型<mark class="kw-mark-red">沒有支付平台的內部歷史交易記錄與專有洗錢案例庫</mark>，直接分析無法比對機構內已知手法且具機敏資料與幻覺風險。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（金融 AML 報告四方案適用性比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【非參數案例庫（Index Hot-Swapping）＋文字生成】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>RAG AML 管線：</strong><code>可疑交易特徵摘要（Query） ➔ 向量／混合檢索已知洗錢案例庫（Retrieve Top-k） ➔ 結合法規指引生成可稽核報告（Grounded Generate）</code>；新洗錢手法免重訓模型即可即時納管。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>Midjourney 圖像生成</td>
-                  <td>文生圖工具，與金融文字報告毫無關聯</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>Few-shot 圖像識別</td>
-                  <td>模態錯誤且少樣本無法承載龐大案例庫</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td><strong>RAG＋歷史案例資料庫</strong></td>
-                  <td><strong>精準比對已知手法並生成可追溯報告</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>直接使用基礎模型</td>
-                  <td>缺乏平台專有歷史案例，易產生幻覺</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（金融支付洗錢防制 RAG 落地實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【可稽核可疑交易報告（STR）輔助系統】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>去識別化與地端/私有部署：</strong>交易紀錄與客戶資料先去識別化或運行於合規私有雲，嚴禁將個資送往未受控公開模型。</li>
-              <li><strong>混合檢索（規則指標＋語意向量）：</strong>結合交易金額、跨區節點等結構化條件過濾，以及洗錢手法描述語意檢索，提高相似案例召回精度。</li>
-              <li><strong>強制引用案例編號：</strong>Prompt 規範報告須條列比對相符之歷史案例編號與異常指標，方便合規人員快速覆核。</li>
-              <li><strong>新案結案回流更新庫：</strong>法遵人員確認新判定的可疑模式後，經脫敏即寫入 RAG 案例庫供後續偵測參考。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（洗錢案例 RAG 系統運作 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 整理與脫敏歷史洗錢案例庫
-              <span>結構化標註交易模式、手法特徵與法規條文</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建立向量與關鍵字混合索引
-              <span>支援新興洗錢樣態隨時熱更新入庫</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 輸入待查可疑交易進行案例檢索
-              <span>召回最相近的歷史已知洗錢先例片段</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 生成可疑交易特徵描述報告
-              <span>彙整異常軌跡並附帶引用的先例依據</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 合規專員審核並回補新型態案例
-              <span>人工把關送審並持續擴充防制知識庫</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 法遵專員審核發現新型態洗錢手法時，回溯 Step 1/2 增量寫入案例庫供日後檢索">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">新手法入庫／索引更新</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(26) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(26)</p>
-          <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生識別不同模態工具（Midjourney 圖像、圖像分類）與文字知識庫應用（RAG vs 純基礎模型）之能力，屬初級技術選型必考應用題。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生在金融合規場景下，能否抓住「大量歷史案例資料＋自動生成特徵報告」關鍵字選出 RAG（C），快速排除錯誤模態選項（A、B）與缺乏內部資料的基礎模型（D）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「已有大量私有案例＋要生成有依據的報告」反推出 RAG，而不是被圖像生成或少量示例等相鄰技術干擾。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#RAG</span>
-            <span class="hash-tag">#洗錢防制AML</span>
-            <span class="hash-tag">#歷史案例庫</span>
-            <span class="hash-tag">#報告生成</span>
-            <span class="hash-tag">#金融AI應用</span>
-            <span class="hash-tag">#初級第二科(26)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. RAG 原始定義與索引熱更新：Patrick Lewis et al. (2020, NeurIPS)</strong><br>
-            《Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks》(arXiv:2005.11401，第 4.5 節) — 證明外部非參數索引可在無需重訓下熱更新歷史案例。<br><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv:2005.11401 ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 論文正式收錄出處：ACM / NeurIPS 34 Proceedings (2020)</strong><br>
-            確認 RAG 結合參數語言模型與外部案例資料庫進行知識密集生成之正式出版依據。<br><a href="https://dl.acm.org/doi/abs/10.5555/3495724.3496517" target="_blank" rel="noopener">NeurIPS Proceedings ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

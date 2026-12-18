@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(04) 題目解析與架構圖｜系統延遲（Latency）vs 吞吐量（Throughput）</title>
+  <title>初級 115.4-1.第二科.(04) 題目解析與架構圖｜第 04 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(04) 題目解析與架構圖：生成式 AI 客服卡頓診斷：單次反應速度（Latency）效能測試選型</h1>
+      <h1>初級 115.4-1.第二科.(04) 題目解析與架構圖：第 04 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（高吞吐下仍發生互動卡頓）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>已排除項目：</strong>AI 客服系統整體運作穩定（穩定度正常），且單位時間內可處理大量對話請求（<mark class="kw-mark">高吞吐量 Throughput</mark>）。</li>
-              <li><strong>痛點現象：</strong>部分使用者仍反映互動過程中回覆出現<mark class="kw-mark">卡頓感</mark>，且已排除網路連線與前端介面效能問題。</li>
-              <li><strong>測試重點：</strong>專案團隊針對此卡頓現象進行後端模型／推論效能測試，最應聚焦哪一指標？</li>
+              <li>[&#x27;某企業導入生成式 AI 客服系統後發現，系統整體運作穩定，且在單位時間內可處理大量對話請求。部分使用者仍反映在互動過程中回覆出現卡頓感，經初步排除網路連線與前端介面效能問題後，若專案團隊希望針對此現象進行效能測試，下列何者最符合測試重點？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">延遲 Latency</span>
-              <span class="pill">吞吐量 Throughput</span>
-              <span class="pill">TTFT / TPOT</span>
-              <span class="pill">單次反應速度</span>
-              <span class="pill">AI 效能測試</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>效能診斷命題：</strong>「單位時間總處理量大」≠「單一請求回應快」。高併發排隊或慢速逐字生成會造成<strong>高吞吐卻高延遲（Latency）</strong>的卡頓體感。
+            <strong>題幹重點：</strong>[&#x27;某企業導入生成式 AI 客服系統後發現，系統整體運作穩定，且在單位時間內可處理大量對話請求。部分使用者仍反映在互動過程中回覆出現卡頓感，經初步排除網路連線與前端介面效能問題後，若專案團隊希望針對此現象進行效能測試，下列何者最符合測試重點？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 分析單次互動回覆的反應速度表現</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心指標對應：</strong>使用者體感「卡頓」直接對應 <mark class="kw-mark">延遲（Latency）</mark>——在 LLM 服務中特別包含<strong>首字延遲（TTFT, Time To First Token）</strong>與每字生成耗時（TPOT）及端到端總回應時間。</li>
-              <li><strong>排除邏輯清晰：</strong>題幹已明確指出「運作穩定（排除 A）」、「單位時間處理大量請求（排除 B）」，且問題在反應速度而非語意品質（排除 C），故唯有 D 精準對準卡頓根因。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「運作穩定＋單位時間大量處理（高吞吐），但使用者覺得卡頓」→ 秒選 <strong>單次互動反應速度（Latency）</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 評估系統長時間運作的穩定程度：</span>
-              屬<mark class="kw-mark-red">穩定性／可靠度測試（Soak / Stability Test）</mark>，但題幹已明言「系統整體運作穩定」，非本次卡頓焦點。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 測量系統單位時間的總處理量：</span>
-              此為<mark class="kw-mark-red">吞吐量（Throughput, RPS/TPS）</mark>，題幹已確認系統能處理大量請求；高吞吐下若批次過大仍會拖慢單次反應。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 比較不同回覆內容的語言品質：</span>
-              屬<mark class="kw-mark-red">生成內容正確性／流暢度評估</mark>（準確度維度），與互動等待的「時間卡頓感」無直接關聯。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（延遲與吞吐量獨立維度對照）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【LLM 推論核心效能公式與權衡】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>關鍵指標：</strong><code>單次回應總延遲 = TTFT（首字等待） + TPOT × 輸出 Token 數</code>。<br>批次處理（Batching）可提高 <code>Throughput</code>，但過大等待佇列或長輸出會惡化單次 <code>Latency</code>（P95/P99 尾端延遲）。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>長時間穩定度測試</td>
-                  <td>題幹已明確運作穩定，重複無效</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>單位時間總處理量</td>
-                  <td>測的是 Throughput，無法揭露單次卡頓</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>回覆語言品質比較</td>
-                  <td>屬品質評估，非反應時間延遲問題</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td><strong>單次反應速度（Latency）</strong></td>
-                  <td><strong>直接量測 TTFT、TPOT 與 P95/P99 延遲</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（LLM 客服低延遲優化實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【AI 推論延遲拆解與改善架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>分段追蹤延遲（Tracing）：</strong>在排除網路與前端後，於後端拆量「排隊等待時間、檢索耗時、TTFT 首字時間、串流輸出速率」。</li>
-              <li><strong>啟用串流輸出（Streaming）：</strong>透過 SSE 逐字回傳大幅縮短體感等待，並監控 P95/P99 尾端延遲而非只看平均值。</li>
-              <li><strong>推論加速手段：</strong>採用連續批次排程（Continuous Batching）、KV Cache 複用或模型量化／蒸餾降低單次生成耗時。</li>
-              <li><strong>SLA 雙指標監控：</strong>同時設定 Throughput 上限與 Latency（如 TTFT < 1s）警戒線，防止高負載時犧牲互動體驗。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（互動卡頓效能排查 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 重現卡頓並拆分請求生命週期
-              <span>區分佇列等待、RAG 檢索與模型推論耗時</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 量測單次互動 TTFT 與總延遲
-              <span>追蹤 P50/P95/P99 尾端反應時間分布</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 檢查批次排程與併發排隊瓶頸
-              <span>辨識高吞吐設定是否造成單請求久候</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 調整串流輸出、快取或推論引擎
-              <span>優化 Prompt 長度、KV Cache 與模型規格</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 建立延遲與吞吐雙維度壓測基準
-              <span>每次模型或流量變動後自動回歸測試</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 壓測監控發現 P95 延遲超標時，回溯 Step 1/2 重新拆解單次請求瓶頸">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">尾端監測／延遲調優</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(04) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(04)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生是否能從題幹條件排除穩定度與吞吐量，正確將「互動卡頓」對應到單次反應速度（Latency），屬 AI 系統維運與效能評估的初級基礎觀念。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生對「吞吐量（Throughput）與延遲（Latency）屬不同效能維度」的辨析能力，避免把「單位時間總處理量大」誤當成「單次回覆一定不卡頓」。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把使用者主觀「卡頓」轉譯成正確的效能指標（latency），並區分題幹已給出的 throughput 與 stability；屬初級效能監測的常見混淆點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#Latency延遲</span>
-            <span class="hash-tag">#Throughput吞吐量</span>
-            <span class="hash-tag">#TTFT</span>
-            <span class="hash-tag">#AI效能測試</span>
-            <span class="hash-tag">#回應速度</span>
-            <span class="hash-tag">#初級第二科(04)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Latency vs. Throughput 定義：AWS 官方技術文件（無單一發明人）</strong><br>
-            《Throughput vs Latency》與《What is Latency?》— 界定兩者為獨立效能維度：Throughput 為單位時間處理量，Latency 為單次請求反應時間。<br><a href="https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/" target="_blank" rel="noopener">AWS Compare ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. AI 推論延遲指標：Cerebras / Hugging Face Blog (2025–2026)</strong><br>
-            《Latency vs. Throughput in AI》— 說明 LLM 服務須區分 TTFT、TPOT 與整體吞吐量權衡。<br><a href="https://www.cerebras.ai/glossary/latency-vs-throughput-in-ai" target="_blank" rel="noopener">Cerebras Glossary ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

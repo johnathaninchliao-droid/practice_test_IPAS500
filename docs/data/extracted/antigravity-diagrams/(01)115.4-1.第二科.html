@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(01) 題目解析與架構圖｜模型偏差與訓練資料代表性</title>
+  <title>初級 115.4-1.第二科.(01) 題目解析與架構圖｜第 01 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(01) 題目解析與架構圖：生成式 AI 商品推薦系統偏差與訓練資料治理選型</h1>
+      <h1>初級 115.4-1.第二科.(01) 題目解析與架構圖：第 01 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（零售推薦系統／族群偏差風險）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>測試異常：</strong>零售企業導入生成式 AI 商品推薦系統，在<mark class="kw-mark">購物行為、偏好設定與價格區間相同</mark>下，不同客戶族群收到的推薦類型仍明顯不同。</li>
-              <li><strong>無法解釋：</strong>族群間推薦差異方向<mark class="kw-mark">不易以既有行銷策略解釋</mark>，顯示模型可能學到非預期的群體偏見。</li>
-              <li><strong>題幹限定：</strong>在<mark class="kw-mark-blue">模型架構與推論設定皆未調整</mark>的前提下，優先降低模型偏差（Model Bias）風險的最佳處置為何？</li>
+              <li>[&#x27;某零售企業導入生成式 AI 商品推薦系統。測試結果顯示，在購物行為、偏好設定與價格區間相同的情況下，不同客戶族群收到的推薦商品類型仍出現明顯差異，且差異方向不易以既有行銷策略解釋。若在模型架構與推論設定皆未調整情形下，專案目標是優先降低可能的模型偏差風險，下列何者最合理？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">模型偏差</span>
-              <span class="pill">樣本分布</span>
-              <span class="pill">資料代表性</span>
-              <span class="pill">抽樣偏差</span>
-              <span class="pill">推薦系統公平性</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>核心診斷命題：</strong>已排除「模型架構」與「推論設定」變因，問題根源直指<strong>訓練資料的抽樣偏差與群體代表性不足</strong>（Garbage In, Garbage Out）。
+            <strong>題幹重點：</strong>[&#x27;某零售企業導入生成式 AI 商品推薦系統。測試結果顯示，在購物行為、偏好設定與價格區間相同的情況下，不同客戶族群收到的推薦商品類型仍出現明顯差異，且差異方向不易以既有行銷策略解釋。若在模型架構與推論設定皆未調整情形下，專案目標是優先降低可能的模型偏差風險，下列何者最合理？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 重新檢視訓練資料的樣本分布與代表性</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>根因治理：</strong>依 IBM AI Risk Atlas 與 NIST SP 1270 定義，訓練資料不具代表性或不完整（<mark class="kw-mark">Sample / Selection Bias</mark>）是模型偏差最主要來源；透過檢視與重平衡各族群樣本分布，才能從源頭消除偏差。</li>
-              <li><strong>符合限定：</strong>此處置完全無需更動模型架構與推論超參數，精準對應題幹限制條件與「優先降低偏差風險」目標。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「相同條件下對不同族群輸出顯著差異＋架構與推論設定未調整」→ 鎖定 <strong>檢視訓練資料樣本分布與代表性</strong>，拒絕輸出遮掩或縮小模型！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 限制推薦結果僅顯示高銷量商品：</span>
-              屬<mark class="kw-mark-red">輸出端人為掩飾</mark>，不僅未修正資料偏差，還會引入熱門商品偏向（Popularity Bias）並破壞個人化推薦品質。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 降低模型參數規模以簡化決策邏輯：</span>
-              題幹已明訂<mark class="kw-mark-red">模型架構未調整</mark>，且參數規模與資料偏見無必然因果；縮小模型反而可能損害對少數族群特徵的表達能力。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 提高推薦結果的隨機性以增加多樣性：</span>
-              提高隨機性僅讓輸出看似分散，屬於<mark class="kw-mark-red">症狀表面掩蓋</mark>，無法修正訓練資料分布不均的結構性偏差，且會降低推薦相關性與可解釋性。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（Data-centric 偏差治理與四方案比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【資料驅動（Data-centric）公平性與偏差根因原理】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>偏差傳遞鏈：</strong><code>歷史抽樣不均 → 訓練分布偏斜 → 生成/推薦群體差異</code>。<br>在架構與解碼參數固定時，調整訓練資料的<strong>群體覆蓋率（Coverage）與標籤平衡（Rebalancing / Reweighting）</strong>是最直接可驗證的矯正手段。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td><strong>訓練資料分布與代表性稽核</strong></td>
-                  <td><strong>對準資料偏差根因，符合架構不變限制</strong></td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>輸出端硬性過濾高銷量</td>
-                  <td>引入 Popularity Bias，掩耳盜鈴</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>縮減模型參數規模</td>
-                  <td>違背架構不變前提，無助消弭資料偏見</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>提高推論隨機性</td>
-                  <td>增加亂度非公平性，且犧牲準確度</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（公平性稽核與資料治理管線）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【推薦系統偏差檢測與落地實踐】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>分層抽樣稽核：</strong>依客戶族群、消費層級統計訓練樣本佔比與標籤分布，找出代表性不足或過度集中之區間。</li>
-              <li><strong>重採樣與權重校正：</strong>在不更動模型架構下，透過過採樣、欠採樣或樣本加權修補分布偏斜後重新校準資料管線。</li>
-              <li><strong>公平性指標監測：</strong>上線前後以人口統計均等（Demographic Parity）或群組推薦差異率持續追蹤不同族群結果。</li>
-              <li><strong>可追溯治理紀錄：</strong>依 NIST SP 1270 建立資料來源與群體表徵檢查清單，留存每次資料版本與稽核證據。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（偏差風險排查 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 界定受影響族群與控制變因
-              <span>固定行為與價格條件確認差異現象</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 盤點訓練資料樣本分布
-              <span>統計各族群覆蓋率與歷史標籤偏斜</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 執行資料重平衡與品質清理
-              <span>補足代表性不足樣本並移除偏見訊號</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 以公平性指標驗證推薦結果
-              <span>比對校正前後不同族群推薦分布差異</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 建立常態化資料漂移與偏差監控
-              <span>定期檢視新進互動資料是否再引入偏見</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 線上公平性監控發現偏差時，回溯 Step 1/2 重新盤點訓練資料樣本分布">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">偏差監測／資料重檢</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -676,23 +651,18 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(01)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生面對「模型架構與推論設定皆未調整」的實務限定時，能否辨識模型偏差主要源自訓練資料樣本分布與代表性問題，屬生成式 AI 風險治理與資料觀念之初級核心能力。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生能否將「相同條件卻出現族群推薦差異」歸因於訓練資料代表性（A），並排除「限高銷量（B）」、「縮模型（C）」與「加隨機性（D）」三種治標不治本的直覺誤解。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「推薦結果的群體差異」歸因到訓練資料代表性，而不是直覺地調整模型大小、輸出規則或加隨機性；屬於生成式 AI 風險治理的入門辨析題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#模型偏差</span>
-            <span class="hash-tag">#訓練資料代表性</span>
-            <span class="hash-tag">#抽樣偏差</span>
-            <span class="hash-tag">#公平性治理</span>
-            <span class="hash-tag">#NIST_SP1270</span>
-            <span class="hash-tag">#初級第二科(01)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,16 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. AI Bias 與抽樣偏差定義：IBM Think / AI Risk Atlas（無單一發明人）</strong><br>
-            界定 Sample/Selection Bias 源自訓練資料不夠具代表性或不完整。<br><a href="https://www.ibm.com/think/topics/ai-bias" target="_blank" rel="noopener">IBM Think: AI Bias ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 偏差識別與管理標準：NIST SP 1270 (2021)</strong><br>
-            《Towards a Standard for Identifying and Managing Bias in AI》— 將資料分布與表徵問題列為偏差核心來源。<br><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.Sp.1270.pdf" target="_blank" rel="noopener">NIST SP 1270 ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>3. 公平性代表文獻：Barocas, Hardt & Narayanan (2019–2023) / Stanford HAI</strong><br>
-            說明訓練資料未平等表徵各群體時將產生系統性偏差。<br><a href="https://fairmlbook.org/" target="_blank" rel="noopener">Fairness & ML ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

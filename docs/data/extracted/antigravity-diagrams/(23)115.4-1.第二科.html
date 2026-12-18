@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(23) 題目解析與架構圖｜鑑別式 AI（分類判斷）vs 生成式 AI（內容產出）</title>
+  <title>初級 115.4-1.第二科.(23) 題目解析與架構圖｜第 23 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(23) 題目解析與架構圖：保險智慧理賠雙功能辨析：(1) 詐欺判斷＝鑑別式 AI vs (2) 報告生成＝生成式 AI</h1>
+      <h1>初級 115.4-1.第二科.(23) 題目解析與架構圖：第 23 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（保險理賠實務雙重 AI 任務）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>功能 (1)：</strong><mark class="kw-mark">自動判斷理賠案件是否為詐欺案件</mark>（輸入案件特徵，輸出「正常／詐欺」分類標籤或風險機率）。</li>
-              <li><strong>功能 (2)：</strong><mark class="kw-mark">自動生成理賠調查報告</mark>（輸入案件資訊與檢核結果，生成完整自然語言文字報告）。</li>
-              <li><strong>辨析問題：</strong>上述兩個功能依序分別屬於哪一種 <mark class="kw-mark-blue">AI 技術類型</mark>？</li>
+              <li>[&#x27;某保險公司想建立智慧理賠系統，包含兩個功能：(1) 自動判斷理賠案件是否為詐欺案件；(2) 自動生成理賠調查報告。請問這兩個功能分別屬於哪種 AI 技術類型？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">鑑別式 AI</span>
-              <span class="pill">生成式 AI</span>
-              <span class="pill">詐欺偵測分類</span>
-              <span class="pill">調查報告生成</span>
-              <span class="pill">任務類型辨析</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>核心分類命題：</strong>判斷「是／否、屬哪一類（分類／預測決策邊界）」屬於<strong>鑑別式 AI（Discriminative AI）</strong>；產出「全新結構文本或媒體內容」屬於<strong>生成式 AI（Generative AI）</strong>。
+            <strong>題幹重點：</strong>[&#x27;某保險公司想建立智慧理賠系統，包含兩個功能：(1) 自動判斷理賠案件是否為詐欺案件；(2) 自動生成理賠調查報告。請問這兩個功能分別屬於哪種 AI 技術類型？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) (1) 鑑別式 AI (2) 生成式 AI</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(1) 對應鑑別式 AI：</strong>詐欺案件偵測屬典型二元分類／風險評分任務，模型學習條件機率 <code>P(Y=詐欺 | X=案件特徵)</code> 與決策邊界，正是 IBM 等機構定義的鑑別式 AI 經典應用。</li>
-              <li><strong>(2) 對應生成式 AI：</strong>將案情事實、保單條款與查核證據自動編寫成連貫的理賠調查報告，屬於創造新文字內容的生成式 AI 範疇。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到雙功能對比題 → 抓動詞！「<strong>判斷／分類／偵測是否為某類</strong>」＝<strong>鑑別式 AI</strong>；「<strong>自動生成／撰寫／產出報告或內容</strong>」＝<strong>生成式 AI</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) (1) 生成式 AI (2) 鑑別式 AI：</span>
-              將兩個功能的技術分類<mark class="kw-mark-red">順序完全顛倒</mark>；詐欺二元分類不是生成新報告，撰寫調查報告也不是單純輸出分類標籤。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 兩者都是鑑別式 AI：</span>
-              忽略功能 (2) 須<mark class="kw-mark-red">生成完整段落與論述文本</mark>，非傳統鑑別式分類／迴歸輸出單一標籤或數值所能達成。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 兩者都是生成式 AI：</span>
-              忽略功能 (1) 的典型本質為對既有特徵進行風險判定與分類（鑑別式任務），保險風控實務亦常以<mark class="kw-mark-red">專精鑑別式模型（如 XGBoost / 分類器）</mark>執行高精度詐欺偵測。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（條件機率 P(Y|X) vs 資料生成分布對比）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【鑑別式與生成式 AI 技術本質差異】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>數學目標對照：</strong>鑑別式 AI 學習決策邊界 <code>P(Y|X)</code>（區分正常與詐欺樣本）；生成式 AI 學習內容聯合分布或條件序列分布 <code>P(X) / P(Text | Context)</code>（從無到有組織新報告）。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td><strong>(1) 鑑別式 ／ (2) 生成式</strong></td>
-                  <td><strong>分類偵測配文本產出，雙項完全吻合</strong></td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>(1) 生成式 ／ (2) 鑑別式</td>
-                  <td>兩項技術標籤徹底對調</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>兩者皆鑑別式 AI</td>
-                  <td>無法解釋「自動生成報告」之創作任務</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td>兩者皆生成式 AI</td>
-                  <td>混淆結構化風控分類與內容生成定位</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（保險智慧理賠混合式 AI 落地實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【「鑑別把關＋生成彙整」雙引擎協作架構】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>前段鑑別式風險評分：</strong>以結構化理賠資料（投保年資、出險頻率、醫療單據異常指標）輸入鑑別式分類模型，輸出詐欺機率與關鍵特徵貢獻度（SHAP）。</li>
-              <li><strong>中段 RAG 條款檢核：</strong>檢索保單條款與類似理賠判例作為調查依據。</li>
-              <li><strong>後段生成式報告草擬：</strong>將鑑別分數、風險因子與條款依據送入生成式 LLM，自動撰寫結構一致、可稽核的理賠調查報告初稿。</li>
-              <li><strong>理賠專員最終簽核：</strong>由人類理賠審查員確認詐欺判定與報告細節後始能核賠或移送調查。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（智慧理賠雙引擎運作 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 彙整保單與理賠申報資料
-              <span>清洗交易金額、單據影像文字與出險紀錄</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 鑑別式模型執行詐欺風險判定
-              <span>輸出詐欺風險分數與可疑異常因子</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 調閱保單條款與調查佐證資料
-              <span>補齊查核依據與歷史類似案件參考</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 生成式模型撰寫調查報告初稿
-              <span>整合風險因子與依據自動產出文字報告</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 理賠員複核並回饋標註結果
-              <span>確認最終詐欺與否並回寫訓練資料庫</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 理賠專員複核確認最終詐欺與否結果，回溯 Step 2/4 校準詐欺分類模型與報告模板">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">複核標註／模型校準</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -676,23 +651,18 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(23)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對「鑑別式 AI（判斷／分類）」與「生成式 AI（產生新內容）」這組 AI 規劃最核心二元概念的實務對應能力，屬初級必考基本題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生能否將真實產業場景拆解成技術任務類型——詐欺分類屬鑑別式（1）、撰寫調查報告屬生成式（2），學會雙引擎協同規劃思維（A）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把業務功能映射到正確 AI 類型，避免看到「智慧理賠」就全部貼同一標籤；也測試「鑑別式＝分類／判斷、生成式＝產出內容」的基本判準。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#鑑別式AI</span>
-            <span class="hash-tag">#生成式AI</span>
-            <span class="hash-tag">#詐欺偵測</span>
-            <span class="hash-tag">#報告生成</span>
-            <span class="hash-tag">#雙引擎協作</span>
-            <span class="hash-tag">#初級第二科(23)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 鑑別式與生成式定義：IBM Think / Coursera（無單一發明人）</strong><br>
-            《What is a Generative Model?》與《Discriminative vs. Generative Models》— 明確將詐欺偵測分類列為鑑別式模型應用，原創文本產出列為生成式 AI。<br><a href="https://www.ibm.com/think/topics/generative-model" target="_blank" rel="noopener">IBM: Generative Model ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 生成式 AI 定位：IBM Think（2026 查核）</strong><br>
-            《What is generative AI?》— 定義生成式 AI 依提示產出原創文字報告、圖像或程式碼，與預測分類模型區隔。<br><a href="https://www.ibm.com/think/topics/generative-ai" target="_blank" rel="noopener">IBM: Generative AI ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(16) 題目解析與架構圖｜Agentic AI 解決方案圖譜（Solution Graph）</title>
+  <title>初級 115.4-1.第二科.(16) 題目解析與架構圖｜第 16 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(16) 題目解析與架構圖：跨部門 Agentic AI 任務規劃框架：Solution Graph 主要功能解析</h1>
+      <h1>初級 115.4-1.第二科.(16) 題目解析與架構圖：第 16 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（複雜任務拆解與路徑規劃框架）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>應用場景：</strong>企業建置 <mark class="kw-mark">Agentic AI 系統</mark>處理跨部門複雜任務（涵蓋多步驟依賴與條件分支）。</li>
-              <li><strong>規劃框架：</strong>團隊導入「<mark class="kw-mark">解決方案圖譜（Solution Graph）</mark>」作為代理的任務規劃框架。</li>
-              <li><strong>核心問題：</strong>Solution Graph 在此 Agentic AI 系統中的<mark class="kw-mark-blue">主要功能</mark>為何？</li>
+              <li>[&#x27;某企業建置 Agentic AI 系統處理跨部門複雜任務，團隊以解決方案圖譜（Solution Graph）作為規劃框架。下列何者為 Solution Graph 的主要功能？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Agentic AI</span>
-              <span class="pill">Solution Graph</span>
-              <span class="pill">任務分解</span>
-              <span class="pill">決策路徑結構</span>
-              <span class="pill">DAG 有向圖</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>規劃框架命題：</strong>圖譜是代理執行前／中的「<strong>結構化路線圖（Roadmap）</strong>」：將大任務拆成節點（子任務）與邊（依賴與決策分支），供代理推論參考，而非取代 LLM 或鎖死流程。
+            <strong>題幹重點：</strong>[&#x27;某企業建置 Agentic AI 系統處理跨部門複雜任務，團隊以解決方案圖譜（Solution Graph）作為規劃框架。下列何者為 Solution Graph 的主要功能？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 定義代理（Agent）可參考的任務分解與決策路徑結構</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>圖譜結構本質：</strong>依 Graph of Thoughts（Besta et al., 2023/AAAI 2024）與 CABench（Pham et al., 2025）研究，將複雜問題分解為子任務節點並以有向圖／有向無環圖（DAG）連結依賴與分支路徑，正是讓代理能結構化規劃並保留探索／回溯彈性的核心機制。</li>
-              <li><strong>「可參考」之關鍵詞：</strong>提供框架引導而非機械死板強制，保留 Agentic AI 自主推理與動態選路的本質。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「Agentic AI 規劃框架／Solution Graph 主要功能」→ 鎖定 <strong>任務分解與決策路徑結構</strong>（圖是輔助規劃，非取代推理、非案例庫、非死板流程）！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 取代語言模型推理機制，改以圖形搜尋完成決策：</span>
-              角色顛倒；圖譜是用來<mark class="kw-mark-red">組織與輔助 LLM 推理</mark>的骨架，各節點判斷與分支評估仍須仰賴語言模型推理，而非取代 LLM。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 作為任務知識庫，用於儲存 AI 已完成案例以供檢索：</span>
-              功能混淆；儲存歷史已完成案例供後續檢索屬於<mark class="kw-mark-red">案例庫／RAG 記憶庫</mark>角色，而非當前任務的步驟分解與路徑結構。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 限制代理（Agent）僅能依固定流程執行，以降低不確定性：</span>
-              語意反向；圖譜包含多條可選<mark class="kw-mark-red">決策分支與重規劃路徑</mark>，目的是賦能代理應對複雜跨部門情境，而非退化成無彈性的固定腳本。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（圖譜規劃框架與四選項功能對照）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【節點（子任務）× 邊（依賴／決策條件）結構】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>圖表示法：</strong><code>G = (V, E)</code>，頂點 <code>V</code> 為分解後的子任務或推理單元，邊 <code>E</code> 為資料依賴與條件分支；代理沿圖探索、彙總子結果或於失敗節點重新規劃（Re-plan）。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>取代 LLM 改純圖搜尋</td>
-                  <td>圖譜輔助模型思考，不可取代語言推理</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>儲存已完成案例知識庫</td>
-                  <td>混淆了歷史記憶／RAG 與任務規劃結構</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>鎖死固定單一路線</td>
-                  <td>與提供彈性決策路徑之圖譜精神相反</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td><strong>任務分解與決策路徑結構</strong></td>
-                  <td><strong>精準對應規劃框架之輔助拆解定位</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（跨部門 Agentic AI 任務編排實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Solution Graph 落地編排與治理】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>跨部門目標拆解：</strong>將如「新員工報到」或「客訴跨部處置」拆分為 IT 開通、法務檢核、財務核銷等圖譜子節點與前後依賴關係。</li>
-              <li><strong>條件分支與工具綁定：</strong>在圖譜邊上定義清楚的條件切換規則（如金額門檻轉人工審核），同時給予每個節點對應的 MCP 工具存取權。</li>
-              <li><strong>保留動態重規劃機制：</strong>當某子節點 API 失敗或回傳異常時，代理可依圖譜替代路徑切換策略，不致整個流程卡死。</li>
-              <li><strong>決策路徑可觀測性：</strong>執行過程記錄實際走過的節點軌跡（Trace），方便稽核跨部門自動化是否合規。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（圖譜規劃代理執行 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 解析跨部門複雜任務目標
-              <span>識別最終交付物與各部門制約條件</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建構或匹配 Solution Graph
-              <span>定義子任務節點、前後依賴與決策分支</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 代理依圖譜路徑逐步推理執行
-              <span>呼叫對應部門工具並彙整中間節點結果</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 驗證節點輸出與分支切換條件
-              <span>檢查合規護欄並決定下一跳執行路徑</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 整合跨部門成果並記錄軌跡
-              <span>交付結果並留存路徑執行紀錄供優化</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 4/5 發現節點失敗或環境變化時，回溯 Step 2/3 重新規劃決策路徑與子任務執行">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">路徑回饋／動態重規劃</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(16) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(16)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對 Agentic AI 中「圖譜規劃框架（Solution Graph）」核心功用的概念理解——任務分解與決策路徑結構，屬初級代理系統設計核心觀念。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生能否抓緊「圖譜是任務分解與決策路徑的輔助參考結構（D）」，排除取代模型（A）、混淆 RAG 案例庫（B）與鎖死固定流程（C）三大誤解。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨「規劃用的圖譜」與「知識庫／固定流程／替代推理」三種常見混淆，並理解 Agentic AI 先拆解任務、再沿決策路徑執行的設計邏輯。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#AgenticAI</span>
-            <span class="hash-tag">#SolutionGraph</span>
-            <span class="hash-tag">#任務分解</span>
-            <span class="hash-tag">#決策路徑</span>
-            <span class="hash-tag">#DAG規劃</span>
-            <span class="hash-tag">#初級第二科(16)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 圖結構 LLM 推理：Besta et al. (2023 / AAAI 2024，Solution Graph 無單一發明人)</strong><br>
-            《Graph of Thoughts: Solving Elaborate Problems with Large Language Models》(arXiv:2308.09687) — 以圖節點與依賴邊組織模型多步驟思考與回饋。<br><a href="https://arxiv.org/abs/2308.09687" target="_blank" rel="noopener">arXiv:2308.09687 ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 任務分解為 DAG 管線：Pham et al. (2025) / Planning Search (2026)</strong><br>
-            《CABench》(arXiv:2508.02427) 與《Learning How to Search for Plans》(arXiv:2610.10954) — 以 DAG／Solution Graph 表示任務分解與可解決策路徑。<br><a href="https://arxiv.org/abs/2508.02427" target="_blank" rel="noopener">arXiv:2508.02427 ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>

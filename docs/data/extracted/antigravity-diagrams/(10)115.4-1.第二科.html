@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(10) 題目解析與架構圖｜知識蒸餾（Knowledge Distillation）效能優化</title>
+  <title>初級 115.4-1.第二科.(10) 題目解析與架構圖｜第 10 題</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(10) 題目解析與架構圖：RAG 高用量下的推論延遲與成本優化：知識蒸餾原理與應用</h1>
+      <h1>初級 115.4-1.第二科.(10) 題目解析與架構圖：第 10 題</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -453,31 +453,25 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（RAG 回覆穩定但延遲與成本上升）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>系統現況：</strong>企業已建置 <mark class="kw-mark">RAG 系統</mark>支援內部知識查詢，且模型回覆品質穩定。</li>
-              <li><strong>成長瓶頸：</strong>隨著使用量提升，系統的<mark class="kw-mark">推論延遲（Latency）與運算成本</mark>逐漸增加。</li>
-              <li><strong>優化課題：</strong>若採<mark class="kw-mark-blue">知識蒸餾（Knowledge Distillation）</mark>在維持品質前提下優化效能，下列何者最合理？</li>
+              <li>[&#x27;某企業建置檢索增強生成（Retrieval-augmented generation, RAG）系統支援內部知識查詢。隨著使用量提升，團隊發現模型回覆品質穩定，但推論延遲與運算成本逐漸增加。專案規劃在維持回覆品質前提下進行效能優化。在此情境下，若採用知識蒸餾（Knowledge Distillation），下列敘述何者最為合理？&#x27;]</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">知識蒸餾</span>
-              <span class="pill">Teacher-Student</span>
-              <span class="pill">推論延遲降低</span>
-              <span class="pill">運算成本優化</span>
-              <span class="pill">RAG 效能優化</span>
+              <span class="pill">115.4-1.第二科</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>效能優化命題：</strong>知識蒸餾的核心正是以龐大昂貴的 <strong>Teacher 模型</strong>產出軟標籤／合成推理資料，訓練輕量高效的 <strong>Student 模型</strong>接手線上推論。
+            <strong>題幹重點：</strong>[&#x27;某企業建置檢索增強生成（Retrieval-augmented generation, RAG）系統支援內部知識查詢。隨著使用量提升，團隊發現模型回覆品質穩定，但推論延遲與運算成本逐漸增加。專案規劃在維持回覆品質前提下進行效能優化。在此情境下，若採用知識蒸餾（Knowledge Distillation），下列敘述何者最為合理？&#x27;]
           </div>
         </div>
       </article>
@@ -491,34 +485,33 @@
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 使小型模型學習大型模型行為，以降低推論成本</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>定義精準對應：</strong>依 Hinton et al. (2015) 與 IBM 文件，知識蒸餾是透過<mark class="kw-mark">教師－學生架構（Teacher → Student）</mark>，讓參數較少的小型學生模型學習大型教師模型的輸出分布與決策行為。</li>
-              <li><strong>達成雙贏：</strong>上線後由體積小、推論快、GPU 消耗低的小模型承擔查詢生成，在接近大模型的回覆品質下大幅降低<strong>延遲與推論成本</strong>。</li>
+              <li><strong>(A) </strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「維持回覆品質＋降低推論延遲與運算成本＋知識蒸餾（Knowledge Distillation）」→ 秒選 <strong>小型模型學習大型模型行為</strong>！
+              依題幹情境與關鍵字排除干擾項。
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 將檢索資料轉換為結構化規則以取代模型：</span>
-              退回<mark class="kw-mark-red">傳統規則引擎（Rule-based）</mark>，既非神經網路知識蒸餾，也無法維持生成式模型的語意理解與摘要品質。
+              <span class="opt-tag">(B)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 僅透過增加檢索文件數量改善效能：</span>
-              無關模型蒸餾；硬塞更多檢索文件只會<mark class="kw-mark-red">拉長 Prompt 輸入 Token 數</mark>，反而進一步惡化推論延遲與成本。
+              <span class="opt-tag">(C)</span>
+              非本題正確選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 停用生成模型以避免延遲問題：</span>
-              停用生成模型等於<mark class="kw-mark-red">放棄 RAG 自動彙整與生成能力</mark>，完全違背題幹「維持回覆品質」之優化前提。
+              <span class="opt-tag">(D)</span>
+              非本題正確選項。
             </div>
           </section>
         </div>
@@ -533,13 +526,13 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（教師－學生蒸餾機制與四方案比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Teacher → Student 行為遷移原理】</h3>
+            <h3 class="sec-title">【查證重點】</h3>
             <div class="formula-box">
-              <strong>蒸餾訓練流：</strong><code>大模型（Teacher）對企業 RAG 問題產出高品質回應／機率分布（Soft Targets） → 小模型（Student）最小化輸出差異損失 → 輕量 Student 上線服務</code>，大幅降低每次推論的 FLOPs 與 VRAM 佔用。
+              對照公開技術文件與官方定義。
             </div>
           </div>
 
@@ -556,23 +549,23 @@
               <tbody>
                 <tr>
                   <td><strong>(A)</strong></td>
-                  <td>轉為規則引擎取代模型</td>
-                  <td>非知識蒸餾，且喪失語言生成能力</td>
+                  <td>正解</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(B)</strong></td>
-                  <td>增加檢索文件數量</td>
-                  <td>輸入變長反而加劇延遲與 Token 成本</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(C)</strong></td>
-                  <td>直接停用生成模型</td>
-                  <td>本末倒置，無法維持原回覆品質</td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td><strong>(D)</strong></td>
-                  <td><strong>小模型學習大模型行為</strong></td>
-                  <td><strong>知識蒸餾正解：維持品質並壓低延遲成本</strong></td>
+                  <td>干擾項</td>
+                  <td></td>
                 </tr>
               </tbody>
             </table>
@@ -589,17 +582,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業 RAG 蒸餾瘦身落地實踐）</p>
+          <p>（考點與選答口訣）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【RAG 系統結合知識蒸餾部署實務】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>收集高質合成語料：</strong>抽取真實線上 RAG 查詢與檢索段落，由強大模型（Teacher）生成高品質參考答案作為蒸餾訓練集。</li>
-              <li><strong>微調輕量 Student 模型：</strong>挑選 7B/8B 或更小規模模型進行監督式微調或對數機率（Logits）蒸餾，專注「依檢索片段忠實回答」。</li>
-              <li><strong>離線質量對標驗收：</strong>以忠實度（Faithfulness）、相關性與延遲 P95 指標對比原 Teacher，確認達標始可切換。</li>
-              <li><strong>保留分流路由（Routing）：</strong>極度複雜的少數長尾查詢仍可路由至 Teacher，多數常規查詢交由低成本 Student 處理。</li>
+              <li>依題幹情境與關鍵字對應正確概念。</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            官方答案對照：(A)
           </div>
         </div>
       </article>
@@ -613,13 +606,13 @@
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（知識蒸餾優化 RAG 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 收集高品質 RAG 問答紀錄
-              <span>以大模型產出穩定示範作為教師標竿</span>
+              1. 辨識情境
+              <span>115.4-1.第二科</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -627,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 選定輕量 Student 目標架構
-              <span>依延遲預算與算力成本挑縮小版模型</span>
+              2. 對照選項
+              <span>鎖定 (A)</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -636,34 +629,16 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 執行教師至學生知識蒸餾訓練
-              <span>遷移大模型針對檢索脈絡的推理與回答行為</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 4 驗收回覆品質與推論加速幅度
-              <span>確認正確率維持水準且延遲與成本顯著下降</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 切換小模型上線並監控長尾難題
-              <span>視新業務查詢定期由教師模型補充蒸餾樣本</span>
+              3. 驗證答案
+              <span>初級</span>
             </div>
           </div>
 
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 線上監測發現小模型對新難題表現不足時，回溯 Step 1/3 由教師模型重新生成示範並增量蒸餾">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">品質監測／增量蒸餾</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
@@ -675,24 +650,19 @@
         <header class="foot-head">初級 115.4-1.第二科.(10) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(10)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對知識蒸餾（Knowledge Distillation）核心定義——「小模型學習大模型行為以降低推論成本與延遲」的辨識，屬模型壓縮與優化初級概念。</p>
+          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
         </div>
       </article>
 
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生在高流量 RAG 成本優化情境下，是否清楚知識蒸餾的本質（D），而不與規則化（A）、多塞檢索文件（B）或關閉模型（C）混淆。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「維持品質、降低推論成本」的性能優化需求對應到蒸餾，並與第 2 題的 LoRA（訓練時省參數）區分，也避免誤以為「加文件」能改善延遲。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#知識蒸餾</span>
-            <span class="hash-tag">#KnowledgeDistillation</span>
-            <span class="hash-tag">#TeacherStudent</span>
-            <span class="hash-tag">#推論成本優化</span>
-            <span class="hash-tag">#RAG效能</span>
-            <span class="hash-tag">#初級第二科(10)</span>
+            <span class="hash-tag">115.4-1.第二科</span>
           </div>
         </div>
       </article>
@@ -701,12 +671,8 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 知識蒸餾代表論文：Geoffrey Hinton, Oriol Vinyals & Jeff Dean (2015)</strong><br>
-            《Distilling the Knowledge in a Neural Network》(arXiv:1503.02531) — <strong>設計目的：</strong>讓輕量學生模型學習大型教師模型之知識與行為，大幅壓低部署推論成本。<br><a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">arXiv:1503.02531 ↗</a>（查核：2026-11-26）
-          </div>
-          <div class="src-item">
-            <strong>2. 觀念與 LLM 實務：IBM Think（Dave Bergmann, 2024-04-16）</strong><br>
-            《What is knowledge distillation?》— 闡述以小模型繼承大模型能力，於生成式 AI 兼顧品質與低延遲資源消耗。<br><a href="https://www.ibm.com/think/topics/knowledge-distillation" target="_blank" rel="noopener">IBM: Knowledge Distillation ↗</a>（查核：2026-11-26）
+            <strong>官方試題與公開技術文件</strong><br>
+            115.4-1.第二科
           </div>
         </div>
       </article>
