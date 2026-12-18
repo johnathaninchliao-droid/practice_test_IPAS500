@@ -73,6 +73,12 @@
               <option value="second">第二科｜生成式 AI 應用與規劃</option>
             </select>
           </label>
+          <label>
+            <span class="sr-only">選擇考卷</span>
+            <select id="practice-paper" name="paper">
+              <option value="">所有考卷</option>
+            </select>
+          </label>
           <label class="scenario-filter">
             <span class="sr-only">練習場景</span>
             <select id="practice-scenario" name="scenario">
@@ -106,6 +112,7 @@
           <div class="quiz-controls">
             <button class="secondary-button" id="previous-question" type="button">上一題</button>
             <button class="secondary-button" id="check-answer" type="button">查看答案</button>
+            <button class="secondary-button" id="shuffle-question" type="button">換一題</button>
             <button class="primary-button" id="next-question" type="button">下一題</button>
           </div>
         </article>
