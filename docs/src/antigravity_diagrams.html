@@ -1,41 +1,646 @@
 <!doctype html>
-<html lang="zh-Hant" data-view-mode="desktop">
+<html lang="zh-Hant">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=1280, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
-    <title>Antigravity 圖解目錄｜AI 應用規劃師</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./view_mode.js" defer></script>
-    <script src="../data/extracted/antigravity_diagram_index.js" defer></script>
-    <script src="./antigravity_diagrams.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Antigravity 圖解目錄（500 題）｜AI 應用規劃師</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b1220; color: #e6ecf5;
+        font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; line-height: 1.6; }
+      main { max-width: 1100px; margin: 0 auto; padding: 28px 18px 64px; }
+      h1 { font-size: 1.7rem; margin: 0 0 6px; }
+      .sub { color: #9fb0c8; margin: 0 0 18px; font-size: .95rem; }
+      .note { background: #16233a; border: 1px solid #2b3f5e; border-radius: 10px;
+        padding: 12px 14px; font-size: .9rem; color: #c9d6e8; margin: 0 0 22px; }
+      .nav { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .nav a { color: #9ecbff; text-decoration: none; border: 1px solid #2b3f5e;
+        border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
+      .nav a:hover { background: #16233a; }
+      .toolbar { position: sticky; top: 0; z-index: 5; margin: 0 -18px 6px; padding: 12px 18px;
+        background: rgba(11, 18, 32, .96); border-bottom: 1px solid #1e2c42; }
+      .search { width: 100%; max-width: 420px; padding: 10px 14px; border-radius: 10px;
+        border: 1px solid #2b3f5e; background: #16233a; color: #e6ecf5; font-size: .95rem; }
+      .search:focus { outline: 2px solid #4a86e8; outline-offset: 1px; }
+      .search-meta { color: #9fb0c8; font-size: .85rem; margin: 8px 0 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .chip { color: #cfe0f7; text-decoration: none; background: #16233a; border: 1px solid #24344e;
+        border-radius: 8px; padding: 4px 10px; font-size: .82rem; white-space: nowrap; }
+      .chip:hover { border-color: #4a86e8; background: #1e3352; }
+      section { margin: 26px 0 0; scroll-margin-top: 150px; }
+      h2 { font-size: 1.05rem; margin: 0 0 10px; color: #cfe0f7; border-left: 4px solid #4a86e8;
+        padding-left: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+      .subject-name { font-size: .82rem; font-weight: 400; color: #8fa3bf; }
+      .count { font-size: .8rem; font-weight: 400; color: #8fa3bf; margin-left: auto; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+      .q-link { display: block; text-align: center; padding: 8px 4px; border-radius: 8px;
+        background: #16233a; color: #dbe7f7; text-decoration: none; font-size: .86rem;
+        border: 1px solid #24344e; font-variant-numeric: tabular-nums; }
+      .q-link:hover { background: #1e3352; border-color: #4a86e8; }
+      .hidden { display: none !important; }
+      footer { color: #7f90a8; font-size: .82rem; border-top: 1px solid #1e2c42; padding-top: 14px; margin-top: 34px; }
+      @media (max-width: 480px) {
+        main { padding: 20px 14px 48px; }
+        h1 { font-size: 1.4rem; }
+        .toolbar { margin: 0 -14px 6px; padding: 10px 14px; }
+        .grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 5px; }
+        .q-link { padding: 7px 2px; font-size: .8rem; }
+        .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      }
+    </style>
   </head>
   <body>
-    <main class="page">
-      <header class="hero">
-        <p class="eyebrow">ANTIGRAVITY EXPLANATION DIAGRAMS</p>
-        <h1>Antigravity<br><span>圖解目錄</span></h1>
-        <p class="intro">依考試題組瀏覽目前索引中的 Antigravity 圖解。</p>
-        <button class="view-mode-toggle" type="button" data-view-mode-toggle>
-          切換為手機版
-        </button>
-        <nav class="agent-navigation" aria-label="代理產出頁面">
-          <a class="agent-navigation-link agent-navigation-link--opencode" href="./opencode_text_confirmation.html">瀏覽 OpenCode 文字確認 ↗</a>
-          <a class="agent-navigation-link agent-navigation-link--antigravity" href="./index.html">← 回歷屆試題</a>
-        </nav>
-      </header>
-
-      <section class="library" aria-labelledby="diagram-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">AVAILABLE DIAGRAMS</p>
-            <h2 id="diagram-title">已索引圖解</h2>
-          </div>
-          <p class="result-count" id="diagram-count" aria-live="polite"></p>
+    <main>
+      <h1>Antigravity 圖解目錄</h1>
+      <p class="sub">十個題組、每題組 50 題，共 500 份圖解頁面。點選題號即可開啟該題圖解。</p>
+      <p class="note">狀態說明：本目錄為 Antigravity 圖解頁面的索引，僅優化目錄頁的瀏覽與排版，<b>未修改各題圖解內容</b>；圖解尚未經人工最終核准。</p>
+      <nav class="nav">
+        <a href="./index.html">← 回歷屆試題</a>
+        <a href="./opencode_text_confirmation.html">OpenCode 文字確認（500 題）</a>
+        <a href="./opencode_diagrams.html">OpenCode 圖解目錄（500 題）</a>
+      </nav>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="搜尋題組或題號，例如：115-3 第二科 12、q20" autocomplete="off">
+        <p class="search-meta" id="search-meta" aria-live="polite"></p>
+        <div class="chips">
+          <a class="chip" href="#114-4-4-第一科">114年 4-4 第一科</a><a class="chip" href="#114-4-4-第二科">114年 4-4 第二科</a><a class="chip" href="#115-4-1-第一科">115年 4-1 第一科</a><a class="chip" href="#115-4-1-第二科">115年 4-1 第二科</a><a class="chip" href="#115-4-2-第一科">115年 4-2 第一科</a><a class="chip" href="#115-4-2-第二科">115年 4-2 第二科</a><a class="chip" href="#115-4-3-第一科">115年 4-3 第一科</a><a class="chip" href="#115-4-3-第二科">115年 4-3 第二科</a><a class="chip" href="#115-4-4-第一科">115年 4-4 第一科</a><a class="chip" href="#115-4-4-第二科">115年 4-4 第二科</a>
         </div>
-        <p class="data-error" id="diagram-error" role="alert" hidden></p>
-        <div class="diagram-groups" id="diagram-groups"></div>
-      </section>
+      </div>
+      <section class="group" id="114-4-4-第一科">
+  <h2><span>114 年第 4-4 次｜第一科</span><span class="subject-name">人工智慧基礎概論</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="114.4-4 第一科 1 第1題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2801%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="114.4-4 第一科 2 第2題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2802%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="114.4-4 第一科 3 第3題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2803%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="114.4-4 第一科 4 第4題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2804%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="114.4-4 第一科 5 第5題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2805%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="114.4-4 第一科 6 第6題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2806%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="114.4-4 第一科 7 第7題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2807%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="114.4-4 第一科 8 第8題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2808%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="114.4-4 第一科 9 第9題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2809%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="114.4-4 第一科 10 第10題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2810%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="114.4-4 第一科 11 第11題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2811%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="114.4-4 第一科 12 第12題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2812%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="114.4-4 第一科 13 第13題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2813%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="114.4-4 第一科 14 第14題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2814%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="114.4-4 第一科 15 第15題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2815%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="114.4-4 第一科 16 第16題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2816%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="114.4-4 第一科 17 第17題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2817%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="114.4-4 第一科 18 第18題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2818%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="114.4-4 第一科 19 第19題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2819%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="114.4-4 第一科 20 第20題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2820%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="114.4-4 第一科 21 第21題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2821%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="114.4-4 第一科 22 第22題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2822%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="114.4-4 第一科 23 第23題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2823%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="114.4-4 第一科 24 第24題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2824%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="114.4-4 第一科 25 第25題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2825%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="114.4-4 第一科 26 第26題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2826%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="114.4-4 第一科 27 第27題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2827%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="114.4-4 第一科 28 第28題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2828%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="114.4-4 第一科 29 第29題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2829%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="114.4-4 第一科 30 第30題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2830%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="114.4-4 第一科 31 第31題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2831%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="114.4-4 第一科 32 第32題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2832%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="114.4-4 第一科 33 第33題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2833%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="114.4-4 第一科 34 第34題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2834%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="114.4-4 第一科 35 第35題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2835%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="114.4-4 第一科 36 第36題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2836%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="114.4-4 第一科 37 第37題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2837%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="114.4-4 第一科 38 第38題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2838%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="114.4-4 第一科 39 第39題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2839%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="114.4-4 第一科 40 第40題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2840%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="114.4-4 第一科 41 第41題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2841%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="114.4-4 第一科 42 第42題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2842%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="114.4-4 第一科 43 第43題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2843%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="114.4-4 第一科 44 第44題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2844%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="114.4-4 第一科 45 第45題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2845%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="114.4-4 第一科 46 第46題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2846%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="114.4-4 第一科 47 第47題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2847%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="114.4-4 第一科 48 第48題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2848%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="114.4-4 第一科 49 第49題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2849%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="114.4-4 第一科 50 第50題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2850%29114.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="114-4-4-第二科">
+  <h2><span>114 年第 4-4 次｜第二科</span><span class="subject-name">生成式AI應用與規劃</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="114.4-4 第二科 1 第1題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2801%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="114.4-4 第二科 2 第2題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2802%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="114.4-4 第二科 3 第3題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2803%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="114.4-4 第二科 4 第4題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2804%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="114.4-4 第二科 5 第5題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2805%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="114.4-4 第二科 6 第6題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2806%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="114.4-4 第二科 7 第7題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2807%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="114.4-4 第二科 8 第8題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2808%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="114.4-4 第二科 9 第9題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2809%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="114.4-4 第二科 10 第10題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2810%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="114.4-4 第二科 11 第11題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2811%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="114.4-4 第二科 12 第12題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2812%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="114.4-4 第二科 13 第13題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2813%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="114.4-4 第二科 14 第14題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2814%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="114.4-4 第二科 15 第15題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2815%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="114.4-4 第二科 16 第16題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2816%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="114.4-4 第二科 17 第17題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2817%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="114.4-4 第二科 18 第18題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2818%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="114.4-4 第二科 19 第19題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2819%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="114.4-4 第二科 20 第20題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2820%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="114.4-4 第二科 21 第21題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2821%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="114.4-4 第二科 22 第22題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2822%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="114.4-4 第二科 23 第23題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2823%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="114.4-4 第二科 24 第24題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2824%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="114.4-4 第二科 25 第25題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2825%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="114.4-4 第二科 26 第26題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2826%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="114.4-4 第二科 27 第27題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2827%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="114.4-4 第二科 28 第28題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2828%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="114.4-4 第二科 29 第29題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2829%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="114.4-4 第二科 30 第30題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2830%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="114.4-4 第二科 31 第31題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2831%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="114.4-4 第二科 32 第32題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2832%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="114.4-4 第二科 33 第33題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2833%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="114.4-4 第二科 34 第34題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2834%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="114.4-4 第二科 35 第35題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2835%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="114.4-4 第二科 36 第36題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2836%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="114.4-4 第二科 37 第37題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2837%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="114.4-4 第二科 38 第38題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2838%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="114.4-4 第二科 39 第39題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2839%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="114.4-4 第二科 40 第40題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2840%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="114.4-4 第二科 41 第41題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2841%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="114.4-4 第二科 42 第42題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2842%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="114.4-4 第二科 43 第43題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2843%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="114.4-4 第二科 44 第44題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2844%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="114.4-4 第二科 45 第45題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2845%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="114.4-4 第二科 46 第46題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2846%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="114.4-4 第二科 47 第47題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2847%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="114.4-4 第二科 48 第48題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2848%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="114.4-4 第二科 49 第49題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2849%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="114.4-4 第二科 50 第50題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2850%29114.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-1-第一科">
+  <h2><span>115 年第 4-1 次｜第一科</span><span class="subject-name">人工智慧基礎概論</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-1 第一科 1 第1題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2801%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-1 第一科 2 第2題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2802%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-1 第一科 3 第3題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2803%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-1 第一科 4 第4題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2804%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-1 第一科 5 第5題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2805%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-1 第一科 6 第6題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2806%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-1 第一科 7 第7題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2807%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-1 第一科 8 第8題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2808%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-1 第一科 9 第9題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2809%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-1 第一科 10 第10題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2810%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-1 第一科 11 第11題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2811%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-1 第一科 12 第12題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2812%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-1 第一科 13 第13題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2813%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-1 第一科 14 第14題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2814%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-1 第一科 15 第15題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2815%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-1 第一科 16 第16題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2816%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-1 第一科 17 第17題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2817%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-1 第一科 18 第18題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2818%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-1 第一科 19 第19題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2819%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-1 第一科 20 第20題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2820%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-1 第一科 21 第21題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2821%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-1 第一科 22 第22題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2822%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-1 第一科 23 第23題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2823%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-1 第一科 24 第24題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2824%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-1 第一科 25 第25題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2825%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-1 第一科 26 第26題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2826%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-1 第一科 27 第27題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2827%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-1 第一科 28 第28題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2828%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-1 第一科 29 第29題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2829%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-1 第一科 30 第30題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2830%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-1 第一科 31 第31題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2831%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-1 第一科 32 第32題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2832%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-1 第一科 33 第33題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2833%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-1 第一科 34 第34題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2834%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-1 第一科 35 第35題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2835%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-1 第一科 36 第36題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2836%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-1 第一科 37 第37題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2837%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-1 第一科 38 第38題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2838%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-1 第一科 39 第39題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2839%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-1 第一科 40 第40題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2840%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-1 第一科 41 第41題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2841%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-1 第一科 42 第42題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2842%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-1 第一科 43 第43題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2843%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-1 第一科 44 第44題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2844%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-1 第一科 45 第45題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2845%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-1 第一科 46 第46題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2846%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-1 第一科 47 第47題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2847%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-1 第一科 48 第48題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2848%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-1 第一科 49 第49題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2849%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-1 第一科 50 第50題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2850%29115.4-1.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-1-第二科">
+  <h2><span>115 年第 4-1 次｜第二科</span><span class="subject-name">生成式AI應用與規劃</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-1 第二科 1 第1題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2801%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-1 第二科 2 第2題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2802%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-1 第二科 3 第3題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2803%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-1 第二科 4 第4題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2804%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-1 第二科 5 第5題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2805%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-1 第二科 6 第6題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2806%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-1 第二科 7 第7題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2807%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-1 第二科 8 第8題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2808%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-1 第二科 9 第9題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2809%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-1 第二科 10 第10題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2810%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-1 第二科 11 第11題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2811%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-1 第二科 12 第12題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2812%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-1 第二科 13 第13題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2813%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-1 第二科 14 第14題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2814%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-1 第二科 15 第15題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2815%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-1 第二科 16 第16題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2816%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-1 第二科 17 第17題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2817%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-1 第二科 18 第18題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2818%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-1 第二科 19 第19題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2819%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-1 第二科 20 第20題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2820%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-1 第二科 21 第21題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2821%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-1 第二科 22 第22題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2822%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-1 第二科 23 第23題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2823%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-1 第二科 24 第24題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2824%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-1 第二科 25 第25題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2825%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-1 第二科 26 第26題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2826%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-1 第二科 27 第27題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2827%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-1 第二科 28 第28題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2828%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-1 第二科 29 第29題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2829%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-1 第二科 30 第30題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2830%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-1 第二科 31 第31題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2831%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-1 第二科 32 第32題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2832%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-1 第二科 33 第33題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2833%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-1 第二科 34 第34題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2834%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-1 第二科 35 第35題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2835%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-1 第二科 36 第36題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2836%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-1 第二科 37 第37題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2837%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-1 第二科 38 第38題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2838%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-1 第二科 39 第39題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2839%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-1 第二科 40 第40題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2840%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-1 第二科 41 第41題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2841%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-1 第二科 42 第42題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2842%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-1 第二科 43 第43題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2843%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-1 第二科 44 第44題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2844%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-1 第二科 45 第45題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2845%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-1 第二科 46 第46題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2846%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-1 第二科 47 第47題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2847%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-1 第二科 48 第48題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2848%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-1 第二科 49 第49題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2849%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-1 第二科 50 第50題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2850%29115.4-1.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-2-第一科">
+  <h2><span>115 年第 4-2 次｜第一科</span><span class="subject-name">人工智慧基礎概論</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-2 第一科 1 第1題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2801%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-2 第一科 2 第2題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2802%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-2 第一科 3 第3題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2803%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-2 第一科 4 第4題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2804%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-2 第一科 5 第5題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2805%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-2 第一科 6 第6題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2806%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-2 第一科 7 第7題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2807%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-2 第一科 8 第8題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2808%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-2 第一科 9 第9題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2809%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-2 第一科 10 第10題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2810%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-2 第一科 11 第11題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2811%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-2 第一科 12 第12題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2812%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-2 第一科 13 第13題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2813%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-2 第一科 14 第14題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2814%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-2 第一科 15 第15題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2815%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-2 第一科 16 第16題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2816%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-2 第一科 17 第17題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2817%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-2 第一科 18 第18題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2818%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-2 第一科 19 第19題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2819%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-2 第一科 20 第20題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2820%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-2 第一科 21 第21題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2821%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-2 第一科 22 第22題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2822%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-2 第一科 23 第23題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2823%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-2 第一科 24 第24題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2824%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-2 第一科 25 第25題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2825%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-2 第一科 26 第26題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2826%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-2 第一科 27 第27題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2827%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-2 第一科 28 第28題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2828%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-2 第一科 29 第29題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2829%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-2 第一科 30 第30題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2830%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-2 第一科 31 第31題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2831%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-2 第一科 32 第32題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2832%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-2 第一科 33 第33題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2833%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-2 第一科 34 第34題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2834%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-2 第一科 35 第35題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2835%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-2 第一科 36 第36題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2836%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-2 第一科 37 第37題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2837%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-2 第一科 38 第38題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2838%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-2 第一科 39 第39題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2839%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-2 第一科 40 第40題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2840%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-2 第一科 41 第41題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2841%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-2 第一科 42 第42題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2842%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-2 第一科 43 第43題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2843%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-2 第一科 44 第44題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2844%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-2 第一科 45 第45題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2845%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-2 第一科 46 第46題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2846%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-2 第一科 47 第47題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2847%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-2 第一科 48 第48題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2848%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-2 第一科 49 第49題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2849%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-2 第一科 50 第50題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2850%29115.4-2.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-2-第二科">
+  <h2><span>115 年第 4-2 次｜第二科</span><span class="subject-name">生成式AI應用與規劃</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-2 第二科 1 第1題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2801%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-2 第二科 2 第2題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2802%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-2 第二科 3 第3題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2803%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-2 第二科 4 第4題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2804%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-2 第二科 5 第5題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2805%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-2 第二科 6 第6題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2806%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-2 第二科 7 第7題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2807%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-2 第二科 8 第8題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2808%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-2 第二科 9 第9題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2809%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-2 第二科 10 第10題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2810%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-2 第二科 11 第11題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2811%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-2 第二科 12 第12題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2812%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-2 第二科 13 第13題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2813%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-2 第二科 14 第14題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2814%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-2 第二科 15 第15題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2815%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-2 第二科 16 第16題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2816%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-2 第二科 17 第17題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2817%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-2 第二科 18 第18題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2818%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-2 第二科 19 第19題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2819%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-2 第二科 20 第20題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2820%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-2 第二科 21 第21題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2821%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-2 第二科 22 第22題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2822%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-2 第二科 23 第23題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2823%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-2 第二科 24 第24題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2824%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-2 第二科 25 第25題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2825%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-2 第二科 26 第26題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2826%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-2 第二科 27 第27題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2827%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-2 第二科 28 第28題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2828%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-2 第二科 29 第29題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2829%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-2 第二科 30 第30題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2830%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-2 第二科 31 第31題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2831%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-2 第二科 32 第32題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2832%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-2 第二科 33 第33題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2833%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-2 第二科 34 第34題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2834%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-2 第二科 35 第35題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2835%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-2 第二科 36 第36題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2836%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-2 第二科 37 第37題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2837%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-2 第二科 38 第38題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2838%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-2 第二科 39 第39題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2839%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-2 第二科 40 第40題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2840%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-2 第二科 41 第41題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2841%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-2 第二科 42 第42題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2842%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-2 第二科 43 第43題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2843%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-2 第二科 44 第44題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2844%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-2 第二科 45 第45題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2845%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-2 第二科 46 第46題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2846%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-2 第二科 47 第47題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2847%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-2 第二科 48 第48題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2848%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-2 第二科 49 第49題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2849%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-2 第二科 50 第50題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2850%29115.4-2.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-3-第一科">
+  <h2><span>115 年第 4-3 次｜第一科</span><span class="subject-name">人工智慧基礎概論</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-3 第一科 1 第1題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2801%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-3 第一科 2 第2題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2802%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-3 第一科 3 第3題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2803%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-3 第一科 4 第4題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2804%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-3 第一科 5 第5題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2805%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-3 第一科 6 第6題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2806%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-3 第一科 7 第7題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2807%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-3 第一科 8 第8題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2808%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-3 第一科 9 第9題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2809%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-3 第一科 10 第10題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2810%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-3 第一科 11 第11題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2811%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-3 第一科 12 第12題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2812%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-3 第一科 13 第13題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2813%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-3 第一科 14 第14題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2814%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-3 第一科 15 第15題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2815%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-3 第一科 16 第16題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2816%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-3 第一科 17 第17題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2817%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-3 第一科 18 第18題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2818%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-3 第一科 19 第19題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2819%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-3 第一科 20 第20題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2820%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-3 第一科 21 第21題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2821%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-3 第一科 22 第22題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2822%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-3 第一科 23 第23題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2823%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-3 第一科 24 第24題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2824%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-3 第一科 25 第25題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2825%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-3 第一科 26 第26題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2826%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-3 第一科 27 第27題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2827%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-3 第一科 28 第28題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2828%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-3 第一科 29 第29題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2829%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-3 第一科 30 第30題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2830%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-3 第一科 31 第31題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2831%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-3 第一科 32 第32題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2832%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-3 第一科 33 第33題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2833%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-3 第一科 34 第34題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2834%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-3 第一科 35 第35題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2835%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-3 第一科 36 第36題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2836%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-3 第一科 37 第37題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2837%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-3 第一科 38 第38題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2838%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-3 第一科 39 第39題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2839%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-3 第一科 40 第40題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2840%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-3 第一科 41 第41題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2841%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-3 第一科 42 第42題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2842%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-3 第一科 43 第43題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2843%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-3 第一科 44 第44題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2844%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-3 第一科 45 第45題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2845%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-3 第一科 46 第46題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2846%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-3 第一科 47 第47題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2847%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-3 第一科 48 第48題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2848%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-3 第一科 49 第49題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2849%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-3 第一科 50 第50題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2850%29115.4-3.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-3-第二科">
+  <h2><span>115 年第 4-3 次｜第二科</span><span class="subject-name">生成式AI應用與規劃</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-3 第二科 1 第1題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2801%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-3 第二科 2 第2題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2802%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-3 第二科 3 第3題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2803%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-3 第二科 4 第4題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2804%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-3 第二科 5 第5題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2805%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-3 第二科 6 第6題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2806%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-3 第二科 7 第7題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2807%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-3 第二科 8 第8題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2808%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-3 第二科 9 第9題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2809%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-3 第二科 10 第10題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2810%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-3 第二科 11 第11題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2811%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-3 第二科 12 第12題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2812%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-3 第二科 13 第13題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2813%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-3 第二科 14 第14題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2814%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-3 第二科 15 第15題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2815%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-3 第二科 16 第16題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2816%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-3 第二科 17 第17題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2817%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-3 第二科 18 第18題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2818%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-3 第二科 19 第19題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2819%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-3 第二科 20 第20題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2820%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-3 第二科 21 第21題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2821%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-3 第二科 22 第22題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2822%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-3 第二科 23 第23題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2823%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-3 第二科 24 第24題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2824%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-3 第二科 25 第25題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2825%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-3 第二科 26 第26題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2826%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-3 第二科 27 第27題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2827%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-3 第二科 28 第28題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2828%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-3 第二科 29 第29題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2829%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-3 第二科 30 第30題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2830%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-3 第二科 31 第31題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2831%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-3 第二科 32 第32題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2832%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-3 第二科 33 第33題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2833%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-3 第二科 34 第34題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2834%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-3 第二科 35 第35題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2835%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-3 第二科 36 第36題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2836%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-3 第二科 37 第37題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2837%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-3 第二科 38 第38題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2838%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-3 第二科 39 第39題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2839%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-3 第二科 40 第40題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2840%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-3 第二科 41 第41題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2841%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-3 第二科 42 第42題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2842%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-3 第二科 43 第43題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2843%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-3 第二科 44 第44題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2844%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-3 第二科 45 第45題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2845%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-3 第二科 46 第46題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2846%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-3 第二科 47 第47題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2847%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-3 第二科 48 第48題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2848%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-3 第二科 49 第49題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2849%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-3 第二科 50 第50題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2850%29115.4-3.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-4-第一科">
+  <h2><span>115 年第 4-4 次｜第一科</span><span class="subject-name">人工智慧基礎概論</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-4 第一科 1 第1題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2801%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-4 第一科 2 第2題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2802%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-4 第一科 3 第3題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2803%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-4 第一科 4 第4題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2804%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-4 第一科 5 第5題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2805%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-4 第一科 6 第6題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2806%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-4 第一科 7 第7題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2807%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-4 第一科 8 第8題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2808%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-4 第一科 9 第9題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2809%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-4 第一科 10 第10題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2810%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-4 第一科 11 第11題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2811%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-4 第一科 12 第12題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2812%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-4 第一科 13 第13題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2813%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-4 第一科 14 第14題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2814%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-4 第一科 15 第15題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2815%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-4 第一科 16 第16題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2816%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-4 第一科 17 第17題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2817%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-4 第一科 18 第18題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2818%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-4 第一科 19 第19題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2819%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-4 第一科 20 第20題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2820%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-4 第一科 21 第21題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2821%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-4 第一科 22 第22題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2822%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-4 第一科 23 第23題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2823%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-4 第一科 24 第24題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2824%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-4 第一科 25 第25題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2825%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-4 第一科 26 第26題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2826%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-4 第一科 27 第27題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2827%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-4 第一科 28 第28題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2828%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-4 第一科 29 第29題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2829%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-4 第一科 30 第30題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2830%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-4 第一科 31 第31題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2831%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-4 第一科 32 第32題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2832%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-4 第一科 33 第33題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2833%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-4 第一科 34 第34題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2834%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-4 第一科 35 第35題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2835%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-4 第一科 36 第36題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2836%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-4 第一科 37 第37題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2837%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-4 第一科 38 第38題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2838%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-4 第一科 39 第39題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2839%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-4 第一科 40 第40題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2840%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-4 第一科 41 第41題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2841%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-4 第一科 42 第42題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2842%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-4 第一科 43 第43題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2843%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-4 第一科 44 第44題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2844%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-4 第一科 45 第45題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2845%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-4 第一科 46 第46題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2846%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-4 第一科 47 第47題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2847%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-4 第一科 48 第48題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2848%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-4 第一科 49 第49題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2849%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-4 第一科 50 第50題 人工智慧基礎概論" href="../data/extracted/antigravity-diagrams/%2850%29115.4-4.%E7%AC%AC%E4%B8%80%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section><section class="group" id="115-4-4-第二科">
+  <h2><span>115 年第 4-4 次｜第二科</span><span class="subject-name">生成式AI應用與規劃</span><span class="count">50 題</span></h2>
+  <div class="grid">
+    <a class="q-link" data-search="115.4-4 第二科 1 第1題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2801%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q01</a>
+    <a class="q-link" data-search="115.4-4 第二科 2 第2題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2802%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q02</a>
+    <a class="q-link" data-search="115.4-4 第二科 3 第3題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2803%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q03</a>
+    <a class="q-link" data-search="115.4-4 第二科 4 第4題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2804%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q04</a>
+    <a class="q-link" data-search="115.4-4 第二科 5 第5題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2805%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q05</a>
+    <a class="q-link" data-search="115.4-4 第二科 6 第6題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2806%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q06</a>
+    <a class="q-link" data-search="115.4-4 第二科 7 第7題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2807%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q07</a>
+    <a class="q-link" data-search="115.4-4 第二科 8 第8題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2808%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q08</a>
+    <a class="q-link" data-search="115.4-4 第二科 9 第9題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2809%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q09</a>
+    <a class="q-link" data-search="115.4-4 第二科 10 第10題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2810%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q10</a>
+    <a class="q-link" data-search="115.4-4 第二科 11 第11題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2811%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q11</a>
+    <a class="q-link" data-search="115.4-4 第二科 12 第12題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2812%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q12</a>
+    <a class="q-link" data-search="115.4-4 第二科 13 第13題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2813%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q13</a>
+    <a class="q-link" data-search="115.4-4 第二科 14 第14題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2814%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q14</a>
+    <a class="q-link" data-search="115.4-4 第二科 15 第15題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2815%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q15</a>
+    <a class="q-link" data-search="115.4-4 第二科 16 第16題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2816%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q16</a>
+    <a class="q-link" data-search="115.4-4 第二科 17 第17題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2817%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q17</a>
+    <a class="q-link" data-search="115.4-4 第二科 18 第18題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2818%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q18</a>
+    <a class="q-link" data-search="115.4-4 第二科 19 第19題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2819%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q19</a>
+    <a class="q-link" data-search="115.4-4 第二科 20 第20題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2820%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q20</a>
+    <a class="q-link" data-search="115.4-4 第二科 21 第21題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2821%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q21</a>
+    <a class="q-link" data-search="115.4-4 第二科 22 第22題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2822%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q22</a>
+    <a class="q-link" data-search="115.4-4 第二科 23 第23題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2823%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q23</a>
+    <a class="q-link" data-search="115.4-4 第二科 24 第24題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2824%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q24</a>
+    <a class="q-link" data-search="115.4-4 第二科 25 第25題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2825%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q25</a>
+    <a class="q-link" data-search="115.4-4 第二科 26 第26題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2826%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q26</a>
+    <a class="q-link" data-search="115.4-4 第二科 27 第27題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2827%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q27</a>
+    <a class="q-link" data-search="115.4-4 第二科 28 第28題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2828%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q28</a>
+    <a class="q-link" data-search="115.4-4 第二科 29 第29題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2829%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q29</a>
+    <a class="q-link" data-search="115.4-4 第二科 30 第30題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2830%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q30</a>
+    <a class="q-link" data-search="115.4-4 第二科 31 第31題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2831%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q31</a>
+    <a class="q-link" data-search="115.4-4 第二科 32 第32題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2832%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q32</a>
+    <a class="q-link" data-search="115.4-4 第二科 33 第33題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2833%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q33</a>
+    <a class="q-link" data-search="115.4-4 第二科 34 第34題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2834%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q34</a>
+    <a class="q-link" data-search="115.4-4 第二科 35 第35題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2835%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q35</a>
+    <a class="q-link" data-search="115.4-4 第二科 36 第36題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2836%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q36</a>
+    <a class="q-link" data-search="115.4-4 第二科 37 第37題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2837%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q37</a>
+    <a class="q-link" data-search="115.4-4 第二科 38 第38題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2838%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q38</a>
+    <a class="q-link" data-search="115.4-4 第二科 39 第39題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2839%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q39</a>
+    <a class="q-link" data-search="115.4-4 第二科 40 第40題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2840%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q40</a>
+    <a class="q-link" data-search="115.4-4 第二科 41 第41題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2841%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q41</a>
+    <a class="q-link" data-search="115.4-4 第二科 42 第42題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2842%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q42</a>
+    <a class="q-link" data-search="115.4-4 第二科 43 第43題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2843%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q43</a>
+    <a class="q-link" data-search="115.4-4 第二科 44 第44題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2844%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q44</a>
+    <a class="q-link" data-search="115.4-4 第二科 45 第45題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2845%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q45</a>
+    <a class="q-link" data-search="115.4-4 第二科 46 第46題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2846%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q46</a>
+    <a class="q-link" data-search="115.4-4 第二科 47 第47題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2847%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q47</a>
+    <a class="q-link" data-search="115.4-4 第二科 48 第48題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2848%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q48</a>
+    <a class="q-link" data-search="115.4-4 第二科 49 第49題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2849%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q49</a>
+    <a class="q-link" data-search="115.4-4 第二科 50 第50題 生成式AI應用與規劃" href="../data/extracted/antigravity-diagrams/%2850%29115.4-4.%E7%AC%AC%E4%BA%8C%E7%A7%91.html" target="_blank" rel="noopener">q50</a>
+  </div>
+</section>
+      <footer>Antigravity 圖解目錄｜頁面產生時間 2026-12-18｜共 500 份，圖解內容由 Antigravity 產出，目錄頁由 OpenCode 優化，尚未人工核准。</footer>
     </main>
+    <script>
+      (function () {
+        "use strict";
+        var input = document.getElementById("search");
+        var meta = document.getElementById("search-meta");
+        var links = Array.prototype.slice.call(document.querySelectorAll(".q-link"));
+        var groups = Array.prototype.slice.call(document.querySelectorAll("section.group"));
+        var total = links.length;
+        function normalize(s) {
+          return s.toLowerCase().replace(/[.\-_/]+/g, " ").replace(/\s+/g, " ").trim();
+        }
+        function apply() {
+          var q = normalize(input.value);
+          var terms = q ? q.split(" ") : [];
+          var shown = 0;
+          groups.forEach(function (section) {
+            var visibleInGroup = 0;
+            section.querySelectorAll(".q-link").forEach(function (a) {
+              var hay = normalize(a.getAttribute("data-search") || "");
+              var ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+              a.classList.toggle("hidden", !ok);
+              if (ok) { visibleInGroup++; shown++; }
+            });
+            section.classList.toggle("hidden", visibleInGroup === 0);
+          });
+          meta.textContent = q ? ("符合 " + shown + " / " + total + " 題") : ("共 " + total + " 份圖解，依考試題組整理。");
+        }
+        input.addEventListener("input", apply);
+        apply();
+      })();
+    </script>
   </body>
 </html>
