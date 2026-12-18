@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(12) 題目解析與架構圖｜第 12 題</title>
+  <title>初級 115.4-2.第一科.(12) 題目解析與架構圖｜場景：製造業整合三類資料做生產排程，需判定資料型態：ERP 訂單、感測器…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(12) 題目解析與架構圖：第 12 題</h1>
+      <h1>初級 115.4-2.第一科.(12) 題目解析與架構圖：場景：製造業整合三類資料做生產排程，需判定資料型態：ERP 訂單、感測器…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造業導入 AI 進行生產排程，需整合 ERP（企業資源規劃系統）訂單資料、設備感測器產生的連續數值紀錄，以及維修技師手寫異常描述（掃描為 PDF）。資料治理主管需判斷三類資料的型態。下列何者最能正確對應其資料型態？&#x27;]</li>
+              <li>場景：製造業整合三類資料做生產排程，需判定資料型態：ERP 訂單、感測器連續數值、維修技師手寫描述（掃描 PDF）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">結構化資料（structured）</span>
+              <span class="pill">半結構化（semi-structured）</span>
+              <span class="pill">非結構化（unstructured）</span>
+              <span class="pill">ERP 訂單</span>
+              <span class="pill">感測器數值</span>
+              <span class="pill">手寫文字描述</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造業導入 AI 進行生產排程，需整合 ERP（企業資源規劃系統）訂單資料、設備感測器產生的連續數值紀錄，以及維修技師手寫異常描述（掃描為 PDF）。資料治理主管需判斷三類資料的型態。下列何者最能正確對應其資料型態？&#x27;]
+            <strong>題幹重點：</strong>某製造業導入 AI 進行生產排程，需整合 ERP（企業資源規劃系統）訂單資料、設備感測器產生的連續數值紀錄，以及維修技師手寫異常描述（掃描為 PDF）。資料治理主管需判斷三類資料的型態。下列何者最能正確對應其資料型態？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B ERP 結構化、感測器結構化、維修文字非結構化)</strong> ERP 訂單為表格化、有預定 schema 的結構化資料；感測器連續數值紀錄亦為結構化；手寫描述（掃描 PDF）為文字為主、無預定資料模型，屬非結構化。完全對應公開定義。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              結構化＝有預定 schema／欄位（資料庫表格、ERP 訂單、數值感測紀錄）；半結構化＝有標籤或分隔符但不 conform 固定 schema（JSON、XML、email）；非結構化＝無預定資料模型、文字密集（手寫描述、PDF、圖片、影片）；不要以「能否轉成數值」判定結構化——那前處理能力，不是資料型態
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A ERP 半結構化) ❌ 錯</span>
+              ERP 訂單資料有固定欄位/schema，屬結構化，不是半結構化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 感測器非結構化、維修半結構化) ❌ 錯</span>
+              感測器數值是結構化；手寫文字描述是非結構化而非半結構化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 三者皆結構化) ❌ 錯</span>
+              「可轉為數值分析」不等於「結構化」；手寫文字缺乏預定資料模型，是非結構化。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              結構化＝有預定 schema／欄位（資料庫表格、ERP 訂單、數值感測紀錄）；半結構化＝有標籤或分隔符但不 conform 固定 schema（JSON、XML、email）；非結構化＝無預定資料模型、文字密集（手寫描述、PDF、圖片、影片）；不要以「能否轉成數值」判定結構化——那前處理能力，不是資料型態
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>結構化／資料模型</strong></td>
+                  <td>已查證</td>
+                  <td>資料模型 organizing 元素並標準化關係，對應有 schema 的結構化資料</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>非結構化資料定義</strong></td>
+                  <td>已查證</td>
+                  <td>無預定資料模型、文字密集、具不規則性與模糊性</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>半結構化資料定義</strong></td>
+                  <td>已查證</td>
+                  <td>有標籤／分隔符、self-describing，不 conform 固定 database schema</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>結構化／資料模型</strong>：資料模型 organizing 元素並標準化關係，對應有 schema 的結構化資料</li>
+              <li><strong>非結構化資料定義</strong>：無預定資料模型、文字密集、具不規則性與模糊性</li>
+              <li><strong>半結構化資料定義</strong>：有標籤／分隔符、self-describing，不 conform 固定 database schema</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            結構化＝有預定 schema／欄位（資料庫表格、ERP 訂單、數值感測紀錄）；半結構化＝有標籤或分隔符但不 conform 固定 schema（JSON、XML、email）；非結構化＝無預定資料模型、文字密集（手寫描述、PDF、圖片、影片）；不要以「能否轉成數值」判定結構化——那前處理能力，不是資料型態
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查結構化定義
+              <span>Wikipedia：資料模型 organizing 元素、標準化關係 → 有 schema 的表格資料</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查非結構化定義
+              <span>Wikipedia：無預定資料模型、文字密集 → 手寫／PDF 描述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查半結構化定義
+              <span>Wikipedia：有標籤、self-describing、不 conform 固定 schema → JSON／XML</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              分類三類資料
+              <span>ERP 訂單＝結構化；感測器數值＝結構化；手寫描述＝非結構化</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(12) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(12)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需精確區分結構化與半結構化；但感測器數值、ERP 表格的結構化特徵明顯，手寫文字非結構化也直觀，可選 B。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「是否有預定資料模型／schema」正確區分三類資料型態，避免以「能否數值化」誤判。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">結構化資料（structured）</span>
+            <span class="hash-tag">半結構化（semi-structured）</span>
+            <span class="hash-tag">非結構化（unstructured）</span>
+            <span class="hash-tag">ERP 訂單</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>資料模型／結構化</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>非結構化資料定義</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>半結構化資料定義</strong><br>
+            一致
           </div>
         </div>
       </article>

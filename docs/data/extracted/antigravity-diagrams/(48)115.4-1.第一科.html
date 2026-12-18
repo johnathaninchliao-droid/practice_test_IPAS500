@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(48) 題目解析與架構圖｜第 48 題</title>
+  <title>初級 115.4-1.第一科.(48) 題目解析與架構圖｜場景：物流公司依「資料型態」挑選模型架構；要找出最適合 CNN 的影像應…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(48) 題目解析與架構圖：第 48 題</h1>
+      <h1>初級 115.4-1.第一科.(48) 題目解析與架構圖：場景：物流公司依「資料型態」挑選模型架構；要找出最適合 CNN 的影像應…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司想導入 AI 以提升營運效率，評估不同資料型態與模型架構。下列哪一種應用情境最適合採用卷積神經網路（Convolutional Neural Network, CNN）作為主要模型架構？&#x27;]</li>
+              <li>場景：物流公司依「資料型態」挑選模型架構；要找出最適合 CNN 的影像應用。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">CNN</span>
+              <span class="pill">卷積神經網路</span>
+              <span class="pill">影像辨識</span>
+              <span class="pill">物件偵測／定位</span>
+              <span class="pill">貨架缺貨</span>
+              <span class="pill">時間序列</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司想導入 AI 以提升營運效率，評估不同資料型態與模型架構。下列哪一種應用情境最適合採用卷積神經網路（Convolutional Neural Network, CNN）作為主要模型架構？&#x27;]
+            <strong>題幹重點：</strong>某物流公司想導入 AI 以提升營運效率，評估不同資料型態與模型架構。下列哪一種應用情境最適合採用卷積神經網路（Convolutional Neural Network, CNN）作為主要模型架構？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              CNN 的首選訊號是「影像／像素／空間局部特徵／物件辨識／分割定位」；若題幹是時間、文字或座標序列，先考慮其他架構
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 每日掃描紀錄時間序列 → 進貨量波動) ❌ 錯誤</span>
+              這是時間序列預測；常用 ARIMA／LSTM／Transformer 等，特徵是時間依賴，不是影像的空間局部性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 客服對話逐句順序 → 客訴升級) ❌ 錯誤</span>
+              這是文字序列分類；常用 RNN／Transformer／文字 CNN，但「逐句先後語意」不是影像卷積的典型場景。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 監視器影像 → 辨識缺貨並標示位置) **最正確**</span>
+              CNN 的卷積運算擅長捕捉影像的局部空間特徵（邊緣、紋理、形狀），並可搭配偵測／分割做區域定位；「影像＋標示位置」正是 CNN 的經典應用。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D GPS 連續軌跡 → 下一段路線) ❌ 錯誤</span>
+              這是軌跡序列預測；常用序列模型或圖神經網路，不是以影像網格為主要輸入。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              CNN 的首選訊號是「影像／像素／空間局部特徵／物件辨識／分割定位」；若題幹是時間、文字或座標序列，先考慮其他架構
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>CNN 與影像／語音／時序</strong></td>
+                  <td>已查證</td>
+                  <td>說明卷積網路的多層 backpropagation 適合高維影像映射，並以局部連結與權重共享處理影像</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>影像辨識實作</strong></td>
+                  <td>已查證</td>
+                  <td>以官方教程示範 CNN 用於影像分類，印證影像是最典型應用</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>空間模式與手寫辨識</strong></td>
+                  <td>已查證</td>
+                  <td>說明 CNN 可直接從像素影像辨識視覺模式，並對幾何變形具強健性</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>CNN 與影像／語音／時序</strong>：說明卷積網路的多層 backpropagation 適合高維影像映射，並以局部連結與權重共享處理影像</li>
+              <li><strong>影像辨識實作</strong>：以官方教程示範 CNN 用於影像分類，印證影像是最典型應用</li>
+              <li><strong>空間模式與手寫辨識</strong>：說明 CNN 可直接從像素影像辨識視覺模式，並對幾何變形具強健性</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            CNN 的首選訊號是「影像／像素／空間局部特徵／物件辨識／分割定位」；若題幹是時間、文字或座標序列，先考慮其他架構
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 CNN 典型應用
+              <span>TensorFlow 官方 CNN tutorial：以 CNN 分類 CIFAR 影像；LeCun MNIST 頁面：</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              確認 CNN 的空間特徵能力
+              <span>LeCun &amp; Bengio（1995）：卷積 networks 適合 image recognition，具局部連結與</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>只有 C 以「監視器影像」為輸入，並要求「標示區域位置」，屬影像辨識／定位</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A、B、D
+              <span>三者分別是時間序列、文字序列、GPS 軌跡，非影像卷積的典型輸入</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(48) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(48)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只要掌握 CNN 主要處理影像，就能直接選 C；其他選項的資料型態與影像差異明顯。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否以「資料模態」配對模型架構，而非只記得 CNN 效果好；三個錯項分別代表時序、文字、軌跡三種非影像序列。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">CNN</span>
+            <span class="hash-tag">卷積神經網路</span>
+            <span class="hash-tag">影像辨識</span>
+            <span class="hash-tag">物件偵測／定位</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>CNN 用於影像分類／辨識</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>CNN 的影像、語音、時序代表文獻</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>卷積網路擅長高維影像映射與局部結構</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(37) 題目解析與架構圖｜第 37 題</title>
+  <title>初級 114.4-4.第一科.(37) 題目解析與架構圖｜金融詐騙比例推估，樣本時間序列相關、偵測誤判↑；同時改善比例準確+穩健</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(37) 題目解析與架構圖：第 37 題</h1>
+      <h1>初級 114.4-4.第一科.(37) 題目解析與架構圖：金融詐騙比例推估，樣本時間序列相關、偵測誤判↑；同時改善比例準確+穩健</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,22 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融科技公司在利用歷史交易資料建立風險控管模型時，嘗試推估整體詐騙交易比例。近期發現，樣本間存在明顯的時間序列相關性，導致模型在實際偵測新交易時誤判率升高。若希望同時改善詐騙比例推估的準確性並提升模型的穩健性，下列哪一種做法最為合適？&#x27;]</li>
+              <li>金融詐騙比例推估，樣本時間序列相關、偵測誤判↑；同時改善比例準確+穩健</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">時間序列</span>
+              <span class="pill">分層抽樣</span>
+              <span class="pill">保留時間結構</span>
+              <span class="pill">不隨機打散</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融科技公司在利用歷史交易資料建立風險控管模型時，嘗試推估整體詐騙交易比例。近期發現，樣本間存在明顯的時間序列相關性，導致模型在實際偵測新交易時誤判率升高。若希望同時改善詐騙比例推估的準確性並提升模型的穩健性，下列哪一種做法最為合適？&#x27;]
+            <strong>題幹重點：</strong>某金融科技公司在利用歷史交易資料建立風險控管模型時，嘗試推估整體詐騙交易比例。近期發現，樣本間存在明顯的時間序列相關性，導致模型在實際偵測新交易時誤判率升高。若希望同時改善詐騙比例推估的準確性並提升模型的穩健性，下列哪一種做法最為合適？
           </div>
         </div>
       </article>
@@ -489,29 +492,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 時間序列敏感抽樣（依時間區間分層）保留原始時間結構→改善比例準確+穩健。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              時間序列相關→時間序列敏感分層、保留時間結構，不隨機打散
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              擴充樣本但維持隨機抽樣，未解時間序列相關。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) 錯項</span>
+              完全隨機打散反而破壞時間結構、可能資料洩漏。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯項</span>
+              相鄰時段誤差合併是評估調整，不從根本保留時間結構/改善抽樣。
             </div>
           </section>
         </div>
@@ -530,9 +533,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              時間序列相關→時間序列敏感分層、保留時間結構，不隨機打散
             </div>
           </div>
 
@@ -548,24 +551,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>時間序列 (Time series)</strong></td>
+                  <td>已查證</td>
+                  <td>時間結構。</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>交叉驗證 (CV)</strong></td>
+                  <td>已查證</td>
+                  <td>對照；時間序列需 TimeSeriesSplit。</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>sklearn TimeSeriesSplit</strong></td>
+                  <td>已查證</td>
+                  <td>時間序列驗證。</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +580,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>時間序列 (Time series)</strong>：時間結構。</li>
+              <li><strong>交叉驗證 (CV)</strong>：對照；時間序列需 TimeSeriesSplit。</li>
+              <li><strong>sklearn TimeSeriesSplit</strong>：時間序列驗證。</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            時間序列相關→時間序列敏感分層、保留時間結構，不隨機打散
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              B
+              <span>時間分層保留結構。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              TimeSeriesSplit
+              <span>時間序列驗證。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除
+              <span>A/C/D。</span>
             </div>
           </div>
 
@@ -650,9 +650,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(37) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(37)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>時間序列處理題，屬初級偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +662,10 @@
           <p><strong>題目設計目的／動機：</strong>考查時間序列抽樣與穩健；關鍵字：時間結構、分層、不打散。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">時間序列</span>
+            <span class="hash-tag">分層抽樣</span>
+            <span class="hash-tag">保留時間結構</span>
+            <span class="hash-tag">不隨機打散</span>
           </div>
         </div>
       </article>
@@ -671,8 +674,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>Time series</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>CV</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>TimeSeriesSplit</strong><br>
+            已查證
           </div>
         </div>
       </article>

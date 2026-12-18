@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(36) 題目解析與架構圖｜Graph Prompting 多條件關聯推論</title>
+  <title>初級 115.4-1.第二科.(36) 題目解析與架構圖｜場景：門市補貨決策需同時考量**多項彼此相關的因素**（庫存水位、促銷、…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(36) 題目解析與架構圖：門市補貨多條件相互影響：Graph Prompting 結構化推論</h1>
+      <h1>初級 115.4-1.第二科.(36) 題目解析與架構圖：場景：門市補貨決策需同時考量**多項彼此相關的因素**（庫存水位、促銷、…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（連鎖零售門市複雜補貨決策）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>業務場景：</strong>連鎖零售企業以生成式 AI 規劃門市補貨策略，需同時權衡<mark class="kw-mark">庫存水位、促銷活動、區域銷售差異、物流限制</mark>。</li>
-              <li><strong>既有瓶頸：</strong>模型雖已能「逐步說明推論過程」，但對<mark class="kw-mark-red">多條件之間的相互影響掌握不足</mark>，導致建議結果偶有偏差。</li>
-              <li><strong>改進目標：</strong>透過<mark class="kw-mark-blue">提示工程（Prompt Engineering）</mark>顯式表達複雜條件的關聯網路。</li>
+              <li>場景：門市補貨決策需同時考量**多項彼此相關的因素**（庫存水位、促銷、區域差異、物流限制）；模型已能「逐步說明推論」，但掌握不了**條件之間的相互影響**，要用提示工程改善。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Graph Prompting</span>
               <span class="pill">多條件關聯</span>
-              <span class="pill">補貨決策</span>
-              <span class="pill">結構化提示</span>
-              <span class="pill">非線性推論</span>
+              <span class="pill">結構化呈現</span>
+              <span class="pill">Graph Prompting</span>
+              <span class="pill">Graph of Thoughts</span>
+              <span class="pill">Chain of Thought</span>
+              <span class="pill">Tree of Thoughts</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>提示策略升級命題：</strong>題幹已明示「能逐步推論但仍抓不住交互關係」——等於直接排除線性逐步提示，必須改採能表達<strong>節點與邊（關聯）</strong>的圖結構提示。
+            <strong>題幹重點：</strong>某連鎖零售企業使用生成式 AI 協助規劃門市補貨策略。決策時需同時考量多項彼此相關的因素，例如：庫存水位、促銷活動、區域銷售差異與物流限制。專案團隊發現，AI 雖能逐步說明推論過程，但對於多條件之間的相互影響掌握不足，導致建議結果偶有偏差。若希望透過提示工程（Prompt Engineering）改善此問題，下列哪一種策略最為適合？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) Graph Prompting，以結構化方式呈現條件與關聯</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>將影響補貨的各要素設為「節點（Nodes）」，彼此因果／限制／加成關係設為「邊（Edges）」，讓模型依 <mark class="kw-mark">圖狀關聯結構</mark>進行聚合與交叉推理，避免遺漏跨條件耦合效應。</li>
-              <li><strong>網路比對優勢：</strong>相較線性 CoT（A）與樹狀分枝 ToT（B），圖結構（如 GoT / 圖譜化提示）支援多對多相依關係聚合與交互檢核。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「多項彼此相關因素＋能逐步推論但對條件相互影響掌握不足」→ 鎖定「<strong>Graph Prompting（結構化呈現條件與關聯）</strong>」！
+              題目說「已能逐步推論」→ 排除 CoT；關鍵句出現「多條件、相互影響、 associative／關聯／依賴」→ 想圖結構（Graph）；只在「要多條可能路徑」時選 Tree of Thoughts；看到「避免範例」「不給示例」→ Zero-shot，多為干擾項
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) Chain of Thought，要求模型逐步展開推論：</span>
-              CoT 屬<mark class="kw-mark-red">單一線性鏈條</mark>，且題幹明確指出模型「雖能逐步說明推論過程」仍掌握不足，無法解決網狀交互關聯。
+              <span class="opt-tag">(A Chain of Thought（逐步推論）) ❌ 錯誤</span>
+              題目已明說 AI「雖能逐步說明推論過程」——表示 CoT 已有的線性步驟仍不足；CoT 是單一路徑的 chain，無法表達條件間的交叉依賴。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) Tree of Thoughts，增加多種推論路徑探索：</span>
-              ToT 強項在分枝搜尋、前瞻與回溯（如棋局或解謎），分支間彼此獨立，仍非專門用來建模<mark class="kw-mark-red">多因素耦合網路關係</mark>的提示法。
+              <span class="opt-tag">(B Tree of Thoughts（多種推論路徑）) ❌ 錯誤</span>
+              ToT 把推理組織成樹，增加分支探索；但樹結構適合「路徑選擇」，仍不易表達「庫存×促銷×物流」彼此互相影響的網狀關係。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) Zero-shot Prompting，避免範例影響模型判斷：</span>
-              不提供結構化引導與示範反而讓模型自由發散，更難精準捕捉<mark class="kw-mark-red">多變數交互限制</mark>。
+              <span class="opt-tag">(C Graph Prompting，結構化呈現條件與關聯) **最正確**</span>
+              Graph of Thoughts（Besta et al., AAAI 2024）把 LLM 產生的資訊建模為任意圖：「thoughts」是頂點、**邊代表相依關係**，讓推理更接近人類的網絡式思考；GraphPrompt（Liu et al., 2023）則是圖任務的提示框架。兩者都對應本題「以結構化方式呈現條件與關聯」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D Zero-shot Prompting（避免範例影響）) ❌ 錯誤</span>
+              Zero-shot 是不給範例直接要求推論，與「補上條件間關聯」完全無關；反而減少可用的結構線索。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（提示結構演進（Chain → Tree → Graph））</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【線性鏈、決策樹與圖結構推論差異】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>CoT（鏈）：</strong>Step 1 → Step 2 → Step 3（單線因果）。<br><strong>ToT（樹）：</strong>分叉比較不同候選路徑並剪枝。<br><strong>Graph Prompting / GoT（圖）：</strong>節點（庫存、促銷、區域、物流）以有向邊互連，可執行<strong>關聯聚合與交叉制約</strong>。
+              題目說「已能逐步推論」→ 排除 CoT；關鍵句出現「多條件、相互影響、 associative／關聯／依賴」→ 想圖結構（Graph）；只在「要多條可能路徑」時選 Tree of Thoughts；看到「避免範例」「不給示例」→ Zero-shot，多為干擾項
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>CoT 線性逐步</td>
-                  <td>題幹明言逐步推論仍缺條件關聯掌握</td>
+                  <td><strong>GraphPrompt（圖任務提示框架）</strong></td>
+                  <td>已查證</td>
+                  <td>為圖資料建立統一的提示框架，改善下游任務表現；對應「以提示結構化呈現」的概念</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>ToT 多路徑樹狀</td>
-                  <td>擅長候選路徑搜尋，不擅多因素耦合網路</td>
+                  <td><strong>Graph of Thoughts（任意圖結構推</strong></td>
+                  <td>已查證</td>
+                  <td>把 LLM 生成的資訊建模為任意圖，頂點為思緒、邊為相依關係，支援聚合、回饋與循環，處理複雜問題</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>Graph 結構化關聯</strong></td>
-                  <td><strong>精準表達多條件節點與相互影響邊</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>Zero-shot 無結構</td>
-                  <td>缺乏引導，無法約束多條件交互推理</td>
+                  <td><strong>CoT／ToT／GoT 的結構差異</strong></td>
+                  <td>已查證</td>
+                  <td>說明 chain（線性）、tree（分支）、graph（網狀相依）三種推理結構的差別，供本題排除 A、B</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（零售補貨 Graph Prompt 落地實作）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>條件圖譜抽取：</strong>在 Prompt 中先以圖表或三元組（如 <code>促銷檔期 --[+需求]--> 區域銷量 --[受限]--> 物流運力</code>）呈現關聯結構。</li>
-              <li><strong>約束校驗規則：</strong>要求模型依圖中每一條相依邊逐一驗算是否觸發安全庫存或配送上限。</li>
-              <li><strong>結合即時 ERP/WMS 數據：</strong>搭配 RAG 或工具查詢即時庫存與促銷行事曆，再注入圖結構提示中生成門市建議量。</li>
+              <li><strong>GraphPrompt（圖任務提示框架）</strong>：為圖資料建立統一的提示框架，改善下游任務表現；對應「以提示結構化呈現」的概念</li>
+              <li><strong>Graph of Thoughts（任意圖結構推理）</strong>：把 LLM 生成的資訊建模為任意圖，頂點為思緒、邊為相依關係，支援聚合、回饋與循環，處理複雜問題</li>
+              <li><strong>CoT／ToT／GoT 的結構差異</strong>：說明 chain（線性）、tree（分支）、graph（網狀相依）三種推理結構的差別，供本題排除 A、B</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            題目說「已能逐步推論」→ 排除 CoT；關鍵句出現「多條件、相互影響、 associative／關聯／依賴」→ 想圖結構（Graph）；只在「要多條可能路徑」時選 Tree of Thoughts；看到「避免範例」「不給示例」→ Zero-shot，多為干擾項
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（結構化補貨推論 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點影響補貨的關鍵變數節點
-              <span>庫存、促銷、區域銷量、物流運力</span>
+              痛點是「多條件相互影響」，需要能表達相依關係的結構
+              <span>Graph of Thoughts：model the information generated by an LLM</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 定義變數間的因果與限制邊
-              <span>建立結構化關聯圖譜寫入 Prompt</span>
+              CoT 是單一鏈式推理，題幹已說逐步推論仍不足
+              <span>arXiv:2401.14295：CoT／ToT／GoT 以 chain／tree／graph 結構引導推理；CoT 為</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 注入當期門市即時營運數據
-              <span>填入實際數值與檔期條件</span>
+              ToT 是樹狀分支，適合探索多路徑而非交叉依賴
+              <span>Graph of Thoughts 論文：ToT imposes the rigid tree structure；Go</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,73 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 引導模型沿圖關聯交叉推論
-              <span>產出兼顧多方制約的補貨建議</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 比對實際銷售與缺貨率回饋修正
-              <span>調整圖邊權重與關聯規則</span>
+              GraphPrompt 是圖任務的提示框架
+              <span>Prompt Engineering Guide〈Graph Prompting〉：Liu et al., 2023 i</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 門市實際銷售與缺貨檢討回饋更新 Step 2 變數關聯圖譜">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">銷售實績／更新關聯圖</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(36) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(36)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】（含進階提示工程延伸概念）</p>
-          <p><strong>評估理由：</strong>題目已將各提示策略的關鍵特性寫在選項中（如逐步展開、多路徑、結構化呈現條件與關聯），考生依題幹語意對照即可判斷，屬初級應用題型但延伸至進階提示設計典範。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需比較四種 prompting 策略的適用結構，屬新興名詞辨析；但題幹的「相互影響」與「已能逐步推論」給了明確線索，不需推導或計算。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>測驗考生是否能區分 CoT（線性）、ToT（樹狀探索）與 Graph Prompting（圖狀關聯）在處理「多條件交互影響」問題上的結構差異。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「問題的結構特徵」選提示策略，而非記名詞；題幹刻意先承認 CoT 已在使用但不足，迫使考生辨識「分支（tree）」與「網狀相依（graph）」的差別。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#GraphPrompting</span>
-            <span class="hash-tag">#CoT</span>
-            <span class="hash-tag">#ToT</span>
-            <span class="hash-tag">#提示工程</span>
-            <span class="hash-tag">#多條件關聯</span>
-            <span class="hash-tag">#初級第二科(36)</span>
+            <span class="hash-tag">多條件關聯</span>
+            <span class="hash-tag">結構化呈現</span>
+            <span class="hash-tag">Graph Prompting</span>
+            <span class="hash-tag">Graph of Thoughts</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Graph of Thoughts (GoT)：Maciej Besta et al. (2023/2024, ETH Zurich)</strong><br>
-            論文《Graph of Thoughts: Solving Elaborate Problems with Large Language Models》— <strong>設計目的：</strong>將 LLM 思維建模為任意圖結構以聚合、循環並處理複雜多相依問題。<br><a href="https://arxiv.org/abs/2308.09687" target="_blank" rel="noopener">arXiv:2308.09687 ↗</a>（查核：2026-11-26）
+            <strong>GraphPrompt 為圖任務提示框架</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. GraphPrompt：Zemin Liu et al. (2023, WWW 2023) & CoT/ToT 脈絡</strong><br>
-            Liu et al. 提出《GraphPrompt》(arXiv:2302.08043)；對應 Jason Wei et al. (2022) CoT (<a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener">arXiv:2201.11903 ↗</a>) 與 Shunyu Yao et al. (2023) ToT (<a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">arXiv:2305.10601 ↗</a>)。<br><a href="https://arxiv.org/abs/2302.08043" target="_blank" rel="noopener">arXiv:2302.08043 ↗</a>（查核：2026-11-26）
+            <strong>Graph of Thoughts 以圖的邊表示思緒間相依</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>CoT／ToT／GoT 的結構比較</strong><br>
+            一致
           </div>
         </div>
       </article>

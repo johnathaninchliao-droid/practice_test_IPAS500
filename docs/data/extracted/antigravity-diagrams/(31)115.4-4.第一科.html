@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(31) 題目解析與架構圖｜第 31 題</title>
+  <title>初級 115.4-4.第一科.(31) 題目解析與架構圖｜某製造商影像分類看電路板，用顯著性圖（Saliency Map）呈現模型…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(31) 題目解析與架構圖：第 31 題</h1>
+      <h1>初級 115.4-4.第一科.(31) 題目解析與架構圖：某製造商影像分類看電路板，用顯著性圖（Saliency Map）呈現模型…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造商使用影像分類模型檢視電路板外觀，並以顯著性圖（ Saliency Map）呈現 模型判定瑕疵時所關注的位置。測試人員將同一張影像分別進行亮度微調與格式壓 縮，模型的分類結果均未改變，但顯著性圖標示的區域明顯不同。此測試結果最適 合用來說明下列哪一項問題？&#x27;]</li>
+              <li>某製造商影像分類看電路板，用顯著性圖（Saliency Map）呈現模型判定瑕疵關注位置。測試同一張影像分別亮度微調+格式壓縮，模型分類結果未變，但顯著性圖標示區域明顯不同。問此測試最適合說明何問題。核心：saliency 解釋不穩定；同預測但解釋變化。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Saliency Map</span>
+              <span class="pill">顯著性圖</span>
+              <span class="pill">Explainable AI</span>
+              <span class="pill">解釋穩定性</span>
+              <span class="pill">robustness</span>
+              <span class="pill">亮度</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造商使用影像分類模型檢視電路板外觀，並以顯著性圖（ Saliency Map）呈現 模型判定瑕疵時所關注的位置。測試人員將同一張影像分別進行亮度微調與格式壓 縮，模型的分類結果均未改變，但顯著性圖標示的區域明顯不同。此測試結果最適 合用來說明下列哪一項問題？&#x27;]
+            <strong>題幹重點：</strong>某製造商使用影像分類模型檢視電路板外觀，並以顯著性圖（ Saliency Map）呈現 模型判定瑕疵時所關注的位置。測試人員將同一張影像分別進行亮度微調與格式壓 縮，模型的分類結果均未改變，但顯著性圖標示的區域明顯不同。此測試結果最適 合用來說明下列哪一項問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 顯著性圖的解釋結果可能受到影像變化影響而不夠穩定)</strong> 預測不變但顯著區域隨亮度/壓縮改變→解釋不穩定。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              同預測+小擾動但解釋變化→解釋不穩定（B）；顯著性圖=單一影像；不需事先標註；「標記區域≠真實判斷依據」為一般限制（C）但與本測試重點區分；本題選 B
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 產生顯著性圖前必須另外標註瑕疵位置) ✗ 錯誤</span>
+              此測試未涉及事先標註；顯著性圖不需瑕疵標註。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 顯著性圖標示的區域可能與模型實際使用的判斷依據存在差異) ✗ 錯誤（非最適；但註記）</span>
+              C 為顯著性圖一般已知限制；但「此測試」特別展示不穩定性=B。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 顯著性圖只能呈現整體資料，無法解釋單一影像的預測) ✗ 錯誤</span>
+              顯著性圖正是為單一影像解釋。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              同預測+小擾動但解釋變化→解釋不穩定（B）；顯著性圖=單一影像；不需事先標註；「標記區域≠真實判斷依據」為一般限制（C）但與本測試重點區分；本題選 B
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Saliency map</strong></td>
+                  <td>已查證</td>
+                  <td>標示影響模型輸出的像素/區域</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>解釋穩定性</strong></td>
+                  <td>已查證</td>
+                  <td>擾動下解釋是否穩定</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Integrated gradients</strong></td>
+                  <td>已查證</td>
+                  <td>歸因方法</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Saliency map</strong>：標示影響模型輸出的像素/區域</li>
+              <li><strong>解釋穩定性</strong>：擾動下解釋是否穩定</li>
+              <li><strong>Integrated gradients</strong>：歸因方法</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            同預測+小擾動但解釋變化→解釋不穩定（B）；顯著性圖=單一影像；不需事先標註；「標記區域≠真實判斷依據」為一般限制（C）但與本測試重點區分；本題選 B
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 分類不變+顯著性變化
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 顯著性圖對小擾動敏感→解釋不穩定
+              <span>saliency robustness</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 排除 A/D；C 非本測試重點（註記）
+              <span>saliency map 定義</span>
             </div>
           </div>
 
@@ -650,9 +652,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(31) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(31)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需分清不穩定 vs 對齊問題。</p>
         </div>
       </article>
 
@@ -662,7 +664,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「同預測但顯著性圖隨輸入擾動改變→解釋不穩定」，並與其他顯著性圖限制區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Saliency Map</span>
+            <span class="hash-tag">顯著性圖</span>
+            <span class="hash-tag">Explainable AI</span>
+            <span class="hash-tag">解釋穩定性</span>
           </div>
         </div>
       </article>
@@ -671,8 +676,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Saliency map</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Integrated Gradients（Sundararajan 2017）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Explainable artificial intelligence</strong><br>
+            已查證
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(24) 題目解析與架構圖｜第 24 題</title>
+  <title>初級 115.4-3.第二科.(24) 題目解析與架構圖｜場景：文件「已經被檢索到」，只是排在第 8 名、沒進前 3 名。問題不在…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(24) 題目解析與架構圖：第 24 題</h1>
+      <h1>初級 115.4-3.第二科.(24) 題目解析與架構圖：場景：文件「已經被檢索到」，只是排在第 8 名、沒進前 3 名。問題不在…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業「人資 AI助理」採檢索增強生成（RAG）技術，系統會先檢索前 10筆相關規章，再由其中排序最前面的 3 筆文件提供大型語言模型（LLM）作為回答依據。員工查詢「留職停薪規定」時，AI 遺漏了所屬部門最新補充規定。技術團隊確認該規定已成功檢索，但排序第 8 名，因此未被優先提供給大型語言模型作為回答依據。在不重新訓練模型、不重新建立向量資料庫的前提下，應優先導入下列何種元件改善此問題？&#x27;]</li>
+              <li>場景：文件「已經被檢索到」，只是排在第 8 名、沒進前 3 名。問題不在查不到、不在索引或切分，而在「初步排序不夠好」；頁面 limitation 也明說不重訓、不重建索引。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Reranker（重排序器）</span>
+              <span class="pill">初步檢索結果重新排序</span>
+              <span class="pill">語意相關性</span>
+              <span class="pill">Top-K 提供 LLM</span>
+              <span class="pill">Query Expansion</span>
+              <span class="pill">Text Splitter</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業「人資 AI助理」採檢索增強生成（RAG）技術，系統會先檢索前 10筆相關規章，再由其中排序最前面的 3 筆文件提供大型語言模型（LLM）作為回答依據。員工查詢「留職停薪規定」時，AI 遺漏了所屬部門最新補充規定。技術團隊確認該規定已成功檢索，但排序第 8 名，因此未被優先提供給大型語言模型作為回答依據。在不重新訓練模型、不重新建立向量資料庫的前提下，應優先導入下列何種元件改善此問題？&#x27;]
+            <strong>題幹重點：</strong>某企業「人資 AI助理」採檢索增強生成（RAG）技術，系統會先檢索前 10筆相關規章，再由其中排序最前面的 3 筆文件提供大型語言模型（LLM）作為回答依據。員工查詢「留職停薪規定」時，AI 遺漏了所屬部門最新補充規定。技術團隊確認該規定已成功檢索，但排序第 8 名，因此未被優先提供給大型語言模型作為回答依據。在不重新訓練模型、不重新建立向量資料庫的前提下，應優先導入下列何種元件改善此問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「查不到還是排不好？」查不到→Query Expansion／切分；排不好→Reranker；看到「已檢索到但排序太後面、沒進 Top-K」→ Reranker；「不重訓模型、不重建索引」時，改用查詢後的第二階段排序最合理
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 查詢擴展增加召回) ❌ 錯誤</span>
+              題幹已確認文件成功檢索到，召回不是問題；查詢擴展是為了解決「查不到」，無法修正已回傳結果的排序。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 文本切分重建索引) ❌ 錯誤</span>
+              文本切分器用於建立索引階段；題幹明說不重新建立向量資料庫，且文件已在檢索結果內。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 重排序器重新評估相關性) **最正確**</span>
+              Cohere 文件指出 rerank 模型依查詢語意相關性排序文字，常用於重新排序既有搜尋結果；Azure 也說 semantic ranker 對初步排序結果重新計算相關性分數。正對準「第 8 名但要進前 3」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 語意快取直接回舊答案) ❌ 錯誤</span>
+              語意快取會回傳舊答案，反而可能掩蓋最新補充規定，與解決排序無關。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「查不到還是排不好？」查不到→Query Expansion／切分；排不好→Reranker；看到「已檢索到但排序太後面、沒進 Top-K」→ Reranker；「不重訓模型、不重建索引」時，改用查詢後的第二階段排序最合理
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Rerank 的定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明 rerank 模型依查詢語意相關性排序，常用於排序既有搜尋結果</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>二階段重新排序</strong></td>
+                  <td>已查證</td>
+                  <td>指出 semantic ranker 對 preranked results 重新計算相關性分數</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 情境的應用</strong></td>
+                  <td>已查證</td>
+                  <td>列出「為 RAG 挑選 context、減少送給 LLM 的 token」為主要用途</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Rerank 的定義</strong>：說明 rerank 模型依查詢語意相關性排序，常用於排序既有搜尋結果</li>
+              <li><strong>二階段重新排序</strong>：指出 semantic ranker 對 preranked results 重新計算相關性分數</li>
+              <li><strong>RAG 情境的應用</strong>：列出「為 RAG 挑選 context、減少送給 LLM 的 token」為主要用途</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「查不到還是排不好？」查不到→Query Expansion／切分；排不好→Reranker；看到「已檢索到但排序太後面、沒進 Top-K」→ Reranker；「不重訓模型、不重建索引」時，改用查詢後的第二階段排序最合理
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              定位故障點
+              <span>文件已檢索到，但排序第 8，未進前 3 名</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 rerank 定義
+              <span>Cohere：依語意相關性排序既有搜尋結果；Azure：對 preranked results 重算分數</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>題幹已成功檢索，不需要提高召回</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>切分屬索引階段，且題幹禁止重建</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(24) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(24)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要區分召回與排序兩個階段，但題幹已明說「已檢索到、第 8 名、不重訓不重建」，線索非常明確。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否精準定位 RAG 管線的故障階段：不是召回、不是索引，而是初步排序；並能選出不需重訓或重建索引的 reranker。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Reranker（重排序器）</span>
+            <span class="hash-tag">初步檢索結果重新排序</span>
+            <span class="hash-tag">語意相關性</span>
+            <span class="hash-tag">Top-K 提供 LLM</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Rerank 依語意相關性排序既有結果</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Semantic ranker 重算初步結果分數</strong><br>
+            一致
           </div>
         </div>
       </article>

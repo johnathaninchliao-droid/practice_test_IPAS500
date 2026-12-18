@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(17) 題目解析與架構圖｜第 17 題</title>
+  <title>初級 115.4-3.第二科.(17) 題目解析與架構圖｜場景：題目問工具呼叫「補的是哪個先天限制」。核心是模型本身只做 toke…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(17) 題目解析與架構圖：第 17 題</h1>
+      <h1>初級 115.4-3.第二科.(17) 題目解析與架構圖：場景：題目問工具呼叫「補的是哪個先天限制」。核心是模型本身只做 toke…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;許多生成式 AI應用平台提供工具（Tools）或工具呼叫（Tool Calling）功能。這些功能主要是為了彌補大型語言模型（LLM）的哪一項先天限制？&#x27;]</li>
+              <li>場景：題目問工具呼叫「補的是哪個先天限制」。核心是模型本身只做 token 機率預測，不能自己上網查即時資料、精算或操作外部系統，所以要外接工具。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Tool Calling（工具呼叫）</span>
+              <span class="pill">Function Calling</span>
+              <span class="pill">LLM 先天限制</span>
+              <span class="pill">即時資訊</span>
+              <span class="pill">高精度運算</span>
+              <span class="pill">外部系統</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;許多生成式 AI應用平台提供工具（Tools）或工具呼叫（Tool Calling）功能。這些功能主要是為了彌補大型語言模型（LLM）的哪一項先天限制？&#x27;]
+            <strong>題幹重點：</strong>許多生成式 AI應用平台提供工具（Tools）或工具呼叫（Tool Calling）功能。這些功能主要是為了彌補大型語言模型（LLM）的哪一項先天限制？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「工具／Tool Calling／Function Calling」先想：取得外部即時資料、執行動作、精確計算；模型「不知道最新發生什麼」與「算不準」都靠工具補，不是靠加大視窗或改溫度；凡說「工具直接更新模型權重」通常錯
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 不能即時取得資訊／精算／呼叫外部系統) **最正確**</span>
+              OpenAI 文件開宗明義：function calling（即 tool calling）讓模型連接外部系統與訓練資料以外的資料與動作；Anthropic 也把 augmented LLM 描述為具備檢索、工具與記憶的模型。A 完整對應。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 上下文視窗容量有限) ❌ 錯誤</span>
+              工具可間接提供外部資訊，但不會「動態增加模型單次可處理的最大 Token 上限」；視窗是模型架構限制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 不能輸出 JSON) ❌ 錯誤</span>
+              現代 LLM 可依 JSON schema 輸出結構化資料；工具呼叫的目的不是幫模型做 JSON 排版，而是連接外部能力。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 工具可直接更新權重) ❌ 錯誤</span>
+              呼叫工具不會更新模型權重；這是常見誤解。工具補的能力在推論時使用，不是永久訓練。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「工具／Tool Calling／Function Calling」先想：取得外部即時資料、執行動作、精確計算；模型「不知道最新發生什麼」與「算不準」都靠工具補，不是靠加大視窗或改溫度；凡說「工具直接更新模型權重」通常錯
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>工具呼叫的定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明工具呼叫讓模型連接外部系統與訓練資料外的資料及動作</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>增強型語言模型</strong></td>
+                  <td>已查證</td>
+                  <td>指出模型可主動生成搜尋查詢、選擇工具、決定保留資訊</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>能力邊界</strong></td>
+                  <td>已查證</td>
+                  <td>工具是提供給模型的功能，不是修改模型權重</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>工具呼叫的定義</strong>：說明工具呼叫讓模型連接外部系統與訓練資料外的資料及動作</li>
+              <li><strong>增強型語言模型</strong>：指出模型可主動生成搜尋查詢、選擇工具、決定保留資訊</li>
+              <li><strong>能力邊界</strong>：工具是提供給模型的功能，不是修改模型權重</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「工具／Tool Calling／Function Calling」先想：取得外部即時資料、執行動作、精確計算；模型「不知道最新發生什麼」與「算不準」都靠工具補，不是靠加大視窗或改溫度；凡說「工具直接更新模型權重」通常錯
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              抓題幹關鍵
+              <span>問的是 Tool Calling 補「先天限制」，不是使用者介面或訓練流程</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查工具呼叫定義
+              <span>OpenAI：連接外部系統與資料；Anthropic：增強型模型具備檢索、工具、記憶</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B
+              <span>工具不增加單次 Token 上限</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>LLM 可輸出 JSON，工具不是為了排版</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(17)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>A 是官方文件幾乎逐字的表述；B、C、D 分別誤解為容量、格式與訓練，辨識門檻低。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 LLM 是機率預測器，本身缺乏即時性、精確計算與外部操作能力；工具呼叫正是補上這層缺口，而不是改模型容量或權重。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Tool Calling（工具呼叫）</span>
+            <span class="hash-tag">Function Calling</span>
+            <span class="hash-tag">LLM 先天限制</span>
+            <span class="hash-tag">即時資訊</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Function calling 連接外部系統與資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>augmented LLM 具備檢索／工具／記憶</strong><br>
+            一致
           </div>
         </div>
       </article>

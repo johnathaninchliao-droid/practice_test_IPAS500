@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(49) 題目解析與架構圖｜第 49 題</title>
+  <title>初級 115.4-1.第一科.(49) 題目解析與架構圖｜場景：新產品瑕疵檢測標註稀少、專家成本高，但公司已有相近領域的成熟模型經…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(49) 題目解析與架構圖：第 49 題</h1>
+      <h1>初級 115.4-1.第一科.(49) 題目解析與架構圖：場景：新產品瑕疵檢測標註稀少、專家成本高，但公司已有相近領域的成熟模型經…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某 AI 科技公司在工業缺陷檢測領域已有成熟的辨識產品經驗。現欲與新客戶合作開發一項類似的產品的表面瑕疵檢測系統，但因新產品量產不久，標註樣本極為稀少且專家標註成本高昂。在不大幅增加標註預算的前提下，下列哪一種做法最能利用該公司既有的技術優勢來提升模型表現？&#x27;]</li>
+              <li>場景：新產品瑕疵檢測標註稀少、專家成本高，但公司已有相近領域的成熟模型經驗；要找「不增加標註預算」且能重用既有優勢的方法。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">遷移學習</span>
+              <span class="pill">預訓練模型</span>
+              <span class="pill">微調（fine-tuning）</span>
+              <span class="pill">小而相似的資料集</span>
+              <span class="pill">標註稀缺</span>
+              <span class="pill">資料增強</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某 AI 科技公司在工業缺陷檢測領域已有成熟的辨識產品經驗。現欲與新客戶合作開發一項類似的產品的表面瑕疵檢測系統，但因新產品量產不久，標註樣本極為稀少且專家標註成本高昂。在不大幅增加標註預算的前提下，下列哪一種做法最能利用該公司既有的技術優勢來提升模型表現？&#x27;]
+            <strong>題幹重點：</strong>某 AI 科技公司在工業缺陷檢測領域已有成熟的辨識產品經驗。現欲與新客戶合作開發一項類似的產品的表面瑕疵檢測系統，但因新產品量產不久，標註樣本極為稀少且專家標註成本高昂。在不大幅增加標註預算的前提下，下列哪一種做法最能利用該公司既有的技術優勢來提升模型表現？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「新任務與舊任務相似＋標註很少＋已有預訓練模型」→ 首選 transfer learning；data augmentation 可並用，但通常不是最佳單一答案
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 增加模型參數規模) ❌ 錯誤</span>
+              更大模型需要更多資料才能收斂；在標註稀少時反而更容易過擬合，也沒有利用既有產品經驗。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 資料增強) ❌ 次要／非最佳</span>
+              Data augmentation 能擴充影像變化、提升強健性，是良好輔助；但它主要是對現有少數樣本做變換，未直接重用公司既有預訓練模型的知識，因此不是「最能利用既有技術優勢」的選項。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 重新蒐集並完整人工標註) ❌ 錯誤</span>
+              與題幹「不大幅增加標註預算」直接衝突，也浪費既有成熟經驗。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 遷移學習) **最正確**</span>
+              把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取，可在少量標註下得到較佳表現；完全對應「既有優勢＋低標註成本」。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「新任務與舊任務相似＋標註很少＋已有預訓練模型」→ 首選 transfer learning；data augmentation 可並用，但通常不是最佳單一答案
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>遷移學習總論</strong></td>
+                  <td>已查證</td>
+                  <td>定義利用來源任務知識改善目標任務學習，特別是目標標註資料不足時</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>預訓練與微調</strong></td>
+                  <td>已查證</td>
+                  <td>說明 transfer learning 最適用於 very small datasets；以 ImageNet 預訓練模型遷移到新任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作佐證</strong></td>
+                  <td>已查證</td>
+                  <td>以 ants vs bees 小資料集示範：初始化預訓練網路或作為 fixed feature extractor，比從頭訓練更易泛化</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>遷移學習總論</strong>：定義利用來源任務知識改善目標任務學習，特別是目標標註資料不足時</li>
+              <li><strong>預訓練與微調</strong>：說明 transfer learning 最適用於 very small datasets；以 ImageNet 預訓練模型遷移到新任務</li>
+              <li><strong>實作佐證</strong>：以 ants vs bees 小資料集示範：初始化預訓練網路或作為 fixed feature extractor，比從頭訓練更易泛化</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「新任務與舊任務相似＋標註很少＋已有預訓練模型」→ 首選 transfer learning；data augmentation 可並用，但通常不是最佳單一答案
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 transfer learning 適用情境
+              <span>TensorFlow guide：`Transfer learning is most useful when work</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方教程如何操作
+              <span>PyTorch tutorial：以 ImageNet 預訓練 ConvNet 作初始化或固定特徵提取器，小資料集也能合</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>舊產品經驗＝source task；新產品少量標註＝target task；兩者相似，正是遷移學習</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>Data augmentation 只擴充現有影像，不直接轉移既有模型特徵；題目問「最能利用既有技術優勢」</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(49) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(49)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需辨別 transfer learning 與 data augmentation 的差異；但「已有類似產品經驗＋標註稀少」兩個線索非常明確，屬典型應用配對題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「領域相近但標註稀少」轉譯成 transfer learning 的適用情境，並區辨增加容量、資料增強、重新標註等不同策略的角色。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">遷移學習</span>
+            <span class="hash-tag">預訓練模型</span>
+            <span class="hash-tag">微調（fine-tuning）</span>
+            <span class="hash-tag">小而相似的資料集</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>轉移學習定義與標註不足情境</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Transfer learning 最適合小資料集</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>預訓練模型初始化／固定特徵提取的實作</strong><br>
+            一致
           </div>
         </div>
       </article>

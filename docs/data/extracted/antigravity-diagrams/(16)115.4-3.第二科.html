@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(16) 題目解析與架構圖｜第 16 題</title>
+  <title>初級 115.4-3.第二科.(16) 題目解析與架構圖｜場景：金融法規問答出現「看似合理但不存在的條文」，這是典型幻覺，而且在高…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(16) 題目解析與架構圖：第 16 題</h1>
+      <h1>初級 115.4-3.第二科.(16) 題目解析與架構圖：場景：金融法規問答出現「看似合理但不存在的條文」，這是典型幻覺，而且在高…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融機構欲建立內部法規問答系統，供員工查詢最新的洗錢防制與客戶盡職調查規範。試行階段發現，大型語言模型有時會生成看似合理、但實際上並不存在的法規條文編號與內容，員工若未經查證直接引用，恐衍生合規風險。技術團隊評估後，應優先導入下列何種技術架構，以有效緩解此一問題？&#x27;]</li>
+              <li>場景：金融法規問答出現「看似合理但不存在的條文」，這是典型幻覺，而且在高風險合規場景。題目要求在不談重新訓練的前提下，優先讓答案有真實內部文件可依。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">幻覺（Hallucination）</span>
+              <span class="pill">RAG（檢索增強生成）</span>
+              <span class="pill">Grounding（接地）</span>
+              <span class="pill">內部法規文件</span>
+              <span class="pill">可追溯來源</span>
+              <span class="pill">高風險合規</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融機構欲建立內部法規問答系統，供員工查詢最新的洗錢防制與客戶盡職調查規範。試行階段發現，大型語言模型有時會生成看似合理、但實際上並不存在的法規條文編號與內容，員工若未經查證直接引用，恐衍生合規風險。技術團隊評估後，應優先導入下列何種技術架構，以有效緩解此一問題？&#x27;]
+            <strong>題幹重點：</strong>某金融機構欲建立內部法規問答系統，供員工查詢最新的洗錢防制與客戶盡職調查規範。試行階段發現，大型語言模型有時會生成看似合理、但實際上並不存在的法規條文編號與內容，員工若未經查證直接引用，恐衍生合規風險。技術團隊評估後，應優先導入下列何種技術架構，以有效緩解此一問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不存在條文／看似合理但不實」→ 幻覺，優先想 RAG／grounding；高風險法規、醫療、金融場景，要讓輸出可追溯到真實文件；增加創意的設定（高溫）在高風險場景通常是錯項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A PCA 降維減少雜訊) ❌ 錯誤</span>
+              PCA 是降維方法，不會提供外部事實依據，也無法阻止模型編造條文；題幹的問句未必有「雜訊」問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B RAG 先檢索真實法規再作答) **最正確**</span>
+              IBM 把幻覺定義為聽起來合理但其實錯誤或虛構的輸出；AWS 與 Google 都指出 RAG／grounding 讓模型先參照權威來源、降低幻覺並提供可查核來源。金融法規正需要這種接地。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 提高溫度增加創意) ❌ 錯誤</span>
+              把溫度調到最大會增加創意與變異，反而更容易生成不存在內容，與目標相反。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D CNN 過濾錯別字) ❌ 錯誤</span>
+              CNN 過濾錯別字只處理輸入文字乾淨度；幻覺是輸出內容沒有依據，兩者不同層次。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不存在條文／看似合理但不實」→ 幻覺，優先想 RAG／grounding；高風險法規、醫療、金融場景，要讓輸出可追溯到真實文件；增加創意的設定（高溫）在高風險場景通常是錯項
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>幻覺的定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義看似合理但其實錯誤或虛構的輸出，對應不存在的條文</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 引入權威知識</strong></td>
+                  <td>已查證</td>
+                  <td>指出生成前交叉參照權威來源，比重新訓練更節省成本</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Grounding 降低幻覺</strong></td>
+                  <td>已查證</td>
+                  <td>明確列出降低幻覺、錨定來源與提供來源連結</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>幻覺的定義</strong>：定義看似合理但其實錯誤或虛構的輸出，對應不存在的條文</li>
+              <li><strong>RAG 引入權威知識</strong>：指出生成前交叉參照權威來源，比重新訓練更節省成本</li>
+              <li><strong>Grounding 降低幻覺</strong>：明確列出降低幻覺、錨定來源與提供來源連結</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不存在條文／看似合理但不實」→ 幻覺，優先想 RAG／grounding；高風險法規、醫療、金融場景，要讓輸出可追溯到真實文件；增加創意的設定（高溫）在高風險場景通常是錯項
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              判定問題類型
+              <span>不存在的法規條文＝幻覺，且是合規高風險</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查幻覺與解法
+              <span>IBM 定義幻覺；AWS／Google 指出 RAG 與 grounding 降低幻覺並提供來源</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>PCA 降維不提供外部事實</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>高溫增加隨機性，會惡化幻覺</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(16) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(16)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已描述典型幻覺，B 是標準解法；其他選項分屬降維、溫度、錯字過濾，與「依據真實文件」無關。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把幻覺辨識為「缺乏外部依據」而非輸入品質或創意不足，並知道在高風險法規場景應以 RAG／grounding 提供可追溯依據。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">幻覺（Hallucination）</span>
+            <span class="hash-tag">RAG（檢索增強生成）</span>
+            <span class="hash-tag">Grounding（接地）</span>
+            <span class="hash-tag">內部法規文件</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>幻覺定義與高風險影響</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 參照權威來源</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Grounding 降低幻覺並提供來源</strong><br>
+            一致
           </div>
         </div>
       </article>

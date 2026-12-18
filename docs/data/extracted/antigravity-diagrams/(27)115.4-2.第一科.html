@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(27) 題目解析與架構圖｜第 27 題</title>
+  <title>初級 115.4-2.第一科.(27) 題目解析與架構圖｜場景：三個候選任務——感測數值異常判斷、客服文字情緒分類、影像輪廓瑕疵分…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(27) 題目解析與架構圖：第 27 題</h1>
+      <h1>初級 115.4-2.第一科.(27) 題目解析與架構圖：場景：三個候選任務——感測數值異常判斷、客服文字情緒分類、影像輪廓瑕疵分…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造業評估在不同場景導入 AI，包含：&#x27;, &#x27;（甲）依據設備感測器數值判斷是否出現異常；&#x27;, &#x27;（乙）依據客服對話內容判斷客戶情緒；&#x27;, &#x27;（丙）依據產品影像輪廓直接進行瑕疵分類。&#x27;, &#x27;下列哪一種情境最適合以自編碼器（Autoencoder）作為主要模型架構？&#x27;]</li>
+              <li>場景：三個候選任務——感測數值異常判斷、客服文字情緒分類、影像輪廓瑕疵分類——問何者最適合以自編碼器為**主要**架構。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">Autoencoder</span>
+              <span class="pill">重建誤差（reconstruction error）</span>
+              <span class="pill">只用正常資料訓練</span>
+              <span class="pill">異常偵測</span>
+              <span class="pill">_sensor_ 數值</span>
+              <span class="pill">文字分類</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造業評估在不同場景導入 AI，包含：&#x27;, &#x27;（甲）依據設備感測器數值判斷是否出現異常；&#x27;, &#x27;（乙）依據客服對話內容判斷客戶情緒；&#x27;, &#x27;（丙）依據產品影像輪廓直接進行瑕疵分類。&#x27;, &#x27;下列哪一種情境最適合以自編碼器（Autoencoder）作為主要模型架構？&#x27;]
+            <strong>題幹重點：</strong>某製造業評估在不同場景導入 AI，包含： （甲）依據設備感測器數值判斷是否出現異常； （乙）依據客服對話內容判斷客戶情緒； （丙）依據產品影像輪廓直接進行瑕疵分類。 下列哪一種情境最適合以自編碼器（Autoencoder）作為主要模型架構？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              Autoencoder → 先問「是否只用正常資料＋以重建誤差當異常分數？」；若是「直接分類」，改找監督式分類器（文字用 NLP、影像用 CNN）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 甲) **最正確**</span>
+              TensorFlow 官方教學示範：只以正常節律訓練 autoencoder，再以重建誤差判別異常；「設備感測器數值判斷是否異常」正是這種典型用法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 乙) ❌ 錯誤</span>
+              客服對話情緒判斷是文字分類任務，應以 NLP 分類器（如 Transformer 微調）為主；autoencoder 的重建目標不是直接輸出情緒標籤。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 丙) ❌ 錯誤</span>
+              「依影像輪廓**直接進行瑕疵分類**」是監督式影像分類，主力架構是 CNN；不是以重建誤差當異常分數的設計。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 甲與丙) ❌ 錯誤</span>
+              甲成立但丙不成立。雖然 autoencoder 亦可用於影像異常偵測，但題目明示「直接分類」，不能把分類任務偷換成重建式異常偵測。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              Autoencoder → 先問「是否只用正常資料＋以重建誤差當異常分數？」；若是「直接分類」，改找監督式分類器（文字用 NLP、影像用 CNN）
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>自編碼器異常偵測</strong></td>
+                  <td>已查證</td>
+                  <td>只用正常資料訓練、最小化重建誤差；異常樣本重建誤差較高，因此可作為異常分數</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>VAE 異常偵測</strong></td>
+                  <td>已查證</td>
+                  <td>以重建機率取代單純誤差，確立「正常資料訓練、重建分數判異常」的研究路線</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>廣義自監督表徵</strong></td>
+                  <td>已查證</td>
+                  <td>交叉確認 autoencoder 在 unsupervised／self-supervised 異常偵測的定位</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>自編碼器異常偵測</strong>：只用正常資料訓練、最小化重建誤差；異常樣本重建誤差較高，因此可作為異常分數</li>
+              <li><strong>VAE 異常偵測</strong>：以重建機率取代單純誤差，確立「正常資料訓練、重建分數判異常」的研究路線</li>
+              <li><strong>廣義自監督表徵</strong>：交叉確認 autoencoder 在 unsupervised／self-supervised 異常偵測的定位</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            Autoencoder → 先問「是否只用正常資料＋以重建誤差當異常分數？」；若是「直接分類」，改找監督式分類器（文字用 NLP、影像用 CNN）
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先確認 autoencoder 的機制：學會重建輸入，重建誤差可作異常分數
+              <span>TensorFlow autoencoder anomaly detection 教學：「train an autoen</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對甲：感測器數值判斷是否異常
+              <span>與上述「正常資料訓練＋重建誤差判異常」完全一致</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對乙：客服對話情緒分類
+              <span>屬文字分類，需輸出情緒標籤；重建目標不直接對應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對丙：影像輪廓直接瑕疵分類
+              <span>屬監督式影像分類，CNN 為主力；Autoencoder 是重建而非分類器</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(27)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要區分「異常偵測」與「分類」這兩個容易混用的任務；丙的影像線索會強烈干擾，幸而「直接分類」字樣提供了明確排除依據。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 autoencoder 的核心是「重建」，因此最適合「大量正常＋少量異常」的數值異常偵測，而不是看到 AI 就往影像或文字分類器套。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">Autoencoder</span>
+            <span class="hash-tag">重建誤差（reconstruction error）</span>
+            <span class="hash-tag">只用正常資料訓練</span>
+            <span class="hash-tag">異常偵測</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>Autoencoder 以正常資料訓練、用重建誤差偵測異常</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>VAE 重建機率異常偵測（2015）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Autoencoder 於異常偵測的後續研究定位</strong><br>
+            一致
           </div>
         </div>
       </article>

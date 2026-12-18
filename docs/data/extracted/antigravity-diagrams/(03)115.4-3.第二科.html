@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(03) 題目解析與架構圖｜第 03 題</title>
+  <title>初級 115.4-3.第二科.(03) 題目解析與架構圖｜場景：保險客服每天約八千通對話，累積三年、主管審核通過的優質應答紀錄；目…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(03) 題目解析與架構圖：第 03 題</h1>
+      <h1>初級 115.4-3.第二科.(03) 題目解析與架構圖：場景：保險客服每天約八千通對話，累積三年、主管審核通過的優質應答紀錄；目…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司客服中心每日需處理約八千通線上客服對話，且累積了三年份、經主管審核通過的優質應答紀錄。技術團隊希望 AI 在所有對話中都能穩定維持相同的語氣與回覆格式，同時盡量壓低單次對話的處理成本與回應延遲。在此條件下，下列何種做法最為合理？&#x27;]</li>
+              <li>場景：保險客服每天約八千通對話，累積三年、主管審核通過的優質應答紀錄；目標是「所有對話穩定維持相同語氣與格式」，且「壓低單次成本與回應延遲」。四個選項都是常見生成式 AI 技術，要選最合理的一種。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">微調（Fine-Tuning）</span>
+              <span class="pill">少樣本提示（Few-Shot）</span>
+              <span class="pill">RAG</span>
+              <span class="pill">思維鏈（CoT）</span>
+              <span class="pill">語氣與格式一致性</span>
+              <span class="pill">單次成本／延遲</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司客服中心每日需處理約八千通線上客服對話，且累積了三年份、經主管審核通過的優質應答紀錄。技術團隊希望 AI 在所有對話中都能穩定維持相同的語氣與回覆格式，同時盡量壓低單次對話的處理成本與回應延遲。在此條件下，下列何種做法最為合理？&#x27;]
+            <strong>題幹重點：</strong>某保險公司客服中心每日需處理約八千通線上客服對話，且累積了三年份、經主管審核通過的優質應答紀錄。技術團隊希望 AI 在所有對話中都能穩定維持相同的語氣與回覆格式，同時盡量壓低單次對話的處理成本與回應延遲。在此條件下，下列何種做法最為合理？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題目要的是「知識來源」還是「行為／風格一致」？後者偏微調；有沒有大量、已審核的高品質資料？有就讓微調成為可行選項；有沒有「壓低單次成本與延遲」的限制？有的話，排除需要額外檢索或長提示的方案
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 少樣本提示（Few-Shot Prompting）) ❌ 錯誤</span>
+              每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都一致，不符合「壓低單次成本」的要求。Brown et al.（2020）指出 few-shot 無需權重更新，但示範本身佔用脈絡。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 檢索增強生成（RAG）) ❌ 錯誤</span>
+              RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是語氣／格式一致，不是知識檢索，且檢索會增加延遲，與「壓低延遲」衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 微調（Fine-Tuning）) **最正確**</span>
+              已有三年審核通過的高品質應答資料，正適合微調；把語氣與格式內化進模型權重後，推論時不必帶大量範例或做檢索，因此單次成本與延遲都低、穩定性高。OpenAI 準確度指南把微調列為「讓模型在特定任務上表現穩定」的方法之一。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 思維鏈提示（Chain-of-Thought Prompting）) ❌ 錯誤</span>
+              CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直接幫助。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題目要的是「知識來源」還是「行為／風格一致」？後者偏微調；有沒有大量、已審核的高品質資料？有就讓微調成為可行選項；有沒有「壓低單次成本與延遲」的限制？有的話，排除需要額外檢索或長提示的方案
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>微調的適用時機</strong></td>
+                  <td>已查證</td>
+                  <td>說明 prompt engineering、RAG、fine-tuning 各自適用情境；微調讓模型在特定任務與格式上穩定表現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Few-Shot 的定義與限制</strong></td>
+                  <td>已查證</td>
+                  <td>以少量範例指定任務、不需梯度更新；示範佔用脈絡，對應本題成本疑慮</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 的定位</strong></td>
+                  <td>已查證</td>
+                  <td>以非參數記憶檢索外部知識，適合知識密集任務而非純風格控制</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>微調的基礎</strong></td>
+                  <td>已查證</td>
+                  <td>以任務資料調整權重，把行為內化，推論時不需重複帶範例</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>微調的適用時機</strong>：說明 prompt engineering、RAG、fine-tuning 各自適用情境；微調讓模型在特定任務與格式上穩定表現</li>
+              <li><strong>Few-Shot 的定義與限制</strong>：以少量範例指定任務、不需梯度更新；示範佔用脈絡，對應本題成本疑慮</li>
+              <li><strong>RAG 的定位</strong>：以非參數記憶檢索外部知識，適合知識密集任務而非純風格控制</li>
+              <li><strong>微調的基礎</strong>：以任務資料調整權重，把行為內化，推論時不需重複帶範例</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題目要的是「知識來源」還是「行為／風格一致」？後者偏微調；有沒有大量、已審核的高品質資料？有就讓微調成為可行選項；有沒有「壓低單次成本與延遲」的限制？有的話，排除需要額外檢索或長提示的方案
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              先確認題幹三個條件
+              <span>目標＝語氣格式一致；資源＝三年審核過的應答；限制＝單次成本與延遲要低</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查各技術定位
+              <span>OpenAI 準確度指南：prompt／RAG／fine-tuning 各有適用時機；微調讓模型在任務上穩定</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>Few-Shot 每次帶範例，增加 token 成本，且不如微調穩定</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>RAG 解知識檢索、會增加延遲，與本題目標不符</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(03) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(03)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需在四種常見技術間做情境比對，並同時考慮成本與延遲；但只要掌握「大量高品質資料＋風格一致→微調」的判準即可作答。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「目標（語氣格式一致）＋資源（三年優質紀錄）＋限制（成本與延遲）」三條件選出微調，而非直覺地選擇名字較熟的 Few-Shot 或 RAG。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">微調（Fine-Tuning）</span>
+            <span class="hash-tag">少樣本提示（Few-Shot）</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">思維鏈（CoT）</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>prompt／RAG／fine-tuning 適用時機</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Few-Shot 定義（無需梯度更新、靠文字示範）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 定位為知識檢索</strong><br>
+            一致
           </div>
         </div>
       </article>

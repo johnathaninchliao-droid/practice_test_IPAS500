@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(32) 題目解析與架構圖｜No-Code/Low-Code 模型訓練機制</title>
+  <title>初級 115.4-1.第二科.(32) 題目解析與架構圖｜場景：企業導入 AI，No-Code/Low-Code 平台成為**模型…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(32) 題目解析與架構圖：No-Code/Low-Code 平台模型訓練與調校特性</h1>
+      <h1>初級 115.4-1.第二科.(32) 題目解析與架構圖：場景：企業導入 AI，No-Code/Low-Code 平台成為**模型…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（企業 AI 民主化與快速產品化）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>產業背景：</strong>企業加速導入 AI，亟需降低傳統手寫程式碼的技術門檻，縮短從概念驗證到產品化的開發週期。</li>
-              <li><strong>平台導入：</strong>導入 <mark class="kw-mark">No-Code / Low-Code 平台</mark>，讓跨部門人員或工程師透過低程式碼環境進行 <mark class="kw-mark">AI 模型開發與產品化</mark>。</li>
-              <li><strong>題幹焦點：</strong>對比傳統自行撰寫程式的建模流程，此類平台在「<mark class="kw-mark-blue">模型訓練機制</mark>」上的典型核心特性為何？</li>
+              <li>場景：企業導入 AI，No-Code/Low-Code 平台成為**模型開發與產品化**工具；題目問的是它相較傳統寫程式建模，在**訓練機制**上的典型特性。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">No-Code/Low-Code</span>
-              <span class="pill">模型訓練機制</span>
               <span class="pill">視覺化介面</span>
               <span class="pill">標準化流程</span>
-              <span class="pill">模型調校</span>
+              <span class="pill">AutoML</span>
+              <span class="pill">模型訓練與調校</span>
+              <span class="pill">hyperparameters</span>
+              <span class="pill">fine-tuning</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>核心比較命題：</strong>No-Code/Low-Code 並非「不能訓練模型」，而是將資料前處理、訓練與調校封裝為<strong>視覺化與標準化工作流</strong>。
+            <strong>題幹重點：</strong>隨著企業加速導入 AI，No-Code/Low-Code 平台逐漸成為模型開發與產品化的常見工具。相較於傳統自行撰寫程式的建模流程，下列何者最能正確描述此類平台在模型訓練機制上的典型特性？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 透過視覺化介面與標準化流程，協助完成模型訓練與調校</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>結合 <mark class="kw-mark">AutoML 與拖拉式畫布</mark>，將資料切分、特徵處理、超參數調整與模型評估標準化，使用者無需手寫複雜訓練迴圈即可完成訓練與微調。</li>
-              <li><strong>網路比對優勢：</strong>Gartner 與 AutoML 實務皆指出，企業級低程式碼平台（如 Google Cloud AutoML、Vertex AI、Power Platform AI Builder）涵蓋訓練、驗證與部署完整生命週期。</li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹問「No-Code/Low-Code 在建模／訓練上的典型特性」→ 鎖定「<strong>視覺化介面 + 標準化流程 + 訓練與調校</strong>」，立即排除「不支援訓練／只限特定框架」等過度限縮選項！
+              看到 No-Code/Low-Code＋「模型訓練」→ 優先想到視覺化／AutoML／標準化流程；不要因「不用寫程式」就推論「不能訓練」；正確描述通常同時涵蓋訓練、調校、評估、部署的端對端生命週期
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 主要提供既有模型推論能力，通常不支援重新訓練：</span>
-              把平台誤當成純 API 推論端點；實際上多數 No-Code/Low-Code AI 平台皆內建<mark class="kw-mark-red">自訂資料微調與重訓（Retraining）</mark>功能。
+              <span class="opt-tag">(A 視覺化介面＋標準化流程協助訓練與調校) **最正確**</span>
+              AWS SageMaker Canvas 官方說明「build, evaluate, and deploy production-ready ML models without coding」，並可「Tailor your model training with flexible options for objective metrics, data splits, and model controls like algorithm selection and hyperparameters」；Microsoft AI Builder 亦提供 Build／Train AI model 的圖形化流程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 著重資料處理與轉換，模型訓練仍需外部工具完成：</span>
-              混淆了 <mark class="kw-mark-red">ETL 資料管線工具</mark>與 AI 建模平台；現代低程式碼 AI 平台本身即包含端到端模型訓練與評估引擎。
+              <span class="opt-tag">(B 只提供推論、通常不支援重新訓練) ❌ 錯誤</span>
+              主流平台**確實支援訓練**：Canvas 的 AutoML 會「trains multiple models using several algorithms」，還可「fine-tune foundation models with just a few clicks」；AI Builder 有「Train your AI model」指引。說「通常不支援重新訓練」與官方文件不符。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 多數僅適用於特定大數據框架（如 Spark）的訓練流程：</span>
-              錯置技術相依性；低程式碼平台主打<mark class="kw-mark-red">抽象化底層運算環境</mark>，支援表格、影像與文字等多模態任務，並不綁定 Spark。
+              <span class="opt-tag">(C 只做資料處理，訓練靠外部工具) ❌ 錯誤</span>
+              Canvas 是 end-to-end ML lifecycle（資料準備→建置→評估→部署），訓練在平台內完成；AI Builder 亦內建模型類型與訓練流程。此項把平台貶為前置處理工具，過度限縮。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 多數僅適用 Spark 等特定大數據框架) ❌ 錯誤</span>
+              平台是雲端服務抽象層，並以「無需 ML 經驗」為訴求；Canvas 可從 S3、Athena、Redshift、Snowflake、Databricks 等 50+ 來源取資料，並非綁死單一大數據框架。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（AutoML 封裝原理與四選項定位比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【視覺化建模與 AutoML 抽象層原理】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              傳統流程須手動撰寫 <code>DataLoader → Train Loop → HPO → Eval</code>；No-Code/Low-Code 平台以<strong>標準化管線（Pipeline）+ 超參數自動搜尋（HPO）</strong>封裝底層細節，保留可視化指標供人工調校。
+              看到 No-Code/Low-Code＋「模型訓練」→ 優先想到視覺化／AutoML／標準化流程；不要因「不用寫程式」就推論「不能訓練」；正確描述通常同時涵蓋訓練、調校、評估、部署的端對端生命週期
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td><strong>視覺化標準化訓練</strong></td>
-                  <td><strong>完整涵蓋資料準備、訓練、調校與發布</strong></td>
+                  <td><strong>無程式碼模型訓練與 AutoML</strong></td>
+                  <td>已查證</td>
+                  <td>讓商業分析師無需 ML 經驗也能以視覺介面準備資料、訓練／評估／部署模型，並以 AutoML 自動探索與優化模型</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>純推論無重訓</td>
-                  <td>錯誤限縮；忽略自訂模型微調能力</td>
+                  <td><strong>圖形化 AI 模型建置與訓練</strong></td>
+                  <td>已查證</td>
+                  <td>讓 Power Platform 使用者不需 coding 或資料科學技能即可建立、訓練與使用 AI 模型，嵌入表單與工作流程</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>僅做資料前處理</td>
-                  <td>混淆 ETL 工具與 AI 開發平台定位</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>綁定 Spark 框架</td>
-                  <td>誤認底層分散式框架為必要條件</td>
+                  <td><strong>低代碼平台定義</strong></td>
+                  <td>已查證</td>
+                  <td>以加速應用開發與維護為核心，說明此類平台的標準化、圖形化定位</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業低程式碼 AI 產品化管線）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【標準化訓練到部署實踐】</h3>
+            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>資料匯入與標註檢查：</strong>透過 GUI 上傳結構化表格或非結構化文本，自動執行缺值檢查與訓練／驗證集切分。</li>
-              <li><strong>視覺化訓練與調校：</strong>選定目標任務（分類、迴歸、NLP），以標準化工作流執行模型訓練、超參數調校與混淆矩陣評估。</li>
-              <li><strong>一鍵發布 API：</strong>驗收達標後直接封裝為 REST API 供內部系統呼叫，縮短產品化上線時間。</li>
-              <li><strong>版本與再訓練治理：</strong>保留模型版本與資料快照，效能下降時可依同一標準流程觸發再訓練。</li>
+              <li><strong>無程式碼模型訓練與 AutoML</strong>：讓商業分析師無需 ML 經驗也能以視覺介面準備資料、訓練／評估／部署模型，並以 AutoML 自動探索與優化模型</li>
+              <li><strong>圖形化 AI 模型建置與訓練</strong>：讓 Power Platform 使用者不需 coding 或資料科學技能即可建立、訓練與使用 AI 模型，嵌入表單與工作流程</li>
+              <li><strong>低代碼平台定義</strong>：以加速應用開發與維護為核心，說明此類平台的標準化、圖形化定位</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到 No-Code/Low-Code＋「模型訓練」→ 優先想到視覺化／AutoML／標準化流程；不要因「不用寫程式」就推論「不能訓練」；正確描述通常同時涵蓋訓練、調校、評估、部署的端對端生命週期
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（視覺化模型訓練 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 定義任務並匯入訓練資料
-              <span>於視覺化介面設定目標欄位與資料品質檢查</span>
+              低／無程式碼平台的核心特性是視覺化建模與標準化流程
+              <span>AWS SageMaker Canvas：Build highly accurate ML models using a</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 選擇標準化建模範本
-              <span>依資料型態套用內建訓練管線</span>
+              平台**確實做訓練**，不是只有推論
+              <span>Canvas：Canvas trains multiple models using several algorithm</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 執行自動訓練與超參數調校
-              <span>平台自動搜尋最佳模型組合</span>
+              平台支援調校參數，不限資料處理
+              <span>Canvas：Tailor your model training with objective metrics, da</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,73 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 檢視評估指標並微調
-              <span>比對準確率、F1 與誤差分布</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 發布推論服務並監控重訓
-              <span>一鍵部署 API 並持續追蹤表現</span>
+              平台為端對端服務，不綁單一框架
+              <span>Canvas：end-to-end ML capabilities；可接 50+ 資料來源（S3、Athena、Reds</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 監控線上表現回傳資料至 Step 1 重新訓練與調校">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">指標回饋／標準化重訓</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(32) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(32)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生對 No-Code/Low-Code AI 平台核心定位與訓練特性的基本認知，未涉及演算法推導或程式實作細節，屬於生成式 AI 應用規劃初級基礎知識。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>只需掌握低／無程式碼平台「用視覺化介面完成訓練與調校」的基本定位即可選出 A；錯項分別是能力低估、流程切割與框架誤解，屬定義層次的辨識題。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能辨識 No-Code/Low-Code 平台的核心價值在於「以視覺化介面與標準化流程降低建模與調校門檻」，並破除其「只能推論或不能訓練」的常見誤解。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「低／無程式碼」誤解為「只能推論、不能訓練」，或使用「只做資料處理」「綁定 Spark」等過度限縮的描述；正解緊扣平台的核心價值：視覺化＋標準化流程完成訓練與調校。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#NoCode</span>
-            <span class="hash-tag">#LowCode</span>
-            <span class="hash-tag">#視覺化建模</span>
-            <span class="hash-tag">#AutoML</span>
-            <span class="hash-tag">#標準化訓練流程</span>
-            <span class="hash-tag">#初級第二科(32)</span>
+            <span class="hash-tag">視覺化介面</span>
+            <span class="hash-tag">標準化流程</span>
+            <span class="hash-tag">AutoML</span>
+            <span class="hash-tag">模型訓練與調校</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. AutoML 系統化方法：Frank Hutter, Lars Kotthoff & Joaquin Vanschoren (2019)</strong><br>
-            專著《AutoML: Methods, Systems, Challenges》(Springer Open) — <strong>設計目的：</strong>以自動化超參數優化與管線搜尋降低機器學習建模門檻。<br><a href="https://www.automl.org/book/" target="_blank" rel="noopener">automl.org/book ↗</a>（查核：2026-11-26）
+            <strong>視覺介面、無需程式碼即可建模</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 企業 Low-Code 平台治理與應用觀點：Gartner (Enterprise LCAP)</strong><br>
-            Gartner 定義低程式碼應用平台（LCAP）以視覺化拖拉、模型驅動開發與預建元件加速企業數位產品化與 AI 整合。<br>依據：Gartner LCAP 研究框架（查核：2026-11-26）
+            <strong>AutoML 訓練、超參數與微調選項</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>圖形化 AI 模型建置與訓練</strong><br>
+            一致
           </div>
         </div>
       </article>

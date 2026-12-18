@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-2.第二科.(44) 題目解析與架構圖｜場景：市政府每日 500 份公文摘要，文件分「機密（不得離開受控環境）」…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-2.第二科.(44) 題目解析與架構圖：場景：市政府每日 500 份公文摘要，文件分「機密（不得離開受控環境）」…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某市政府導入生成式 AI 系統進行公文摘要作業，每日需處理約 500 份文件。依資安規範，其中部分文件屬「機密等級」（不得離開受控環境），其餘為「一般等級」。在確保機密資料安全之前提下，且不改變既有 AI 模型能力，何種資料處理策略最為適當？&#x27;]</li>
+              <li>場景：市政府每日 500 份公文摘要，文件分「機密（不得離開受控環境）」與「一般」兩級；前提為**確保機密安全**且**不改變既有 AI 模型能力**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">資料分級（data classification）</span>
+              <span class="pill">隔離環境處理（isolated environment／隔離邊界）</span>
+              <span class="pill">AWS Well-Architected「define isolation boundaries by sensitivity」</span>
+              <span class="pill">去識別化（de-identification）</span>
+              <span class="pill">相同模型不同環境</span>
+              <span class="pill">「不改變模型能力」是排除換模型方案的關鍵</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某市政府導入生成式 AI 系統進行公文摘要作業，每日需處理約 500 份文件。依資安規範，其中部分文件屬「機密等級」（不得離開受控環境），其餘為「一般等級」。在確保機密資料安全之前提下，且不改變既有 AI 模型能力，何種資料處理策略最為適當？&#x27;]
+            <strong>題幹重點：</strong>某市政府導入生成式 AI 系統進行公文摘要作業，每日需處理約 500 份文件。依資安規範，其中部分文件屬「機密等級」（不得離開受控環境），其餘為「一般等級」。在確保機密資料安全之前提下，且不改變既有 AI 模型能力，何種資料處理策略最為適當？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「機密不得離開受控環境＋不改變模型能力」→ 同一模型＋隔離環境處理；看到「去識別化」想一下：是否真的滿足「不離開受控環境」？是否破壞任務需求？；看到「相同流程」「只講效率」→ 資安題中通常是錯項；核心原則：分級保護、隔離邊界、模型能力不變
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 相同模型，機密文件在隔離環境處理) **最正確**</span>
+              同時滿足兩個前提：模型能力不變（同一模型），機密資料不離開受控環境（隔離部署）；AWS Well-Architected 建議依敏感度建立隔離邊界。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 全部先去識別化再送同一模型) ⚠️ 部分可行但非最佳</span>
+              去識別化是常見做法，但公文摘要需保留內容語意，去識別化可能破壞摘要品質；且題幹強調「機密不得離開受控環境」，去識別化不等於滿足此前提。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 機密與一般採相同流程) ❌ 錯誤</span>
+              直接違反「機密不得離開受控環境」的資安規範。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 全部壓縮後批次處理) ❌ 錯誤</span>
+              壓縮是效率手段，與機密性等級管控無關；批次處理也可能讓機密資料進入非受控流程。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「機密不得離開受控環境＋不改變模型能力」→ 同一模型＋隔離環境處理；看到「去識別化」想一下：是否真的滿足「不離開受控環境」？是否破壞任務需求？；看到「相同流程」「只講效率」→ 資安題中通常是錯項；核心原則：分級保護、隔離邊界、模型能力不變
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>資料分級與隔離邊界</strong></td>
+                  <td>已查證</td>
+                  <td>依敏感度（如 confidential／restricted）分類，並圍繞資料定義隔離邊界、分開儲存與處理</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料分級政策</strong></td>
+                  <td>已查證</td>
+                  <td>以分級對應環境層級，機密資料在受控環境處理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>去識別化對照</strong></td>
+                  <td>已查證</td>
+                  <td>說明去識別化是分級標籤與保護措施之一，但不取代隔離環境</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>高風險資料處理</strong></td>
+                  <td>已查證</td>
+                  <td>依資料外洩可能造成的傷害程度決定防護等級</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>資料分級與隔離邊界</strong>：依敏感度（如 confidential／restricted）分類，並圍繞資料定義隔離邊界、分開儲存與處理</li>
+              <li><strong>資料分級政策</strong>：以分級對應環境層級，機密資料在受控環境處理</li>
+              <li><strong>去識別化對照</strong>：說明去識別化是分級標籤與保護措施之一，但不取代隔離環境</li>
+              <li><strong>高風險資料處理</strong>：依資料外洩可能造成的傷害程度決定防護等級</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「機密不得離開受控環境＋不改變模型能力」→ 同一模型＋隔離環境處理；看到「去識別化」想一下：是否真的滿足「不離開受控環境」？是否破壞任務需求？；看到「相同流程」「只講效率」→ 資安題中通常是錯項；核心原則：分級保護、隔離邊界、模型能力不變
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹前提一：機密不得離開受控環境
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              題幹前提二：不改變既有 AI 模型能力
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              分級保護與隔離邊界是資安框架建議做法
+              <span>AWS Well-Architected；UCL／Snow College 分級政策</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 同時滿足兩前提（同模型＋隔離環境）
+              <span>與上述來源比對</span>
             </div>
           </div>
 
@@ -651,8 +672,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(44)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>C、D 明顯錯誤，但 B 的去識別化看似合理，需辨識其未必滿足「不得離開受控環境」的前提；屬情境判斷題。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否在資安前提下做出兼顧「模型能力不變」與「機密隔離」的處理策略，並排除「去識別化就夠」「相同流程」「效率優先」三種常見誤判；貼近政府公文實務。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">資料分級（data classification）</span>
+            <span class="hash-tag">隔離環境處理（isolated environment／隔離邊界）</span>
+            <span class="hash-tag">AWS Well-Architected「define isolation boundaries by sensitivity」</span>
+            <span class="hash-tag">去識別化（de-identification）</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>依敏感度定義隔離邊界</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>資料分級與環境分層</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>去識別化做為保護措施之一</strong><br>
+            一致
           </div>
         </div>
       </article>

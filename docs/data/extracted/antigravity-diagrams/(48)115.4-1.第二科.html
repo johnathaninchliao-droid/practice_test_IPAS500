@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(48) 題目解析與架構圖｜資料漂移（Data Drift / Concept Drift）</title>
+  <title>初級 115.4-1.第二科.(48) 題目解析與架構圖｜場景：推薦模型測試良好、上線數月後點擊率與準確度**逐漸下降**，且分析…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(48) 題目解析與架構圖：線上模型準確率隨時間衰退：資料統計特徵改變（Drift）</h1>
+      <h1>初級 115.4-1.第二科.(48) 題目解析與架構圖：場景：推薦模型測試良好、上線數月後點擊率與準確度**逐漸下降**，且分析…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（線上推薦系統上線數月後效能下滑）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>上線前表現：</strong>模型在<mark class="kw-mark">測試階段表現良好</mark>（代表測試集泛化沒問題、架構與特徵設計當初有效）。</li>
-              <li><strong>上線後異常：</strong>部署數月後，點擊率與預測準確度<mark class="kw-mark-red">逐漸下降</mark>。</li>
-              <li><strong>關鍵線索：</strong>分析發現「<mark class="kw-mark-blue">近期使用者行為模式與模型訓練期間的資料特徵出現顯著變化</mark>」。</li>
+              <li>場景：推薦模型測試良好、上線數月後點擊率與準確度**逐漸下降**，且分析發現使用者行為模式與訓練期資料特徵有顯著變化；要辨識此現象的標準名稱。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Data Drift</span>
-              <span class="pill">Concept Drift</span>
-              <span class="pill">Covariate Shift</span>
-              <span class="pill">模型退化</span>
-              <span class="pill">線上監控</span>
+              <span class="pill">資料漂移（Data Drift）</span>
+              <span class="pill">統計特徵隨時間改變</span>
+              <span class="pill">分布不匹配</span>
+              <span class="pill">上線後效能衰減</span>
+              <span class="pill">基線比較</span>
+              <span class="pill">模型漂移（model drift）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>上線後衰退歸因命題：</strong>「測試表現好 → 上線數月後變差 → 使用者行為與訓練期特徵差異擴大」＝ 世界變了但模型還停在過去，標準的<strong>資料漂移（Distribution / Concept Drift）</strong>！
+            <strong>題幹重點：</strong>某企業將機器學習模型部署於線上推薦系統。模型在測試階段表現良好，但上線數月後，點擊率與預測準確度逐漸下降。經分析發現，近期使用者行為模式與模型訓練期間的資料特徵出現顯著變化。此現象最可能屬於下列何者？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) 資料統計特徵隨時間改變，影響模型推論效果</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>真實環境的資料分布並非靜態；當使用者偏好、季節潮流或市場環境改變時，線上輸入分布 <code>P(X)</code>（Data/Covariate Drift）或輸入與目標關聯 <code>P(Y|X)</code>（Concept Drift）<mark class="kw-mark">隨時間發生偏移</mark>，導致既有模型決策邊界失效。</li>
-              <li><strong>網路比對優勢：</strong>Gama et al. (2014)《A Survey on Concept Drift Adaptation》與 Shimodaira (2000) 均明確定義此「非平穩環境統計特徵時變現象」。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「<strong>測試階段良好，上線數月後下降＋使用者行為／資料特徵隨時間顯著變化</strong>」→ 秒選「<strong>資料統計特徵隨時間改變（Drift）</strong>」！
+              「測試好、上線後隨時間變差」＋「資料分布／行為改變」 → Data Drift；「測試就不好」 → 過度擬合或特徵／模型設計問題；「欄位型態或順序突然變了」 → schema／資料品質問題；應監控輸入分布（data drift）與預測品質（model drift）兩類指標，兩者不同
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 模型過度擬合訓練資料，無法泛化至未知樣本：</span>
-              若過度擬合（Overfitting），在<mark class="kw-mark-red">測試階段就會表現不佳</mark>；題幹明確表示測試階段表現良好，是上線「數月後」因行為改變才下滑。
+              <span class="opt-tag">(A 過度擬合，無法泛化至未知樣本) ❌ 錯誤</span>
+              過度擬合會在測試／驗證階段就顯現泛化落差；本題明說測試良好、上線數月才衰退，且伴隨資料特徵變化，不符合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 特徵工程設計不佳，導致輸入資訊不足：</span>
-              若特徵設計先天不良，測試期同樣難以有好表現，不會等到上線數月且<mark class="kw-mark-red">隨使用者行為演變</mark>才逐步惡化。
+              <span class="opt-tag">(B 特徵工程設計不佳，輸入資訊不足) ❌ 錯誤</span>
+              這是上線前就已存在的設計問題，無法解釋「隨時間逐漸下降」與「行為模式改變」的時間關聯。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 系統資料結構調整，造成特徵欄位錯置：</span>
-              欄位錯置屬於程式 Bug 或 Schema 破壞，通常是<mark class="kw-mark-red">上線改版瞬間斷崖式崩潰</mark>，且題幹明確指出是「使用者行為模式變化」而非系統欄位改錯。
+              <span class="opt-tag">(C 資料統計特徵隨時間改變，影響推論效果) **最正確**</span>
+              AWS 明確定義：Data drift refers to changes in the statistical properties of the input data；可透過比較訓練資料基線統計與上線後統計量測。題目「使用者行為模式與訓練期間資料特徵顯著變化」即典型 data drift。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 資料結構調整造成特徵欄位錯置) ❌ 錯誤</span>
+              屬 schema／資料品質錯誤，通常是突發且可透過結構檢查發現；題目描述的是統計分布隨時間演變，不是欄位錯置。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（靜態訓練問題 vs 動態上線漂移區別）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【分布偏移（Data Drift & Concept Drift）數學定義】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. Data / Covariate Drift：</strong><code>P_online(X) ≠ P_train(X)</code>（輸入行為分布改變，如客群或熱門品類變動）。<br><strong>2. Concept Drift：</strong><code>P_online(Y|X) ≠ P_train(Y|X)</code>（相同特徵對應的點擊意願改變）。兩者皆屬「資料統計特徵隨時間改變」。
+              「測試好、上線後隨時間變差」＋「資料分布／行為改變」 → Data Drift；「測試就不好」 → 過度擬合或特徵／模型設計問題；「欄位型態或順序突然變了」 → schema／資料品質問題；應監控輸入分布（data drift）與預測品質（model drift）兩類指標，兩者不同
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>Overfitting 過度擬合</td>
-                  <td>測試集就會差，不符「測試良好、數月後下降」</td>
+                  <td><strong>Data drift 定義</strong></td>
+                  <td>已查證</td>
+                  <td>以訓練資料基線統計與上線後統計比較，量測輸入分布變化 → 對應本題 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>特徵工程不佳</td>
-                  <td>先天資訊不足無法解釋測試期表現良好</td>
+                  <td><strong>漂移偵測與監控</strong></td>
+                  <td>已查證</td>
+                  <td>建立基線（baseline）→ 持續比較傳入資料 → 告警並觸發重新訓練；說明資料品質與模型品質監控不同</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>資料統計特徵時變（Drift）</strong></td>
-                  <td><strong>精準解釋「上線數月行為變化導致效能退化」</strong></td>
+                  <td><strong>分布不匹配警示</strong></td>
+                  <td>已查證</td>
+                  <td>除 schema 檢查外，還要監控分布不匹配（distribution mismatch），可用平均值、標準差、缺失率等參數</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>系統欄位錯置</td>
-                  <td>屬工程 Schema 錯誤，非行為模式演變現象</td>
+                  <td><strong>與模型漂移區分</strong></td>
+                  <td>已查證</td>
+                  <td>data drift = 輸入統計性質改變；model drift = 預測準確度因模式不再吻合而下降；兩者互為關聯但不同 → 支撐排除 A</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（MLOps 模型漂移監控與再訓練落地）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>統計漂移監測：</strong>上線後持續計算 PSI（Population Stability Index）或 KL 散度／KS 檢定，比對線上特徵分布與訓練基準分布差異。</li>
-              <li><strong>業務指標預警：</strong>同步追蹤 CTR（點擊率）、轉換率與預測誤差趨勢，設定自動化告警門檻。</li>
-              <li><strong>滑動視窗再訓練（CT）：</strong>當偵測到顯著漂移時，以近期代表性行為資料觸發模型重新訓練與灰度替換。</li>
+              <li><strong>Data drift 定義</strong>：以訓練資料基線統計與上線後統計比較，量測輸入分布變化 → 對應本題 C</li>
+              <li><strong>漂移偵測與監控</strong>：建立基線（baseline）→ 持續比較傳入資料 → 告警並觸發重新訓練；說明資料品質與模型品質監控不同</li>
+              <li><strong>分布不匹配警示</strong>：除 schema 檢查外，還要監控分布不匹配（distribution mismatch），可用平均值、標準差、缺失率等參數</li>
+              <li><strong>與模型漂移區分</strong>：data drift = 輸入統計性質改變；model drift = 預測準確度因模式不再吻合而下降；兩者互為關聯但不同 → 支撐排除 A</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            「測試好、上線後隨時間變差」＋「資料分布／行為改變」 → Data Drift；「測試就不好」 → 過度擬合或特徵／模型設計問題；「欄位型態或順序突然變了」 → schema／資料品質問題；應監控輸入分布（data drift）與預測品質（model drift）兩類指標，兩者不同
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（模型漂移偵測與調適 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 留存訓練期資料統計分布基準
-              <span>記錄各關鍵特徵分布與測試表現</span>
+              題目描述「行為模式與訓練資料特徵顯著變化」即輸入分布改變
+              <span>AWS（2026）：data drift = changes in the statistical properties</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 部署模型並收集線上推論日誌
-              <span>持續紀錄近期使用者行為與特徵</span>
+              上線後逐漸下降符合 drift 的時間特徵
+              <span>AWS Architecture Blog（2022）：if there is data drift, model pe</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 計算漂移指標與點擊率趨勢
-              <span>比對特徵統計變化與準確率下滑</span>
+              測試良好可排除過度擬合
+              <span>AWS Prescriptive Guidance：監控需在開發與執行期都做；過度擬合屬開發期問題</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,73 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 確認 Drift 類型並蒐集新樣本
-              <span>納入近期行為模式與標籤回饋</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 觸發模型再訓練並灰度上線
-              <span>更新模型決策邊界以貼合現況</span>
+              欄位錯置是 schema 問題，不是統計特徵改變
+              <span>AWS Model Monitor：data quality 監控資料 schema 與統計性質的漂移，兩者不同類型</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 新訓練模型上線後的新基準回饋至 Step 1 持續進入下一輪漂移監控">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">持續監控／定期重訓</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(48) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(48)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗機器學習系統維運（MLOps）最經典的觀念「資料漂移／概念漂移（Data/Concept Drift）」，並將其與過擬合（Overfitting）明確區隔，屬初級核心必考題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>題幹已直接描述「統計特徵隨時間改變」的定義，屬名詞辨識；只需注意「測試良好」可排除過度擬合即可。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能從「測試表現佳、上線數月才隨使用者行為改變而退化」的時間線索，正確判斷為資料統計特徵隨時間改變（Drift），而非過擬合或程式錯置。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「時間維度＋分布改變＋上線後衰減」三個線索辨識資料漂移，並與過度擬合、特徵設計不良、schema 錯誤區分；這是 ML 維運（MLOps）的基礎觀念。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#DataDrift</span>
-            <span class="hash-tag">#ConceptDrift</span>
-            <span class="hash-tag">#CovariateShift</span>
-            <span class="hash-tag">#模型維運</span>
-            <span class="hash-tag">#MLOps</span>
-            <span class="hash-tag">#初級第二科(48)</span>
+            <span class="hash-tag">資料漂移（Data Drift）</span>
+            <span class="hash-tag">統計特徵隨時間改變</span>
+            <span class="hash-tag">分布不匹配</span>
+            <span class="hash-tag">上線後效能衰減</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Concept Drift 經典綜述：João Gama et al. (2014)</strong><br>
-            論文《A Survey on Concept Drift Adaptation》(ACM Computing Surveys, 2014) — <strong>設計目的：</strong>系統化定義非平穩環境中資料與目標統計特徵隨時間變化之成因、偵測方法與適應策略。<br>依據：ACM Computing Surveys 2014（查核：2026-11-26）
+            <strong>Data drift 定義（輸入統計性質改變）</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Covariate Shift 統計基礎：Hidetoshi Shimodaira (2000)</strong><br>
-            論文《Improving predictive inference under covariate shift by weighting the log-likelihood function》(JSPI, 2000) — <strong>設計目的：</strong>揭示訓練與線上輸入特徵分布 <code>P(X)</code> 改變時如何造成推論準度退化與修正原理。<br>依據：Shimodaira 2000 原著（查核：2026-11-26）
+            <strong>基線比較、漂移偵測與重新訓練</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>分布不匹配與 schema 檢查不同</strong><br>
+            一致
           </div>
         </div>
       </article>

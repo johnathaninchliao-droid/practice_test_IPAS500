@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(03) 題目解析與架構圖｜第 03 題</title>
+  <title>初級 115.4-1.第一科.(03) 題目解析與架構圖｜場景：以求「不符合」的負向設問，檢驗考生是否把「有無標籤」當成監督式／非…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(03) 題目解析與架構圖：第 03 題</h1>
+      <h1>初級 115.4-1.第一科.(03) 題目解析與架構圖：場景：以求「不符合」的負向設問，檢驗考生是否把「有無標籤」當成監督式／非…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;下列何者不符合非監督式學習（Unsupervised Learning）的典型特徵？&#x27;]</li>
+              <li>場景：以求「不符合」的負向設問，檢驗考生是否把「有無標籤」當成監督式／非監督式的唯一判準。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">非監督式學習</span>
+              <span class="pill">自動分群（clustering）</span>
+              <span class="pill">不仰賴標籤</span>
+              <span class="pill">探索潛在結構／隱含模式</span>
+              <span class="pill">輸入特徵與既定目標標記的對應關係（監督式）</span>
+              <span class="pill">「不符合」</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;下列何者不符合非監督式學習（Unsupervised Learning）的典型特徵？&#x27;]
+            <strong>題幹重點：</strong>下列何者不符合非監督式學習（Unsupervised Learning）的典型特徵？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 學習輸入特徵與既定目標標記的對應)</strong> 「既定目標標記（label）」＋「輸入→輸出的對應」正是**監督式學習**的定義（NIST CSRC：learns to predict explicit labels）；題目問「不符合」，故 D 正解。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「有沒有既定標記（label）」：有 → 監督式；沒有 → 非監督式；出現「分群、相似性、潛在結構、維度縮減」→ 非監督式；出現「輸入→既定目標的對應／預測標籤」→ 監督式；遇到「不符合」題，逐項貼「監督／非監督」標籤，取標籤不同者
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 依特徵相似性自動分群) ✅ 符合非監督式</span>
+              NIST CSRC 定義 unsupervised learning 從 unlabeled data 中找出結構（如 cluster/group data points）；scikit-learn clustering 即為典型。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 不仰賴事先定義標籤) ✅ 符合非監督式</span>
+              NIST／Google Cloud 均強調非監督式不使用 pre-defined labels，這是核心判準。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 探索潛在結構或隱含模式) ✅ 符合非監督式</span>
+              Google Cloud 與 NIST 均列出探索 hidden patterns／structure 為非監督式的主要用途（如 PCA、關聯規則）。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「有沒有既定標記（label）」：有 → 監督式；沒有 → 非監督式；出現「分群、相似性、潛在結構、維度縮減」→ 非監督式；出現「輸入→既定目標的對應／預測標籤」→ 監督式；遇到「不符合」題，逐項貼「監督／非監督」標籤，取標籤不同者
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>非監督式學習定義</strong></td>
+                  <td>已查證</td>
+                  <td>界定「從 unlabeled data 找結構／群集」，對應 A、B、C</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>監督式 vs 非監督式比較</strong></td>
+                  <td>已查證</td>
+                  <td>以「有無已知標籤」區分兩類，對應 D 的錯配</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>學習型態官方彙整</strong></td>
+                  <td>已查證</td>
+                  <td>提供標準化用語，確認「既定目標標記」屬監督式</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>非監督式學習定義</strong>：界定「從 unlabeled data 找結構／群集」，對應 A、B、C</li>
+              <li><strong>監督式 vs 非監督式比較</strong>：以「有無已知標籤」區分兩類，對應 D 的錯配</li>
+              <li><strong>學習型態官方彙整</strong>：提供標準化用語，確認「既定目標標記」屬監督式</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「有沒有既定標記（label）」：有 → 監督式；沒有 → 非監督式；出現「分群、相似性、潛在結構、維度縮減」→ 非監督式；出現「輸入→既定目標的對應／預測標籤」→ 監督式；遇到「不符合」題，逐項貼「監督／非監督」標籤，取標籤不同者
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 NIST CSRC「unsupervised learning」定義
+              <span>從 unlabeled data 學習，找出 cluster／group 或 hidden structure</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 Google Cloud 監督式 vs 非監督式比較
+              <span>監督式使用 known/expected labels；非監督式不使用</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定 A/B/C
+              <span>分群、不仰賴標籤、探索潛在結構 → 全部符合非監督式</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 D
+              <span>「輸入特徵→既定目標標記的對應」需有 label → 屬監督式，不符合非監督式</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(03) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(03)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>A/B/C 明顯是非監督式描述，D 出現「既定目標標記」即明顯屬監督式，只需一個判準即可作答，屬定義層次辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否守住「有無標籤」這條底線，不被「分群」「探索結構」等描述牽著走，還要能反向辨識監督式的定義被放進非監督式題幹。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">非監督式學習</span>
+            <span class="hash-tag">自動分群（clustering）</span>
+            <span class="hash-tag">不仰賴標籤</span>
+            <span class="hash-tag">探索潛在結構／隱含模式</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>非監督式定義（unlabeled data 找結構）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>監督式需已知標籤、非監督式否</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>官方學習型態術語彙整</strong><br>
+            一致
           </div>
         </div>
       </article>

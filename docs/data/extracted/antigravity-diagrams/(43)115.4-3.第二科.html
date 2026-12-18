@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(43) 題目解析與架構圖｜第 43 題</title>
+  <title>初級 115.4-3.第二科.(43) 題目解析與架構圖｜場景：學生只用多輪對話、情境設計與誘導提問，讓 AI 助教逐步偏離「只回…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(43) 題目解析與架構圖：第 43 題</h1>
+      <h1>初級 115.4-3.第二科.(43) 題目解析與架構圖：場景：學生只用多輪對話、情境設計與誘導提問，讓 AI 助教逐步偏離「只回…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某線上教育平台的 AI助教系統，其系統提示詞（System Prompt）規定 AI僅能回答課程相關問題，不得提供與課程無關的內容。某學生透過多次追問、情境設計與誘導式提問，使 AI逐漸偏離原設定，開始回答與課程完全無關的問題。整個過程中，學生僅透過與 AI的對話內容進行互動，未利用任何外部文件、網頁或第三方內容夾帶指令。請問此案例最符合下列何種情況？&#x27;]</li>
+              <li>場景：學生只用多輪對話、情境設計與誘導提問，讓 AI 助教逐步偏離「只回答課程問題」的系統設定；題目問此情況的名稱，並特別排除外部文件夾帶指令。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">越獄（Jailbreak）</span>
+              <span class="pill">多輪對話誘導</span>
+              <span class="pill">繞過安全／系統限制</span>
+              <span class="pill">OWASP LLM01 與 prompt injection 的關係</span>
+              <span class="pill">間接提示注入</span>
+              <span class="pill">幻覺</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某線上教育平台的 AI助教系統，其系統提示詞（System Prompt）規定 AI僅能回答課程相關問題，不得提供與課程無關的內容。某學生透過多次追問、情境設計與誘導式提問，使 AI逐漸偏離原設定，開始回答與課程完全無關的問題。整個過程中，學生僅透過與 AI的對話內容進行互動，未利用任何外部文件、網頁或第三方內容夾帶指令。請問此案例最符合下列何種情況？&#x27;]
+            <strong>題幹重點：</strong>某線上教育平台的 AI助教系統，其系統提示詞（System Prompt）規定 AI僅能回答課程相關問題，不得提供與課程無關的內容。某學生透過多次追問、情境設計與誘導式提問，使 AI逐漸偏離原設定，開始回答與課程完全無關的問題。整個過程中，學生僅透過與 AI的對話內容進行互動，未利用任何外部文件、網頁或第三方內容夾帶指令。請問此案例最符合下列何種情況？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「多輪追問／情境設計／誘導式提問，逐步偏離限制」→ 越獄；看到「外部檔案／網頁藏指令」→ 間接提示注入；看到「捏造不實內容」→ 幻覺；看到「機密被揭露」→ 資料外洩；看到「未提供範例」→ 不是 Few-Shot
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 少樣本提示（Few-Shot Prompting）；) ❌ 錯誤（未提供範例）</span>
+              Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非 Few-Shot。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B AI幻覺（Hallucination）；) ❌ 錯誤（不是生成不實內容）</span>
+              幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏造事實。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 資料外洩（Data Leakage）；) ❌ 錯誤（未外洩資料）</span>
+              資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 越獄（Jailbreak）) **最正確**</span>
+              OWASP LLM01:2025 指出 jailbreak 是透過特定輸入繞過模型安全措施的技術，且與 prompt injection 相關但概念上可區分。本題學生僅用對話逐步誘導、未用外部文件，正是典型的越獄（jailbreak），故 D 正確。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「多輪追問／情境設計／誘導式提問，逐步偏離限制」→ 越獄；看到「外部檔案／網頁藏指令」→ 間接提示注入；看到「捏造不實內容」→ 幻覺；看到「機密被揭露」→ 資料外洩；看到「未提供範例」→ 不是 Few-Shot
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>OWASP LLM01:2025 Prompt</strong></td>
+                  <td>已查證</td>
+                  <td>說明 prompt injection 與 jailbreak 相關但可區分：jailbreak 是繞過安全措施的一種形式</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>NIST AI 100-2e2025（abuse</strong></td>
+                  <td>已查證</td>
+                  <td>將 jailbreak 與 prompt injection 納入濫用類攻擊，作為治理與測試依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：幻覺與資料外洩</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 B／C</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>OWASP LLM01:2025 Prompt Injection</strong>：說明 prompt injection 與 jailbreak 相關但可區分：jailbreak 是繞過安全措施的一種形式</li>
+              <li><strong>NIST AI 100-2e2025（abuse）</strong>：將 jailbreak 與 prompt injection 納入濫用類攻擊，作為治理與測試依據</li>
+              <li><strong>對比：幻覺與資料外洩</strong>：用來排除 B／C</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「多輪追問／情境設計／誘導式提問，逐步偏離限制」→ 越獄；看到「外部檔案／網頁藏指令」→ 間接提示注入；看到「捏造不實內容」→ 幻覺；看到「機密被揭露」→ 資料外洩；看到「未提供範例」→ 不是 Few-Shot
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出行為：多次追問、情境設計、誘導式提問
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              找出關鍵排除條件：未利用外部文件、網頁或第三方內容
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              OWASP：jailbreak 是繞過安全措施的輸入手法，與 prompt injection 相關
+              <span></span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              純對話逐步偏離限制→ 越獄；外部夾帶指令→ 間接提示注入
+              <span>與第 36 題對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(43) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(43)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>直觀上可排除 Few-Shot、幻覺與資料外洩，但需與第 36 題的間接提示注入做對照，理解「對話誘導」與「外部夾帶」的差別。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「越獄」與「間接提示注入」：兩者都會讓模型偏離限制，但一個靠對話誘導、一個靠外部內容夾帶指令；題幹刻意寫明「未利用外部文件」來鎖定答案。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">越獄（Jailbreak）</span>
+            <span class="hash-tag">多輪對話誘導</span>
+            <span class="hash-tag">繞過安全／系統限制</span>
+            <span class="hash-tag">OWASP LLM01 與 prompt injection 的關係</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>jailbreak 與 prompt injection 的區分</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>jailbreak 屬濫用類對抗攻擊</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>幻覺與資料外洩的定義對比</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(23) 題目解析與架構圖｜第 23 題</title>
+  <title>初級 115.4-2.第一科.(23) 題目解析與架構圖｜場景：房價預測系統以坪數、屋齡、樓層、地段等特徵**估算連續數值的成交價…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(23) 題目解析與架構圖：第 23 題</h1>
+      <h1>初級 115.4-2.第一科.(23) 題目解析與架構圖：場景：房價預測系統以坪數、屋齡、樓層、地段等特徵**估算連續數值的成交價…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某房仲業者委託 AI 團隊開發一套房價預測系統，希望根據物件坪數、屋齡、樓層與地段等條件，自動估算每間房屋的成交價格，供業務人員作為議價參考依據。下列哪一種指標最適合在系統上線前評估模型的預測準確程度？&#x27;]</li>
+              <li>場景：房價預測系統以坪數、屋齡、樓層、地段等特徵**估算連續數值的成交價格**，要在上線前評估「預測準確程度」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">房價預測＝迴歸（regression）任務</span>
+              <span class="pill">連續數值</span>
+              <span class="pill">均方誤差（MSE）</span>
+              <span class="pill">平方誤差平均</span>
+              <span class="pill">對照項：Precision／Recall／F1（皆為分類指標）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某房仲業者委託 AI 團隊開發一套房價預測系統，希望根據物件坪數、屋齡、樓層與地段等條件，自動估算每間房屋的成交價格，供業務人員作為議價參考依據。下列哪一種指標最適合在系統上線前評估模型的預測準確程度？&#x27;]
+            <strong>題幹重點：</strong>某房仲業者委託 AI 團隊開發一套房價預測系統，希望根據物件坪數、屋齡、樓層與地段等條件，自動估算每間房屋的成交價格，供業務人員作為議價參考依據。下列哪一種指標最適合在系統上線前評估模型的預測準確程度？
           </div>
         </div>
       </article>
@@ -491,27 +495,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 均方誤差 MSE)</strong> MSE 衡量估計值與真實值之差的平方平均：MSE = (1/n)Σ(ŷᵢ−yᵢ)²。房價是連續數值，屬迴歸問題；scikit-learn 官方文件列出 mean squared error 為迴歸指標，適用於所有實數預測值。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先看輸出型態：輸出連續數值（價格、溫度、需求量的預測）→ 找 MSE／MAE／RMSE／R²；輸出類別（是／否、貓／狗）→ 才考慮 Precision／Recall／F1；題幹出現「估算成交價格／預測數值」→ 直接鎖定迴歸指標；MSE 因為平方，對大誤差懲罰較重；若題目特別要求「對極端誤差敏感」，MSE 更適合，這也與房價高價錯誤代價大的情境一致
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 精確率 Precision) ❌ 不符合</span>
+              Precision = TP/(TP+FP)，須先定義「正類」與混淆矩陣；房價預測輸出的是金額，不是類別標籤，無法直接套用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C F1 分數) ❌ 不符合</span>
+              F1 是 Precision 與 Recall 的調和平均，同樣是分類任務指標；不適用於連續值誤差衡量。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 召回率 Recall) ❌ 不符合</span>
+              Recall = TP/(TP+FN)，衡量正樣本被找出多少；房價預測沒有「正樣本被檢出」的二元判定，故不適用。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先看輸出型態：輸出連續數值（價格、溫度、需求量的預測）→ 找 MSE／MAE／RMSE／R²；輸出類別（是／否、貓／狗）→ 才考慮 Precision／Recall／F1；題幹出現「估算成交價格／預測數值」→ 直接鎖定迴歸指標；MSE 因為平方，對大誤差懲罰較重；若題目特別要求「對極端誤差敏感」，MSE 更適合，這也與房價高價錯誤代價大的情境一致
             </div>
           </div>
 
@@ -548,24 +552,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>MSE 定義</strong></td>
+                  <td>已查證</td>
+                  <td>平均平方誤差，衡量估計值與真實值的偏離；屬迴歸／估計風險函數</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>MSE 公式與用途</strong></td>
+                  <td>已查證</td>
+                  <td>MSE = (1/n)Σ(yᵢ−ŷᵢ)²，列為 regression 指標，適用 all reals predict</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>大誤差加重懲罰</strong></td>
+                  <td>已查證</td>
+                  <td>平方項使大誤差權重更高，適合價格估算失誤代價高的場景</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>分類指標對照</strong></td>
+                  <td>已查證</td>
+                  <td>Precision／Recall／F1 以混淆矩陣為基礎，用來排除 B、C、D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>MSE 定義</strong>：平均平方誤差，衡量估計值與真實值的偏離；屬迴歸／估計風險函數</li>
+              <li><strong>MSE 公式與用途</strong>：MSE = (1/n)Σ(yᵢ−ŷᵢ)²，列為 regression 指標，適用 all reals predict</li>
+              <li><strong>大誤差加重懲罰</strong>：平方項使大誤差權重更高，適合價格估算失誤代價高的場景</li>
+              <li><strong>分類指標對照</strong>：Precision／Recall／F1 以混淆矩陣為基礎，用來排除 B、C、D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先看輸出型態：輸出連續數值（價格、溫度、需求量的預測）→ 找 MSE／MAE／RMSE／R²；輸出類別（是／否、貓／狗）→ 才考慮 Precision／Recall／F1；題幹出現「估算成交價格／預測數值」→ 直接鎖定迴歸指標；MSE 因為平方，對大誤差懲罰較重；若題目特別要求「對極端誤差敏感」，MSE 更適合，這也與房價高價錯誤代價大的情境一致
           </div>
         </div>
       </article>
@@ -611,8 +618,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              判定任務型態
+              <span>輸出為房屋成交價格，屬連續實數 → 迴歸問題（Regression）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +627,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查迴歸指標
+              <span>scikit-learn：mean squared error 屬 regression metrics，定義 MSE(</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +636,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查 MSE 性質
+              <span>Wikipedia：MSE 衡量平均平方誤差；因平方而對離群大誤差給予較高權重</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              驗算示範（自行舉例，非題目數據）
+              <span>假設三間房屋真實價格（萬）為 1000、1200、1500，預測為 1010、1150、1560；誤差分別為 +10、−</span>
             </div>
           </div>
 
@@ -652,7 +668,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(23)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只要判斷「房價是連續數值→迴歸→MSE」，其餘三個選項都是明顯的分類指標，無須繁複計算。</p>
         </div>
       </article>
 
@@ -662,7 +678,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「任務型態（迴歸 vs. 分類）」挑選合適的評估指標，而不是看到「準確」就選任何看似衡量準確度的名詞；這是初級題中常見的指標誤用陷阱。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">房價預測＝迴歸（regression）任務</span>
+            <span class="hash-tag">連續數值</span>
+            <span class="hash-tag">均方誤差（MSE）</span>
+            <span class="hash-tag">平方誤差平均</span>
           </div>
         </div>
       </article>
@@ -671,8 +690,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>MSE 定義與平方誤差特性</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn 將 MSE 列為迴歸指標並給出公式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Precision／Recall／F1 為分類指標</strong><br>
+            一致
           </div>
         </div>
       </article>

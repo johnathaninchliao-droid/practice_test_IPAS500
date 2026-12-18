@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 115.4-1.第一科.(29) 題目解析與架構圖｜場景：深度學習模型的分析與驗證；題目問顯著性圖「主要用途」，關鍵是它是*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 115.4-1.第一科.(29) 題目解析與架構圖：場景：深度學習模型的分析與驗證；題目問顯著性圖「主要用途」，關鍵是它是*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在深度學習模型的分析與驗證過程中，研究人員有時會利用「顯著性圖（Saliency Map）」來輔助理解模型行為。下列何者最符合此技術的主要用途？&#x27;]</li>
+              <li>場景：深度學習模型的分析與驗證；題目問顯著性圖「主要用途」，關鍵是它是**針對單一影像／單一預測**的視覺化，用梯度指出哪些輸入區域最能影響該次分類。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">Saliency Map</span>
+              <span class="pill">class saliency map</span>
+              <span class="pill">梯度</span>
+              <span class="pill">單一預測</span>
+              <span class="pill">輸入區域</span>
+              <span class="pill">像素重要性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在深度學習模型的分析與驗證過程中，研究人員有時會利用「顯著性圖（Saliency Map）」來輔助理解模型行為。下列何者最符合此技術的主要用途？&#x27;]
+            <strong>題幹重點：</strong>在深度學習模型的分析與驗證過程中，研究人員有時會利用「顯著性圖（Saliency Map）」來輔助理解模型行為。下列何者最符合此技術的主要用途？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「圖、區域、像素、梯度、單張影像、單一類別」→ 顯著性圖／Grad-CAM 類；看到「平均、整體、所有資料」→ 全局特徵重要性；看到「不同模型／不同參數設定」→ 穩定性或模型比較；與第 27 題 SHAP、第 26 題 LIME 串聯：三者都屬事後解釋，但顯著性圖是視覺化梯度定位，不是特徵貢獻數值分配或局部代理模型
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 量化各輸入特徵對整體預測準確度的平均影響) ❌ 錯誤</span>
+              「平均影響／整體準確度」是**全局特徵重要性**（如 permutation importance）的定義；顯著性圖是單筆、局部、視覺化的梯度資訊。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 標示輸入資料中對單一預測結果影響較大的區域或部分) **最正確**</span>
+              Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class saliency map：針對**給定影像與類別**，計算類別分數對輸入影像的梯度，標出重要區域；Grad-CAM（Selvaraju et al., 2016/2017）亦以梯度產生突出重要區域的定位圖。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 評估不同模型參數設定下預測結果的穩定性) ❌ 錯誤</span>
+              這是**模型穩定性／敏感度分析**，比較的是不同參數或設定，不是單次預測的輸入重要性。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 比較不同模型架構在測試資料上的泛化能力) ❌ 錯誤</span>
+              這是**模型比較／泛化評估**，與顯著性圖的任務無關。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「圖、區域、像素、梯度、單張影像、單一類別」→ 顯著性圖／Grad-CAM 類；看到「平均、整體、所有資料」→ 全局特徵重要性；看到「不同模型／不同參數設定」→ 穩定性或模型比較；與第 27 題 SHAP、第 26 題 LIME 串聯：三者都屬事後解釋，但顯著性圖是視覺化梯度定位，不是特徵貢獻數值分配或局部代理模型
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Class saliency map</strong></td>
+                  <td>已查證</td>
+                  <td>計算類別分數對輸入影像的梯度，產生「特定影像與類別」的顯著性圖 → 對應 B</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>梯度定位重要區域</strong></td>
+                  <td>已查證</td>
+                  <td>以流入最後卷積層的梯度產生粗略定位圖，突顯影像中對預測概念重要的區域 → 佐證 B</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對照用的 XAI 方法</strong></td>
+                  <td>已查證</td>
+                  <td>對照用：兩者給出特徵層級解釋，顯著性圖則給出輸入空間的視覺定位</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Class saliency map</strong>：計算類別分數對輸入影像的梯度，產生「特定影像與類別」的顯著性圖 → 對應 B</li>
+              <li><strong>梯度定位重要區域</strong>：以流入最後卷積層的梯度產生粗略定位圖，突顯影像中對預測概念重要的區域 → 佐證 B</li>
+              <li><strong>對照用的 XAI 方法</strong>：對照用：兩者給出特徵層級解釋，顯著性圖則給出輸入空間的視覺定位</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「圖、區域、像素、梯度、單張影像、單一類別」→ 顯著性圖／Grad-CAM 類；看到「平均、整體、所有資料」→ 全局特徵重要性；看到「不同模型／不同參數設定」→ 穩定性或模型比較；與第 27 題 SHAP、第 26 題 LIME 串聯：三者都屬事後解釋，但顯著性圖是視覺化梯度定位，不是特徵貢獻數值分配或局部代理模型
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 saliency map 原始定義
+              <span>Simonyan et al. arXiv:1312.6034：class saliency map specific</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查第二來源
+              <span>Selvaraju et al. arXiv:1610.02391：gradient-weighted localiza</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A／C／D
+              <span>A 是全局平均重要性；C 是穩定性分析；D 是模型比較</span>
             </div>
           </div>
 
@@ -650,9 +656,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只要抓住「顯著性圖＝單一預測中標示重要輸入區域」與「平均／整體＝全局重要性」兩條判準即可排除三項，不需了解梯度公式。</p>
         </div>
       </article>
 
@@ -662,7 +668,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識「單筆輸入的視覺化解釋」與「全局特徵重要性／模型評估」是不同層次的問題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">Saliency Map</span>
+            <span class="hash-tag">class saliency map</span>
+            <span class="hash-tag">梯度</span>
+            <span class="hash-tag">單一預測</span>
           </div>
         </div>
       </article>
@@ -671,8 +680,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>特定影像與類別的 saliency map、2013/2014</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>梯度定位重要區域（Grad-CAM）、2016/2017</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>LIME／SHAP 與視覺化梯度定位的差異</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(22) 題目解析與架構圖｜第 22 題</title>
+  <title>初級 115.4-3.第一科.(22) 題目解析與架構圖｜場景：10,000 張影像只有 2,000 張有標註，想兼顧標註成本與辨…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(22) 題目解析與架構圖：第 22 題</h1>
+      <h1>初級 115.4-3.第一科.(22) 題目解析與架構圖：場景：10,000 張影像只有 2,000 張有標註，想兼顧標註成本與辨…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某食品加工廠建立水果瑕疵檢測系統，已蒐集約 10,000 張影像，其中 2,000 張已完成「正常」、「碰傷」及「病斑」標註，其餘 8,000 張尚未完成標註。公司希望在降低人工標註成本的前提下，提升影像分類模型的辨識能力。下列何種作法最適合？&#x27;]</li>
+              <li>場景：10,000 張影像只有 2,000 張有標註，想兼顧標註成本與辨識能力，要選合適的學習作法。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">少量標註＋大量未標註</span>
+              <span class="pill">半監督式學習</span>
+              <span class="pill">降低標註成本；對照：未微調預訓練模型</span>
+              <span class="pill">分群冒充標籤</span>
+              <span class="pill">忽略未標註差異</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某食品加工廠建立水果瑕疵檢測系統，已蒐集約 10,000 張影像，其中 2,000 張已完成「正常」、「碰傷」及「病斑」標註，其餘 8,000 張尚未完成標註。公司希望在降低人工標註成本的前提下，提升影像分類模型的辨識能力。下列何種作法最適合？&#x27;]
+            <strong>題幹重點：</strong>某食品加工廠建立水果瑕疵檢測系統，已蒐集約 10,000 張影像，其中 2,000 張已完成「正常」、「碰傷」及「病斑」標註，其餘 8,000 張尚未完成標註。公司希望在降低人工標註成本的前提下，提升影像分類模型的辨識能力。下列何種作法最適合？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 少量標註搭配大量未標註資料，正是半監督式學習的場景，可用未標註資料改善表徵與分類表現。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「少量已標註＋大量未標註」→ 半監督式學習；看到「完全沒有標籤」→ 非監督式（分群等）；分群結果不能直接當作病害標籤；預訓練模型套用特定領域時通常仍需微調
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              通用預訓練模型未經微調，未必能分辨特定水果的碰傷與病斑這類領域特徵。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              分群得到的群組不等於病害類別標籤，不能直接當作監督訊號。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              未標註影像沒有標籤，若直接「一併納入監督式訓練」而不處理，等於忽略或誤用資料。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「少量已標註＋大量未標註」→ 半監督式學習；看到「完全沒有標籤」→ 非監督式（分群等）；分群結果不能直接當作病害標籤；預訓練模型套用特定領域時通常仍需微調
             </div>
           </div>
 
@@ -548,24 +552,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>半監督式學習定義</strong></td>
+                  <td>已查證</td>
+                  <td>同時使用少量標註與大量未標註資料進行訓練</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作佐證</strong></td>
+                  <td>已查證</td>
+                  <td>提供利用未標註資料改善模型的方法</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +576,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>半監督式學習定義</strong>：同時使用少量標註與大量未標註資料進行訓練</li>
+              <li><strong>實作佐證</strong>：提供利用未標註資料改善模型的方法</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「少量已標註＋大量未標註」→ 半監督式學習；看到「完全沒有標籤」→ 非監督式（分群等）；分群結果不能直接當作病害標籤；預訓練模型套用特定領域時通常仍需微調
           </div>
         </div>
       </article>
@@ -611,8 +606,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查半監督式學習定義
+              <span>Wikipedia：結合少量標註資料與大量未標註資料訓練</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +615,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>2,000 張有標註、8,000 張未標註 → 半監督式場景</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +624,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A/C/D
+              <span>未微調不足；分群不等於標籤；忽略未標註差異不當</span>
             </div>
           </div>
 
@@ -650,9 +645,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(22) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(22)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需依 2,000／10,000 的比例辨識出半監督式學習，並排除看似合理的微調與分群選項。</p>
         </div>
       </article>
 
@@ -662,7 +657,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「標註比例」判斷學習典範，並理解未標註資料在半監督式學習中的價值，而非只會說深度學習。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">少量標註＋大量未標註</span>
+            <span class="hash-tag">半監督式學習</span>
+            <span class="hash-tag">降低標註成本；對照：未微調預訓練模型</span>
+            <span class="hash-tag">分群冒充標籤</span>
           </div>
         </div>
       </article>
@@ -671,8 +669,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>半監督式學習結合標註與未標註資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn 半監督式學習文件</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(15) 題目解析與架構圖｜第 15 題</title>
+  <title>初級 115.4-1.第一科.(15) 題目解析與架構圖｜場景：從四種資料儲存形式中辨識「結構化數據」。</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(15) 題目解析與架構圖：第 15 題</h1>
+      <h1>初級 115.4-1.第一科.(15) 題目解析與架構圖：場景：從四種資料儲存形式中辨識「結構化數據」。</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在資料處理中，下列何者屬於「結構化數據」的例子？&#x27;]</li>
+              <li>場景：從四種資料儲存形式中辨識「結構化數據」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">結構化數據（structured data）</span>
+              <span class="pill">預先定義 schema</span>
+              <span class="pill">表格（rows/columns）</span>
+              <span class="pill">關聯式資料庫 MySQL</span>
+              <span class="pill">半結構化（JSON／XML）</span>
+              <span class="pill">非結構化（純文字對話）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在資料處理中，下列何者屬於「結構化數據」的例子？&#x27;]
+            <strong>題幹重點：</strong>在資料處理中，下列何者屬於「結構化數據」的例子？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A MySQL 訂單記錄)</strong> AWS／Microsoft／Oracle 官方定義：結構化資料有預先定義的 schema、以表格行列呈現，關聯式資料庫（如 MySQL）表格即典型例子。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「關聯式資料庫、表格、固定欄位／型別、SQL」→ 結構化；看到「JSON、XML、key-value」→ 半結構化；看到「純文字、圖片、音訊、影片、對話紀錄」→ 非結構化
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B JSON 商品訂單) ❌ 半結構化</span>
+              JSON 有標籤但無固定關聯式 schema，Oracle／AWS 歸類為 semi-structured。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C XML 產品目錄) ❌ 半結構化</span>
+              Oracle 明確指出 XML 是 semi-structured 的例子。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 純文字客服對話) ❌ 非結構化</span>
+              文字對話無固定欄位／格式，屬 unstructured（如社群貼文）。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「關聯式資料庫、表格、固定欄位／型別、SQL」→ 結構化；看到「JSON、XML、key-value」→ 半結構化；看到「純文字、圖片、音訊、影片、對話紀錄」→ 非結構化
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>結構化資料定義</strong></td>
+                  <td>已查證</td>
+                  <td>以預先定義 schema、表格行列界定結構化資料</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料格式分類</strong></td>
+                  <td>已查證</td>
+                  <td>區分 structured／semi-structured／unstructured</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>JSON／XML 屬半結構化</strong></td>
+                  <td>已查證</td>
+                  <td>明確將 XML、key-value 列為 semi-structured</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>結構化資料定義</strong>：以預先定義 schema、表格行列界定結構化資料</li>
+              <li><strong>資料格式分類</strong>：區分 structured／semi-structured／unstructured</li>
+              <li><strong>JSON／XML 屬半結構化</strong>：明確將 XML、key-value 列為 semi-structured</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「關聯式資料庫、表格、固定欄位／型別、SQL」→ 結構化；看到「JSON、XML、key-value」→ 半結構化；看到「純文字、圖片、音訊、影片、對話紀錄」→ 非結構化
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 AWS 結構化資料定義
+              <span>predefined schema、tabular rows/columns → 關聯式資料庫表格為典型</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 Oracle 資料型態
+              <span>XML 屬 semi-structured；關聯式表格屬 structured</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定 A
+              <span>MySQL 訂單表格有固定 schema → 結構化正解</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 B/C
+              <span>JSON／XML 屬半結構化 → 排除</span>
             </div>
           </div>
 
@@ -652,7 +663,7 @@
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(15)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>MySQL 表格是最典型的結構化例子；JSON／XML／純文字的分類也是常見教材內容，屬定義層次辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否守住在「結構化 vs 半結構化」的邊界：JSON／XML 看起來有結構，但仍不屬關聯式表格定義的結構化數據。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">結構化數據（structured data）</span>
+            <span class="hash-tag">預先定義 schema</span>
+            <span class="hash-tag">表格（rows/columns）</span>
+            <span class="hash-tag">關聯式資料庫 MySQL</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>結構化資料定義</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>資料格式分類</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>XML／JSON 屬半結構化</strong><br>
+            一致
           </div>
         </div>
       </article>

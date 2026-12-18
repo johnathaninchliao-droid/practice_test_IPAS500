@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-2.第一科.(44) 題目解析與架構圖｜場景：金融客服與風控要上線 120B 等級模型，必須把回應品質กับ延遲…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-2.第一科.(44) 題目解析與架構圖：場景：金融客服與風控要上線 120B 等級模型，必須把回應品質กับ延遲…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融集團評估將大型語言模型導入客服與風控系統，團隊採用如 120B 參數等級的超大型語言模型以確保回應品質。請問下列何者最能說明企業在正式環境部署超大型語言模型時，最需要優先考量的因素？&#x27;]</li>
+              <li>場景：金融客服與風控要上線 120B 等級模型，必須把回應品質กับ延遲、算力、每次請求成本一起衡量。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">120B</span>
+              <span class="pill">inference latency</span>
+              <span class="pill">operational cost</span>
+              <span class="pill">model deployment</span>
+              <span class="pill">batching</span>
+              <span class="pill">throughput</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融集團評估將大型語言模型導入客服與風控系統，團隊採用如 120B 參數等級的超大型語言模型以確保回應品質。請問下列何者最能說明企業在正式環境部署超大型語言模型時，最需要優先考量的因素？&#x27;]
+            <strong>題幹重點：</strong>某金融集團評估將大型語言模型導入客服與風控系統，團隊採用如 120B 參數等級的超大型語言模型以確保回應品質。請問下列何者最能說明企業在正式環境部署超大型語言模型時，最需要優先考量的因素？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              部署大型模型先問三件事：latency、throughput、cost per request；看到『不需考量成本』或『無法批次』通常錯
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 參數大就輸出不穩定) ❌ 錯誤</span>
+              輸出一致性主要受解碼參數、溫度與提示影響；參數量大不必然造成每次差異極大。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 無法批次處理) ❌ 錯誤</span>
+              大型模型仍可批次處理，只是需要更多記憶體與調度；說『無法支援』過於絕對。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 延遲與成本權衡) **最正確**</span>
+              公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 自動調整且不需考量成本) ❌ 錯誤</span>
+              模型不會自動無成本地配置資源；成本與延遲正是部署評估核心。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              部署大型模型先問三件事：latency、throughput、cost per request；看到『不需考量成本』或『無法批次』通常錯
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>推論成本與延遲</strong></td>
+                  <td>已查證</td>
+                  <td>指出 LLM 推理已是營運成本重要來源，並分析能耗、延遲、準確度的取捨；沒有單一 inventor，以代表研究呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>模型定價與等級</strong></td>
+                  <td>已查證</td>
+                  <td>官方文件列出不同模型／上下文長度的定價類別，支持大型模型成本差異</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>推論成本與延遲</strong>：指出 LLM 推理已是營運成本重要來源，並分析能耗、延遲、準確度的取捨；沒有單一 inventor，以代表研究呈現</li>
+              <li><strong>模型定價與等級</strong>：官方文件列出不同模型／上下文長度的定價類別，支持大型模型成本差異</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            部署大型模型先問三件事：latency、throughput、cost per request；看到『不需考量成本』或『無法批次』通常錯
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查推理成本
+              <span>2026 系統性回顧指出 LLM 推理已成為現代部署的重大營運成本來源。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查延遲取捨
+              <span>同一回顧明確討論能耗、延遲與準確度之間的 trade-off。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查定價
+              <span>Microsoft 官方模型文件列出不同模型與上下文長度的計價類別。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對題目
+              <span>C 正是效能與成本的部署權衡；A、B、D 都有絕對化或錯誤前提。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(44) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(44)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>選項中 B、D 的絕對化用語易排除，但需理解推理成本與延遲的實務意義。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否具備實務部署思維：選模型不只看品質，還要看延遲、資源與營運成本。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">120B</span>
+            <span class="hash-tag">inference latency</span>
+            <span class="hash-tag">operational cost</span>
+            <span class="hash-tag">model deployment</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>LLM 推理成本與延遲取捨</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>不同模型與上下文長度的定價類別</strong><br>
+            一致
           </div>
         </div>
       </article>

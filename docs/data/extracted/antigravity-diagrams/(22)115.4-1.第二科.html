@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(22) 題目解析與架構圖｜第 22 題</title>
+  <title>初級 115.4-1.第二科.(22) 題目解析與架構圖｜場景：Gemini／Veo 生成影片涉及不實資訊風險，題目問 Googl…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(22) 題目解析與架構圖：第 22 題</h1>
+      <h1>初級 115.4-1.第二科.(22) 題目解析與架構圖：場景：Gemini／Veo 生成影片涉及不實資訊風險，題目問 Googl…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;所有在 Gemini 應用程式透過 Veo 生成的影片，皆採用何種技術措施來協助企業用戶應對 AI 生成內容可能帶來的不實資訊風險？&#x27;]</li>
+              <li>場景：Gemini／Veo 生成影片涉及不實資訊風險，題目問 Google 採用的技術措施為何。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">Veo</span>
+              <span class="pill">Gemini</span>
+              <span class="pill">SynthID</span>
+              <span class="pill">每一幀（every frame）</span>
+              <span class="pill">不可見浮水印（imperceptible watermark）</span>
+              <span class="pill">像素層嵌入</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;所有在 Gemini 應用程式透過 Veo 生成的影片，皆採用何種技術措施來協助企業用戶應對 AI 生成內容可能帶來的不實資訊風險？&#x27;]
+            <strong>題幹重點：</strong>所有在 Gemini 應用程式透過 Veo 生成的影片，皆採用何種技術措施來協助企業用戶應對 AI 生成內容可能帶來的不實資訊風險？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 Veo／Gemini 影片＋浮水印 → 選 SynthID；記住關鍵修飾語：每一幀、像素中、肉眼不可見、可偵測；看到「明顯警語／固定秒數／限制次數」→ 排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 限制每日生成次數與時間) ❌ 錯誤</span>
+              配額管控是成本管理／濫用防護，無法協助辨識影片是否為 AI 生成，與不實資訊溯源無直接關係。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 片頭片尾強制加明顯 AI 警語) ❌ 錯誤</span>
+              Google 官方說明 SynthID 是將浮水印直接嵌入像素、肉眼不可見；「明顯警語」不是官方所述技術措施。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 附加至少 10 秒免責聲明) ❌ 錯誤</span>
+              查無任何 Google 官方要求 10 秒免責聲明的依據；此為具體數字捏造的干擾項。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 每一幀嵌入不可見 SynthID 數位浮水印) **最正確**</span>
+              Google DeepMind（2024-05-14）官方說明：Veo 影片的 SynthID 將浮水印直接嵌入**每一影片幀的像素**，肉眼不可察覺但可供偵測；所有在 VideoFX 生成的 Veo 影片皆加註 SynthID。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 Veo／Gemini 影片＋浮水印 → 選 SynthID；記住關鍵修飾語：每一幀、像素中、肉眼不可見、可偵測；看到「明顯警語／固定秒數／限制次數」→ 排除
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>SynthID 影片浮水印（每幀像素）</strong></td>
+                  <td>已查證</td>
+                  <td>在 Veo 生成影片的每一幀像素嵌入不可見浮水印，協助辨識 AI 生成內容、降低不實資訊風險</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方技術總覽</strong></td>
+                  <td>已查證</td>
+                  <td>說明 SynthID 為 AI 生成內容加浮水印與辨識的工具組</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>偵測入口</strong></td>
+                  <td>已查證</td>
+                  <td>提供辨識 Google AI 生成內容是否含 SynthID 浮水印的入口</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>SynthID 影片浮水印（每幀像素）</strong>：在 Veo 生成影片的每一幀像素嵌入不可見浮水印，協助辨識 AI 生成內容、降低不實資訊風險</li>
+              <li><strong>官方技術總覽</strong>：說明 SynthID 為 AI 生成內容加浮水印與辨識的工具組</li>
+              <li><strong>偵測入口</strong>：提供辨識 Google AI 生成內容是否含 SynthID 浮水印的入口</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 Veo／Gemini 影片＋浮水印 → 選 SynthID；記住關鍵修飾語：每一幀、像素中、肉眼不可見、可偵測；看到「明顯警語／固定秒數／限制次數」→ 排除
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查 Google 官方 Veo 影片浮水印說明
+              <span>DeepMind 2024-05-14：embeds a watermark directly into the pix</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查是否為所有 Veo 影片
+              <span>官方：Starting today, all videos generated by Veo on VideoFX wi</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B／C：非可見警語或固定秒數
+              <span>官方明確描述為像素中不可見浮水印，未提警語／10 秒</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A：限制次數不解決辨識
+              <span>官方目的在 identification，不是配額</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(22) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(22)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>SynthID 與 Veo 的搭配是明確的企業產品常識；錯項皆為「明顯警語／固定秒數／限制次數」的典型直覺誤導，無需技術推導。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道生成式影片的「來源標示」採技術性浮水印（SynthID），而非形式性的警語或配額限制；同時測試對「每一幀、不可見」等官方措辭的掌握。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">Veo</span>
+            <span class="hash-tag">Gemini</span>
+            <span class="hash-tag">SynthID</span>
+            <span class="hash-tag">每一幀（every frame）</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>每幀像素嵌入不可見浮水印</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>所有 Veo（VideoFX）影片皆加註</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>SynthID 工具總覽</strong><br>
+            一致
           </div>
         </div>
       </article>

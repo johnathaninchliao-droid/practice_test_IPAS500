@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(30) 題目解析與架構圖｜第 30 題</title>
+  <title>初級 115.4-2.第二科.(30) 題目解析與架構圖｜場景：法律科技 RAG 系統「引用關聯性不足文件」，問引入**強化學習（…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(30) 題目解析與架構圖：第 30 題</h1>
+      <h1>初級 115.4-2.第二科.(30) 題目解析與架構圖：場景：法律科技 RAG 系統「引用關聯性不足文件」，問引入**強化學習（…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;一家法律科技公司導入 RAG 系統協助律師查詢判例，但有時會引用關聯性不足的文件，影響生成內容的可信度。若在流程中引入強化學習（Reinforcement Learning），其主要作用為何？&#x27;]</li>
+              <li>場景：法律科技 RAG 系統「引用關聯性不足文件」，問引入**強化學習（RL）**的主要作用。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">RL／RLHF 獎勵訊號（reward signal）</span>
+              <span class="pill">回饋驅動優化</span>
+              <span class="pill">檢索品質判斷</span>
+              <span class="pill">RAG（Lewis et al.</span>
+              <span class="pill">2020）</span>
+              <span class="pill">rerank／retriever 最佳化</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;一家法律科技公司導入 RAG 系統協助律師查詢判例，但有時會引用關聯性不足的文件，影響生成內容的可信度。若在流程中引入強化學習（Reinforcement Learning），其主要作用為何？&#x27;]
+            <strong>題幹重點：</strong>一家法律科技公司導入 RAG 系統協助律師查詢判例，但有時會引用關聯性不足的文件，影響生成內容的可信度。若在流程中引入強化學習（Reinforcement Learning），其主要作用為何？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「引入強化學習的主要作用」→ 找獎勵訊號／回饋驅動優化，而不是只找「成效變好」；若同時出現「機制（reward）」與「結果（排序變好）」，選機制那一項；看到「增加文件量」「直接用生成取代檢索」→ 與 RL 無關，快速排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 以律師回饋為獎勵訊號，優化檢索結果品質判斷) **最正確**</span>
+              強化學習的定義特徵是「依環境／回饋給予的獎勵訊號調整策略」；在 RAG 中以律師回饋或生成品質做 reward，優化 retriever／reranker 對文件關聯性的判斷，正是 RL 的主要作用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 改善檢索排序，使較相關文件優先) ⚠️ 高度相近但屬「結果描述」</span>
+              RL 優化後確實會讓排序更相關（如 R3、Rank-R1 等 RL-based retrieval），但「改善排序」本身也可由非 RL 方法（更好的 embedding、reranker 模型）達成，未點出 RL 的定義特徵（獎勵回饋）。已如實列為相近項，見第 3 節。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 增加知識庫文件數量) ❌ 錯誤</span>
+              那是擴充語料，與強化學習無關，且不能保證關聯性提升。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 以生成取代檢索) ❌ 錯誤</span>
+              那就不是 RAG 了，反而捨棄可追溯來源，與題幹「引用關聯性不足」的改善方向無關。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「引入強化學習的主要作用」→ 找獎勵訊號／回饋驅動優化，而不是只找「成效變好」；若同時出現「機制（reward）」與「結果（排序變好）」，選機制那一項；看到「增加文件量」「直接用生成取代檢索」→ 與 RL 無關，快速排除
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 基礎</strong></td>
+                  <td>已查證</td>
+                  <td>結合參數記憶（seq2seq）與非參數記憶（向量索引），以檢索到的文件增強生成</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RL 定義（獎勵驅動）</strong></td>
+                  <td>已查證</td>
+                  <td>代理人依環境回饋的 reward 訊號調整行為策略</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RL 優化 RAG 檢索</strong></td>
+                  <td>已查證</td>
+                  <td>以答案是否正確／生成品質做 reward，學習檢索參數或 reranker；對應「以回饋優化檢索品質判斷」</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RLHF 概念</strong></td>
+                  <td>已查證</td>
+                  <td>以人類回饋訓練 reward model，再優化模型行為</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 基礎</strong>：結合參數記憶（seq2seq）與非參數記憶（向量索引），以檢索到的文件增強生成</li>
+              <li><strong>RL 定義（獎勵驅動）</strong>：代理人依環境回饋的 reward 訊號調整行為策略</li>
+              <li><strong>RL 優化 RAG 檢索</strong>：以答案是否正確／生成品質做 reward，學習檢索參數或 reranker；對應「以回饋優化檢索品質判斷」</li>
+              <li><strong>RLHF 概念</strong>：以人類回饋訓練 reward model，再優化模型行為</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「引入強化學習的主要作用」→ 找獎勵訊號／回饋驅動優化，而不是只找「成效變好」；若同時出現「機制（reward）」與「結果（排序變好）」，選機制那一項；看到「增加文件量」「直接用生成取代檢索」→ 與 RL 無關，快速排除
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              RL 的定義是依 reward 訊號調整策略
+              <span>Sutton &amp; Barto；RLHF 說明</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              RAG 檢索優化研究確以答案正確／生成品質為 reward
+              <span>arXiv:2510.24652（R3）；arXiv:2604.02091（reranker with LLM feed</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              題幹「律師回饋」可視為 reward 來源
+              <span>RLHF 以人類回饋訓練 reward model</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              B 僅描述優化後的結果，非 RL 定義特徵
+              <span>排序改善亦可由非 RL 方法達成；列為相近項</span>
             </div>
           </div>
 
@@ -651,8 +672,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(30)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 RL 的核心在 reward，且 A、B 兩項高度相近，必須判別「機制 vs 結果」；屬理解型題而非單純記憶題。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握 RL 的定義特徵（獎勵訊號），並能把它對應到 RAG 的檢索品質問題；干擾項 B 刻意寫成「看似正確的結果」，用來區分「知道成效」與「知道手段」兩個層次。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">RL／RLHF 獎勵訊號（reward signal）</span>
+            <span class="hash-tag">回饋驅動優化</span>
+            <span class="hash-tag">檢索品質判斷</span>
+            <span class="hash-tag">RAG（Lewis et al.</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>RAG 原始定義（Lewis et al., 2020）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RL 以獎勵訊號調整策略</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>以 reward 優化 RAG 檢索／reranker</strong><br>
+            一致
           </div>
         </div>
       </article>

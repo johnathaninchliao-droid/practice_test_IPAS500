@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(09) 題目解析與架構圖｜第 09 題</title>
+  <title>初級 115.4-1.第一科.(09) 題目解析與架構圖｜場景：多分類（影片類型）的輸出層要把分數轉成「各類別機率分佈」，依機率高…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(09) 題目解析與架構圖：第 09 題</h1>
+      <h1>初級 115.4-1.第一科.(09) 題目解析與架構圖：場景：多分類（影片類型）的輸出層要把分數轉成「各類別機率分佈」，依機率高…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某影音串流平台建立神經網路模型，用於預測使用者最可能感興趣的影片類型。模型輸出層需將結果轉換為各類別的機率分佈，以便系統依機率高低推薦內容。下列哪一種函數最適合用於模型輸出層？&#x27;]</li>
+              <li>場景：多分類（影片類型）的輸出層要把分數轉成「各類別機率分佈」，依機率高低推薦。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">多分類</span>
+              <span class="pill">輸出層</span>
+              <span class="pill">機率分佈</span>
+              <span class="pill">總和為 1</span>
+              <span class="pill">Softmax</span>
+              <span class="pill">Sigmoid</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某影音串流平台建立神經網路模型，用於預測使用者最可能感興趣的影片類型。模型輸出層需將結果轉換為各類別的機率分佈，以便系統依機率高低推薦內容。下列哪一種函數最適合用於模型輸出層？&#x27;]
+            <strong>題幹重點：</strong>某影音串流平台建立神經網路模型，用於預測使用者最可能感興趣的影片類型。模型輸出層需將結果轉換為各類別的機率分佈，以便系統依機率高低推薦內容。下列哪一種函數最適合用於模型輸出層？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A Softmax)</strong> PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1，的多分類輸出層標準選擇；CrossEntropyLoss 即結合 log-softmax。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              「多分類＋互斥＋機率總和 1」→ Softmax；「二元／多標籤＋各類獨立判斷」→ Sigmoid；「Hidden layer 激活」→ ReLU；「回歸數值輸出」→ 線性
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Sigmoid) ❌ 非最佳</span>
+              Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 線性函數) ❌ 非機率</span>
+              線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D ReLU) ❌ 非機率</span>
+              ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              「多分類＋互斥＋機率總和 1」→ Softmax；「二元／多標籤＋各類獨立判斷」→ Sigmoid；「Hidden layer 激活」→ ReLU；「回歸數值輸出」→ 線性
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Softmax 定義</strong></td>
+                  <td>已查證</td>
+                  <td>將分數轉為各類機率，總和為 1</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>多分類損失配套</strong></td>
+                  <td>已查證</td>
+                  <td>結合 log-softmax，用於多分類訓練</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>神經網路輸出層範例</strong></td>
+                  <td>已查證</td>
+                  <td>示範以 softmax 輸出多類機率</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Softmax 定義</strong>：將分數轉為各類機率，總和為 1</li>
+              <li><strong>多分類損失配套</strong>：結合 log-softmax，用於多分類訓練</li>
+              <li><strong>神經網路輸出層範例</strong>：示範以 softmax 輸出多類機率</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            「多分類＋互斥＋機率總和 1」→ Softmax；「二元／多標籤＋各類獨立判斷」→ Sigmoid；「Hidden layer 激活」→ ReLU；「回歸數值輸出」→ 線性
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 PyTorch softmax 文件
+              <span>將 n 維輸入轉為各元素機率，總和為 1</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 PyTorch CrossEntropyLoss
+              <span>多分類標準損失，內部含 log-softmax</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定 A
+              <span>題幹要「各類別機率分佈」→ Softmax 正解</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 B
+              <span>Sigmoid 各類獨立、不加總為 1 → 非本題最佳</span>
             </div>
           </div>
 
@@ -652,7 +663,7 @@
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(09)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接點明「各類別機率分佈」，Softmax 是標準答案；屬定義層次辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「多分類互斥（Softmax）」與「二元／多標籤（Sigmoid）」，以及激活函數（ReLU）與輸出層機率轉換的不同角色。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">多分類</span>
+            <span class="hash-tag">輸出層</span>
+            <span class="hash-tag">機率分佈</span>
+            <span class="hash-tag">總和為 1</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>Softmax 輸出各類機率且總和 1</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>多分類損失與 softmax 配套</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>TensorFlow 實作範例</strong><br>
+            一致
           </div>
         </div>
       </article>

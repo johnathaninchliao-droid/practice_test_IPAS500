@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(21) 題目解析與架構圖｜第 21 題</title>
+  <title>初級 115.4-3.第一科.(21) 題目解析與架構圖｜場景：車流量時序預測，特意強調「前 15 分鐘壅塞會延續影響下一階段」，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(21) 題目解析與架構圖：第 21 題</h1>
+      <h1>初級 115.4-3.第一科.(21) 題目解析與架構圖：場景：車流量時序預測，特意強調「前 15 分鐘壅塞會延續影響下一階段」，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某交通局計劃預測未來 1 小時的路口車流量，以最佳化號誌時制配置。系統需要分析過去 24 小時的車流量資料。若模型設計著重於模擬「前一階段（如前 15 分鐘）的壅塞狀況會延續並影響下一階段」，下列哪一種深度學習架構最適合作為此預測模型的核心？&#x27;]</li>
+              <li>場景：車流量時序預測，特意強調「前 15 分鐘壅塞會延續影響下一階段」，要選能保留前後相依的深度學習架構。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">前一階段影響下一階段</span>
+              <span class="pill">時序相依／隱狀態</span>
+              <span class="pill">循環神經網路（RNN）；對照：CNN 局部空間特徵</span>
+              <span class="pill">GAN 生成</span>
+              <span class="pill">前饋無記憶</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某交通局計劃預測未來 1 小時的路口車流量，以最佳化號誌時制配置。系統需要分析過去 24 小時的車流量資料。若模型設計著重於模擬「前一階段（如前 15 分鐘）的壅塞狀況會延續並影響下一階段」，下列哪一種深度學習架構最適合作為此預測模型的核心？&#x27;]
+            <strong>題幹重點：</strong>某交通局計劃預測未來 1 小時的路口車流量，以最佳化號誌時制配置。系統需要分析過去 24 小時的車流量資料。若模型設計著重於模擬「前一階段（如前 15 分鐘）的壅塞狀況會延續並影響下一階段」，下列哪一種深度學習架構最適合作為此預測模型的核心？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D)</strong> RNN 透過隱狀態把前一步資訊傳到下一步，正符合「壅塞延續影響下一階段」的建模需求。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「前一時刻影響下一時刻、序列相依、延續效果」→ RNN；看到「影像、局部空間特徵」→ CNN；看到「生成新資料、真假對抗」→ GAN；看到「輸入彼此獨立、無記憶」→ 前饋網路
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              CNN 擅長擷取局部空間特徵（如影像），不以跨時間傳遞狀態見長。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              GAN 由生成器與判別器對抗學習，主要用於資料生成，不是時序預測的典型核心。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              前饋網路沒有循環連接，輸入之間彼此獨立，無法保留「前 15 分鐘壅塞」的狀態。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「前一時刻影響下一時刻、序列相依、延續效果」→ RNN；看到「影像、局部空間特徵」→ CNN；看到「生成新資料、真假對抗」→ GAN；看到「輸入彼此獨立、無記憶」→ 前饋網路
             </div>
           </div>
 
@@ -548,24 +552,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>循環與隱狀態</strong></td>
+                  <td>已查證</td>
+                  <td>讓前一步輸出或狀態回饋到下一步，以處理序列資料</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作佐證</strong></td>
+                  <td>已查證</td>
+                  <td>提供處理時間序列的循環層實作</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +576,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>循環與隱狀態</strong>：讓前一步輸出或狀態回饋到下一步，以處理序列資料</li>
+              <li><strong>實作佐證</strong>：提供處理時間序列的循環層實作</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「前一時刻影響下一時刻、序列相依、延續效果」→ RNN；看到「影像、局部空間特徵」→ CNN；看到「生成新資料、真假對抗」→ GAN；看到「輸入彼此獨立、無記憶」→ 前饋網路
           </div>
         </div>
       </article>
@@ -611,8 +606,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 RNN 定義
+              <span>Wikipedia：RNN 以循環連接保留先前時步資訊，適合序列資料</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +615,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>前 15 分鐘壅塞延續影響下一階段 → 需要跨時步記憶</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +624,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A/B/C
+              <span>CNN 看空間特徵；GAN 做生成；前饋沒有狀態傳遞</span>
             </div>
           </div>
 
@@ -650,9 +645,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(21) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(21)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「前一段影響下一段」幾乎直接寫出 RNN 的循環特性，屬架構辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +657,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從題幹的「延續與影響」讀出時間相依性，而不是被「深度學習架構」四字帶往 CNN 或 GAN。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">前一階段影響下一階段</span>
+            <span class="hash-tag">時序相依／隱狀態</span>
+            <span class="hash-tag">循環神經網路（RNN）；對照：CNN 局部空間特徵</span>
+            <span class="hash-tag">GAN 生成</span>
           </div>
         </div>
       </article>
@@ -671,8 +669,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>RNN 以循環處理序列相依</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Keras SimpleRNN 層文件</strong><br>
+            一致
           </div>
         </div>
       </article>

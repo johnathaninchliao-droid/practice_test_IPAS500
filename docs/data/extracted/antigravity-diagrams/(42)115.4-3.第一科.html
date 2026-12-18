@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(42) 題目解析與架構圖｜第 42 題</title>
+  <title>初級 115.4-3.第一科.(42) 題目解析與架構圖｜場景：客服機器人想讓回覆風格貼近**人類偏好**，在訓練**後期**導入…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(42) 題目解析與架構圖：第 42 題</h1>
+      <h1>初級 115.4-3.第一科.(42) 題目解析與架構圖：場景：客服機器人想讓回覆風格貼近**人類偏好**，在訓練**後期**導入…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某客服系統開發團隊希望聊天機器人的回覆風格更貼近人類偏好，因此在模型訓練後期導入人類回饋強化學習（Reinforcement Learning from Human Feedback, RLHF）技術。關於 RLHF 核心作法，下列敘述何者最正確？&#x27;]</li>
+              <li>場景：客服機器人想讓回覆風格貼近**人類偏好**，在訓練**後期**導入 RLHF。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">人類偏好評比</span>
+              <span class="pill">獎勵模型</span>
+              <span class="pill">以此優化策略；對照關鍵字：大規模預訓練</span>
+              <span class="pill">系統提示</span>
+              <span class="pill">監督式微調</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某客服系統開發團隊希望聊天機器人的回覆風格更貼近人類偏好，因此在模型訓練後期導入人類回饋強化學習（Reinforcement Learning from Human Feedback, RLHF）技術。關於 RLHF 核心作法，下列敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>某客服系統開發團隊希望聊天機器人的回覆風格更貼近人類偏好，因此在模型訓練後期導入人類回饋強化學習（Reinforcement Learning from Human Feedback, RLHF）技術。關於 RLHF 核心作法，下列敘述何者最正確？
           </div>
         </div>
       </article>
@@ -491,27 +495,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 偏好評比→獎勵模型→優化)</strong> Wikipedia：RLHF 訓練獎勵模型以代表偏好，再用強化學習訓練模型；Hugging Face：流程為預訓練、收集資料與訓練獎勵模型、再用 RL 微調。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「偏好比較、human feedback、獎勵模型、RL 微調」→ RLHF；看到「大量文本、下一個 token 預測」→ 預訓練；看到「system prompt、prompt 設計」→ 提示工程，不改參數；看到「高品質問答範例、supervised fine-tuning」→ SFT；它可以是 RLHF 前置步驟，但不能取代 RLHF 核心
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 大量公開文字重新預訓練) ❌ 不符合</span>
+              這是預訓練（pretraining），不是 RLHF 的核心；RLHF 發生在預訓練之後的對齊階段。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 調整系統提示) ❌ 不符合</span>
+              Prompt 設計不改變模型參數，也不涉及人類回饋與獎勵模型。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 高品質問答直接 SFT) ❌ 不符合</span>
+              SFT 是監督式微調，屬 RLHF 前的常見步驟，但沒有偏好比較與獎勵模型，不是 RLHF 核心。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「偏好比較、human feedback、獎勵模型、RL 微調」→ RLHF；看到「大量文本、下一個 token 預測」→ 預訓練；看到「system prompt、prompt 設計」→ 提示工程，不改參數；看到「高品質問答範例、supervised fine-tuning」→ SFT；它可以是 RLHF 前置步驟，但不能取代 RLHF 核心
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RLHF 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明RLHF 以人類對齊為目標，訓練獎勵模型代表偏好，再用於強化學習</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>三階段流程</strong></td>
+                  <td>已查證</td>
+                  <td>說明預訓練、收集偏好資料並訓練獎勵模型、RL 微調三個核心步驟</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>SFT 對照</strong></td>
+                  <td>已查證</td>
+                  <td>對照監督式微調與 RLHF 的角色差異</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RLHF 定義</strong>：說明RLHF 以人類對齊為目標，訓練獎勵模型代表偏好，再用於強化學習</li>
+              <li><strong>三階段流程</strong>：說明預訓練、收集偏好資料並訓練獎勵模型、RL 微調三個核心步驟</li>
+              <li><strong>SFT 對照</strong>：對照監督式微調與 RLHF 的角色差異</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「偏好比較、human feedback、獎勵模型、RL 微調」→ RLHF；看到「大量文本、下一個 token 預測」→ 預訓練；看到「system prompt、prompt 設計」→ 提示工程，不改參數；看到「高品質問答範例、supervised fine-tuning」→ SFT；它可以是 RLHF 前置步驟，但不能取代 RLHF 核心
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 RLHF 定義
+              <span>Wikipedia：RLHF 是讓代理與人類偏好對齊的技術，訓練獎勵模型代表偏好，再用 RL 訓練模型</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查流程
+              <span>Hugging Face：預訓練 LM→收集資料並訓練獎勵模型→以 RL 微調 LM</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「訓練後期導入」「回覆風格貼近人類偏好」即 RLHF 的對齊階段</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>大量網路文字預訓練是 RLHF 之前的階段</span>
             </div>
           </div>
 
@@ -651,8 +661,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(42)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>選項 B、D 都是真實訓練流程，需分辨何者才是 RLHF 核心；題幹 「訓練後期」提供關鍵提示。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道 RLHF 的與眾不同之處在於「偏好資料＋獎勵模型＋RL 優化」，而非一般訓練技巧。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">人類偏好評比</span>
+            <span class="hash-tag">獎勵模型</span>
+            <span class="hash-tag">以此優化策略；對照關鍵字：大規模預訓練</span>
+            <span class="hash-tag">系統提示</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>RLHF 訓練獎勵模型代表偏好</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RLHF 三階段：預訓練、獎勵模型、RL 微調</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>偏好資料蒐集為 RLHF 的一環</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(01) 題目解析與架構圖｜第 01 題</title>
+  <title>初級 115.4-3.第一科.(01) 題目解析與架構圖｜場景：製造廠預測設備故障風險；五年歷史資料已由資深工程師**逐一人工標註…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(01) 題目解析與架構圖：第 01 題</h1>
+      <h1>初級 115.4-3.第一科.(01) 題目解析與架構圖：場景：製造廠預測設備故障風險；五年歷史資料已由資深工程師**逐一人工標註…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造工廠計劃導入 AI 預測產線設備的故障風險。維護團隊整理了過去五年的設備運作資料，並由資深工程師逐一完成人工標註，將每筆資料標示為「正常運作」或「發生故障」。若要利用這批已完成標註的歷史資料訓練分類模型，下列哪一種機器學習方法最適合？&#x27;]</li>
+              <li>場景：製造廠預測設備故障風險；五年歷史資料已由資深工程師**逐一人工標註**為「正常運作／發生故障」，要用這批有標籤資料訓練**分類模型**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">人工標註</span>
+              <span class="pill">每筆資料都有標籤</span>
+              <span class="pill">正常／故障二分類</span>
+              <span class="pill">監督式學習</span>
+              <span class="pill">分類模型；對照關鍵字：無標籤分群（非監督式）</span>
+              <span class="pill">獎勵回饋（強化學習）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造工廠計劃導入 AI 預測產線設備的故障風險。維護團隊整理了過去五年的設備運作資料，並由資深工程師逐一完成人工標註，將每筆資料標示為「正常運作」或「發生故障」。若要利用這批已完成標註的歷史資料訓練分類模型，下列哪一種機器學習方法最適合？&#x27;]
+            <strong>題幹重點：</strong>某製造工廠計劃導入 AI 預測產線設備的故障風險。維護團隊整理了過去五年的設備運作資料，並由資深工程師逐一完成人工標註，將每筆資料標示為「正常運作」或「發生故障」。若要利用這批已完成標註的歷史資料訓練分類模型，下列哪一種機器學習方法最適合？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 監督式學習)</strong> IBM 與 AWS 官方定義：監督式學習使用「已標註資料集」，每筆輸入配對正確輸出，用來分類或預測結果；本題每筆設備資料已有「正常／故障」標籤，正是典型監督式分類。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先看有沒有標籤：每筆都有正確答案 → 監督式；完全沒有 → 非監督式；只有一部分有 → 半監督式；再看想要的輸出：分類／預測數值 → 監督式；分群／關聯探索 → 非監督式；決策策略與累積報酬 → 強化學習；題幹出現「人工標註」「標示為……」是監督式的強訊號
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 非監督式學習) ❌ 不適合</span>
+              AWS 定義非監督式學習是在**未標註**資料上尋找隱藏結構（如分群）；本題已有人工標註，不需靠無標籤探索。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 強化學習) ❌ 不適合</span>
+              強化學習的核心是 agent 在環境中採取行動、收到獎勵／懲罰後調整策略；題幹沒有行動—獎勵循環，只是從歷史標註學習。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 半監督式學習) ❌ 不適合</span>
+              半監督式學習的適用前提是**少量標註＋大量未標註**混合（scikit-learn 官方文件即以小量 labeled、大量 unlabeled 描述）；本題強調「逐一完成人工標註」，全部有標籤，無需半監督機制。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先看有沒有標籤：每筆都有正確答案 → 監督式；完全沒有 → 非監督式；只有一部分有 → 半監督式；再看想要的輸出：分類／預測數值 → 監督式；分群／關聯探索 → 非監督式；決策策略與累積報酬 → 強化學習；題幹出現「人工標註」「標示為……」是監督式的強訊號
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>監督式學習定義</strong></td>
+                  <td>已查證</td>
+                  <td>以已標註資料訓練模型，使模型能分類資料或預測結果</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>標註資料內涵</strong></td>
+                  <td>已查證</td>
+                  <td>說明訓練樣本需含輸入與正確輸出，人工標註可能需領域專業知識</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與非監督式對照</strong></td>
+                  <td>已查證</td>
+                  <td>對比「有標籤」與「無標籤」的學習差異，利於排除 B</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>半監督式前提</strong></td>
+                  <td>已查證</td>
+                  <td>界定半監督式為少量已標註＋大量未標註，利於排除 D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>監督式學習定義</strong>：以已標註資料訓練模型，使模型能分類資料或預測結果</li>
+              <li><strong>標註資料內涵</strong>：說明訓練樣本需含輸入與正確輸出，人工標註可能需領域專業知識</li>
+              <li><strong>與非監督式對照</strong>：對比「有標籤」與「無標籤」的學習差異，利於排除 B</li>
+              <li><strong>半監督式前提</strong>：界定半監督式為少量已標註＋大量未標註，利於排除 D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先看有沒有標籤：每筆都有正確答案 → 監督式；完全沒有 → 非監督式；只有一部分有 → 半監督式；再看想要的輸出：分類／預測數值 → 監督式；分群／關聯探索 → 非監督式；決策策略與累積報酬 → 強化學習；題幹出現「人工標註」「標示為……」是監督式的強訊號
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查監督式學習官方定義
+              <span>IBM：supervised learning uses labeled data sets to train AI m</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              核對題幹資料狀態
+              <span>「資深工程師逐一完成人工標註」「標示為正常運作或發生故障」→ 每筆皆有標籤</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              核對任務型態
+              <span>訓練「分類模型」→ 監督式分類（classification）典型任務</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>AWS：非監督式學習使用 unlabeled data set，與題幹不符</span>
             </div>
           </div>
 
@@ -652,7 +669,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(01)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹明確寫出「逐一人工標註」與二分類標籤，直接對應監督式學習定義；屬入門定義辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗初級考生能否從題幹的「人工標註／正常或故障標籤」正確判定學習類型，並區分監督式、非監督式、強化學習、半監督式四種常見分類，避免只背名稱不看資料狀態。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">人工標註</span>
+            <span class="hash-tag">每筆資料都有標籤</span>
+            <span class="hash-tag">正常／故障二分類</span>
+            <span class="hash-tag">監督式學習</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>監督式學習以標註資料訓練分類／預測</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>標註資料需輸入與正確輸出配對</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>非監督式學習使用未標註資料</strong><br>
+            一致
           </div>
         </div>
       </article>

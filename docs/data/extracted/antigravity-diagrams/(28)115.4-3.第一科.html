@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-3.第一科.(28) 題目解析與架構圖｜場景：歷年田區的日照、降雨、施肥、土壤酸鹼值，搭配**當季實際稻米產量（…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-3.第一科.(28) 題目解析與架構圖：場景：歷年田區的日照、降雨、施肥、土壤酸鹼值，搭配**當季實際稻米產量（…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某農業合作社欲根據歷年各田區的日照時數、降雨量、施肥量及土壤酸鹼值等資料，搭配各田區當季實際收穫的稻米產量（公噸），建立模型，以預測下一季新田區的稻米產量（連續數值）。請問下列哪一組「學習類型／演算法／評估方式」的搭配最為合理？&#x27;]</li>
+              <li>場景：歷年田區的日照、降雨、施肥、土壤酸鹼值，搭配**當季實際稻米產量（公噸）**，要建立模型預測下一季新田區的**連續數值產量**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">有實際產量標籤</span>
+              <span class="pill">監督式學習</span>
+              <span class="pill">線性迴歸</span>
+              <span class="pill">MAE</span>
+              <span class="pill">連續數值；對照關鍵字：K-Means 分群</span>
+              <span class="pill">Q-learning 累積報酬</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某農業合作社欲根據歷年各田區的日照時數、降雨量、施肥量及土壤酸鹼值等資料，搭配各田區當季實際收穫的稻米產量（公噸），建立模型，以預測下一季新田區的稻米產量（連續數值）。請問下列哪一組「學習類型／演算法／評估方式」的搭配最為合理？&#x27;]
+            <strong>題幹重點：</strong>某農業合作社欲根據歷年各田區的日照時數、降雨量、施肥量及土壤酸鹼值等資料，搭配各田區當季實際收穫的稻米產量（公噸），建立模型，以預測下一季新田區的稻米產量（連續數值）。請問下列哪一組「學習類型／演算法／評估方式」的搭配最為合理？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 監督式／線性迴歸／MAE)</strong> 每筆田區資料都有實際產量標籤，屬監督式；預測連續公噸數適合線性迴歸；MAE 是直接衡量預測值與真實值平均絕對差的迴歸指標。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹有「實際收穫產量（公噸）」作為答案欄 → 監督式學習；輸出為連續數值 → 迴歸，不是分類或分群；迴歸演算法可用線性迴歸；迴歸指標可用 MAE／MSE／MAPE；看到 K-Means 先_CHECK_是否無標籤分群；看到 SVC／混淆矩陣先_CHECK_是否分類；看到 Q-learning 先_CHECK_是否有獎勵回饋
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 監督式／K-means／Accuracy) ❌ 錯誤</span>
+              雖然有標籤屬監督式，但 K-Means 是無標籤分群演算法；Accuracy 也不是連續產量預測的主要評估方式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 強化學習／Q-learning／累積報酬) ❌ 錯誤</span>
+              題幹沒有 agent 行動、環境回饋或獎勵最大化；Q-learning 與累積報酬屬強化學習，不適合這類有標籤迴歸問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 監督式／SVC／混淆矩陣) ❌ 錯誤</span>
+              SVC 是分類器，混淆矩陣用於分類結果；本題輸出是連續產量，而非類別標籤。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹有「實際收穫產量（公噸）」作為答案欄 → 監督式學習；輸出為連續數值 → 迴歸，不是分類或分群；迴歸演算法可用線性迴歸；迴歸指標可用 MAE／MSE／MAPE；看到 K-Means 先_CHECK_是否無標籤分群；看到 SVC／混淆矩陣先_CHECK_是否分類；看到 Q-learning 先_CHECK_是否有獎勵回饋
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>監督式學習</strong></td>
+                  <td>已查證</td>
+                  <td>以含正確輸出的資料訓練模型，對應「歷年資料＋實際產量」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>線性迴歸</strong></td>
+                  <td>已查證</td>
+                  <td>建立特徵與連續目標值間的線性預測模型</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>MAE</strong></td>
+                  <td>已查證</td>
+                  <td>計算預測與真實值絕對差的平均，衡量迴歸誤差</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>K-Means 對照</strong></td>
+                  <td>已查證</td>
+                  <td>確認 K-Means 屬無標籤分群，排除 A</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>監督式學習</strong>：以含正確輸出的資料訓練模型，對應「歷年資料＋實際產量」</li>
+              <li><strong>線性迴歸</strong>：建立特徵與連續目標值間的線性預測模型</li>
+              <li><strong>MAE</strong>：計算預測與真實值絕對差的平均，衡量迴歸誤差</li>
+              <li><strong>K-Means 對照</strong>：確認 K-Means 屬無標籤分群，排除 A</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹有「實際收穫產量（公噸）」作為答案欄 → 監督式學習；輸出為連續數值 → 迴歸，不是分類或分群；迴歸演算法可用線性迴歸；迴歸指標可用 MAE／MSE／MAPE；看到 K-Means 先_CHECK_是否無標籤分群；看到 SVC／混淆矩陣先_CHECK_是否分類；看到 Q-learning 先_CHECK_是否有獎勵回饋
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查監督式學習定義
+              <span>IBM：supervised learning uses labeled data sets to predict ou</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹標籤
+              <span>「歷年資料＋當季實際收穫稻米產量」→ 每筆有正確輸出</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定輸出型態
+              <span>稻米產量（公噸）為連續數值 → 迴歸</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              查線性迴歸與 MAE
+              <span>scikit-learn：LinearRegression .predict 連續值；mean_absolute_err</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹明示「實際產量」與「連續數值」，套用監督式迴歸基本定義即可選出 C；錯項也屬常見誤配。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否用「有無實際答案標籤」「輸出是否連續」兩道關卡，把監督式、迴歸、評估指標串成一個一致組合。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">有實際產量標籤</span>
+            <span class="hash-tag">監督式學習</span>
+            <span class="hash-tag">線性迴歸</span>
+            <span class="hash-tag">MAE</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>監督式學習使用已標註資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>線性迴歸預測連續數值</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>MAE 為平均絕對誤差</strong><br>
+            一致
           </div>
         </div>
       </article>

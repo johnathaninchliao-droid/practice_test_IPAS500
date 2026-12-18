@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-2.第一科.(28) 題目解析與架構圖｜場景：深度網路訓練時 loss 震盪、不同 mini-batch 造成學…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-2.第一科.(28) 題目解析與架構圖：場景：深度網路訓練時 loss 震盪、不同 mini-batch 造成學…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某 AI 團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善此問題，團隊在各隱藏層加入 Batch Normalization 機制。請問此調整在訓練階段最主要的作用為何？&#x27;]</li>
+              <li>場景：深度網路訓練時 loss 震盪、不同 mini-batch 造成學習方向不穩；解法是在各**隱藏層**加入 Batch Normalization。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">Batch Normalization</span>
+              <span class="pill">Internal Covariate Shift</span>
+              <span class="pill">mini-batch 統計量（mean／variance）</span>
+              <span class="pill">梯度穩定</span>
+              <span class="pill">更高學習率</span>
+              <span class="pill">γ／β 可學習縮放平移</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某 AI 團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善此問題，團隊在各隱藏層加入 Batch Normalization 機制。請問此調整在訓練階段最主要的作用為何？&#x27;]
+            <strong>題幹重點：</strong>某 AI 團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善此問題，團隊在各隱藏層加入 Batch Normalization 機制。請問此調整在訓練階段最主要的作用為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹出現「loss 震盪、批次間不穩、隱藏層加入 BN」→ 直接連到 internal covariate shift 與 mini-batch 統計量；看到「輸入標準化／初始化／非線性」都要排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 將輸入影像標準化) ❌ 錯誤</span>
+              輸入影像標準化發生在資料前處理（進入模型之前）；BN 是在每個隱藏層對 mini-batch 的活化值做正規化，兩者層級不同。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 自動調整權重初始化) ❌ 錯誤</span>
+              BN 不修改初始化；它對每批次特徵做 `(x−E[x])/√(Var[x]+ε)·γ+β`，γ、β 是訓練出的縮放平移參數，不是初始化策略。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 增加非線性能力) ❌ 錯誤</span>
+              BN 本身是線性正規化＋可學習仿射變換，非線性來自 ReLU 等 activation；BN 反而常見效果是讓飽和非線性更好訓練。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 降低批次間內部特徵分布變動) **最正確**</span>
+              原始論文即以「reducing internal covariate shift」為標題，PyTorch 官方文件逐字說明按 mini-batch 計算 mean／variance 並正規化，目的正是讓梯度更新更穩定。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹出現「loss 震盪、批次間不穩、隱藏層加入 BN」→ 直接連到 internal covariate shift 與 mini-batch 統計量；看到「輸入標準化／初始化／非線性」都要排除
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Batch Normalization</strong></td>
+                  <td>已查證</td>
+                  <td>讓正規化成為模型架構的一部分、按 mini-batch 執行；可用更高學習率、對初始化不那麼敏感，並有輕微正則化效果</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方實作與公式</strong></td>
+                  <td>已查證</td>
+                  <td>明確給出 `y=(x−E[x])/√(Var[x]+ε)·γ+β`，並說明 mean／std 按 mini-batch 逐維計算、γ／β 可學習</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Batch Normalization</strong>：讓正規化成為模型架構的一部分、按 mini-batch 執行；可用更高學習率、對初始化不那麼敏感，並有輕微正則化效果</li>
+              <li><strong>官方實作與公式</strong>：明確給出 `y=(x−E[x])/√(Var[x]+ε)·γ+β`，並說明 mean／std 按 mini-batch 逐維計算、γ／β 可學習</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹出現「loss 震盪、批次間不穩、隱藏層加入 BN」→ 直接連到 internal covariate shift 與 mini-batch 統計量；看到「輸入標準化／初始化／非線性」都要排除
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先定位問題：「不同批次造成學習方向不穩」
+              <span>題幹；對應論文所稱 internal covariate shift</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查原始論文
+              <span>Ioffe &amp; Szegedy（2015）：前三層輸入分布在訓練中隨前一層參數改變而變，降低學習速度；方法為對每層輸入做</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查官方公式
+              <span>PyTorch BatchNorm1d：按 mini-batch 逐維算 mean／variance，`(x−E[x])</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              逐一排除 A／B／C
+              <span>A 是輸入前處理、B 是初始化、C 是 activation；三者都不是 BN 的功能</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道 BN 作用於隱藏層而非輸入，但選項 D 直接寫出核心詞「內部特徵分布變動」，與論文標題高度對應。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把 BN 與「輸入標準化」「權重初始化」「激活函數」區分開，並掌握其真正目標——統計層面的 internal covariate shift。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">Batch Normalization</span>
+            <span class="hash-tag">Internal Covariate Shift</span>
+            <span class="hash-tag">mini-batch 統計量（mean／variance）</span>
+            <span class="hash-tag">梯度穩定</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>BN 的原始動機與效果（2015）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>BN 公式、mini-batch 統計、可學習 γ／β</strong><br>
+            一致
           </div>
         </div>
       </article>

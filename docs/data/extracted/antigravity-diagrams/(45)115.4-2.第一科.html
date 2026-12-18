@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(45) 題目解析與架構圖｜第 45 題</title>
+  <title>初級 115.4-2.第一科.(45) 題目解析與架構圖｜場景：路口攝影機要即時辨識汽車、機車、公車等影像物件並計數，屬於影像分類…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(45) 題目解析與架構圖：第 45 題</h1>
+      <h1>初級 115.4-2.第一科.(45) 題目解析與架構圖：場景：路口攝影機要即時辨識汽車、機車、公車等影像物件並計數，屬於影像分類…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某智慧交通系統在城市主要路口安裝監視攝影機，需即時識別畫面中的汽車、機車、公車等不同車輛類型，並統計各路口的車輛流量以支援號誌控制優化。下列哪一種神經網路架構最適合處理此類影像中的物件類型識別任務？&#x27;]</li>
+              <li>場景：路口攝影機要即時辨識汽車、機車、公車等影像物件並計數，屬於影像分類／物件辨識任務。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">CNN</span>
+              <span class="pill">image classification</span>
+              <span class="pill">computer vision</span>
+              <span class="pill">vehicle detection</span>
+              <span class="pill">RNN</span>
+              <span class="pill">LSTM</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某智慧交通系統在城市主要路口安裝監視攝影機，需即時識別畫面中的汽車、機車、公車等不同車輛類型，並統計各路口的車輛流量以支援號誌控制優化。下列哪一種神經網路架構最適合處理此類影像中的物件類型識別任務？&#x27;]
+            <strong>題幹重點：</strong>某智慧交通系統在城市主要路口安裝監視攝影機，需即時識別畫面中的汽車、機車、公車等不同車輛類型，並統計各路口的車輛流量以支援號誌控制優化。下列哪一種神經網路架構最適合處理此類影像中的物件類型識別任務？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到影像、車輛類型、攝影機畫面，首選 CNN；看到時間序列才想 RNN／LSTM
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A RNN) ❌ 錯誤</span>
+              RNN 主要處理序列依賴，不是影像空間特徵的首選架構。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B CNN) **最正確**</span>
+              卷積運算保留局部空間結構並共享權重，是影像分類與物件辨識的經典架構。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C LSTM) ❌ 錯誤</span>
+              LSTM 適合長序列依賴；本題核心是影像中物件的空間特徵。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D MLP) ❌ 錯誤</span>
+              MLP 可分類攤平後的像素，但會破壞空間結構，通常不如 CNN 適合影像。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到影像、車輛類型、攝影機畫面，首選 CNN；看到時間序列才想 RNN／LSTM
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>CNN 經典應用</strong></td>
+                  <td>已查證</td>
+                  <td>以卷積網路處理影像辨識任務；沒有單一 inventor，以代表論文呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>大規模影像分類</strong></td>
+                  <td>已查證</td>
+                  <td>顯示深層 CNN 在大規模影像分類上的突破性表現</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作教材</strong></td>
+                  <td>已查證</td>
+                  <td>以 CNN 建構影像分類模型的官方教學</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>CNN 經典應用</strong>：以卷積網路處理影像辨識任務；沒有單一 inventor，以代表論文呈現</li>
+              <li><strong>大規模影像分類</strong>：顯示深層 CNN 在大規模影像分類上的突破性表現</li>
+              <li><strong>實作教材</strong>：以 CNN 建構影像分類模型的官方教學</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到影像、車輛類型、攝影機畫面，首選 CNN；看到時間序列才想 RNN／LSTM
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 CNN 用途
+              <span>LeCun 1998 與 Krizhevsky 2012 都以 CNN 處理影像辨識／分類。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方教材
+              <span>TensorFlow 影像分類教程以 CNN 為主。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>路口影像車輛類型辨識正是影像分類。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除他項
+              <span>RNN／LSTM 處理序列，MLP 不如 CNN 保留空間結構。</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(45) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(45)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題目直接問影像物件類型識別，CNN 是基礎知識。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依資料型態選架構：影像用 CNN，序列用 RNN／LSTM。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">CNN</span>
+            <span class="hash-tag">image classification</span>
+            <span class="hash-tag">computer vision</span>
+            <span class="hash-tag">vehicle detection</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>CNN 用於影像辨識</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>深層 CNN 影像分類</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>TensorFlow 官方影像分類教程</strong><br>
+            一致
           </div>
         </div>
       </article>

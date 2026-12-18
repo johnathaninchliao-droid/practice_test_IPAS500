@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(13) 題目解析與架構圖｜第 13 題</title>
+  <title>初級 114.4-4.第一科.(13) 題目解析與架構圖｜應用情境與機器學習類型搭配</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(13) 題目解析與架構圖：第 13 題</h1>
+      <h1>初級 114.4-4.第一科.(13) 題目解析與架構圖：應用情境與機器學習類型搭配</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;下列哪一項應用情境與機器學習類型搭配正確？&#x27;]</li>
+              <li>應用情境與機器學習類型搭配</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">監督式</span>
+              <span class="pill">非監督式</span>
+              <span class="pill">強化式</span>
+              <span class="pill">半監督式</span>
+              <span class="pill">標籤</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;下列哪一項應用情境與機器學習類型搭配正確？&#x27;]
+            <strong>題幹重點：</strong>下列哪一項應用情境與機器學習類型搭配正確？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D)</strong> 輸入歷史股價，無任何標籤，把走勢劃分群組→非監督式學習 (clustering)。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              A 半監督≠純監督、B 獎勵→RL、C 已標籤→監督；D 無標籤分群→非監督
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              少量標註+大量未標註結合→半監督式學習 (Semi-supervised)，非純監督式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯項</span>
+              試駕獎勵/懲罰調整策略→強化式學習 (RL)，非非監督式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) 錯項</span>
+              已知「是否流失」標籤預測→監督式學習，非強化式。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              A 半監督≠純監督、B 獎勵→RL、C 已標籤→監督；D 無標籤分群→非監督
             </div>
           </div>
 
@@ -548,24 +552,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>監督式 (Supervised)</strong></td>
+                  <td>已查證</td>
+                  <td>https://en.wikipedia.org/wiki/Supervised_learning</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>非監督式 (Unsupervised)</strong></td>
+                  <td>已查證</td>
+                  <td>https://en.wikipedia.org/wiki/Unsupervised_learning</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>強化式 (RL)</strong></td>
+                  <td>已查證</td>
+                  <td>https://en.wikipedia.org/wiki/Reinforcement_learning</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>半監督式 (Semi-supervised)</strong></td>
+                  <td>已查證</td>
+                  <td>https://en.wikipedia.org/wiki/Semi-supervised_learning</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>監督式 (Supervised)</strong>：https://en.wikipedia.org/wiki/Supervised_learning</li>
+              <li><strong>非監督式 (Unsupervised)</strong>：https://en.wikipedia.org/wiki/Unsupervised_learning</li>
+              <li><strong>強化式 (RL)</strong>：https://en.wikipedia.org/wiki/Reinforcement_learning</li>
+              <li><strong>半監督式 (Semi-supervised)</strong>：https://en.wikipedia.org/wiki/Semi-supervised_learning</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            A 半監督≠純監督、B 獎勵→RL、C 已標籤→監督；D 無標籤分群→非監督
           </div>
         </div>
       </article>
@@ -611,8 +618,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              D
+              <span>無標籤分群→非監督。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +627,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除
+              <span>A 半監督、B RL、C 監督。</span>
             </div>
           </div>
 
@@ -650,9 +648,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(13) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(13)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需分辨監督/非監督/強化/半監督細微差異，屬初級偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +660,10 @@
           <p><strong>題目設計目的／動機：</strong>考查四種學習類型與場景精確搭配；關鍵字：標籤、獎勵、半監督、分群。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">監督式</span>
+            <span class="hash-tag">非監督式</span>
+            <span class="hash-tag">強化式</span>
+            <span class="hash-tag">半監督式</span>
           </div>
         </div>
       </article>
@@ -671,8 +672,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>Supervised</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Unsupervised</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>RL</strong><br>
+            已查證
           </div>
         </div>
       </article>

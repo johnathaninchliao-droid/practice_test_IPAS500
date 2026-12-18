@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 115.4-2.第二科.(47) 題目解析與架構圖｜場景：物流導入生成式 AI 做路況預測與路線優化，每月 500 萬筆資料…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 115.4-2.第二科.(47) 題目解析與架構圖：場景：物流導入生成式 AI 做路況預測與路線優化，每月 500 萬筆資料…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司計劃導入生成式 AI 來預測交通流量並優化配送路線，預期每月處理 500 萬筆路況資料。在進行成本效益評估時，下列何者不屬於 TCO（Total Cost of Ownership）分析中的直接成本考量？&#x27;]</li>
+              <li>場景：物流導入生成式 AI 做路況預測與路線優化，每月 500 萬筆資料；問「不屬於 TCO 直接成本考量」者。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">TCO（總持有成本）</span>
+              <span class="pill">直接成本 vs 間接成本／效益</span>
+              <span class="pill">Gartner／IBM 定義</span>
+              <span class="pill">燃油與維運成本下降是「節省／效益」不是成本</span>
+              <span class="pill">Token 費用</span>
+              <span class="pill">雲端運算儲存</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司計劃導入生成式 AI 來預測交通流量並優化配送路線，預期每月處理 500 萬筆路況資料。在進行成本效益評估時，下列何者不屬於 TCO（Total Cost of Ownership）分析中的直接成本考量？&#x27;]
+            <strong>題幹重點：</strong>某物流公司計劃導入生成式 AI 來預測交通流量並優化配送路線，預期每月處理 500 萬筆路況資料。在進行成本效益評估時，下列何者不屬於 TCO（Total Cost of Ownership）分析中的直接成本考量？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不屬於 TCO 直接成本」→ 找不是花錢的項目，尤其是「成本下降／效率提升／節省」；TCO 直接成本：可Trace到具體支出的項目（API 費、雲端資源、硬體、人力）；間接成本則是難直接歸屬的項目（訓練時間、維護人力、停機損失）；效益則單獨立項；注意題目的「直接成本考量」：C 連成本都不是，當然不屬直接成本
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A API 呼叫的 Token 使用費用) ❌ 屬直接成本（故非答案）</span>
+              推理階段的按量計價支出，可直接歸屬於 AI 系統，屬直接成本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 雲端運算與儲存資源成本) ❌ 屬直接成本（故非答案）</span>
+              為支援即時分析所購置的雲端資源，是明確的直接支出。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 燃油與車輛維運成本下降) **最正確（不屬直接成本）**</span>
+              「成本下降」是導入後的**效益／節省**，不是支出；TCO 分析直接成本是花出去的錢，本項是省下來的錢，故不屬直接成本考量。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D GPU 運算與基礎設施成本) ❌ 屬直接成本（故非答案）</span>
+              訓練與優化所投入的硬體／基礎設施，是直接成本。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不屬於 TCO 直接成本」→ 找不是花錢的項目，尤其是「成本下降／效率提升／節省」；TCO 直接成本：可Trace到具體支出的項目（API 費、雲端資源、硬體、人力）；間接成本則是難直接歸屬的項目（訓練時間、維護人力、停機損失）；效益則單獨立項；注意題目的「直接成本考量」：C 連成本都不是，當然不屬直接成本
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>TCO 定義</strong></td>
+                  <td>已查證</td>
+                  <td>TCO 估算產品或服務在整個生命週期的直接與間接成本，而非只看購入價格</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Gartner TCO 方法</strong></td>
+                  <td>已查證</td>
+                  <td>直接成本可Trace至付款／預算項目；間接成本難以直接歸屬但規模可觀</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>成本與效益區分</strong></td>
+                  <td>已查證</td>
+                  <td>ROI 以（效益－成本）÷成本計算；成本下降屬效益面</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>完整成本概念</strong></td>
+                  <td>已查證</td>
+                  <td>涵蓋取得、使用到報廢的所有直接與間接成本</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>TCO 定義</strong>：TCO 估算產品或服務在整個生命週期的直接與間接成本，而非只看購入價格</li>
+              <li><strong>Gartner TCO 方法</strong>：直接成本可Trace至付款／預算項目；間接成本難以直接歸屬但規模可觀</li>
+              <li><strong>成本與效益區分</strong>：ROI 以（效益－成本）÷成本計算；成本下降屬效益面</li>
+              <li><strong>完整成本概念</strong>：涵蓋取得、使用到報廢的所有直接與間接成本</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不屬於 TCO 直接成本」→ 找不是花錢的項目，尤其是「成本下降／效率提升／節省」；TCO 直接成本：可Trace到具體支出的項目（API 費、雲端資源、硬體、人力）；間接成本則是難直接歸屬的項目（訓練時間、維護人力、停機損失）；效益則單獨立項；注意題目的「直接成本考量」：C 連成本都不是，當然不屬直接成本
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              TCO 分析對象是生命週期的直接＋間接成本
+              <span>Wikipedia；IBM；Gartner</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              A Token 費用、B 雲端資源、D GPU 基礎設施皆為實際支出
+              <span>與上述來源比對，屬直接成本</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              C「成本下降」是節省／效益，不是支出
+              <span>PwC／APQC：ROI 中效益與成本分列</span>
             </div>
           </div>
 
@@ -650,9 +662,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(47)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>A、B、D 明顯都是花錢項目，C 寫的是「成本下降」，語意上即非成本；辨識門檻低。</p>
         </div>
       </article>
 
@@ -662,7 +674,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 TCO 的「成本」本質——只有支出才算成本，「成本下降」是效益；並用 AI 專案常見支出項（Token、雲端、GPU）做為對照，測試成本與效益的區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">TCO（總持有成本）</span>
+            <span class="hash-tag">直接成本 vs 間接成本／效益</span>
+            <span class="hash-tag">Gartner／IBM 定義</span>
+            <span class="hash-tag">燃油與維運成本下降是「節省／效益」不是成本</span>
           </div>
         </div>
       </article>
@@ -671,8 +686,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>TCO 定義與直接／間接成本</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Gartner TCO 方法論</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>成本與效益區分（ROI 公式）</strong><br>
+            一致
           </div>
         </div>
       </article>

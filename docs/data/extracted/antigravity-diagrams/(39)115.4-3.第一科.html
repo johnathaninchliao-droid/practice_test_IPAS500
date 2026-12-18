@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(39) 題目解析與架構圖｜第 39 題</title>
+  <title>初級 115.4-3.第一科.(39) 題目解析與架構圖｜場景：舊照片修復；訓練流程明確為**清晰影像逐步加隨機雜訊至純雜訊**，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(39) 題目解析與架構圖：第 39 題</h1>
+      <h1>初級 115.4-3.第一科.(39) 題目解析與架構圖：場景：舊照片修復；訓練流程明確為**清晰影像逐步加隨機雜訊至純雜訊**，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某手機應用程式提供「舊照片修復」功能，使用者上傳模糊照片後即可產生清晰版本。其模型訓練流程為：先將清晰影像逐步加入隨機雜訊，直到完全變成雜訊影像，再訓練模型學習如何逐步去除雜訊，以還原出清晰影像。請問此功能最主要採用下列哪一種生成式 AI 模型架構？&#x27;]</li>
+              <li>場景：舊照片修復；訓練流程明確為**清晰影像逐步加隨機雜訊至純雜訊**，再**學習逐步去雜訊還原**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">前向加雜訊</span>
+              <span class="pill">反向去雜訊</span>
+              <span class="pill">兩階段擴散過程；對照關鍵字：對抗訓練</span>
+              <span class="pill">單純卷積</span>
+              <span class="pill">變分編碼</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某手機應用程式提供「舊照片修復」功能，使用者上傳模糊照片後即可產生清晰版本。其模型訓練流程為：先將清晰影像逐步加入隨機雜訊，直到完全變成雜訊影像，再訓練模型學習如何逐步去除雜訊，以還原出清晰影像。請問此功能最主要採用下列哪一種生成式 AI 模型架構？&#x27;]
+            <strong>題幹重點：</strong>某手機應用程式提供「舊照片修復」功能，使用者上傳模糊照片後即可產生清晰版本。其模型訓練流程為：先將清晰影像逐步加入隨機雜訊，直到完全變成雜訊影像，再訓練模型學習如何逐步去除雜訊，以還原出清晰影像。請問此功能最主要採用下列哪一種生成式 AI 模型架構？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 擴散模型)</strong> Wikipedia：擴散模型由前向擴散與反向取樣組成，訓練神經網路逐步去除高斯雜訊；Hugging Face 說明固定前向過程加噪至純雜訊，再學會反向去噪。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「逐步加入隨機雜訊→直到純雜訊→逐步去雜訊還原」→ 擴散模型；看到「生成器 vs 鑑別器」→ GAN；看到「編碼器→潛在變數→解碼器」→ VAE；看到「卷積層、局部特徵」→ CNN；它可作為擴散模型內部的網路，但不是整個生成架構的名稱
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A GAN) ❌ 不符合</span>
+              GAN 由生成器與鑑別器對抗訓練，題幹沒有對抗角色，而是雜訊逐步加入再逐步移除。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B CNN) ❌ 不符合</span>
+              CNN 是神經網路層架構，不是「加雜訊→去雜訊」的生成式訓練流程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C VAE) ❌ 不符合</span>
+              VAE 以編碼器—解碼器學習潛在分布，雖也是生成模型，但不以逐步加噪／逐步去噪為核心流程。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「逐步加入隨機雜訊→直到純雜訊→逐步去雜訊還原」→ 擴散模型；看到「生成器 vs 鑑別器」→ GAN；看到「編碼器→潛在變數→解碼器」→ VAE；看到「卷積層、局部特徵」→ CNN；它可作為擴散模型內部的網路，但不是整個生成架構的名稱
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>前向／反向擴散</strong></td>
+                  <td>已查證</td>
+                  <td>說明擴散模型由前向加噪過程與反向取樣過程兩部分組成，並訓練網路逐步去噪</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>DDPM 流程實作說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明固定前向過程逐步加高斯雜訊至純雜訊，再以學習到的反向過程逐步還原影像</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>去噪應用</strong></td>
+                  <td>已查證</td>
+                  <td>列出去噪、修復、超解析等典型用途，對應舊照片修復</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>前向／反向擴散</strong>：說明擴散模型由前向加噪過程與反向取樣過程兩部分組成，並訓練網路逐步去噪</li>
+              <li><strong>DDPM 流程實作說明</strong>：說明固定前向過程逐步加高斯雜訊至純雜訊，再以學習到的反向過程逐步還原影像</li>
+              <li><strong>去噪應用</strong>：列出去噪、修復、超解析等典型用途，對應舊照片修復</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「逐步加入隨機雜訊→直到純雜訊→逐步去雜訊還原」→ 擴散模型；看到「生成器 vs 鑑別器」→ GAN；看到「編碼器→潛在變數→解碼器」→ VAE；看到「卷積層、局部特徵」→ CNN；它可作為擴散模型內部的網路，但不是整個生成架構的名稱
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查模型定義
+              <span>Wikipedia《Diffusion model》：由前向擴散過程與反向取樣過程兩部分組成，訓練網路逐步去除高斯雜訊</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查流程細節
+              <span>Hugging Face：固定前向過程逐步加高斯雜訊直到純雜訊；學習到的反向過程逐步去噪回到真實影像</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「先加隨機雜訊至完全變成雜訊，再逐步去除雜訊還原」逐項吻合</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>GAN 靠生成器與鑑別器對抗，不是逐步加噪去噪</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(39) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(39)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹把前向與反向過程寫得非常明確，具備基本生成模型常識即可選出擴散模型。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「加噪—去噪」的明確兩階段流程辨識擴散模型，並與 GAN、VAE、CNN 做架構性區隔。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">前向加雜訊</span>
+            <span class="hash-tag">反向去雜訊</span>
+            <span class="hash-tag">兩階段擴散過程；對照關鍵字：對抗訓練</span>
+            <span class="hash-tag">單純卷積</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>擴散模型含前向加噪與反向取樣</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>逐步加高斯雜訊至純雜訊再逐步去噪</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>去噪與修復為典型應用</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(44) 題目解析與架構圖｜串接式語音 AI 管線除錯與優化順序</title>
+  <title>初級 115.4-1.第二科.(44) 題目解析與架構圖｜場景：語音互動助理管線為「語音轉文字（ASR）→ 語言模型生成 → 內部…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(44) 題目解析與架構圖：語音助理串接管線：從上游 ASR 錯誤到效能的優化順序</h1>
+      <h1>初級 115.4-1.第二科.(44) 題目解析與架構圖：場景：語音互動助理管線為「語音轉文字（ASR）→ 語言模型生成 → 內部…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（智慧製造廠語音互動 AI 助理測試異常）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>串接架構：</strong>流程依序為「<mark class="kw-mark">語音轉文字（ASR）</mark> → <mark class="kw-mark">語言模型生成與查詢（LLM）</mark> → 回覆輸出」。</li>
-              <li><strong>測試現象：</strong>① 語音轉文字在專業設備術語<mark class="kw-mark-red">錯誤率偏高</mark>；② 語言模型回覆<mark class="kw-mark-red">偶不夠精準</mark>；③ 系統回應速度<mark class="kw-mark-blue">略慢但仍在可接受範圍</mark>。</li>
-              <li><strong>核心目標：</strong>專案明確要求「<mark class="kw-mark">優先確保正確執行指令</mark>」，請問改進措施執行順序何者最合理？</li>
+              <li>場景：語音互動助理管線為「語音轉文字（ASR）→ 語言模型生成 → 內部系統即時查詢」；測試顯示三類問題：專業設備術語 ASR 錯誤率高、LM 回覆不夠精準、速度略慢但可接受；目標是**優先確保正確執行指令**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">ASR 語音轉文字</span>
-              <span class="pill">錯誤傳播</span>
-              <span class="pill">管線除錯順序</span>
-              <span class="pill">領域術語詞庫</span>
-              <span class="pill">正確性優先</span>
+              <span class="pill">錯誤率偏高的前端（語音辨識）</span>
+              <span class="pill">領域術語</span>
+              <span class="pill">模型適應（model adaptation）</span>
+              <span class="pill">知識補充</span>
+              <span class="pill">生成參數</span>
+              <span class="pill">系統效能</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>串接管線除錯黃金法則：</strong>Garbage In, Garbage Out！上游 ASR 若把「設備術語」聽錯成別的字，下游 LLM 再聰明也會回答錯的指令——因此必須「<strong>先修上游輸入正確性 → 再強下游理解與知識 → 最後調速度</strong>」！
+            <strong>題幹重點：</strong>某智慧製造廠導入語音互動 AI 助理，作業人員可透過語音查詢設備狀態與操作指引。系統流程包含語音轉文字、語言模型生成回覆，以及即時查詢內部系統資料。測試結果顯示：語音轉文字在專業設備術語上錯誤率偏高；語言模型回覆偶有內容不夠精準；系統整體回應速度略慢但仍在可接受範圍。若專案目標為優先確保正確執行指令，下列改進措施的執行順序何者最合理？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解順序 B vs 順序錯置 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 強化語音模型 → 優化語言模型與知識補充 → 調整生成參數 → 優化系統效能</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>① <mark class="kw-mark">先強化語音模型（ASR）</mark>解決專業術語辨識源頭錯誤（消除 Error Propagation）；② 再<mark class="kw-mark">優化語言模型與知識補充</mark>修正內容精準度；③ 接著<mark class="kw-mark">調整生成參數</mark>穩定輸出；④ 最後才處理尚可接受的<mark class="kw-mark">系統效能延遲</mark>。</li>
-              <li><strong>網路比對優勢：</strong>符合 Cascaded Spoken Dialogue System「先止血上游 ASR 詞錯率（WER），再調優下游 NLU/LLM」的工程除錯順序，且緊扣「正確執行優先於速度」。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              串接系統改進排序題：看清目標「<strong>優先確保正確執行</strong>」＋「<strong>速度尚可接受</strong>」→ <strong>上游輸入（語音模型）排第一，系統效能排最後</strong>，直接鎖定 (B)！
+              畫出資料流管線，從最上游開始找「會讓後面全錯」的瓶頸（此題為 ASR 術語）；讀題目的目標與限制：目標是正確性，且延遲已可接受 → 效能排最後；排序口訣：入口辨識 → 內容正確（模型＋知識）→ 輸出穩定（生成參數）→ 效能
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 優化語言模型 → 強化語音模型 → 優化系統效能 → 調整生成參數：</span>
-              本末倒置！語音輸入端就已把設備術語聽錯，先改語言模型等於在<mark class="kw-mark-red">錯誤文字輸入上白做工</mark>；且效能又排在參數前。
+              <span class="opt-tag">(A 先優化語言模型再強化語音模型) ❌ 錯誤</span>
+              ASR 是管線入口，術語辨錯會讓後端拿到錯誤指令；Google Cloud 與 Microsoft 官方文件都指出領域專有名詞可用 model adaptation／Custom Speech 改善。源頭未修就先調 LM，不符合「正確執行」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 優化系統效能 → 強化語音模型 → 優化語言模型與知識補充 → 調整生成參數：</span>
-              題幹已明說「速度略慢但<mark class="kw-mark-red">仍在可接受範圍</mark>」且目標是「確保正確」，把效能優化放第一順位嚴重違反業務目標。
+              <span class="opt-tag">(B 強化語音模型 → 優化語言模型與知識補充 → 調整生成參數 → 優化系統效能) **最正確**</span>
+              依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數（一致性）→ 最後才處理效能，因題目明說速度「略慢但仍在可接受範圍」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 強化語音模型 → 優化系統效能 → 優化語言模型與知識補充 → 調整生成參數：</span>
-              把次要且可接受的<mark class="kw-mark-red">系統效能插隊在正確性優化（語言模型與知識）之前</mark>，違背正確優先原則。
+              <span class="opt-tag">(C 先優化系統效能) ❌ 錯誤</span>
+              速度已可接受，不是主要瓶頸；把效能排在正確性修正之前，與「優先確保正確執行指令」衝突。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 強化語音模型後接著優化系統效能) ❌ 錯誤</span>
+              前兩步方向對，但把效能插在 LM／知識補充與生成參數之前；在延遲可接受的前提下，應先完成內容正確性相關修正。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（錯誤傳播（Error Propagation）與優化優先級矩陣）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【串接式語音 AI 誤差傳遞機制】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <code>總錯誤率 ≈ ASR 術語聽錯風險 × LLM 理解生成誤差</code>。<br>在製造場域若將機台型號聽錯，即使後續檢索與 LLM 完美運作仍會給出錯誤操作指引，故<strong>正確性優先序列必為：上游 ASR → 下游 LLM/知識 → 生成參數 → 延遲效能</strong>。
+              畫出資料流管線，從最上游開始找「會讓後面全錯」的瓶頸（此題為 ASR 術語）；讀題目的目標與限制：目標是正確性，且延遲已可接受 → 效能排最後；排序口訣：入口辨識 → 內容正確（模型＋知識）→ 輸出穩定（生成參數）→ 效能
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>LLM 先於 ASR</td>
-                  <td>忽略上游聽錯導致下游誤判的錯誤傳播</td>
+                  <td><strong>領域術語辨識改善</strong></td>
+                  <td>已查證</td>
+                  <td>用 PhraseSet／CustomClass 或自訂語音模型提升專有名詞、產業術語辨識率，可用 WER 比較 → 對應本題第一步「強化語音模型」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>ASR → LLM知識 → 參數 → 效能</strong></td>
-                  <td><strong>依資料流上游至下游，正確性絕對優先於可接受延遲</strong></td>
+                  <td><strong>術語與發音訓練資料</strong></td>
+                  <td>已查證</td>
+                  <td>以純文字、結構化文字、發音資料訓練自訂模型，降低特定領域代換錯誤 → 支撐「先修 ASR 源頭」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>效能排第一</td>
-                  <td>違背「速度可接受、正確優先」之目標設定</td>
+                  <td><strong>自訂語音模型架構</strong></td>
+                  <td>已查證</td>
+                  <td>以 Conformer 為基礎模型，用領域音訊／文字微調，提升特定環境與詞彙的正確率</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>效能插隊於 LLM 前</td>
-                  <td>尚未確保回答精準即先調效能，順序不合理</td>
+                  <td><strong>先測試再部署的驗證思維</strong></td>
+                  <td>已查證</td>
+                  <td>部署前應測試、以 experts 回饋驗證系統是否如預期運作 → 支撐「先正確性、後效能」的排序邏輯</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（智慧製造語音助理落地調校實務）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>第 1 順位（ASR 熱詞與領域微調）：</strong>為語音模型加入工廠設備編號、專業術語熱詞表（Hotwords / Prompting）與場域噪音微調，壓低術語 WER。</li>
-              <li><strong>第 2 順位（LLM + 設備知識庫）：</strong>透過 RAG 串接最新設備 SOP 與故障手冊，確保指令與安全規範精準。</li>
-              <li><strong>第 3 順位（生成參數收斂）：</strong>調低 Temperature 並規範結構化輸出，降低工業操作指引的隨機波動。</li>
-              <li><strong>第 4 順位（延遲優化）：</strong>待指令正確率達標後，再透過串流語音辨識、KV Cache 或量化縮短回應等待時間。</li>
+              <li><strong>領域術語辨識改善</strong>：用 PhraseSet／CustomClass 或自訂語音模型提升專有名詞、產業術語辨識率，可用 WER 比較 → 對應本題第一步「強化語音模型」</li>
+              <li><strong>術語與發音訓練資料</strong>：以純文字、結構化文字、發音資料訓練自訂模型，降低特定領域代換錯誤 → 支撐「先修 ASR 源頭」</li>
+              <li><strong>自訂語音模型架構</strong>：以 Conformer 為基礎模型，用領域音訊／文字微調，提升特定環境與詞彙的正確率</li>
+              <li><strong>先測試再部署的驗證思維</strong>：部署前應測試、以 experts 回饋驗證系統是否如預期運作 → 支撐「先正確性、後效能」的排序邏輯</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            畫出資料流管線，從最上游開始找「會讓後面全錯」的瓶頸（此題為 ASR 術語）；讀題目的目標與限制：目標是正確性，且延遲已可接受 → 效能排最後；排序口訣：入口辨識 → 內容正確（模型＋知識）→ 輸出穩定（生成參數）→ 效能
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（語音 AI 改進順序 4 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 強化語音模型（ASR）術語辨識
-              <span>加入製造設備熱詞表與場域噪音調適</span>
+              領域術語可用 model adaptation 改善，且這是 ASR 的常見瓶頸
+              <span>Google Cloud：model adaptation improves accuracy of rare／doma</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 優化語言模型與內部知識補充
-              <span>結合 RAG 確保指令與 SOP 精準度</span>
+              可用 WER 量化改善幅度，先量測再決定是否微調
+              <span>Microsoft Custom Speech：compare base 與 custom model 的 word e</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 調整生成參數（如低 Temperature）
-              <span>收斂輸出穩定性並避免發散</span>
+              LM 回覆不精準需靠模型與領域知識補充
+              <span>NIST AI RMF Measure：以 domain experts 回饋驗證系統是否如預期，並在類似部署條件下量測</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,63 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 優化系統效能與串流延遲
-              <span>在正確性達標後壓低端到端等待時間</span>
+              延遲「略慢但可接受」→ 不應排在正確性之前
+              <span>題目條件＋NIST AI RMF：風險應依嚴重性排序處理</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 4 線上測試驗收與新增設備術語回饋至 Step 1 持續擴充 ASR 熱詞與知識庫">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">新術語回饋／重跑調校鏈</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(44) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(44)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗工程除錯的基本邏輯：「依資料流上游至下游定位瓶頸」與「依專案目標（正確率優先於尚可接受之速度）排出優先序」，屬系統規劃初級實務判斷。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要理解管線的錯誤傳播（上游 ASR 錯會污染下游）與題目「速度可接受」的隱含條件，比單純定義題多一層排序推理；但仍不需公式或實作細節。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對多元件串接的 AI 系統時，是否能辨識「上游錯誤傳播（ASR 聽錯會連鎖誤導 LLM）」並正確排序改善工程優先順序。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「問題嚴重度」與「企業目標」轉成工程優先順序，而不是看到「慢」就先調效能；屬營運落地常見的取捨題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#ASR語音辨識</span>
-            <span class="hash-tag">#錯誤傳播</span>
-            <span class="hash-tag">#系統優化順序</span>
-            <span class="hash-tag">#智慧製造</span>
-            <span class="hash-tag">#初級第二科(44)</span>
+            <span class="hash-tag">錯誤率偏高的前端（語音辨識）</span>
+            <span class="hash-tag">領域術語</span>
+            <span class="hash-tag">模型適應（model adaptation）</span>
+            <span class="hash-tag">知識補充</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 大規模強健語音辨識 Whisper：Alec Radford et al. (2022, OpenAI)</strong><br>
-            論文《Robust Speech Recognition via Large-Scale Weak Supervision》— <strong>設計目的：</strong>提升語音轉文字（ASR）在噪音與多領域情境的穩健度；實務上仍須針對專有術語進行詞彙提示或微調以消除上游詞錯。<br>依據：OpenAI Whisper 論文（查核：2026-11-26）
+            <strong>領域／罕見詞彙可用語音模型適應改善</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 串接式語音對話系統工程準則（ASR → LLM Pipeline）：</strong><br>
-            語音互動系統若以指令正確執行為優先目標，工程診斷必先壓低上游 ASR 的字詞錯誤率（WER），再進行下游 LLM 知識檢索與生成穩定性調校，最後最佳化非關鍵延遲。<br>依據：串接式對話系統除錯原則（查核：2026-11-26）
+            <strong>以 WER 比較基礎模型與自訂模型</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>自訂語音模型以 Conformer 為基礎並用領域資料微調</strong><br>
+            一致
           </div>
         </div>
       </article>

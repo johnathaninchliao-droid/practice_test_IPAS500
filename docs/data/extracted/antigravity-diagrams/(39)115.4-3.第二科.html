@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(39) 題目解析與架構圖｜第 39 題</title>
+  <title>初級 115.4-3.第二科.(39) 題目解析與架構圖｜場景：開源大語言模型要商業化，題目問「合理且可行」的安全防護措施；關鍵是…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(39) 題目解析與架構圖：第 39 題</h1>
+      <h1>初級 115.4-3.第二科.(39) 題目解析與架構圖：場景：開源大語言模型要商業化，題目問「合理且可行」的安全防護措施；關鍵是…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在將開源的大語言模型應用於實際商業產品時，為降低模型產生敏感或不當內容的風險，下列哪一項安全防護措施最為合理且可行？&#x27;]</li>
+              <li>場景：開源大語言模型要商業化，題目問「合理且可行」的安全防護措施；關鍵是輸入輸出都監控，而非完全信任、過度阻擋或要求零風險。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">AI Guardrails</span>
+              <span class="pill">輸入／輸出過濾</span>
+              <span class="pill">安全對齊</span>
+              <span class="pill">prompt injection</span>
+              <span class="pill">jailbreak</span>
+              <span class="pill">關鍵字阻擋的誤傷</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在將開源的大語言模型應用於實際商業產品時，為降低模型產生敏感或不當內容的風險，下列哪一項安全防護措施最為合理且可行？&#x27;]
+            <strong>題幹重點：</strong>在將開源的大語言模型應用於實際商業產品時，為降低模型產生敏感或不當內容的風險，下列哪一項安全防護措施最為合理且可行？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「前後端監控／輸入輸出過濾／阻斷或拒答」→ 想 Guardrails；看到「無須再監控」「徹底杜絕」「零風險」→ 絕對化干擾項；看到「人工逐件審核每一筆」→ 先問流量與可行性；開源模型不代表已針對你的使用情境完成對齊，仍需自行防護
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 信任開源模型出廠時已完成安全對齊（Safety Alignment），在產品端無須再對其輸入輸出進行任何監控；) ❌ 錯誤（過度信任）</span>
+              開源模型的 safety alignment 不是保證，且部署後仍可能遇到 prompt injection、jailbreak 或新情境；「產品端無須任何監控」明顯不合理。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 採取嚴格的關鍵字阻擋，禁止使用者輸入任何涉及政治或宗教等爭議話題，以求徹底杜絕不當輸出；) ❌ 錯誤（過度阻擋）</span>
+              嚴格關鍵字阻擋會大量誤傷正常問題，也無法覆蓋同義、隱喻或變體；「徹底杜絕」是做不到的絕對化承諾。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 為了達到零風險，系統產生的每一筆 AI回覆都必須先交由人工逐件審核通過後，才能呈現給使用者；) ❌ 錯誤（不可行）</span>
+              要求每一筆回覆都由人工逐件審核，在高流量商業產品中不可行，且「零風險」本身不存在；合理的做法是風險分級而非全量人工。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 於模型前後端部署獨立的安全防護網（Guardrails）監控機制，即時攔截並過濾有害輸入，並在模型產生不當內容時進行阻斷或拒答) **最正確**</span>
+              Guardrails 在模型前端攔截有害輸入、在後端檢查輸出並阻斷或拒答，是業界可落地且被官方文件採用的做法，最符合「合理且可行」。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「前後端監控／輸入輸出過濾／阻斷或拒答」→ 想 Guardrails；看到「無須再監控」「徹底杜絕」「零風險」→ 絕對化干擾項；看到「人工逐件審核每一筆」→ 先問流量與可行性；開源模型不代表已針對你的使用情境完成對齊，仍需自行防護
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>AI Guardrails</strong></td>
+                  <td>已查證</td>
+                  <td>在模型輸入與輸出端加入可程式化的檢查與干預，攔截不安全請求或回應</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>輸入／輸出雙向監控</strong></td>
+                  <td>已查證</td>
+                  <td>說明為何只在模型端依賴對齊不足，需應用層防護</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：關鍵字黑名單與人工全量審核</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 B／C</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>AI Guardrails</strong>：在模型輸入與輸出端加入可程式化的檢查與干預，攔截不安全請求或回應</li>
+              <li><strong>輸入／輸出雙向監控</strong>：說明為何只在模型端依賴對齊不足，需應用層防護</li>
+              <li><strong>對比：關鍵字黑名單與人工全量審核</strong>：用來排除 B／C</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「前後端監控／輸入輸出過濾／阻斷或拒答」→ 想 Guardrails；看到「無須再監控」「徹底杜絕」「零風險」→ 絕對化干擾項；看到「人工逐件審核每一筆」→ 先問流量與可行性；開源模型不代表已針對你的使用情境完成對齊，仍需自行防護
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出題目要求：「合理且可行」的防護，而非零風險承諾
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              Guardrails 定義：模型前端過濾輸入、後端檢查輸出並阻斷
+              <span>IBM AI Guardrails；NeMo Guardrails</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              開源模型對齊不是保證，應用層仍需監控
+              <span>OWASP LLM01:2025</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 過度信任、B 過度阻擋、C 不可行
+              <span>與來源對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(39) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(39)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>D 的「前後端監控＋阻斷拒答」是務實且完整的描述；其餘選項都有「無須監控／徹底杜絕／零風險／逐件人工」等明顯絕對化語氣。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否建立「縱深防禦」觀念：開源模型不是安全保證，防護必須落在應用層的輸入與輸出；三個錯項分別用過度信任、過度阻擋與不可行的零風險思維來測試判斷。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">AI Guardrails</span>
+            <span class="hash-tag">輸入／輸出過濾</span>
+            <span class="hash-tag">安全對齊</span>
+            <span class="hash-tag">prompt injection</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Guardrails 的輸入／輸出監控機制</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>開源模型仍需應用層防護</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>關鍵字黑名單與全量人工審核的限制</strong><br>
+            一致
           </div>
         </div>
       </article>

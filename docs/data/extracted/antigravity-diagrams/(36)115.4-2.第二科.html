@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(36) 題目解析與架構圖｜第 36 題</title>
+  <title>初級 115.4-2.第二科.(36) 題目解析與架構圖｜場景：物流 Agentic AI 系統，輸入自然語言需求後能「**自動分…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(36) 題目解析與架構圖：第 36 題</h1>
+      <h1>初級 115.4-2.第二科.(36) 題目解析與架構圖：場景：物流 Agentic AI 系統，輸入自然語言需求後能「**自動分…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司部署 Agentic AI 系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市」，系統能自動分解任務、查詢車輛可用性、計算最佳路線並產生排程方案。在此 Agentic 架構中，負責上述任務拆解與決策的核心元件為何？&#x27;]</li>
+              <li>場景：物流 Agentic AI 系統，輸入自然語言需求後能「**自動分解任務、查詢可用性、計算路線、產生方案**」；問負責**任務拆解與決策**的核心元件。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">任務規劃器（Task Planner／Planner Agent）</span>
+              <span class="pill">任務分解（task decomposition）</span>
+              <span class="pill">DAG／子任務排序</span>
+              <span class="pill">工具執行器（Tool Executor）負責執行而非規劃</span>
+              <span class="pill">模型訓練器（訓練階段）</span>
+              <span class="pill">API 閘道器（連線管理）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司部署 Agentic AI 系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市」，系統能自動分解任務、查詢車輛可用性、計算最佳路線並產生排程方案。在此 Agentic 架構中，負責上述任務拆解與決策的核心元件為何？&#x27;]
+            <strong>題幹重點：</strong>某物流公司部署 Agentic AI 系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市」，系統能自動分解任務、查詢車輛可用性、計算最佳路線並產生排程方案。在此 Agentic 架構中，負責上述任務拆解與決策的核心元件為何？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「任務拆解／分解／排序／決定先後」→ Task Planner；看到「實際呼叫工具、執行搜尋或下單」→ Tool Executor；看到「訓練／更新模型參數」→ Model Trainer；看到「API 路由、認證、限流」→ API Gateway
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 任務規劃器（Task Planner）) **最正確**</span>
+              Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具；題幹「自動分解任務、計算路線、產生方案」正是規劃器職責。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 模型訓練器（Model Trainer）) ❌ 錯誤</span>
+              訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 工具執行器（Tool Executor）) ❌ 錯誤</span>
+              執行器負責「實際呼叫工具執行已規劃步驟」，題幹問的是「拆解與決策」，不是執行。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D API 閘道器（API Gateway）) ❌ 錯誤</span>
+              閘道器管理 API 路由、認證與流量，是基礎設施層，不做任務規劃。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「任務拆解／分解／排序／決定先後」→ Task Planner；看到「實際呼叫工具、執行搜尋或下單」→ Tool Executor；看到「訓練／更新模型參數」→ Model Trainer；看到「API 路由、認證、限流」→ API Gateway
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Agentic 架構綜述</strong></td>
+                  <td>已查證</td>
+                  <td>整理 AI agent 的推理、規劃與工具執行能力，並區分相關元件角色</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Planner／Executor 分工</strong></td>
+                  <td>已查證</td>
+                  <td>planner 把任務拆解為 DAG 並排序，executor 負責執行各子任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>架構元件總覽</strong></td>
+                  <td>已查證</td>
+                  <td>說明 planning、memory、tool use、orchestration 等核心元件與各自職責</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>規劃的評估</strong></td>
+                  <td>已查證</td>
+                  <td>做為「規劃器負責拆解與決策」的實務佐證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Agentic 架構綜述</strong>：整理 AI agent 的推理、規劃與工具執行能力，並區分相關元件角色</li>
+              <li><strong>Planner／Executor 分工</strong>：planner 把任務拆解為 DAG 並排序，executor 負責執行各子任務</li>
+              <li><strong>架構元件總覽</strong>：說明 planning、memory、tool use、orchestration 等核心元件與各自職責</li>
+              <li><strong>規劃的評估</strong>：做為「規劃器負責拆解與決策」的實務佐證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「任務拆解／分解／排序／決定先後」→ Task Planner；看到「實際呼叫工具、執行搜尋或下單」→ Tool Executor；看到「訓練／更新模型參數」→ Model Trainer；看到「API 路由、認證、限流」→ API Gateway
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹核心動詞：分解任務、決策、產生方案
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              Agentic 架構中由 planner 負責任務拆解與排序
+              <span>arXiv:2404.11584；arXiv:2605.13850；Planner/Executor 分工說明</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              Tool Executor 只執行已規劃步驟，不做拆解
+              <span>同上來源</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Model Trainer 屬訓練階段，與推理決策無關
+              <span>JetBrains 架構總覽</span>
             </div>
           </div>
 
@@ -652,7 +673,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(36)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接列出「分解任務、查詢、計算、產生方案」等規劃行為，與 Task Planner 字面對應；其他選項角色差異明顯。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否認識 Agentic AI 的元件分工，能由「拆解任務與決策」精準定位 Task Planner，並排除訓練、執行、閘道三種不同層級的元件。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">任務規劃器（Task Planner／Planner Agent）</span>
+            <span class="hash-tag">任務分解（task decomposition）</span>
+            <span class="hash-tag">DAG／子任務排序</span>
+            <span class="hash-tag">工具執行器（Tool Executor）負責執行而非規劃</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Agentic 架構的推理／規劃／工具呼叫</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Planner 拆解任務為 DAG、Executor 執行</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>核心元件職責總覽</strong><br>
+            一致
           </div>
         </div>
       </article>

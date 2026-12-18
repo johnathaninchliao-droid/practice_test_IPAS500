@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(40) 題目解析與架構圖｜第 40 題</title>
+  <title>初級 115.4-2.第一科.(40) 題目解析與架構圖｜場景：要從大量歌曲學結構與風格，再產生從未出現的新旋律，而不是播放、拼接…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(40) 題目解析與架構圖：第 40 題</h1>
+      <h1>初級 115.4-2.第一科.(40) 題目解析與架構圖：場景：要從大量歌曲學結構與風格，再產生從未出現的新旋律，而不是播放、拼接…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某音樂串流平台希望開發一套 AI 系統，能根據平台上累積的大量歌曲資料，自動生成具有不同風格變化的全新旋律，供創作者作為靈感參考。平台技術長在評估方案時強調，系統不能只是播放或拼接既有歌曲片段，也不能僅進行資料的重建，而是要真正學習音樂的結構與風格，並創作出從未出現過的新旋律。請問下列哪一種模型技術最符合此需求？&#x27;]</li>
+              <li>場景：要從大量歌曲學結構與風格，再產生從未出現的新旋律，而不是播放、拼接或重建既有片段。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">GAN</span>
+              <span class="pill">audio synthesis</span>
+              <span class="pill">GANSynth</span>
+              <span class="pill">生成新旋律</span>
+              <span class="pill">autoencoder reconstruction</span>
+              <span class="pill">KNN</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某音樂串流平台希望開發一套 AI 系統，能根據平台上累積的大量歌曲資料，自動生成具有不同風格變化的全新旋律，供創作者作為靈感參考。平台技術長在評估方案時強調，系統不能只是播放或拼接既有歌曲片段，也不能僅進行資料的重建，而是要真正學習音樂的結構與風格，並創作出從未出現過的新旋律。請問下列哪一種模型技術最符合此需求？&#x27;]
+            <strong>題幹重點：</strong>某音樂串流平台希望開發一套 AI 系統，能根據平台上累積的大量歌曲資料，自動生成具有不同風格變化的全新旋律，供創作者作為靈感參考。平台技術長在評估方案時強調，系統不能只是播放或拼接既有歌曲片段，也不能僅進行資料的重建，而是要真正學習音樂的結構與風格，並創作出從未出現過的新旋律。請問下列哪一種模型技術最符合此需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到『不是拼接、不是重建、要創作新內容』選生成模型；在本題四選項中 GAN 最符合
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A KNN) ❌ 錯誤</span>
+              KNN 是惰性監督式分類／回歸，擅長找相似樣本，不是學分布後生成新旋律。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 自編碼器) ❌ 錯誤</span>
+              一般自編碼器的目標是重建輸入；題目明白排除『僅進行資料重建』。變分自編碼器雖可生成，但選項只寫自編碼器。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C GAN) **最正確**</span>
+              GAN 由生成器與判別器對抗學習資料分布；GANSynth 已示範以 GAN 生成高品質音樂音訊。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 隨機森林) ❌ 錯誤</span>
+              隨機森林是集成監督式分類／回歸模型，不適合從頭生成新旋律。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到『不是拼接、不是重建、要創作新內容』選生成模型；在本題四選項中 GAN 最符合
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>GAN 音訊生成</strong></td>
+                  <td>已查證</td>
+                  <td>以 GAN 產生高保真音訊，並從單一 latent vector 生成整段音訊；沒有單一 inventor，以代表論文呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方技術介紹</strong></td>
+                  <td>已查證</td>
+                  <td>說明 GAN 能生成高品質音訊與音樂，而非逐樣本播放或拼接</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>GAN 音訊生成</strong>：以 GAN 產生高保真音訊，並從單一 latent vector 生成整段音訊；沒有單一 inventor，以代表論文呈現</li>
+              <li><strong>官方技術介紹</strong>：說明 GAN 能生成高品質音訊與音樂，而非逐樣本播放或拼接</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到『不是拼接、不是重建、要創作新內容』選生成模型；在本題四選項中 GAN 最符合
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 GAN 定義
+              <span>GAN 以生成器與判別器對抗學習資料分布並產生新樣本。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查音樂實例
+              <span>GANSynth  official 頁面與論文示範 GAN 生成高品質音訊／音樂。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>要新旋律而非重建，GAN 最符合。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除他項
+              <span>KNN、隨機森林是預測；一般自編碼器著重重建。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(40) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(40)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已排除拼接與重建，生成模型辨識相對直觀。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否區分生成模型與檢索／重建／監督式預測，並知道 GAN 可用於音訊創作。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">GAN</span>
+            <span class="hash-tag">audio synthesis</span>
+            <span class="hash-tag">GANSynth</span>
+            <span class="hash-tag">生成新旋律</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>GANSynth 以 GAN 生成音訊</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>GANSynth 論文</strong><br>
+            一致
           </div>
         </div>
       </article>

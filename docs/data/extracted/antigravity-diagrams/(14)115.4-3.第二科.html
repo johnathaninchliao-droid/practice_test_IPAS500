@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(14) 題目解析與架構圖｜第 14 題</title>
+  <title>初級 115.4-3.第二科.(14) 題目解析與架構圖｜場景：已有品管部門的流程要點，目標是「擴展成完整 SOP」。題目問怎麼寫…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(14) 題目解析與架構圖：第 14 題</h1>
+      <h1>初級 115.4-3.第二科.(14) 題目解析與架構圖：場景：已有品管部門的流程要點，目標是「擴展成完整 SOP」。題目問怎麼寫…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某紡織製造公司想使用生成式 AI 工具協助撰寫布料瑕疵檢測的標準作業程序（SOP）文件。品管部門提供了現有的檢測流程要點，希望 AI 能將這些要點擴展成完整的作業手冊。以下哪一種做法最能有效運用生成式 AI工具完成此任務？&#x27;]</li>
+              <li>場景：已有品管部門的流程要點，目標是「擴展成完整 SOP」。題目問怎麼寫提示最有效：關鍵是把格式、專業術語、安全要求講清楚，而不是換模型或換資料源。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">提示工程</span>
+              <span class="pill">指定輸出格式</span>
+              <span class="pill">專業術語</span>
+              <span class="pill">安全注意事項</span>
+              <span class="pill">清楚明確的指令</span>
+              <span class="pill">零樣本不足</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某紡織製造公司想使用生成式 AI 工具協助撰寫布料瑕疵檢測的標準作業程序（SOP）文件。品管部門提供了現有的檢測流程要點，希望 AI 能將這些要點擴展成完整的作業手冊。以下哪一種做法最能有效運用生成式 AI工具完成此任務？&#x27;]
+            <strong>題幹重點：</strong>某紡織製造公司想使用生成式 AI 工具協助撰寫布料瑕疵檢測的標準作業程序（SOP）文件。品管部門提供了現有的檢測流程要點，希望 AI 能將這些要點擴展成完整的作業手冊。以下哪一種做法最能有效運用生成式 AI工具完成此任務？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「已有要點，要產出文件」先想：把要點當脈絡，再補格式／術語／安全限制；「不給任何提示」「先微調再說」「完全取代內部資料」都是常見極端錯項；提示工程題優先問：輸出格式講清楚了嗎？限制條件講清楚了嗎？
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 零樣本直接丟要點) ❌ 錯誤</span>
+              零樣本不是錯，但「不提供任何格式或撰寫要求」正是官方提示最佳實踐反對的做法；Google 與 Anthropic 都建議明確指定輸出格式與限制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 要點＋格式＋術語＋安全要求) **最正確**</span>
+              Anthropic 建議「清楚且明確」並指定輸出格式、限制與術語；Google 也把系統指令、脈絡、輸出格式分層。B 把品管要點當脈絡，再加上格式、術語、安全要求，最貼題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 先微調再撰寫) ❌ 錯誤</span>
+              本任務已有內部要點，只是要擴展成文件；為一次撰寫先重新訓練或微調成本過高，也不是最有效運用生成式 AI 的方式。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 用公開標準完全取代要點) ❌ 錯誤</span>
+              公開標準不能「完全取代」公司既有流程要點，且題幹已給內部資料；D 反而丟掉最關鍵的專屬脈絡。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「已有要點，要產出文件」先想：把要點當脈絡，再補格式／術語／安全限制；「不給任何提示」「先微調再說」「完全取代內部資料」都是常見極端錯項；提示工程題優先問：輸出格式講清楚了嗎？限制條件講清楚了嗎？
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>清楚明確並指定格式</strong></td>
+                  <td>已查證</td>
+                  <td>建議明確指定輸出格式與限制，對應 B 的格式與安全要求</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>指令與脈絡分層</strong></td>
+                  <td>已查證</td>
+                  <td>把任務、系統指令、脈絡與輸出格式分開，對應提供要點後再加要求</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>精確指令降低誤解</strong></td>
+                  <td>已查證</td>
+                  <td>以「給新同事的指示」比喻，越精確越能產出可用結果</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>清楚明確並指定格式</strong>：建議明確指定輸出格式與限制，對應 B 的格式與安全要求</li>
+              <li><strong>指令與脈絡分層</strong>：把任務、系統指令、脈絡與輸出格式分開，對應提供要點後再加要求</li>
+              <li><strong>精確指令降低誤解</strong>：以「給新同事的指示」比喻，越精確越能產出可用結果</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「已有要點，要產出文件」先想：把要點當脈絡，再補格式／術語／安全限制；「不給任何提示」「先微調再說」「完全取代內部資料」都是常見極端錯項；提示工程題優先問：輸出格式講清楚了嗎？限制條件講清楚了嗎？
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              盤點題幹資源
+              <span>已有品管流程要點，目標是擴展成完整 SOP</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方提示建議
+              <span>Anthropic：清楚明確、指定格式與限制；Google：任務、指令、脈絡、輸出格式分層</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>零樣本可行但完全不給格式與安全要求，不符合最佳實踐</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>一次文件撰寫不必先重新訓練或微調</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(14) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(14)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>B 幾乎是「給資料＋講清楚要求」的逐字最佳實踐；三個錯項各有極端語氣（不給提示／先微調／完全取代），刪去法容易。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否懂得把生成式 AI 當成「依照清楚指令擴寫既有資料」的工具，而不是動則微調或拿公開資料覆寫公司專屬流程。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">提示工程</span>
+            <span class="hash-tag">指定輸出格式</span>
+            <span class="hash-tag">專業術語</span>
+            <span class="hash-tag">安全注意事項</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>明確指定輸出格式與限制</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>任務／指令／脈絡／輸出格式分層</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>精確指令降低誤解</strong><br>
+            一致
           </div>
         </div>
       </article>

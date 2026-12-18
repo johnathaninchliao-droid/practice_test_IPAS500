@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(41) 題目解析與架構圖｜偏見檢測（Bias Detection）vs 偏見緩解</title>
+  <title>初級 115.4-1.第二科.(41) 題目解析與架構圖｜場景：企業要評估 AI 決策模型是否因資料分布不同而對群體產生偏差；四個…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(41) 題目解析與架構圖：AI 公平性治理：偏見檢測（Detection）與緩解（Mitigation）之區辨</h1>
+      <h1>初級 115.4-1.第二科.(41) 題目解析與架構圖：場景：企業要評估 AI 決策模型是否因資料分布不同而對群體產生偏差；四個…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（評估 AI 決策模型資料分布偏差）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>業務場景：</strong>企業正在評估 AI 決策模型是否存在<mark class="kw-mark">資料分布偏差</mark>與對不同群體的不公平現象。</li>
-              <li><strong>辨析核心：</strong>題幹要求明確區分「<mark class="kw-mark-blue">偏見檢測（Bias Detection）</mark>」與「<mark class="kw-mark-red">偏見緩解（Bias Mitigation）</mark>」。</li>
-              <li><strong>判斷關鍵：</strong>檢測是「量測與診斷偏差在哪裡」，緩解則是「採取技術手段介入修改資料、模型或輸出以消除偏差」。</li>
+              <li>場景：企業要評估 AI 決策模型是否因資料分布不同而對群體產生偏差；四個選項都在處理「偏差」，但只有一項停留在**量測／比較**，其餘三項都是**介入矯正**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Bias Detection</span>
-              <span class="pill">Bias Mitigation</span>
+              <span class="pill">偏見檢測（Bias Detection）</span>
+              <span class="pill">偏見緩解（Bias Mitigation）</span>
+              <span class="pill">資料分布偏差</span>
+              <span class="pill">模型預測結果分布</span>
+              <span class="pill">錯誤率</span>
               <span class="pill">公平性指標</span>
-              <span class="pill">錯誤率比較</span>
-              <span class="pill">AIF360</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>診斷 vs 治療命題：</strong>如同醫學先「抽血檢驗」再「開藥治療」——<strong>比較預測分布與錯誤率</strong>屬於診斷（檢測）；調整權重、閾值或過濾輸出則屬於治療（緩解）。
+            <strong>題幹重點：</strong>企業在評估 AI 決策模型是否存在資料分布偏差時，下列何者最屬於偏見檢測（Bias Detection）而非偏見緩解（Bias Mitigation）措施？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A（檢測）vs 緩解措施 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 比較不同資料分布的模型預測結果分布與錯誤率</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>依受保護屬性或不同資料子群（Subgroups），量測統計奇偶性差異、假陽性／假陰性率等<mark class="kw-mark">分群預測分布與錯誤率指標</mark>，藉此客觀「發現並量化偏差是否存在」。</li>
-              <li><strong>網路比對優勢：</strong>IBM AI Fairness 360（Bellamy et al., 2018）明確將模組切分為兩大類：<strong>Metrics（Bias Detection）</strong>與 <strong>Algorithms（Pre/In/Post-processing Mitigation）</strong>。</li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹問「<strong>屬於偏見檢測而非緩解</strong>」→ 找「<strong>比較／量測／評估不同群體的預測分布或錯誤率</strong>」的觀察性指標；只要動手「加權、過濾、改閾值」全屬緩解！
+              這個動作只是在量測、比較、報告嗎？ 是 → Bias Detection；它會改變資料權重、模型訓練、輸出規則或決策閾值嗎？ 是 → Bias Mitigation
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[屬偏見緩解] (B) 重新加權訓練樣本以平衡資料分布代表性：</span>
-              這是典型的<mark class="kw-mark-red">前處理緩解（Pre-processing Mitigation，如 Reweighing）</mark>，直接改動訓練樣本權重以修正偏差。
+              <span class="opt-tag">(A 比較不同資料分布的模型預測結果分布與錯誤率) **最正確**</span>
+              動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 **detection／measurement**。BSA 提交 NIST AI RMF 的偏差框架明確要求「examine the model&#x27;s accuracy and error rates across demographic groups」並以 fairness metrics 做基準；Hort 等人（2022/2023）亦指出 fairness metrics 用於**緩解前**判斷偏差程度、**緩解後**評估效果。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[屬偏見緩解] (C) 在推論階段加入輸出過濾規則：</span>
-              屬於<mark class="kw-mark-red">後處理緩解（Post-processing Mitigation）</mark>，在模型輸出端介入攔截或改寫偏見結果。
+              <span class="opt-tag">(B 重新加權訓練樣本以平衡資料分布代表性) ❌ 錯誤</span>
+              重新加權是**前處理／訓練中介入**（pre-/in-processing mitigation），會改變訓練資料或最佳化目標，屬 Bias Mitigation。IBM AIF360 文件將 reweighting 列為 pre-processing 緩解方法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[屬偏見緩解] (D) 調整模型決策閾值（Decision Threshold）以降低預測差異：</span>
-              屬於<mark class="kw-mark-red">後處理閾值校準緩解</mark>（如針對不同群體調整 Threshold 達成 Equalized Odds），並非單純檢測。
+              <span class="opt-tag">(C 在推論階段加入輸出過濾規則) ❌ 錯誤</span>
+              對模型輸出再加工（post-processing）以符合目標分布，是典型的 Bias Mitigation；BSA 框架把「manipulate the model&#x27;s output predictions to ensure desired distribution」列為 post-processing intervention。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 調整模型決策閾值以降低預測差異) ❌ 錯誤</span>
+              調整閾值（含群體別閾值，如 Error-parity）是在結果端矯正錯誤率差異，屬 post-processing mitigation，不是單純檢測。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（公平性管線（Detection → Pre/In/Post Mitigation））</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Bias Detection 與三階段 Mitigation 對照】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. 檢測（Detection）：</strong>計算 Disparate Impact、Error Rate Disparity（選項 A）。<br><strong>2. 前處理緩解：</strong>Reweighing 樣本權重（選項 B）。<br><strong>3. 模型中緩解：</strong>Adversarial Debiasing。<br><strong>4. 後處理緩解：</strong>輸出過濾（C）、閾值調整（D）。
+              這個動作只是在量測、比較、報告嗎？ 是 → Bias Detection；它會改變資料權重、模型訓練、輸出規則或決策閾值嗎？ 是 → Bias Mitigation
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td><strong>偏見檢測（量測指標）</strong></td>
-                  <td><strong>不改變資料或模型，僅比較分群預測與錯誤率</strong></td>
+                  <td><strong>以公平性指標量測偏差</strong></td>
+                  <td>已查證</td>
+                  <td>先量化群體間預測率／錯誤率差異（SPD、EOD、ERD 等），提供緩解前後可比較的基準 → 對應本題 A</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>前處理緩解（Pre）</td>
-                  <td>主動修改樣本權重以平衡代表性</td>
+                  <td><strong>檢視各群體 accuracy／error rat</strong></td>
+                  <td>已查證</td>
+                  <td>在驗證測試階段檢查模型在不同人口群體的準確率與錯誤率，屬 detection；探索數值不可接受後才進行干預</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>後處理緩解（Post）</td>
-                  <td>推論階段以規則過濾輸出結果</td>
+                  <td><strong>前處理重新加權</strong></td>
+                  <td>已查證</td>
+                  <td>調整訓練樣本權重與分布代表性以降低偏差 → 對應本題 B 為 mitigation</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>後處理緩解（Post）</td>
-                  <td>調整決策閾值以縮減群體差異</td>
+                  <td><strong>後處理輸出過濾與閾值調整</strong></td>
+                  <td>已查證</td>
+                  <td>操作輸出分布或設定群體別閾值以達成錯誤率相等 → 對應本題 C、D 為 mitigation</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業 AI 公平性檢核與治理流程）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>切片評估（Sliced Evaluation）：</strong>建立涵蓋性別、年齡、地區等分群的測試集，自動化計算各群體 Precision、Recall 與 FPR。</li>
-              <li><strong>設定公平性紅線：</strong>例如各群體通過率比值須達 80% 準則（Four-fifths Rule）或誤差率差異低於設定門檻。</li>
-              <li><strong>檢測驅動緩解：</strong>僅在檢測確認出現顯著偏差時，才依據成因選擇 Reweighing（前）、正則化（中）或閾值調整（後），緩解後必須再次檢測驗收。</li>
+              <li><strong>以公平性指標量測偏差</strong>：先量化群體間預測率／錯誤率差異（SPD、EOD、ERD 等），提供緩解前後可比較的基準 → 對應本題 A</li>
+              <li><strong>檢視各群體 accuracy／error rates</strong>：在驗證測試階段檢查模型在不同人口群體的準確率與錯誤率，屬 detection；探索數值不可接受後才進行干預</li>
+              <li><strong>前處理重新加權</strong>：調整訓練樣本權重與分布代表性以降低偏差 → 對應本題 B 為 mitigation</li>
+              <li><strong>後處理輸出過濾與閾值調整</strong>：操作輸出分布或設定群體別閾值以達成錯誤率相等 → 對應本題 C、D 為 mitigation</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            這個動作只是在量測、比較、報告嗎？ 是 → Bias Detection；它會改變資料權重、模型訓練、輸出規則或決策閾值嗎？ 是 → Bias Mitigation
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（公平性檢測與緩解閉環 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 定義受保護屬性與資料分群
-              <span>切分測試資料的不同人口或場景分布</span>
+              公平性指標是用來「量測」偏差，且會在緩解前後各測一次
+              <span>Hort et al.（2022/2023）：fairness metrics 先用來判斷模型偏差程度，再用於評估 mi</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 執行偏見檢測（選項 A）
-              <span>比較各分群預測結果分布與錯誤率</span>
+              「檢查各群體錯誤率」被明文歸類為驗證／測試階段的檢測
+              <span>BSA（2021，NIST RFI）：Testing should incorporate fairness metri</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 判讀是否超出公平性容忍門檻
-              <span>定位偏差源自樣本失衡或模型邊界</span>
+              比較預測分布與錯誤率沒有改變模型行為，故屬 Detection
+              <span>NIST SP 1270（2022）：fairness metric 是評估／標準化偏差的工具，本身不是介入</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,73 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 選用對應緩解措施（B/C/D）
-              <span>實施樣本重加權、閾值校準或過濾</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 再次執行檢測並上線持續監控
-              <span>防止緩解後精準度崩跌或新偏見產生</span>
+              重新加權、輸出過濾、調閾值都會改變資料或輸出，屬 Mitigation
+              <span>IBM AIF360 pre-/in-/post-processing 三階段；BSA post-processing</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 再次檢測與線上監控回饋至 Step 2 持續執行偏見檢測比較">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">緩解驗證／循環檢測</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(41) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(41)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗負責任 AI（Responsible AI）中「發現問題（Bias Detection）」與「解決問題（Bias Mitigation）」的觀念區分，不考複雜公平性數學公式，屬初級核心倫理與治理知識。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>只需判斷動作是「量測」還是「介入」即可；三個錯項都是明確的矯正手段（加權、過濾、調閾值），不需計算或演算法細節。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能辨別「量化診斷模型偏差（檢測）」與「前／後處理介入修正（緩解）」的界線，避免將樣本加權或閾值調整誤認為檢測動作。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「發現偏差」與「修正偏差」兩個不同階段；實務上先檢測才能斷定是否需要緩解，且兩者常在同一個 AI 治理流程中出現，屬高頻混淆點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#BiasDetection</span>
-            <span class="hash-tag">#BiasMitigation</span>
-            <span class="hash-tag">#AI公平性</span>
-            <span class="hash-tag">#AIF360</span>
-            <span class="hash-tag">#錯誤率分析</span>
-            <span class="hash-tag">#初級第二科(41)</span>
+            <span class="hash-tag">偏見檢測（Bias Detection）</span>
+            <span class="hash-tag">偏見緩解（Bias Mitigation）</span>
+            <span class="hash-tag">資料分布偏差</span>
+            <span class="hash-tag">模型預測結果分布</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. AI Fairness 360 (AIF360)：Rachel K. E. Bellamy et al. (2018, IBM Research)</strong><br>
-            論文《AI Fairness 360: An Extensible Toolkit for Detecting, Understanding, and Mitigating Unwanted Algorithmic Bias》— <strong>設計目的：</strong>建立標準化開源架構，清楚區分偏差量測指標（Metrics/Detection）與前、中、後三階段偏差緩解演算法。<br><a href="https://arxiv.org/abs/1810.01943" target="_blank" rel="noopener">arXiv:1810.01943 ↗</a>（查核：2026-11-26）
+            <strong>公平性指標量測偏差，並用於緩解前後比較</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. NIST AI RMF Measure 職能：NIST AI 100-1 (2023)</strong><br>
-            NIST AI 風險管理框架 — <strong>設計目的：</strong>在 Measure 階段要求跨子群體追蹤錯誤率與公平性表現，作為後續 Manage 緩解行動的客觀依據。<br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov/itl/ai-rmf ↗</a>（查核：2026-11-26）
+            <strong>檢查群體間 accuracy／error rates 屬測試／檢測</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>NIST 偏差標準出版物與年份</strong><br>
+            一致
           </div>
         </div>
       </article>

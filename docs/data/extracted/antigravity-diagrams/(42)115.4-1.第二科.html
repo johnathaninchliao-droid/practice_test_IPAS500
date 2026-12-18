@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(42) 題目解析與架構圖｜同態加密（Homomorphic Encryption）密文計算</title>
+  <title>初級 115.4-1.第二科.(42) 題目解析與架構圖｜場景：敏感資料要集中於安全環境處理、原始資料不得外洩，而且**即使資料仍…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(42) 題目解析與架構圖：加密狀態下直接進行 AI 模型計算：同態加密（HE）</h1>
+      <h1>初級 115.4-1.第二科.(42) 題目解析與架構圖：場景：敏感資料要集中於安全環境處理、原始資料不得外洩，而且**即使資料仍…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（敏感資料集中訓練且須全程加密計算）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>安全前提：</strong>企業欲利用含敏感資訊的資料進行 AI 模型訓練，政策嚴格要求<mark class="kw-mark">原始資料不得外洩</mark>。</li>
-              <li><strong>部署條件：</strong>資料<mark class="kw-mark-blue">可集中於安全環境中處理</mark>（不要求分散留存各地）。</li>
-              <li><strong>關鍵技術條件：</strong>要求在資料使用過程中，「<mark class="kw-mark">即使資料處於加密狀態，仍能完成模型計算</mark>」。</li>
+              <li>場景：敏感資料要集中於安全環境處理、原始資料不得外洩，而且**即使資料仍為密文也要能完成計算**；四個選項都是隱私強化技術，但只有一項符合「加密狀態下計算」這個決定性條件。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">同態加密</span>
-              <span class="pill">密文計算</span>
-              <span class="pill">隱私計算</span>
-              <span class="pill">集中式環境</span>
-              <span class="pill">加密不解密</span>
+              <span class="pill">加密狀態下計算（computation on encrypted data）</span>
+              <span class="pill">不解密</span>
+              <span class="pill">不需私鑰</span>
+              <span class="pill">密文運算</span>
+              <span class="pill">全同態加密（FHE）</span>
+              <span class="pill">聯邦學習</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>隱私強化技術（PETs）選型命題：</strong>看到兩個關鍵線索同時成立：「<strong>資料可集中</strong>」＋「<strong>處於加密狀態仍能計算</strong>」→ 唯一直接對應的密碼學技術就是<strong>同態加密</strong>！
+            <strong>題幹重點：</strong>某企業希望利用含敏感資訊的資料進行 AI 模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理。同時，企業希望在資料使用過程中，即使資料處於加密狀態，仍能完成模型計算。在此需求下，下列哪一種技術最為適合？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 同態加密（Homomorphic Encryption）</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>同態加密具備數學代數同態性（<code>Dec(Eval(f, Enc(x))) = f(x)</code>），讓運算節點在不持有私鑰、不解密明文的情況下，直接對<mark class="kw-mark">密文執行加法與乘法等模型運算</mark>，最後再由私鑰持有者解密取得正確計算結果。</li>
-              <li><strong>網路比對優勢：</strong>相較聯邦學習（資料不集中）、零知識證明（僅驗證真偽）與匿名化（明文泛化），只有同態加密實現「加密狀態下完成計算」。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「<strong>即使資料處於加密狀態，仍能完成模型計算</strong>」→ 無條件秒選 <strong>同態加密（Homomorphic Encryption）</strong>！
+              加密資料直接計算／不解密／不需私鑰 → 同態加密；資料留本地、只傳模型更新 → 聯邦學習；證明但不揭露額外資訊 → 零知識證明；移除或混淆識別資訊 → 匿名化
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 聯邦學習（Federated Learning）：</span>
-              核心精神是「<mark class="kw-mark-red">資料留存本地端、不集中原始資料</mark>」，僅上傳模型梯度／權重聚合；與題幹「資料可集中於安全環境＋密文直接計算」設定不同。
+              <span class="opt-tag">(A 聯邦學習（Federated Learning）) ❌ 錯誤</span>
+              聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但**不保證對密文直接運算**；本題另要求「資料集中於安全環境」且「加密狀態下計算」，故不匹配。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 零知識證明（Zero-knowledge Proof）：</span>
-              目的是向驗證者證明「某陳述為真或計算合規」，同時不揭露秘密本身，屬於<mark class="kw-mark-red">密碼學驗證協議</mark>，而非用來執行加密資料的訓練計算。
+              <span class="opt-tag">(B 同態加密（Homomorphic Encryption）) **最正確**</span>
+              NIST CSRC 定義 FHE 為「computation of arbitrary functions over encrypted data, without knowing the secret key」；Microsoft SEAL 亦說明可在不解密、不需分享金鑰的情況下直接對加密資料計算。完全對應題目兩個條件。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 資料匿名化（Data Anonymization）：</span>
-              透過刪除識別碼、雜湊或泛化降低識別性，計算時資料本質仍是<mark class="kw-mark-red">明文（非加密密文）</mark>且存在連結再識別風險。
+              <span class="opt-tag">(C 零知識證明（Zero-knowledge Proof）) ❌ 錯誤</span>
+              ZKP 的目的是「證明某陳述為真而不揭露額外資訊」，屬驗證工具；NIST PEC 將 ZKP 與 FHE 並列為不同的隱私強化密碼學工具，並非用來在密文上訓練模型。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 資料匿名化（Data Anonymization）) ❌ 錯誤</span>
+              匿名化是去除或混淆可識別欄位，計算通常仍在明文上進行，且可能重新識別；不能滿足「資料處於加密狀態仍能計算」。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（四大隱私強化技術（PETs）核心機制對比）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【同態加密數學直覺與 PETs 定位區分】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>同態加密核心式：</strong><code>Enc(a) ⊕ Enc(b) = Enc(a + b)</code> 與 <code>Enc(a) ⊗ Enc(b) = Enc(a × b)</code>。<br>Gentry (2009) 透過理想格與 Bootstrapping 消除噪聲累積，實現任意深度的密文電路運算（FHE）。
+              加密資料直接計算／不解密／不需私鑰 → 同態加密；資料留本地、只傳模型更新 → 聯邦學習；證明但不揭露額外資訊 → 零知識證明；移除或混淆識別資訊 → 匿名化
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>分散式訓練（資料不集中）</td>
-                  <td>資料留本地傳梯度；不負責密文直接算</td>
+                  <td><strong>密文上直接計算的定義</strong></td>
+                  <td>已查證</td>
+                  <td>在不解密、不需私鑰下對密文運算，解密結果等同明文計算結果 → 對應本題 B</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>密文直接計算（HE）</strong></td>
-                  <td><strong>不解密即可在集中安全環境完成運算</strong></td>
+                  <td><strong>構想與首個可行方案</strong></td>
+                  <td>已查證</td>
+                  <td>代表來源與年份；說明技術由來而非單一 inventor</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>真實性證明協議（ZKP）</td>
-                  <td>證明「我知道/算對了」，非訓練計算框架</td>
+                  <td><strong>開源實作</strong></td>
+                  <td>已查證</td>
+                  <td>讓開發者以 BFV／CKKS 等方案在加密資料上做加乘運算，雲端不需取得金鑰</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>明文去識別化／泛化</td>
-                  <td>資料未處於密文態，不可逆改寫原值</td>
+                  <td><strong>與其他 PET 的區分</strong></td>
+                  <td>已查證</td>
+                  <td>說明為何 A、C 不是「加密狀態下計算」的答案</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（同態加密在企業 AI 的實務導入考量）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>分級選用方案：</strong>全同態加密（FHE）算力開銷極高，實務常針對線性層或特定特徵聚合使用部分／近似同態加密（如 CKKS 支援浮點向量）。</li>
-              <li><strong>金鑰託管分離：</strong>資料擁有方保留私鑰並於安全端加密資料與解密結果；運算環境僅取得公鑰與密文執行計算。</li>
-              <li><strong>混合防線：</strong>在集中安全環境可搭配硬體可信執行環境（TEE）或權限稽核，兼顧效能與高機敏法遵要求。</li>
+              <li><strong>密文上直接計算的定義</strong>：在不解密、不需私鑰下對密文運算，解密結果等同明文計算結果 → 對應本題 B</li>
+              <li><strong>構想與首個可行方案</strong>：代表來源與年份；說明技術由來而非單一 inventor</li>
+              <li><strong>開源實作</strong>：讓開發者以 BFV／CKKS 等方案在加密資料上做加乘運算，雲端不需取得金鑰</li>
+              <li><strong>與其他 PET 的區分</strong>：說明為何 A、C 不是「加密狀態下計算」的答案</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            加密資料直接計算／不解密／不需私鑰 → 同態加密；資料留本地、只傳模型更新 → 聯邦學習；證明但不揭露額外資訊 → 零知識證明；移除或混淆識別資訊 → 匿名化
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（同態加密 AI 運算 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 資料擁有方產生公私鑰對
-              <span>私鑰嚴格留存本地受控環境</span>
+              題目核心條件是「不解密也能算」
+              <span>NIST CSRC：FHE allows computation of arbitrary functions over</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 以公鑰將敏感訓練資料加密
-              <span>產出密文並傳送至集中運算區</span>
+              Microsoft SEAL 明確以「encrypted storage and computation」為賣點
+              <span>：computations performed directly on encrypted data；customer</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 在密文狀態下執行模型運算
-              <span>全程不解密明文（加法／乘法電路）</span>
+              聯邦學習重在資料不集中、本地訓練，不是密文運算
+              <span>OWASP LLM02（2024）將 federated learning 定義為 decentralized data</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,73 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 產出加密的模型參數或推論結果
-              <span>回傳給授權的私鑰持有方</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 私鑰解密驗收並監控運算噪聲
-              <span>評估精度損耗與重新加密（Bootstrapping）</span>
+              ZKP 是證明而非計算；匿名化是去識別而非加密計算
+              <span>NIST PEC 並列 FHE／MPC／ZKP／PSI；ICO HE 指引比較各 PET 用途</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 解密精度與噪聲評估回饋至 Step 3 調整多項式近似或安全參數">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">精度回饋／調整加密參數</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(42) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(42)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】（跨適中級隱私計算概念辨析）</p>
-          <p><strong>評估理由：</strong>題幹考驗對四種主流隱私保護技術（聯邦學習、同態加密、零知識證明、匿名化）的定義與核心功能區分，不涉及格密碼數學推導，屬初級安全規劃常見對比題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>題目已把決定性特徵「encrypted data 仍可計算」寫得很明確，屬定義層次的辨識；不需理解格密碼或 bootstrapping 細節。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能精準掌握 Privacy-Enhancing Technologies（PETs）各技術的適用邊界，特別是「加密狀態下直接運算＝同態加密」與「資料留本地＝聯邦學習」之差異。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否從需求描述中的「原始資料不外洩」與「加密狀態仍可計算」兩句話，精確對應到同態加密，而非籠統地選任何隱私強化技術；三個錯項都是典型相鄰概念誤配。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#同態加密</span>
-            <span class="hash-tag">#密文計算</span>
-            <span class="hash-tag">#聯邦學習對比</span>
-            <span class="hash-tag">#零知識證明</span>
-            <span class="hash-tag">#隱私強化技術</span>
-            <span class="hash-tag">#初級第二科(42)</span>
+            <span class="hash-tag">加密狀態下計算（computation on encrypted data）</span>
+            <span class="hash-tag">不解密</span>
+            <span class="hash-tag">不需私鑰</span>
+            <span class="hash-tag">密文運算</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 全同態加密奠基：Craig Gentry (2009, Stanford / IBM Research)</strong><br>
-            博士論文／STOC 2009《Fully Homomorphic Encryption Using Ideal Lattices》— <strong>設計目的：</strong>提出首個可行之全同態加密構造（含 Bootstrapping），允許第三方在不解密密文的前提下執行任意計算。<br>依據：MIT / Stanford Gentry 2009 原著（查核：2026-11-26）
+            <strong>FHE 定義：不知道私鑰也可對密文計算任意函數</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 錯置對照來源（聯邦學習／零知識證明）：</strong><br>
-            Brendan McMahan et al. (2017, Google) 提出聯邦學習（資料不離開本地裝置）；Shafi Goldwasser, Silvio Micali & Charles Rackoff (1985) 確立零知識證明（驗證陳述真偽而不揭露資訊）。<br>依據：原論文公開文獻定義（查核：2026-11-26）
+            <strong>可直接對加密資料計算、不需解密與分享金鑰</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>HE 在個資保護法規下的用途（計算時仍加密）</strong><br>
+            一致
           </div>
         </div>
       </article>

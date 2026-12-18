@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(30) 題目解析與架構圖｜第 30 題</title>
+  <title>初級 115.4-3.第一科.(30) 題目解析與架構圖｜場景：製造廠持續收集溫度、振動、電流、轉速；一旦運轉狀態**不尋常變化*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(30) 題目解析與架構圖：第 30 題</h1>
+      <h1>初級 115.4-3.第一科.(30) 題目解析與架構圖：場景：製造廠持續收集溫度、振動、電流、轉速；一旦運轉狀態**不尋常變化*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造工廠導入人工智慧系統，持續蒐集設備的溫度、振動、電流及轉速等感測資料。當系統發現設備運轉狀態出現不尋常變化時，可立即通知維護人員，以降低非預期停機的風險。下列何者最符合上述系統功能？&#x27;]</li>
+              <li>場景：製造廠持續收集溫度、振動、電流、轉速；一旦運轉狀態**不尋常變化**就**立即通知**維護人員，降低非預期停機。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">即時感測資料</span>
+              <span class="pill">偏離正常模式</span>
+              <span class="pill">異常偵測</span>
+              <span class="pill">立即警示；對照關鍵字：未來一週故障機率</span>
+              <span class="pill">故障類別分類</span>
+              <span class="pill">設備分群</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造工廠導入人工智慧系統，持續蒐集設備的溫度、振動、電流及轉速等感測資料。當系統發現設備運轉狀態出現不尋常變化時，可立即通知維護人員，以降低非預期停機的風險。下列何者最符合上述系統功能？&#x27;]
+            <strong>題幹重點：</strong>某製造工廠導入人工智慧系統，持續蒐集設備的溫度、振動、電流及轉速等感測資料。當系統發現設備運轉狀態出現不尋常變化時，可立即通知維護人員，以降低非預期停機的風險。下列何者最符合上述系統功能？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 即時偵測偏離並警示)</strong> IBM 定義 anomaly detection 是找出偏離 usual／expected 的資料點；題幹「不尋常變化」「立即通知」逐字對應即時異常偵測與警示。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「即時」「不尋常變化」「立即通知」→ 異常偵測；看到「未來一週機率」→ 故障預測；看到「屬於哪一類」→ 分類；看到「分為不同群組」→ 分群；異常偵測可作為預測性維護的前置步驟，但題目問最直接功能時應選即時偵測警示
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 預測未來一週故障機率) ❌ 不符合</span>
+              這是故障預測／預測性維護，重點在「未來機率」；題幹問的是「出現不尋常變化即通知」，屬即時異常 alert。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 判斷異常所屬類別) ❌ 不符合</span>
+              這是異常分類與檢修建議；題幹沒有要求辨識軸承／馬達／冷卻系統類別，只要求發現偏離並警示。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 將設備分群) ❌ 不符合</span>
+              分群屬非監督式探索，可用於保養週期分組；但題幹重點是即時偏離偵測，不是設備分組。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「即時」「不尋常變化」「立即通知」→ 異常偵測；看到「未來一週機率」→ 故障預測；看到「屬於哪一類」→ 分類；看到「分為不同群組」→ 分群；異常偵測可作為預測性維護的前置步驟，但題目問最直接功能時應選即時偵測警示
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>異常偵測定義</strong></td>
+                  <td>已查證</td>
+                  <td>找出偏離常見／預期行為的觀察值或事件</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>即時警示應用</strong></td>
+                  <td>已查證</td>
+                  <td>說明可自動識別資料正常行為的 unexpected changes</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>異常偵測概論</strong></td>
+                  <td>已查證</td>
+                  <td>輔助對照 outlier detection 與預測、分類的差異</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>預測性維護對照</strong></td>
+                  <td>已查證</td>
+                  <td>說明「預測未來故障機率」與即時異常警示不同</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>異常偵測定義</strong>：找出偏離常見／預期行為的觀察值或事件</li>
+              <li><strong>即時警示應用</strong>：說明可自動識別資料正常行為的 unexpected changes</li>
+              <li><strong>異常偵測概論</strong>：輔助對照 outlier detection 與預測、分類的差異</li>
+              <li><strong>預測性維護對照</strong>：說明「預測未來故障機率」與即時異常警示不同</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「即時」「不尋常變化」「立即通知」→ 異常偵測；看到「未來一週機率」→ 故障預測；看到「屬於哪一類」→ 分類；看到「分為不同群組」→ 分群；異常偵測可作為預測性維護的前置步驟，但題目問最直接功能時應選即時偵測警示
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查異常偵測定義
+              <span>IBM：anomaly detection 找出偏離 usual、standard 或 expected 的觀察值</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>「不尋常變化」「立即通知維護人員」直接對應偏離與警示</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>預測未來一週機率屬故障預測，不是當前偏離通知</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>判斷軸承／馬達類別屬分類，題幹未要求判別原因類別</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(30) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(30)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「不尋常變化」「立即通知」是異常偵測的強信號，與其他選項的將來預測／類別判斷有明顯區別。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分製造場域中相近但不同的 AI 功能：異常偵測、故障預測、故障分類與設備分群。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">即時感測資料</span>
+            <span class="hash-tag">偏離正常模式</span>
+            <span class="hash-tag">異常偵測</span>
+            <span class="hash-tag">立即警示；對照關鍵字：未來一週故障機率</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>異常偵測定義為偏離預期模式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>異常偵測可辨識資料正常行為的 unexpected changes</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>異常偵測與其他任務對照</strong><br>
+            一致
           </div>
         </div>
       </article>

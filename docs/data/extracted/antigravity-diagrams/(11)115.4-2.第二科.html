@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(11) 題目解析與架構圖｜第 11 題</title>
+  <title>初級 115.4-2.第二科.(11) 題目解析與架構圖｜場景：中小企業行銷主管在缺乏 IT 支援下，想快速建立顧客意見回饋的情緒…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(11) 題目解析與架構圖：第 11 題</h1>
+      <h1>初級 115.4-2.第二科.(11) 題目解析與架構圖：場景：中小企業行銷主管在缺乏 IT 支援下，想快速建立顧客意見回饋的情緒…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某中小企業行銷部門主管希望在不需高度依賴 IT 支援的情況下，快速建立一套能自動分析顧客問卷回饋並進行情緒分類的系統。他評估了 AutoML 平台與自行開發機器學習模型兩種方案。下列何者最能說明 AutoML 在此情境下的核心優勢？&#x27;]</li>
+              <li>場景：中小企業行銷主管在缺乏 IT 支援下，想快速建立顧客意見回饋的情緒分類系統，比較 AutoML 平台與自行開發機器學習模型。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">AutoML</span>
+              <span class="pill">自動模型選擇</span>
+              <span class="pill">特徵處理</span>
+              <span class="pill">訓練流程自動化</span>
+              <span class="pill">非技術背景使用者</span>
+              <span class="pill">情緒分類</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某中小企業行銷部門主管希望在不需高度依賴 IT 支援的情況下，快速建立一套能自動分析顧客問卷回饋並進行情緒分類的系統。他評估了 AutoML 平台與自行開發機器學習模型兩種方案。下列何者最能說明 AutoML 在此情境下的核心優勢？&#x27;]
+            <strong>題幹重點：</strong>某中小企業行銷部門主管希望在不需高度依賴 IT 支援的情況下，快速建立一套能自動分析顧客問卷回饋並進行情緒分類的系統。他評估了 AutoML 平台與自行開發機器學習模型兩種方案。下列何者最能說明 AutoML 在此情境下的核心優勢？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 自動化模型選擇／特徵／訓練)</strong> Wikipedia 定義 AutoML 為讓非專家也能使用機器學習的方式，涵蓋資料預處理、特徵工程、模型選擇與調參；正符合本情境。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不需 IT、非技術人員、快速建立模型」，首選 AutoML 的「自動化模型選擇／特徵／訓練」；看到「僅能」「完全無法」等絕對句先警惕
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 仍需熟悉 Python 與框架) ❌ 錯</span>
+              與 AutoML 的設計目的相反；Microsoft 與 IBM 官方說明強調 AutoML 自動化模型選擇與訓練，降低技術門檻。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 僅適用文字情緒分析) ❌ 錯</span>
+              AutoML 可用於多種監督式任務（分類、迴歸、預測），不限於文字情緒分析。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 模型需完全重寫才能使用) ❌ 錯</span>
+              AutoML 產出的模型可部署為端點或匯出使用，並非要完全重寫。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不需 IT、非技術人員、快速建立模型」，首選 AutoML 的「自動化模型選擇／特徵／訓練」；看到「僅能」「完全無法」等絕對句先警惕
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>自動化機器學習（AutoML）</strong></td>
+                  <td>已查證</td>
+                  <td>說明自動化資料準備、特徵工程、模型選擇與調參</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>AutoML 概念</strong></td>
+                  <td>已查證</td>
+                  <td>說明讓非專家也能套用機器學習模型</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>AutoML 定義</strong></td>
+                  <td>已查證</td>
+                  <td>補充 AutoML 涵蓋端到端流程自動化</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>自動化機器學習（AutoML）</strong>：說明自動化資料準備、特徵工程、模型選擇與調參</li>
+              <li><strong>AutoML 概念</strong>：說明讓非專家也能套用機器學習模型</li>
+              <li><strong>AutoML 定義</strong>：補充 AutoML 涵蓋端到端流程自動化</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不需 IT、非技術人員、快速建立模型」，首選 AutoML 的「自動化模型選擇／特徵／訓練」；看到「僅能」「完全無法」等絕對句先警惕
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認情境
+              <span>缺乏 IT 支援、需快速上線、任務是問卷情緒分類</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方文件
+              <span>Microsoft AutoML 自動化模型選擇與訓練；IBM 讓非專家也能用 ML；Wikipedia 定義端到端自動</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照選項
+              <span>B 完整對應「自動化＋降低門檻」的核心優勢</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他
+              <span>A 與降低門檻相反；C 限縮任務範圍；D 否定部署能力</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(11) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(11)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>AutoML 的定義是基礎概念，錯項均為明顯的絕對化誤解，無需計算或深入技術。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握 AutoML 的核心價值在於「把模型選擇、特徵處理、訓練流程自動化，降低技術門檻」，而非只是某個單一任務的工具。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">AutoML</span>
+            <span class="hash-tag">自動模型選擇</span>
+            <span class="hash-tag">特徵處理</span>
+            <span class="hash-tag">訓練流程自動化</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>AutoML 自動化模型選擇與訓練</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>AutoML 降低技術門檻</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>AutoML 端到端定義</strong><br>
+            一致
           </div>
         </div>
       </article>

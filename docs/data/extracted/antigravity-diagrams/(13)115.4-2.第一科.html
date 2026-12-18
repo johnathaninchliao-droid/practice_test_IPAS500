@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(13) 題目解析與架構圖｜第 13 題</title>
+  <title>初級 115.4-2.第一科.(13) 題目解析與架構圖｜場景：銀行違約風險模型，「職業類別」（工程師、教師、業務、自由業）是**…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(13) 題目解析與架構圖：第 13 題</h1>
+      <h1>初級 115.4-2.第一科.(13) 題目解析與架構圖：場景：銀行違約風險模型，「職業類別」（工程師、教師、業務、自由業）是**…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行建立機器學習模型預測客戶的貸款違約風險。資料集中有一個「職業類別」欄位，包含「工程師、教師、業務、自由業」等類別。工程師計劃將此欄位進行編碼處理後直接輸入線性模型。下列哪一種編碼方式最可能導致模型錯誤解讀類別之間的關係？&#x27;]</li>
+              <li>場景：銀行違約風險模型，「職業類別」（工程師、教師、業務、自由業）是**無序名目（nominal）**類別，要編碼後直接輸入**線性模型**；問哪種編碼最可能讓模型誤解類別關係。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">Label Encoding（整數標籤編碼）</span>
+              <span class="pill">One-Hot Encoding</span>
+              <span class="pill">Binary／Target Encoding</span>
+              <span class="pill">名目類別（無序）</span>
+              <span class="pill">線性模型</span>
+              <span class="pill">人為序數關係（ordinal）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行建立機器學習模型預測客戶的貸款違約風險。資料集中有一個「職業類別」欄位，包含「工程師、教師、業務、自由業」等類別。工程師計劃將此欄位進行編碼處理後直接輸入線性模型。下列哪一種編碼方式最可能導致模型錯誤解讀類別之間的關係？&#x27;]
+            <strong>題幹重點：</strong>某銀行建立機器學習模型預測客戶的貸款違約風險。資料集中有一個「職業類別」欄位，包含「工程師、教師、業務、自由業」等類別。工程師計劃將此欄位進行編碼處理後直接輸入線性模型。下列哪一種編碼方式最可能導致模型錯誤解讀類別之間的關係？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D Label Encoding)</strong> scikit-learn 明文：Ordinal/Label 整數編碼「these expect continuous input, and would interpret the categories as being ordered, which is often not desired」；對無序職業別給 0,1,2,3，線性模型會當成有大小順序，導致錯誤解讀。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              名目（無序）類別＋線性模型 → 用 One-Hot，避免 Label/Ordinal Encoding；有序（ordinal）類別（如學歷、滿意度）才適合 Label/Ordinal Encoding；記得 scikit-learn 的提醒：整數編碼會讓模型「interpret the categories as being ordered」，即使原本無序
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A One-Hot Encoding) ❌ 不會誤解</span>
+              One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Binary Encoding) ❌ 較不誤解</span>
+              Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單一整數那樣直接製造「序數大小」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C Target Encoding) ❌ 非本題問題</span>
+              Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fitting），不在「導入假序數關係」。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              名目（無序）類別＋線性模型 → 用 One-Hot，避免 Label/Ordinal Encoding；有序（ordinal）類別（如學歷、滿意度）才適合 Label/Ordinal Encoding；記得 scikit-learn 的提醒：整數編碼會讓模型「interpret the categories as being ordered」，即使原本無序
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Label/Ordinal Encoding 序</strong></td>
+                  <td>已查證</td>
+                  <td>明文：整數編碼會讓估計器把類別視為有序，通常非所需</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>One-Hot Encoding</strong></td>
+                  <td>已查證</td>
+                  <td>每類轉獨立二元特徵，不引入順序</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Target Encoding 與資料洩漏</strong></td>
+                  <td>已查證</td>
+                  <td>以目標均值編碼，需 cross-fitting 防洩漏</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Label/Ordinal Encoding 序數誤解</strong>：明文：整數編碼會讓估計器把類別視為有序，通常非所需</li>
+              <li><strong>One-Hot Encoding</strong>：每類轉獨立二元特徵，不引入順序</li>
+              <li><strong>Target Encoding 與資料洩漏</strong>：以目標均值編碼，需 cross-fitting 防洩漏</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            名目（無序）類別＋線性模型 → 用 One-Hot，避免 Label/Ordinal Encoding；有序（ordinal）類別（如學歷、滿意度）才適合 Label/Ordinal Encoding；記得 scikit-learn 的提醒：整數編碼會讓模型「interpret the categories as being ordered」，即使原本無序
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              判定類別性質
+              <span>「職業類別」為無序名目→不應有人為順序</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 scikit-learn 文件
+              <span>整數（Ordinal/Label）編碼會讓估計器 interpret categories as ordered，通常非</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              評 D
+              <span>Label Encoding 給 0,1,2,3，線性模型誤當有序 → 最可能誤解</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              評 A／B／C
+              <span>One-Hot 不引入順序；Binary 主要降維；Target 風險在洩漏非序數</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(13) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(13)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 Label Encoding 對無序類別的風險；屬資料前處理的關鍵觀念題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「無序類別用整數編碼會被線性模型誤當有序」這一常見錯誤，並能區分各種編碼的適用情境。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">Label Encoding（整數標籤編碼）</span>
+            <span class="hash-tag">One-Hot Encoding</span>
+            <span class="hash-tag">Binary／Target Encoding</span>
+            <span class="hash-tag">名目類別（無序）</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>整數編碼會造成假序數關係</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>One-Hot 不引入順序</strong><br>
+            一致
           </div>
         </div>
       </article>

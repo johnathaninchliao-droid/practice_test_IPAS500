@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(13) 題目解析與架構圖｜第 13 題</title>
+  <title>初級 115.4-4.第一科.(13) 題目解析與架構圖｜某電商未事先設定研究假設，自動化特徵轉換檢驗 100 項特徵與購買金額，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(13) 題目解析與架構圖：第 13 題</h1>
+      <h1>初級 115.4-4.第一科.(13) 題目解析與架構圖：某電商未事先設定研究假設，自動化特徵轉換檢驗 100 項特徵與購買金額，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商團隊未事先設定特定研究假設，透過自動化特徵轉換檢驗顧客資料中 100項 特徵與購買金額的關係，並以一般顯著水準分別進行判定，未針對大量同時檢驗進 行適當調整。結果竟然發現「會員編號末碼」與「購買金額」具有統計上的顯著關 聯。下列何者最適合描述此分析的主要風險？&#x27;]</li>
+              <li>某電商未事先設定研究假設，自動化特徵轉換檢驗 100 項特徵與購買金額，以一般顯著水準分別判定，未針對大量同時檢驗調整。結果「會員編號末碼」與「購買金額」出現統計顯著。問主要風險。核心：multiple comparisons + data dredging → 偽陽性。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Data Dredging</span>
+              <span class="pill">資料捕撈</span>
+              <span class="pill">Multiple Comparisons</span>
+              <span class="pill">多重比較</span>
+              <span class="pill">p-hacking</span>
+              <span class="pill">偽陽性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商團隊未事先設定特定研究假設，透過自動化特徵轉換檢驗顧客資料中 100項 特徵與購買金額的關係，並以一般顯著水準分別進行判定，未針對大量同時檢驗進 行適當調整。結果竟然發現「會員編號末碼」與「購買金額」具有統計上的顯著關 聯。下列何者最適合描述此分析的主要風險？&#x27;]
+            <strong>題幹重點：</strong>某電商團隊未事先設定特定研究假設，透過自動化特徵轉換檢驗顧客資料中 100項 特徵與購買金額的關係，並以一般顯著水準分別進行判定，未針對大量同時檢驗進 行適當調整。結果竟然發現「會員編號末碼」與「購買金額」具有統計上的顯著關 聯。下列何者最適合描述此分析的主要風險？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((C) 資料捕撈 Data Dredging：大量檢驗提高偶然發現顯著關聯的可能性)</strong> 未事先假設+100 特徵+未多重比較校正→偶然「會員編號末碼↔金額」顯著。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              未事先假設+大量同時檢驗+未多重比較校正→Data Dredging/偽陽性；衍生「會員編號末碼」等無意義特徵顯著→警訊；補救：事先註冊假設、多重比較校正（Bonferroni/FDR）、留出獨立測試集驗證、特徵合理性檢查；分清 Overfitting/Leakage/Selection Bias
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 過擬合 Overfitting) ✗ 錯誤</span>
+              過擬合指模型對訓練資料過度配適降低樣本外預測；本題是推論/假設檢定多重比較偽陽性，非模型訓練過擬合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 資料洩漏 Data Leakage) ✗ 錯誤</span>
+              洩漏指納入預測時點後資訊；題述未言及。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 選擇偏誤 Selection Bias) ✗ 錯誤</span>
+              選擇偏誤指樣本取得機制致樣本≠母體；題述未言及。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              未事先假設+大量同時檢驗+未多重比較校正→Data Dredging/偽陽性；衍生「會員編號末碼」等無意義特徵顯著→警訊；補救：事先註冊假設、多重比較校正（Bonferroni/FDR）、留出獨立測試集驗證、特徵合理性檢查；分清 Overfitting/Leakage/Selection Bias
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Data dredging</strong></td>
+                  <td>已查證</td>
+                  <td>未事先假設大量檢驗→偽陽性</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Multiple comparisons pro</strong></td>
+                  <td>已查證</td>
+                  <td>多重比較假陽性率</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Overfitting</strong></td>
+                  <td>已查證</td>
+                  <td>區分過擬合</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Data dredging</strong>：未事先假設大量檢驗→偽陽性</li>
+              <li><strong>Multiple comparisons problem</strong>：多重比較假陽性率</li>
+              <li><strong>Overfitting</strong>：區分過擬合</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            未事先假設+大量同時檢驗+未多重比較校正→Data Dredging/偽陽性；衍生「會員編號末碼」等無意義特徵顯著→警訊；補救：事先註冊假設、多重比較校正（Bonferroni/FDR）、留出獨立測試集驗證、特徵合理性檢查；分清 Overfitting/Leakage/Selection Bias
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 未事先假設+100 特徵同時檢驗
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 未多重比較調整→假陽性機率上升
+              <span>Multiple comparisons problem</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. Data dredging 定義吻合
+              <span>Data dredging</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A（非模型過擬合）
+              <span>Overfitting 邊界</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(13) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(13)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分統計推論風險與模型風險。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「未事先假設+多重比較+未校正→data dredging 偽陽性」，並與過擬合/洩漏/選擇偏誤區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Data Dredging</span>
+            <span class="hash-tag">資料捕撈</span>
+            <span class="hash-tag">Multiple Comparisons</span>
+            <span class="hash-tag">多重比較</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Data dredging</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Multiple comparisons problem</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Overfitting</strong><br>
+            已查證
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(40) 題目解析與架構圖｜第 40 題</title>
+  <title>初級 115.4-2.第二科.(40) 題目解析與架構圖｜場景：Agentic AI 專案管理系統，架構師提到 **Solutio…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(40) 題目解析與架構圖：第 40 題</h1>
+      <h1>初級 115.4-2.第二科.(40) 題目解析與架構圖：場景：Agentic AI 專案管理系統，架構師提到 **Solutio…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案管理系統，用於協助 AI 代理（AI Agent）自主完成跨部門的任務協調。技術架構師在簡報中提到解決方案圖譜（Solution Graph）是此系統規劃階段的核心表示結構。專案經理希望了解 Solution Graph 的實際用途。下列何者最準確敘述了 Solution Graph 在 Agentic AI 中的意義？&#x27;]</li>
+              <li>場景：Agentic AI 專案管理系統，架構師提到 **Solution Graph（解決方案圖譜）**是規劃階段核心表示結構；問其實際用途。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">有向無環圖（DAG）</span>
+              <span class="pill">節點與連結表示步驟／依賴</span>
+              <span class="pill">逐步推理與任務排序</span>
+              <span class="pill">Graph-of-Thought／Graph-based Agent Planning</span>
+              <span class="pill">B 的「知識資料庫」是相近項但非本題定義</span>
+              <span class="pill">權重記憶（LLM 參數）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案管理系統，用於協助 AI 代理（AI Agent）自主完成跨部門的任務協調。技術架構師在簡報中提到解決方案圖譜（Solution Graph）是此系統規劃階段的核心表示結構。專案經理希望了解 Solution Graph 的實際用途。下列何者最準確敘述了 Solution Graph 在 Agentic AI 中的意義？&#x27;]
+            <strong>題幹重點：</strong>某軟體顧問公司正在為客戶規劃一套 Agentic AI 專案管理系統，用於協助 AI 代理（AI Agent）自主完成跨部門的任務協調。技術架構師在簡報中提到解決方案圖譜（Solution Graph）是此系統規劃階段的核心表示結構。專案經理希望了解 Solution Graph 的實際用途。下列何者最準確敘述了 Solution Graph 在 Agentic AI 中的意義？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「Solution Graph／步驟表示／依賴關係／逐步推理」→ 找 DAG＋節點與連結；看到「知識概念和關係資料庫」→ 那是 Knowledge Graph，不是 Solution Graph；看到「保存權重」「強化學習模型」→ 屬模型內部，非規劃表示結構
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A LLM 參數記憶結構、保存權重配置) ❌ 錯誤</span>
+              描述的是模型權重（parameters／weights），不是「圖譜」；Solution Graph 是外部的任務表示結構，不是神經網路權重。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 儲存知識概念和關係的資料庫，並自動生成完整解決步驟) ⚠️ 高度相近但偏離</span>
+              「知識概念和關係的資料庫」較接近知識圖譜（Knowledge Graph），而 Solution Graph 在 Agentic 規劃中特指**解決步驟／子任務的依賴結構（DAG）**，不是靜態知識庫；且「自動生成完整步驟」屬 LLM 推理的角色。已如實列為相近項，見第 3 節。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 強化學習模型，用於圖形模式辨識與預測) ❌ 錯誤</span>
+              把圖結構誤當成 RL 模型；Solution Graph 是表示結構，不是學習模型。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 將解決步驟表示為節點與連結的 DAG，使 AI 逐步推理) **最正確**</span>
+              Graph-based agent planning／Graph-of-Thought 研究正是把子任務與依賴表示為 DAG 的節點與邊，支援逐步推理、排序與平行執行；與題幹「規劃階段核心表示結構」完全對應。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「Solution Graph／步驟表示／依賴關係／逐步推理」→ 找 DAG＋節點與連結；看到「知識概念和關係資料庫」→ 那是 Knowledge Graph，不是 Solution Graph；看到「保存權重」「強化學習模型」→ 屬模型內部，非規劃表示結構
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Graph-of-Thought（DAG 推理）</strong></td>
+                  <td>已查證</td>
+                  <td>把中介解題步驟表示為有向無環圖的節點，支援非線性推理</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>圖式代理編排</strong></td>
+                  <td>已查證</td>
+                  <td>以 DAG 表示計算單元（節點）與資料／控制依賴（邊），編排代理協作</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>圖工程與 LLM agents</strong></td>
+                  <td>已查證</td>
+                  <td>把目標表示為子目標與依賴圖，節點代表子任務、邊代表先後／資料／邏輯關係</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>平行與序列規劃</strong></td>
+                  <td>已查證</td>
+                  <td>以圖明確建模任務依賴，支援平行／序列工具使用</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Graph-of-Thought（DAG 推理）</strong>：把中介解題步驟表示為有向無環圖的節點，支援非線性推理</li>
+              <li><strong>圖式代理編排</strong>：以 DAG 表示計算單元（節點）與資料／控制依賴（邊），編排代理協作</li>
+              <li><strong>圖工程與 LLM agents</strong>：把目標表示為子目標與依賴圖，節點代表子任務、邊代表先後／資料／邏輯關係</li>
+              <li><strong>平行與序列規劃</strong>：以圖明確建模任務依賴，支援平行／序列工具使用</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「Solution Graph／步驟表示／依賴關係／逐步推理」→ 找 DAG＋節點與連結；看到「知識概念和關係資料庫」→ 那是 Knowledge Graph，不是 Solution Graph；看到「保存權重」「強化學習模型」→ 屬模型內部，非規劃表示結構
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹：Solution Graph 是規劃階段的核心表示結構
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              Graph-based agent planning 以 DAG 表示子任務與依賴
+              <span>arXiv:2605.13848；arXiv:2608.21156</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              Graph-of-Thought 以節點表示解題步驟，支援逐步推理
+              <span>Graph-of-Thought 說明</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 是模型權重，非外部表示結構
+              <span>與上述來源比對</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(40) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(40)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解 DAG 做為任務表示結構的概念，且 B 的「知識資料庫」描述高度相近，需比較「步驟依賴」與「知識概念」的差異。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Agentic 規劃中「圖譜」是用來表示問題解決步驟與依賴的結構（DAG），並能與知識圖譜、模型權重、強化學習模型區分；B 的高相近性是本題主要鑑別點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">有向無環圖（DAG）</span>
+            <span class="hash-tag">節點與連結表示步驟／依賴</span>
+            <span class="hash-tag">逐步推理與任務排序</span>
+            <span class="hash-tag">Graph-of-Thought／Graph-based Agent Planning</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Graph-of-Thought 以 DAG 節點表示推理步驟</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>圖式代理編排以 DAG 表示節點與依賴</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>目標表示為子目標與依賴圖</strong><br>
+            一致
           </div>
         </div>
       </article>

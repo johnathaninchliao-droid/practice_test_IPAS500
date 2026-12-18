@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(14) 題目解析與架構圖｜第 14 題</title>
+  <title>初級 115.4-4.第一科.(14) 題目解析與架構圖｜某資料團隊建信用風險模型，「年收入」多數集中低值、少數遠高於其他；因數值…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(14) 題目解析與架構圖：第 14 題</h1>
+      <h1>初級 115.4-4.第一科.(14) 題目解析與架構圖：某資料團隊建信用風險模型，「年收入」多數集中低值、少數遠高於其他；因數值…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某資料團隊建立信用風險模型時，發現「年收入」欄位的多數觀測值集中於較低數 值區域，少數觀測值則遠高於其他資料。由於該欄位數值皆大於 0，團隊決定進行 對數轉換（ Log Transformation）。下列何者最能說明此項處理對該欄位資料特性的 主要影響？&#x27;]</li>
+              <li>某資料團隊建信用風險模型，「年收入」多數集中低值、少數遠高於其他；因數值皆 &gt;0 做對數轉換（Log Transformation）。問對該欄位資料特性的主要影響。核心：log 壓縮右側長尾、降偏（right-skew → less skewed）、不同於縮放/分箱/標準化。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Log Transformation</span>
+              <span class="pill">對數轉換</span>
+              <span class="pill">右偏 Right skew</span>
+              <span class="pill">長尾 Long tail</span>
+              <span class="pill">Skewness</span>
+              <span class="pill">正值</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某資料團隊建立信用風險模型時，發現「年收入」欄位的多數觀測值集中於較低數 值區域，少數觀測值則遠高於其他資料。由於該欄位數值皆大於 0，團隊決定進行 對數轉換（ Log Transformation）。下列何者最能說明此項處理對該欄位資料特性的 主要影響？&#x27;]
+            <strong>題幹重點：</strong>某資料團隊建立信用風險模型時，發現「年收入」欄位的多數觀測值集中於較低數 值區域，少數觀測值則遠高於其他資料。由於該欄位數值皆大於 0，團隊決定進行 對數轉換（ Log Transformation）。下列何者最能說明此項處理對該欄位資料特性的 主要影響？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((D) 壓縮較高數值間的絕對差距，使分布右側長尾現象得到緩和)</strong> log 對大值斜率小，壓縮高值間差距，緩和右偏/長尾。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              右偏/長尾且值&gt;0→log 轉換緩和偏態；要固定區間→min-max；要均值0方差1→standardize；要離散化→binning；log 處理異質差異/異質變異，不等於縮放或標準化
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 將數值限制於固定範圍，使不同變數具有一致的數值尺度) ✗ 錯誤</span>
+              那是 min-max scaling；log 不把輸出限定固定區間。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 將連續數值劃分為若干區間，使模型改以區間類別進行分析) ✗ 錯誤</span>
+              那是 binning/離散化；log 保持連續。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 將數值轉換為標準分數，使轉換後資料的平均數趨近於零) ✗ 錯誤</span>
+              那是 standardization（z-score）；log 不保證平均→0。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              右偏/長尾且值&gt;0→log 轉換緩和偏態；要固定區間→min-max；要均值0方差1→standardize；要離散化→binning；log 處理異質差異/異質變異，不等於縮放或標準化
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Data transformation (sta</strong></td>
+                  <td>已查證</td>
+                  <td>log 等轉換緩和偏態</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Skewness</strong></td>
+                  <td>已查證</td>
+                  <td>右偏/長尾</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Feature scaling</strong></td>
+                  <td>已查證</td>
+                  <td>與 scaling 區分</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Data transformation (statistics)</strong>：log 等轉換緩和偏態</li>
+              <li><strong>Skewness</strong>：右偏/長尾</li>
+              <li><strong>Feature scaling</strong>：與 scaling 區分</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            右偏/長尾且值&gt;0→log 轉換緩和偏態；要固定區間→min-max；要均值0方差1→standardize；要離散化→binning；log 處理異質差異/異質變異，不等於縮放或標準化
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 右偏+長尾+值&gt;0→log 轉換
+              <span>Data transformation; skewness</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. log 壓縮大值差距→緩和右側長尾
+              <span>log 函數性質</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 排除 A（min-max）/B（binning）/C（standardize）
+              <span>scikit-learn preprocessing 區分</span>
             </div>
           </div>
 
@@ -650,9 +652,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(14) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(14)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念辨析，需區分不同轉換。</p>
         </div>
       </article>
 
@@ -662,7 +664,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解 log 轉換對右偏/長尾的緩和，並與縮放/分箱/標準化區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Log Transformation</span>
+            <span class="hash-tag">對數轉換</span>
+            <span class="hash-tag">右偏 Right skew</span>
+            <span class="hash-tag">長尾 Long tail</span>
           </div>
         </div>
       </article>
@@ -671,8 +676,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Data transformation (statistics) log</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Skewness</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Feature scaling vs 轉換</strong><br>
+            已查證
           </div>
         </div>
       </article>

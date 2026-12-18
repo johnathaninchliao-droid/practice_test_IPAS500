@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-2.第一科.(25) 題目解析與架構圖｜場景：語音辨識處理長語音序列，句子一長就「記不住前段資訊」，辨識準確度下…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-2.第一科.(25) 題目解析與架構圖：場景：語音辨識處理長語音序列，句子一長就「記不住前段資訊」，辨識準確度下…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某語音辨識系統需分析長時間的語音序列，發現當句子較長時，模型難以保留長時間序列中的前段資訊，導致辨識準確度下降。為改善此問題，下列何種模型最適合？&#x27;]</li>
+              <li>場景：語音辨識處理長語音序列，句子一長就「記不住前段資訊」，辨識準確度下降；要選能改善這個問題的模型。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">長序列前段資訊流失</span>
+              <span class="pill">長期依賴（long-term dependency）</span>
+              <span class="pill">梯度消失（vanishing gradient）</span>
+              <span class="pill">LSTM（長短期記憶網路）</span>
+              <span class="pill">記憶細胞與閘門（forget／input／output gate）</span>
+              <span class="pill">對照項：一般 RNN</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某語音辨識系統需分析長時間的語音序列，發現當句子較長時，模型難以保留長時間序列中的前段資訊，導致辨識準確度下降。為改善此問題，下列何種模型最適合？&#x27;]
+            <strong>題幹重點：</strong>某語音辨識系統需分析長時間的語音序列，發現當句子較長時，模型難以保留長時間序列中的前段資訊，導致辨識準確度下降。為改善此問題，下列何種模型最適合？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 長短期記憶網路 LSTM)</strong> Wikipedia：LSTM 是一種 RNN，目的在緩解傳統 RNN 常見的梯度消失問題；其對間隔長度較不敏感，可把短期記憶延續數千個時間步，透過記憶細胞與遺忘／輸入／輸出閘門保留長期依賴。語音辨識正是 LSTM 的典型應用之一。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「長序列／長句子／前段資訊流失／長期依賴」→ 優先找 LSTM（或 GRU）等門控序列模型；看到「梯度消失」→ 想到 LSTM／GRU／ResNet 等緩解機制；一般 RNN 是問題來源，不是答案；看到「影像分類／局部特徵」→ CNN；看到「生成新資料／對抗訓練」→ GAN；注意「哪種模型最適合改善」與「哪種模型有此問題」是相反問法，本題問的是改善方案
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 循環神經網路 RNN) ❌ 不符合</span>
+              一般 RNN 雖可處理序列，但 Wikipedia 明確指出其反向傳播時長期梯度會「消失」，模型實際上停止學習；題幹描述的正是這個缺陷，因此一般的 RNN 不是改善方案。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 卷積神經網路 CNN) ❌ 不符合</span>
+              CNN 透過濾鏡學習局部特徵，是影像與電腦視覺主流架構；其主要設計並非為了解決長序列前段資訊流失。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 生成式對抗網路 GAN) ❌ 不符合</span>
+              GAN 屬生成模型，以生成器與判別器對抗學習來產生新資料；與「保留長序列早期資訊」的辨識任務無關。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「長序列／長句子／前段資訊流失／長期依賴」→ 優先找 LSTM（或 GRU）等門控序列模型；看到「梯度消失」→ 想到 LSTM／GRU／ResNet 等緩解機制；一般 RNN 是問題來源，不是答案；看到「影像分類／局部特徵」→ CNN；看到「生成新資料／對抗訓練」→ GAN；注意「哪種模型最適合改善」與「哪種模型有此問題」是相反問法，本題問的是改善方案
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>LSTM 提出者與年份</strong></td>
+                  <td>已查證</td>
+                  <td>此處有明確代表論文，標註作者與年份；不宣稱其他人是唯一發明人</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>梯度消失問題</strong></td>
+                  <td>已查證</td>
+                  <td>對應題幹「前段資訊流失」的成因</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>閘門機制</strong></td>
+                  <td>已查證</td>
+                  <td>說明 LSTM 如何選擇性記住／遺忘，支撐 A 的改善效果</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>語音辨識應用</strong></td>
+                  <td>已查證</td>
+                  <td>LSTM 廣泛應用於語音辨識；2015 年 Google 語音辨識導入 LSTM＋CTC，支撐題幹場景</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>LSTM 提出者與年份</strong>：此處有明確代表論文，標註作者與年份；不宣稱其他人是唯一發明人</li>
+              <li><strong>梯度消失問題</strong>：對應題幹「前段資訊流失」的成因</li>
+              <li><strong>閘門機制</strong>：說明 LSTM 如何選擇性記住／遺忘，支撐 A 的改善效果</li>
+              <li><strong>語音辨識應用</strong>：LSTM 廣泛應用於語音辨識；2015 年 Google 語音辨識導入 LSTM＋CTC，支撐題幹場景</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「長序列／長句子／前段資訊流失／長期依賴」→ 優先找 LSTM（或 GRU）等門控序列模型；看到「梯度消失」→ 想到 LSTM／GRU／ResNet 等緩解機制；一般 RNN 是問題來源，不是答案；看到「影像分類／局部特徵」→ CNN；看到「生成新資料／對抗訓練」→ GAN；注意「哪種模型最適合改善」與「哪種模型有此問題」是相反問法，本題問的是改善方案
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查題幹症狀
+              <span>長序列前段資訊流失 → 梯度消失／長期依賴問題</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 LSTM 定義
+              <span>Wikipedia：LSTM is a type of RNN aimed at mitigating the vani</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查有效性
+              <span>同條目：relative insensitivity to gap length 是其相較其他 RNN／HMM 的優勢；</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              查提出年份與作者
+              <span>條目 History 段：1997 年 Neural Computation 論文（Hochreiter &amp; Schmi</span>
             </div>
           </div>
 
@@ -651,8 +668,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(25)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>LSTM 是初級深度學習常見名詞，但 RNN 選項高度相似，考生必須知道「LSTM 屬 RNN 改良版」才不會選 B，故列偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「一般 RNN 有長期依賴缺陷，LSTM 是為了改善它而出現」這層演進關係，並能將「梯度消失」與模型選擇連結；同時避免把 CNN／GAN 等不同任務的模型混進來。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">長序列前段資訊流失</span>
+            <span class="hash-tag">長期依賴（long-term dependency）</span>
+            <span class="hash-tag">梯度消失（vanishing gradient）</span>
+            <span class="hash-tag">LSTM（長短期記憶網路）</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>LSTM 緩解梯度消失、對間隔長度不敏感</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>LSTM 提出者／1997 年 Neural Computation 論文</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>遺忘閘於 1999 年由 Gers 等提出</strong><br>
+            一致
           </div>
         </div>
       </article>

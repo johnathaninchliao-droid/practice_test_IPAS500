@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 115.4-3.第一科.(47) 題目解析與架構圖｜場景：跨國客服要同時滿足**在地化特性**與**共享跨語言語意能力**，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 115.4-3.第一科.(47) 題目解析與架構圖：場景：跨國客服要同時滿足**在地化特性**與**共享跨語言語意能力**，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某跨國企業計劃導入「多語言智慧客服系統」，希望系統既能精準捕捉各國語言的在地化文化與特性，又能共享核心的跨語言語意理解能力，以降低維護多套模型的營運成本。下列哪一種模型方案最適當？&#x27;]</li>
+              <li>場景：跨國客服要同時滿足**在地化特性**與**共享跨語言語意能力**，並**降低多套模型維護成本**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">跨語言參數共享</span>
+              <span class="pill">單一多語言模型</span>
+              <span class="pill">MoE 專家分工；對照關鍵字：各自獨立模型</span>
+              <span class="pill">不區分語言</span>
+              <span class="pill">先翻譯且捨棄原始資訊</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某跨國企業計劃導入「多語言智慧客服系統」，希望系統既能精準捕捉各國語言的在地化文化與特性，又能共享核心的跨語言語意理解能力，以降低維護多套模型的營運成本。下列哪一種模型方案最適當？&#x27;]
+            <strong>題幹重點：</strong>某跨國企業計劃導入「多語言智慧客服系統」，希望系統既能精準捕捉各國語言的在地化文化與特性，又能共享核心的跨語言語意理解能力，以降低維護多套模型的營運成本。下列哪一種模型方案最適當？
           </div>
         </div>
       </article>
@@ -491,27 +495,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 多語言共享＋MoE)</strong> mT5 以單一模型涵蓋 101 種語言，印證跨語言共享；Wikipedia《Mixture of experts》說明專家與閘門機制可讓不同輸入由不同專家處理，兼顧在地特性。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「共享核心能力＋降低維護成本」→ 單一多語言模型；看到「不同語言／任務特殊性」→ 可搭配 MoE 或語言特定專家；「每語言一套」是成本高的替代方案，不是題目要求的解；看到「不保留原始語言資訊」通常會丟失語用與文化線索，應排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 每語言獨立模型) ❌ 不符合</span>
+              雖能照顧在地化，但正與「降低維護多套模型成本」相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 不區分語言統一回應) ❌ 不符合</span>
+              忽略在地文化與語言特性，不符合第一個需求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 先翻譯成單一語言且不保留原始資訊) ❌ 不符合</span>
+              捨棄原始語言資訊，且翻譯鏈會引入延遲與語意流失，無法精準捕捉在地特性。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「共享核心能力＋降低維護成本」→ 單一多語言模型；看到「不同語言／任務特殊性」→ 可搭配 MoE 或語言特定專家；「每語言一套」是成本高的替代方案，不是題目要求的解；看到「不保留原始語言資訊」通常會丟失語用與文化線索，應排除
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>單一模型涵蓋多語言</strong></td>
+                  <td>已查證</td>
+                  <td>說明單一預訓練模型覆蓋 101 種語言，印證跨語言共享可行</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>專家分工</strong></td>
+                  <td>已查證</td>
+                  <td>說明由多個專家與閘門加權組合輸出，可針對不同輸入分配處理能力</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>稀疏啟動</strong></td>
+                  <td>已查證</td>
+                  <td>說明稀疏門控 MoE 可在擴充容量的同時控制計算成本</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>單一模型涵蓋多語言</strong>：說明單一預訓練模型覆蓋 101 種語言，印證跨語言共享可行</li>
+              <li><strong>專家分工</strong>：說明由多個專家與閘門加權組合輸出，可針對不同輸入分配處理能力</li>
+              <li><strong>稀疏啟動</strong>：說明稀疏門控 MoE 可在擴充容量的同時控制計算成本</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「共享核心能力＋降低維護成本」→ 單一多語言模型；看到「不同語言／任務特殊性」→ 可搭配 MoE 或語言特定專家；「每語言一套」是成本高的替代方案，不是題目要求的解；看到「不保留原始語言資訊」通常會丟失語用與文化線索，應排除
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查多語言模型
+              <span>arXiv:2010.11934：mT5 以單一模型涵蓋 101 種語言，證明可共享跨語言能力</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 MoE
+              <span>Wikipedia《Mixture of experts》：多個專家由閘門依輸入加權組合，稀疏啟動可控制成本</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「共享核心能力」對應單一多語言模型；「在地特性」對應 MoE 專家分工</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>多套獨立模型正是題幹要降低的成本</span>
             </div>
           </div>
 
@@ -651,8 +661,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(47)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解參數共享與 MoE 的角色；題幹「既能……又能……降低維護成本」提供明確的取捨線索。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否在多語言場景中權衡「共享」與「在地化」，並選出兼顧成本與效果的架構。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">跨語言參數共享</span>
+            <span class="hash-tag">單一多語言模型</span>
+            <span class="hash-tag">MoE 專家分工；對照關鍵字：各自獨立模型</span>
+            <span class="hash-tag">不區分語言</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>單一模型可涵蓋 101 種語言</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>MoE 以專家與閘門組合輸出</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>稀疏門控用於控制計算成本</strong><br>
+            一致
           </div>
         </div>
       </article>

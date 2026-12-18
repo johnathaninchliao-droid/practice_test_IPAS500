@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-3.第一科.(35) 題目解析與架構圖｜場景：晶圓瑕疵視覺檢測模型上線後，品管想了解**大量影像中的整體判斷規律…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-3.第一科.(35) 題目解析與架構圖：場景：晶圓瑕疵視覺檢測模型上線後，品管想了解**大量影像中的整體判斷規律…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某半導體製造廠導入 AI 視覺檢測模型，用於自動判斷晶圓表面是否存在瑕疵。隨著模型正式上線運作，品質管理部門希望了解模型在大量檢測影像中的整體判斷規律，例如哪些影像特徵通常對瑕疵判定結果影響較大，以及模型整體傾向依據哪些特徵進行分類。上述需求屬於可解釋人工智慧（Explainable AI, XAI）中的何種解釋方式？&#x27;]</li>
+              <li>場景：晶圓瑕疵視覺檢測模型上線後，品管想了解**大量影像中的整體判斷規律**、**哪些特徵影響較大**、**整體傾向依據哪些特徵分類**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">大量樣本</span>
+              <span class="pill">整體規律</span>
+              <span class="pill">global explanation（全局解釋）；對照關鍵字：單一樣本解釋（local）</span>
+              <span class="pill">改善泛化</span>
+              <span class="pill">簡化架構</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某半導體製造廠導入 AI 視覺檢測模型，用於自動判斷晶圓表面是否存在瑕疵。隨著模型正式上線運作，品質管理部門希望了解模型在大量檢測影像中的整體判斷規律，例如哪些影像特徵通常對瑕疵判定結果影響較大，以及模型整體傾向依據哪些特徵進行分類。上述需求屬於可解釋人工智慧（Explainable AI, XAI）中的何種解釋方式？&#x27;]
+            <strong>題幹重點：</strong>某半導體製造廠導入 AI 視覺檢測模型，用於自動判斷晶圓表面是否存在瑕疵。隨著模型正式上線運作，品質管理部門希望了解模型在大量檢測影像中的整體判斷規律，例如哪些影像特徵通常對瑕疵判定結果影響較大，以及模型整體傾向依據哪些特徵進行分類。上述需求屬於可解釋人工智慧（Explainable AI, XAI）中的何種解釋方式？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 闡述整體決策機制)</strong> Microsoft Learn 明確區分：全局解釋說明「哪些特徵影響模型整體行為」，局部解釋說明「單一客戶為何被核准或拒絕」；本題正是全局解釋。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「大量／整體／所有樣本／哪些特徵普遍重要」→ 全局解釋；看到「單一案例／這筆預測／為何這位客戶被拒」→ 局部解釋；看到「改模型本身變簡單」→ 內在可解釋性，不是事後解釋的類型；看到「降低過擬合、提升泛化」→ 訓練策略，不屬於 XAI 解釋方式
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 改善泛化、降低過適配) ❌ 不符合</span>
+              這是模型訓練／正則化的目標，不是 XAI 的一種解釋方式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 分析單一樣本) ❌ 不符合</span>
+              屬局部解釋（local explanation）；題幹說的是「大量影像中的整體判斷規律」，範圍不同。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 簡化架構增強透明) ❌ 不符合</span>
+              屬內在可解釋模型（inherently interpretable）的做法，不是針對既有模型提出整體行為說明的 XAI 解釋類型。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「大量／整體／所有樣本／哪些特徵普遍重要」→ 全局解釋；看到「單一案例／這筆預測／為何這位客戶被拒」→ 局部解釋；看到「改模型本身變簡單」→ 內在可解釋性，不是事後解釋的類型；看到「降低過擬合、提升泛化」→ 訓練策略，不屬於 XAI 解釋方式
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>全局／局部解釋區分</strong></td>
+                  <td>已查證</td>
+                  <td>以貸款模型為例說明全局解釋看整體特徵影響、局部解釋看單一客戶結果</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>特徵重要性的意義</strong></td>
+                  <td>已查證</td>
+                  <td>說明特徵重要性呈現每個欄位如何影響模型預測</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>事後解釋與內在可解釋</strong></td>
+                  <td>已查證</td>
+                  <td>對照 post-hoc 解釋與本質可解釋模型，釐清 D 的定位</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>全局／局部解釋區分</strong>：以貸款模型為例說明全局解釋看整體特徵影響、局部解釋看單一客戶結果</li>
+              <li><strong>特徵重要性的意義</strong>：說明特徵重要性呈現每個欄位如何影響模型預測</li>
+              <li><strong>事後解釋與內在可解釋</strong>：對照 post-hoc 解釋與本質可解釋模型，釐清 D 的定位</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「大量／整體／所有樣本／哪些特徵普遍重要」→ 全局解釋；看到「單一案例／這筆預測／為何這位客戶被拒」→ 局部解釋；看到「改模型本身變簡單」→ 內在可解釋性，不是事後解釋的類型；看到「降低過擬合、提升泛化」→ 訓練策略，不屬於 XAI 解釋方式
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 XAI 尺度區分
+              <span>Microsoft Learn：Global explanations 說明哪些特徵影響整體行為；Local expla</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查特徵重要性
+              <span>Microsoft Learn：Feature importance 呈現每個資料欄位如何影響模型預測</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「大量檢測影像中的整體判斷規律」「整體傾向依據哪些特徵」→ 全局解釋</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>單一樣本屬局部解釋，與「大量／整體」相反</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(35) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(35)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>全局與局部的解釋尺度需要仔細讀題；「大量影像中的整體規律」是明確線索，但四個選項都與 AI 相關，需逐項對照。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨 XAI 的「全局解釋」與「局部解釋」，並排除把解釋與泛化、模型簡化混為一談的選項。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">大量樣本</span>
+            <span class="hash-tag">整體規律</span>
+            <span class="hash-tag">global explanation（全局解釋）；對照關鍵字：單一樣本解釋（local）</span>
+            <span class="hash-tag">改善泛化</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>全局解釋看整體行為、局部解釋看單一案例</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>特徵重要性表示欄位對預測的影響</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>post-hoc 與內在可解釋模型的對照</strong><br>
+            一致
           </div>
         </div>
       </article>

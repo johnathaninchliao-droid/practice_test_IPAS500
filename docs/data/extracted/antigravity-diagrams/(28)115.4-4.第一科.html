@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-4.第一科.(28) 題目解析與架構圖｜某物流以決策樹預測貨物延遲。訓練表現好，但在其他路線驗證下降（過擬合/泛…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-4.第一科.(28) 題目解析與架構圖：某物流以決策樹預測貨物延遲。訓練表現好，但在其他路線驗證下降（過擬合/泛…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司以決策樹預測貨物延遲風險。模型在訓練資料上的預測表現良好，但在 其他配送路線的驗證資料上表現明顯下降。檢視模型後發現，部分末端節點僅包含 少數配送紀錄。若希望降低模型對訓練資料中特定規則的依賴，下列何種調整最適 當？&#x27;]</li>
+              <li>某物流以決策樹預測貨物延遲。訓練表現好，但在其他路線驗證下降（過擬合/泛化差）；部分末端節點只含少數配送紀錄。希望降低模型對訓練資料中特定規則的依賴。問何種調整。核心：剪枝 pruning；移除改善有限末端分支；降低複雜度；提高泛化。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Decision Tree</span>
+              <span class="pill">Pruning</span>
+              <span class="pill">剪枝</span>
+              <span class="pill">過擬合 Overfitting</span>
+              <span class="pill">末端節點</span>
+              <span class="pill">最大深度</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司以決策樹預測貨物延遲風險。模型在訓練資料上的預測表現良好，但在 其他配送路線的驗證資料上表現明顯下降。檢視模型後發現，部分末端節點僅包含 少數配送紀錄。若希望降低模型對訓練資料中特定規則的依賴，下列何種調整最適 當？&#x27;]
+            <strong>題幹重點：</strong>某物流公司以決策樹預測貨物延遲風險。模型在訓練資料上的預測表現良好，但在 其他配送路線的驗證資料上表現明顯下降。檢視模型後發現，部分末端節點僅包含 少數配送紀錄。若希望降低模型對訓練資料中特定規則的依賴，下列何種調整最適 當？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 移除改善幅度有限的末端分支，以降低模型複雜度)</strong> 剪枝：移除無助/有限改善的末端分支→降低對訓練特定規則依賴、提升泛化。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              驗證下降+末端少樣本→剪枝；降低複雜度；不加深/不降最少樣本/不加特徵；scikit-learn：max_depth↓、min_samples_leaf↑、ccp_alpha↑、max_leaf_nodes↓ 等
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 提高允許最大深度，以保留更多局部配送模式) ✗ 錯誤</span>
+              加深→更複雜→更過擬合，與目標相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 降低葉節點所需最少樣本數，使少數紀錄能獨立形成節點) ✗ 錯誤</span>
+              讓少數樣本獨立成節點→更細過擬合，與目標相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 增加可選配送特徵，使更多候選分割) ✗ 錯誤</span>
+              更多特徵→更複雜過擬合，與目標相反。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              驗證下降+末端少樣本→剪枝；降低複雜度；不加深/不降最少樣本/不加特徵；scikit-learn：max_depth↓、min_samples_leaf↑、ccp_alpha↑、max_leaf_nodes↓ 等
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Decision tree pruning</strong></td>
+                  <td>已查證</td>
+                  <td>降複雜度提泛化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Overfitting</strong></td>
+                  <td>已查證</td>
+                  <td>訓練好驗證差</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>scikit-learn tree params</strong></td>
+                  <td>已查證</td>
+                  <td>max_depth/min_samples/ccp_alpha</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Decision tree pruning</strong>：降複雜度提泛化</li>
+              <li><strong>Overfitting</strong>：訓練好驗證差</li>
+              <li><strong>scikit-learn tree params</strong>：max_depth/min_samples/ccp_alpha</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            驗證下降+末端少樣本→剪枝；降低複雜度；不加深/不降最少樣本/不加特徵；scikit-learn：max_depth↓、min_samples_leaf↑、ccp_alpha↑、max_leaf_nodes↓ 等
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 訓練好+驗證降=過擬合
+              <span>overfitting</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 末端少樣本=過細規則
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 剪枝移除有限改善末端→降複雜度
+              <span>pruning</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/C/D（皆增複雜度）
+              <span>scikit-learn 參數</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需辨識參數方向。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「驗證下降+末端少樣本→剪枝降複雜度」，並排除加深/降最少樣本/加特徵。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Decision Tree</span>
+            <span class="hash-tag">Pruning</span>
+            <span class="hash-tag">剪枝</span>
+            <span class="hash-tag">過擬合 Overfitting</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Decision tree pruning</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn Decision Tree</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn pruning (ccp_alpha)</strong><br>
+            已查證
           </div>
         </div>
       </article>

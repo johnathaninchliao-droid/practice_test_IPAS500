@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(42) 題目解析與架構圖｜第 42 題</title>
+  <title>初級 115.4-3.第二科.(42) 題目解析與架構圖｜場景：AI 採購代理遇到「超過授權額度」的訂單，題目問最適當的風險控制；…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(42) 題目解析與架構圖：第 42 題</h1>
+      <h1>初級 115.4-3.第二科.(42) 題目解析與架構圖：場景：AI 採購代理遇到「超過授權額度」的訂單，題目問最適當的風險控制；…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業導入 AI採購代理（AI Agent）協助處理日常採購訂單，當系統偵測到某筆採購訂單金額已超過該 AI代理的核決權限（授權額度）時，系統應採取下列何種風險控制措施最為適當？&#x27;]</li>
+              <li>場景：AI 採購代理遇到「超過授權額度」的訂單，題目問最適當的風險控制；關鍵是超出權限就升級給有權的人類核決。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Human-in-the-loop（HITL）</span>
+              <span class="pill">授權額度</span>
+              <span class="pill">權限升級（escalation）</span>
+              <span class="pill">事前核決對比事後抽查</span>
+              <span class="pill">拆分訂單規避管控</span>
+              <span class="pill">人為問責</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業導入 AI採購代理（AI Agent）協助處理日常採購訂單，當系統偵測到某筆採購訂單金額已超過該 AI代理的核決權限（授權額度）時，系統應採取下列何種風險控制措施最為適當？&#x27;]
+            <strong>題幹重點：</strong>某企業導入 AI採購代理（AI Agent）協助處理日常採購訂單，當系統偵測到某筆採購訂單金額已超過該 AI代理的核決權限（授權額度）時，系統應採取下列何種風險控制措施最為適當？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「超過授權額度／高風險／例外」→ 想 HITL、轉交有權人員；看到「先做再抽查」→ 注意是否已經造成損失；看到「拆分以低於門檻」→ 控制規避，直接排除；看到「再找一個 AI 判斷」→ 問它是否具備人類核決權限
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 啟動人在迴圈內（Human-in-the-loop）機制，將訂單轉交具核決權限的人員進行最終審核；) **最正確**</span>
+              HITL 在超過授權或高風險情境時，把決策交回具權限的人類，是標準且有效的控制措施，直接對應題幹「超過核決權限」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 先由AI代理依既有規則完成核准，再由採購主管事後抽查；) ❌ 錯誤（事後抽查太晚）</span>
+              先核准再事後抽查，代表無效決策已經執行，風險已經發生；「事後」無法取代「事前」核決。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 要求AI代理自動將該筆訂單拆分為多筆小額訂單，直到金額低於授權額度以利系統直接送出；) ❌ 錯誤（規避管控）</span>
+              把訂單拆成小額以規避授權額度，是典型的控制規避（control circumvention），可能涉及刻意拆分採購，風險更高。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 將該訂單交由另一個 AI代理再次判斷，以演算法的雙重驗證降低單一系統的決策風險) ❌ 錯誤（AI 對 AI 不解決授權問題）</span>
+              另一個 AI 代理仍然不具備人類的核決權限，雙重演算法驗證無法解決「授權」問題，只是把同一類錯誤換個人做。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「超過授權額度／高風險／例外」→ 想 HITL、轉交有權人員；看到「先做再抽查」→ 注意是否已經造成損失；看到「拆分以低於門檻」→ 控制規避，直接排除；看到「再找一個 AI 判斷」→ 問它是否具備人類核決權限
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Human-in-the-loop（HITL）</strong></td>
+                  <td>已查證</td>
+                  <td>在關鍵決策保留人工監督與核決，以人類判斷補足自動化不足</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>風險升級與權限</strong></td>
+                  <td>已查證</td>
+                  <td>高風險或例外案件應升級至具權限的人員，不是由系統自行放行</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除事後抽查、拆分規避與 AI 對 AI 驗證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Human-in-the-loop（HITL）</strong>：在關鍵決策保留人工監督與核決，以人類判斷補足自動化不足</li>
+              <li><strong>風險升級與權限</strong>：高風險或例外案件應升級至具權限的人員，不是由系統自行放行</li>
+              <li><strong>對比</strong>：用來排除事後抽查、拆分規避與 AI 對 AI 驗證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「超過授權額度／高風險／例外」→ 想 HITL、轉交有權人員；看到「先做再抽查」→ 注意是否已經造成損失；看到「拆分以低於門檻」→ 控制規避，直接排除；看到「再找一個 AI 判斷」→ 問它是否具備人類核決權限
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出觸發條件：金額已超過 AI 代理的核決權限
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              HITL 定義：關鍵決策由具權限的人類最終審核
+              <span>IBM HITL；NIST AI RMF</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              A 直接對應「權限升級＋人類核決」
+              <span>交叉比對</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              B 是事後抽查、C 是拆分規避、D 是 AI 對 AI，皆未解決授權問題
+              <span>逐項排除</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(42)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「超過核決權限」是最強線索，A 的「轉交具核決權限的人員」直接對應；其餘三個錯項都有明確的風控瑕疵。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解代理式自動化仍需「權限邊界」：超過授權就升級給人類核決，而非事後補救、規避門檻或用另一個 AI 冒充核決者。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Human-in-the-loop（HITL）</span>
+            <span class="hash-tag">授權額度</span>
+            <span class="hash-tag">權限升級（escalation）</span>
+            <span class="hash-tag">事前核決對比事後抽查</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>HITL 在高風險決策保留人工核決</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>超過授權應升級至具權限人員</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>拆分規避與事後抽查不符風險控制目的</strong><br>
+            一致
           </div>
         </div>
       </article>

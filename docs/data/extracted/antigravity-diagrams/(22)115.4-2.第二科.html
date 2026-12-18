@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(22) 題目解析與架構圖｜第 22 題</title>
+  <title>初級 115.4-2.第二科.(22) 題目解析與架構圖｜場景：保險公司用推理型模型做理賠合規審查；簡單案件只需快速比對，複雜案件…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(22) 題目解析與架構圖：第 22 題</h1>
+      <h1>初級 115.4-2.第二科.(22) 題目解析與架構圖：場景：保險公司用推理型模型做理賠合規審查；簡單案件只需快速比對，複雜案件…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司導入具備延伸推理（Extended Thinking）功能的推理型語言模型，用於處理理賠申請的合規審查。審查團隊發現：簡單案件只需快速比對幾項條款，但複雜案件需要多層次的法規詮釋與過往案例比對。產品負責人希望系統能依案件複雜度自動調整模型的推理深度，以在品質與成本之間取得最佳平衡。此需求最核心涉及的系統設計概念是什麼？&#x27;]</li>
+              <li>場景：保險公司用推理型模型做理賠合規審查；簡單案件只需快速比對，複雜案件需多層次法規詮釋；希望依複雜度自動調整推理深度，兼顧品質與成本。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">延伸推理（Extended Thinking）</span>
+              <span class="pill">思考預算（thinking budget／Token 預算）</span>
+              <span class="pill">推理深度與成本平衡</span>
+              <span class="pill">動態調整</span>
+              <span class="pill">Temperature</span>
+              <span class="pill">模型規模</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司導入具備延伸推理（Extended Thinking）功能的推理型語言模型，用於處理理賠申請的合規審查。審查團隊發現：簡單案件只需快速比對幾項條款，但複雜案件需要多層次的法規詮釋與過往案例比對。產品負責人希望系統能依案件複雜度自動調整模型的推理深度，以在品質與成本之間取得最佳平衡。此需求最核心涉及的系統設計概念是什麼？&#x27;]
+            <strong>題幹重點：</strong>某保險公司導入具備延伸推理（Extended Thinking）功能的推理型語言模型，用於處理理賠申請的合規審查。審查團隊發現：簡單案件只需快速比對幾項條款，但複雜案件需要多層次的法規詮釋與過往案例比對。產品負責人希望系統能依案件複雜度自動調整模型的推理深度，以在品質與成本之間取得最佳平衡。此需求最核心涉及的系統設計概念是什麼？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 動態設定思考資源上限)</strong> Claude 延伸推理文件說明以 budget_tokens 控制模型內部推理可用的 token 上限；OpenAI 推理模型文件亦提供推理強度控制，正是品質與成本的槓桿。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「推理深度／思考資源／Token 預算／品質與成本平衡」，聯想 extended thinking 的 budget_tokens 或推理強度參數
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 調整 Temperature) ❌ 錯</span>
+              溫度控制隨機性，不控制「想多久／想多深」；與推理資源預算無關。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 換更大模型) ❌ 錯</span>
+              更換模型規模是另一種取捨，但不是「依案件動態調整推理深度」的機制，也無法細膩平衡成本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 增加提示說明與範例) ⚠️ 次優</span>
+              更多範例可提升理解，但那是提示工程，不是「調整推理深度」的核心機制。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「推理深度／思考資源／Token 預算／品質與成本平衡」，聯想 extended thinking 的 budget_tokens 或推理強度參數
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>延伸思考與預算</strong></td>
+                  <td>已查證</td>
+                  <td>說明以 budget_tokens 控制模型內部推理可用的 token 上限，較大預算可改善複雜問題品質</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>推理模型控制</strong></td>
+                  <td>已查證</td>
+                  <td>說明推理模型提供推理強度／資源控制以取捨品質與成本</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>延伸思考與預算</strong>：說明以 budget_tokens 控制模型內部推理可用的 token 上限，較大預算可改善複雜問題品質</li>
+              <li><strong>推理模型控制</strong>：說明推理模型提供推理強度／資源控制以取捨品質與成本</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「推理深度／思考資源／Token 預算／品質與成本平衡」，聯想 extended thinking 的 budget_tokens 或推理強度參數
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認需求
+              <span>依案件複雜度動態調整推理深度，平衡品質與成本</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方文件
+              <span>Claude：budget_tokens 控制內部推理 token 上限；OpenAI：推理強度控制</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照選項
+              <span>C 正是「設定思考資源上限」的機制</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他
+              <span>A 管隨機性、B 換模型、D 加提示，均非思索資源的動態調整</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(22) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(22)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 extended thinking 的資源預算機制，並比較四種調整手法，對初級考生略具門檻。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解推理型模型的「思考預算」是動態調整推理深度與成本的設計槓桿，並能與溫度、模型規模、提示工程等其他手法區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">延伸推理（Extended Thinking）</span>
+            <span class="hash-tag">思考預算（thinking budget／Token 預算）</span>
+            <span class="hash-tag">推理深度與成本平衡</span>
+            <span class="hash-tag">動態調整</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>budget_tokens 控制推理深度</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>推理模型的資源控制</strong><br>
+            一致
           </div>
         </div>
       </article>

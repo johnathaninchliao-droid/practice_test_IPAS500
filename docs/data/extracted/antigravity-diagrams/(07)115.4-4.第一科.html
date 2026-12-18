@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(07) 題目解析與架構圖｜第 07 題</title>
+  <title>初級 115.4-4.第一科.(07) 題目解析與架構圖｜某工廠整合多設備運轉資料，後續系統需直接依「設備編號、量測時間、感測器類…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(07) 題目解析與架構圖：第 07 題</h1>
+      <h1>初級 115.4-4.第一科.(07) 題目解析與架構圖：某工廠整合多設備運轉資料，後續系統需直接依「設備編號、量測時間、感測器類…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測 器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再 解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？&#x27;]</li>
+              <li>某工廠整合多設備運轉資料，後續系統需直接依「設備編號、量測時間、感測器類型」篩選並計算各類感測器平均值/異常次數；希望匯入後不需再解析欄位內容。問哪種資料設計最符合。核心：結構化、正規化 schema、一致欄位定義、可直接查詢與統計。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">資料設計</span>
+              <span class="pill">結構化資料</span>
+              <span class="pill">正規化</span>
+              <span class="pill">schema</span>
+              <span class="pill">設備編號</span>
+              <span class="pill">量測時間</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測 器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再 解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？&#x27;]
+            <strong>題幹重點：</strong>某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測 器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再 解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 固定記錄設備編號、時間、感測器類型與量測值，不同設備皆使用相同欄位定義)</strong> 結構化＋一致 schema，可直接依設備編號/時間/感測器類型篩選並統計量測值。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              需直接篩選/統計 → 結構化欄位＋一致 schema；避免把多值塞單一文字欄；避免 per-source 自定義 schema；避免把資料放附件；正規化分離以利查詢
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 各感測器量測結果以「類型：數值」格式集中存於同一文字欄位) ✗ 錯誤</span>
+              需另解析文字欄位才能取類型/數值，違反「匯入後不需再解析欄位內容」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 完整 JSON內容，由各設備自行決定感測器名稱與資料層級) ✗ 錯誤</span>
+              schema 不一致，需解析 JSON、名稱/層級各異，難直接查詢統計。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 實際量測結果以不同設備產生的紀錄檔附件保存) ✗ 錯誤</span>
+              量測結果在附件，需另讀/解析檔案，無法直接查詢。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              需直接篩選/統計 → 結構化欄位＋一致 schema；避免把多值塞單一文字欄；避免 per-source 自定義 schema；避免把資料放附件；正規化分離以利查詢
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Database normalization</strong></td>
+                  <td>已查證</td>
+                  <td>減少冗餘、利查詢</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Structured data / schema</strong></td>
+                  <td>已查證</td>
+                  <td>一致欄位利機器處理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Data modeling</strong></td>
+                  <td>已查證</td>
+                  <td>一致結構</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Database normalization</strong>：減少冗餘、利查詢</li>
+              <li><strong>Structured data / schema</strong>：一致欄位利機器處理</li>
+              <li><strong>Data modeling</strong>：一致結構</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            需直接篩選/統計 → 結構化欄位＋一致 schema；避免把多值塞單一文字欄；避免 per-source 自定義 schema；避免把資料放附件；正規化分離以利查詢
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 需求=直接篩選+統計，不再解析欄位
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 結構化欄位＋一致 schema 滿足
+              <span>Database normalization；Structured data</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 排除 A（文字欄需解析）
+              <span>—</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 C（JSON per-source schema 不一致）
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(07) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(07)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念判斷，需區分結構化 vs 需解析 vs 附件。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者能否辨識「結構化＋一致 schema」最利後續篩選與統計，並排除混存文字/JSON/附件。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">資料設計</span>
+            <span class="hash-tag">結構化資料</span>
+            <span class="hash-tag">正規化</span>
+            <span class="hash-tag">schema</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Database normalization</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Structured data</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Relational model（Codd 1970）</strong><br>
+            已查證
           </div>
         </div>
       </article>

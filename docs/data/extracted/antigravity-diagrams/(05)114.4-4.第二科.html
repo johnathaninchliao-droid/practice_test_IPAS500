@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第二科.(05) 題目解析與架構圖｜第 05 題</title>
+  <title>初級 114.4-4.第二科.(05) 題目解析與架構圖｜超長上下文任務使用 APE，問最大限制。</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第二科.(05) 題目解析與架構圖：第 05 題</h1>
+      <h1>初級 114.4-4.第二科.(05) 題目解析與架構圖：超長上下文任務使用 APE，問最大限制。</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在超長上下文任務中使用自動提示工程（Automatic Prompt Engineer, APE）時，可能面臨的最大限制是什麼？&#x27;]</li>
+              <li>超長上下文任務使用 APE，問最大限制。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第二科</span>
+              <span class="pill">APE</span>
+              <span class="pill">Automatic Prompt Engineer</span>
+              <span class="pill">超長上下文</span>
+              <span class="pill">回饋機制</span>
+              <span class="pill">局部片段</span>
+              <span class="pill">最終輸出評估</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在超長上下文任務中使用自動提示工程（Automatic Prompt Engineer, APE）時，可能面臨的最大限制是什麼？&#x27;]
+            <strong>題幹重點：</strong>在超長上下文任務中使用自動提示工程（Automatic Prompt Engineer, APE）時，可能面臨的最大限制是什麼？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D)</strong> 回饋機制通常僅針對局部片段，難以全面評估最終輸出品質。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              APE 靠回饋迭代；長任務中回饋多為局部、難以評估整體輸出→這是其結構性限制
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯誤</span>
+              APE 本身可迭代優化；『難以因應不斷變動的上下文』非 APE 結構性最大限制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯誤</span>
+              『模型記憶容量有限』非 APE 特有；APE 限制在回饋範圍。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) 錯誤</span>
+              APE 並非要求把提示完全分解；其限制在評分/回饋。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              APE 靠回饋迭代；長任務中回饋多為局部、難以評估整體輸出→這是其結構性限制
             </div>
           </div>
 
@@ -548,24 +553,9 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Automatic Prompt Enginee</strong></td>
+                  <td>已查證</td>
+                  <td>以模型回饋迭代搜尋最佳提示 | https://arxiv.org/abs/2211.01910</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +572,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Automatic Prompt Engineer (APE)</strong>：以模型回饋迭代搜尋最佳提示 | https://arxiv.org/abs/2211.01910</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            APE 靠回饋迭代；長任務中回饋多為局部、難以評估整體輸出→這是其結構性限制
           </div>
         </div>
       </article>
@@ -611,8 +601,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第二科</span>
+              APE 以回饋迭代
+              <span></span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +610,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              長上下文回饋局部
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +631,9 @@
         <header class="foot-head">初級 114.4-4.第二科.(05) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第二科.(05)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需理解 APE 回饋評估範圍，純記憶容量說法易誤導</p>
+          <p><strong>評估理由：</strong>評定：【初級偏中級】，需理解 APE 回饋評估範圍，純記憶容量說法易誤導。</p>
         </div>
       </article>
 
@@ -662,7 +643,10 @@
           <p><strong>題目設計目的／動機：</strong>考 APE 的機制與長上下文限制；關鍵字 回饋、局部片段、超長上下文、APE。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第二科</span>
+            <span class="hash-tag">APE</span>
+            <span class="hash-tag">Automatic Prompt Engineer</span>
+            <span class="hash-tag">超長上下文</span>
+            <span class="hash-tag">回饋機制</span>
           </div>
         </div>
       </article>
@@ -671,8 +655,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第二科
+            <strong>Zhou et al., Large Language Models Are Human-Level Prompt Engineers, arXiv:2211.01910（APE 原始論文）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Prompt engineering（維基百科條目）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>APE 以回饋/評分迭代</strong><br>
+            已查證
           </div>
         </div>
       </article>

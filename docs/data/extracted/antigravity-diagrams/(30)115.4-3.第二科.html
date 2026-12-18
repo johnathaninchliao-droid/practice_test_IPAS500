@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(30) 題目解析與架構圖｜第 30 題</title>
+  <title>初級 115.4-3.第二科.(30) 題目解析與架構圖｜場景：不具程式背景的行銷人員以 **Vibe Coding** 開發內部…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(30) 題目解析與架構圖：第 30 題</h1>
+      <h1>初級 115.4-3.第二科.(30) 題目解析與架構圖：場景：不具程式背景的行銷人員以 **Vibe Coding** 開發內部…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;小明是行銷部門人員，不具備程式撰寫背景，想利用 AI程式協作工具，Vibe Coding 一個內部活動報名網站。在開發過程中，下列哪一種做法最有助於提升開發成果的正確性與可用性？&#x27;]</li>
+              <li>場景：不具程式背景的行銷人員以 **Vibe Coding** 開發內部報名網站；題目問哪種做法最有助於**正確性與可用性**，而不是問純粹的「速度」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Vibe Coding</span>
+              <span class="pill">Karpathy（2025-02-02）</span>
+              <span class="pill">自然語言對話</span>
+              <span class="pill">反覆互動與驗證</span>
+              <span class="pill">迭代</span>
+              <span class="pill">非技術使用者</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;小明是行銷部門人員，不具備程式撰寫背景，想利用 AI程式協作工具，Vibe Coding 一個內部活動報名網站。在開發過程中，下列哪一種做法最有助於提升開發成果的正確性與可用性？&#x27;]
+            <strong>題幹重點：</strong>小明是行銷部門人員，不具備程式撰寫背景，想利用 AI程式協作工具，Vibe Coding 一個內部活動報名網站。在開發過程中，下列哪一種做法最有助於提升開發成果的正確性與可用性？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 Vibe Coding／非技術人員＋AI 協作→ 找「自然語言反覆互動＋驗證」；看到「僅」「一次」「上線後再說」等限定詞→ 常是干擾項；Karpathy 原始定義偏「接受變更、不看 diff」，但企業內部系統必須加上驗證，答題時以「正確性與可用性」為準；看到「由開發人員先寫完」→ 注意題目人物設定是否矛盾
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 開發人員先完成主要功能程式碼撰寫後，再利用 AI 協助檢查程式碼品質與提出修改建議；) ❌ 不符合場景</span>
+              Vibe Coding 的本質就是使用者以自然語言描述需求、由 AI 產生與修改程式碼；A 假設「開發人員先完成主要功能程式碼」，與小明不具程式背景的前提矛盾，也不是 Vibe Coding 的典型流程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 透過自然語言與 AI反覆互動，逐步調整需求並驗證產出結果；) **最正確**</span>
+              Karpathy 2025-02-02 對 Vibe Coding 的原始描述是「用人類語言跟模型對話、接受變更、遇到錯誤再回報修正」；套用到內部報名網站，正確做法就是「自然語言反覆互動＋逐步驗證產出」，同時兼顧正確性與可用性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 僅針對主要功能進行測試，若畫面與操作流程符合需求，即可視為開發完成，以節省時間；) ❌ 錯誤</span>
+              只看畫面與操作流程會漏掉表單驗證、資料保存、權限等正確性問題；「僅測試主要功能」是覆蓋不足。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 完成主要功能後，再一次性加入金流、會員登入及資料庫等整合功能，以縮短整體開發時間) ❌ 錯誤</span>
+              金流、會員登入、資料庫一次性加入，會讓除錯與驗證困難，是典型的整合風險；Vibe Coding 更適合逐步迭代與驗證。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 Vibe Coding／非技術人員＋AI 協作→ 找「自然語言反覆互動＋驗證」；看到「僅」「一次」「上線後再說」等限定詞→ 常是干擾項；Karpathy 原始定義偏「接受變更、不看 diff」，但企業內部系統必須加上驗證，答題時以「正確性與可用性」為準；看到「由開發人員先寫完」→ 注意題目人物設定是否矛盾
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Vibe Coding（2025-02-02）</strong></td>
+                  <td>已查證</td>
+                  <td>以自然語言與 AI 對話產生／修改程式，由使用者依「是否能用」驗收；Karpathy 命名，非從零 invention</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>詞彙收錄</strong></td>
+                  <td>已查證</td>
+                  <td>確認術語年份與普及時間</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實務與風險</strong></td>
+                  <td>已查證</td>
+                  <td>從「拋棄式週末專案」演進到需治理與驗證的企業使用情境</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Vibe Coding（2025-02-02）</strong>：以自然語言與 AI 對話產生／修改程式，由使用者依「是否能用」驗收；Karpathy 命名，非從零 invention</li>
+              <li><strong>詞彙收錄</strong>：確認術語年份與普及時間</li>
+              <li><strong>實務與風險</strong>：從「拋棄式週末專案」演進到需治理與驗證的企業使用情境</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 Vibe Coding／非技術人員＋AI 協作→ 找「自然語言反覆互動＋驗證」；看到「僅」「一次」「上線後再說」等限定詞→ 常是干擾項；Karpathy 原始定義偏「接受變更、不看 diff」，但企業內部系統必須加上驗證，答題時以「正確性與可用性」為準；看到「由開發人員先寫完」→ 注意題目人物設定是否矛盾
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              確認名詞由來：Karpathy 於 2025-02-02 命名 Vibe Coding
+              <span>Wikipedia《Vibe coding》引用原始 X 貼文；arXiv:2506.23253</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              原始做法：以 natural language 描述、接受 AI 產生的變更、依結果驗收
+              <span>Karpathy 原始貼文：「I just see stuff, say stuff, run stuff, and c</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              題目要求「正確性與可用性」，因此需加上逐步驗證
+              <span>IBM 與 Wikipedia 指出企業使用需重視程式品質與安全風險</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              B 同時具備「自然語言反覆互動」與「驗證產出」
+              <span>與上述來源對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(30) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(30)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>Vibe Coding 是熱門名詞，且 B 的「反覆互動並驗證」直觀合理；三個錯項都有「先由人寫完」「僅」「一次性」等明顯限定詞。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Vibe Coding 的工作方式與其風險：正確答案不只是「讓 AI 寫程式」，而是「反覆用自然語言調整並驗證」；干擾項刻意強調速度與一次完成，測的是能否把「正確性與可用性」放在「省時間」之前。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Vibe Coding</span>
+            <span class="hash-tag">Karpathy（2025-02-02）</span>
+            <span class="hash-tag">自然語言對話</span>
+            <span class="hash-tag">反覆互動與驗證</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Vibe Coding 由 Karpathy 於 2025-02-02 提出，核心是自然語言對話式開發</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>術語被 Collins 選為 2025 年度字</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>企業情境需驗證與治理</strong><br>
+            一致
           </div>
         </div>
       </article>

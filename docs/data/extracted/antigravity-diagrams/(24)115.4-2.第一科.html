@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(24) 題目解析與架構圖｜第 24 題</title>
+  <title>初級 115.4-2.第一科.(24) 題目解析與架構圖｜場景：電商以強化學習做推薦；AI Agent 面臨兩難——**一直推薦已…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(24) 題目解析與架構圖：第 24 題</h1>
+      <h1>初級 115.4-2.第一科.(24) 題目解析與架構圖：場景：電商以強化學習做推薦；AI Agent 面臨兩難——**一直推薦已…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台導入強化學習（Reinforcement Learning）技術優化商品推薦策略，AI 代理（AI Agent）會根據使用者的點擊與購買行為持續調整推薦內容。技術團隊在討論中發現，系統面臨一個核心挑戰：若 AI Agent 總是推薦過去表現良好的商品，可能會錯失發掘更高潛力商品的機會；但若頻繁嘗試未知商品，又可能影響短期的推薦成效與使用者體驗。請問上述情境敘述的是強化學習中哪一個核心問題？&#x27;]</li>
+              <li>場景：電商以強化學習做推薦；AI Agent 面臨兩難——**一直推薦已知好商品（利用）**會錯失新潛力商品，**頻繁試未知商品（探索）**又傷短期成效與體驗。題目問這是強化學習的哪個核心問題。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">探索與利用權衡（exploration–exploitation dilemma／tradeoff）</span>
+              <span class="pill">利用（exploitation）＝用當前已知最佳</span>
+              <span class="pill">探索（exploration）＝試新動作換長期收益</span>
+              <span class="pill">長期報酬極大化</span>
+              <span class="pill">ε-greedy</span>
+              <span class="pill">對照項：偏差變異</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台導入強化學習（Reinforcement Learning）技術優化商品推薦策略，AI 代理（AI Agent）會根據使用者的點擊與購買行為持續調整推薦內容。技術團隊在討論中發現，系統面臨一個核心挑戰：若 AI Agent 總是推薦過去表現良好的商品，可能會錯失發掘更高潛力商品的機會；但若頻繁嘗試未知商品，又可能影響短期的推薦成效與使用者體驗。請問上述情境敘述的是強化學習中哪一個核心問題？&#x27;]
+            <strong>題幹重點：</strong>某電商平台導入強化學習（Reinforcement Learning）技術優化商品推薦策略，AI 代理（AI Agent）會根據使用者的點擊與購買行為持續調整推薦內容。技術團隊在討論中發現，系統面臨一個核心挑戰：若 AI Agent 總是推薦過去表現良好的商品，可能會錯失發掘更高潛力商品的機會；但若頻繁嘗試未知商品，又可能影響短期的推薦成效與使用者體驗。請問上述情境敘述的是強化學習中哪一個核心問題？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 探索與利用的權衡)</strong> Wikipedia 定義：exploitation 是依目前系統知識選最佳選項，exploration 是嘗試新選項、犧牲當次機會以換取未來更佳結果；兩者平衡是決策問題的核心挑戰。題幹「推薦過去表現良好」＝exploitation，「嘗試未知商品」＝exploration，「短期 vs. 長期」正是此權衡。Wikipedia 的 RL 條目也明言此兩難以多臂老虎機問題研究最透徹。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「持續調整策略／回饋／長期與短期取捨／要不要試新的」→ 聯想強化學習，再聯想探索與利用；看到「模型太複雜／泛化差」→ 偏差變異或過擬合；看到「梯度數值不穩定」→ 梯度消失／爆炸。這些關鍵詞未出現時不要選；已知最佳（exploitation）vs. 未知可能有更佳（exploration）是一組固定搭配，看到其中一邊就找另一邊
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 偏差與變異的權衡) ❌ 不符合</span>
+              偏差—變異權衡談的是模型複雜度、訓練誤差與新資料泛化能力的關係，不是「要不要試新動作」的決策問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 梯度爆炸與消失) ❌ 不符合</span>
+              這是深度網路以反向傳播訓練時梯度數值不穩定的問題；題幹完全未提及訓練梯度或網路深度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 過擬合與欠擬合) ❌ 不符合</span>
+              過擬合／欠擬合是模型對訓練資料擬合程度的問題；題幹描述的是決策策略在「已知最佳」與「未知可能有更佳」之間的取捨，與擬合程度無關。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「持續調整策略／回饋／長期與短期取捨／要不要試新的」→ 聯想強化學習，再聯想探索與利用；看到「模型太複雜／泛化差」→ 偏差變異或過擬合；看到「梯度數值不穩定」→ 梯度消失／爆炸。這些關鍵詞未出現時不要選；已知最佳（exploitation）vs. 未知可能有更佳（exploration）是一組固定搭配，看到其中一邊就找另一邊
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>探索—利用兩難定義</strong></td>
+                  <td>已查證</td>
+                  <td>exploitation 用當前知識選最佳；exploration 試新選項換未來收益；平衡是核心挑戰</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RL 中的兩難</strong></td>
+                  <td>已查證</td>
+                  <td>agent 在「trying new actions（exploration）」與「using current knowledge（exploitation）」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>多臂老虎機與 ε-greedy</strong></td>
+                  <td>已查證</td>
+                  <td>此兩難最常以 multi-armed bandit 研究；ε-greedy 以 ε 控制探索比例，對應推薦系統的嘗試機制</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>干擾項定義對照</strong></td>
+                  <td>已查證</td>
+                  <td>分別說明 B、C 屬模型訓練議題，與決策權衡不同</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>探索—利用兩難定義</strong>：exploitation 用當前知識選最佳；exploration 試新選項換未來收益；平衡是核心挑戰</li>
+              <li><strong>RL 中的兩難</strong>：agent 在「trying new actions（exploration）」與「using current knowledge（exploitation）」間決策</li>
+              <li><strong>多臂老虎機與 ε-greedy</strong>：此兩難最常以 multi-armed bandit 研究；ε-greedy 以 ε 控制探索比例，對應推薦系統的嘗試機制</li>
+              <li><strong>干擾項定義對照</strong>：分別說明 B、C 屬模型訓練議題，與決策權衡不同</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「持續調整策略／回饋／長期與短期取捨／要不要試新的」→ 聯想強化學習，再聯想探索與利用；看到「模型太複雜／泛化差」→ 偏差變異或過擬合；看到「梯度數值不穩定」→ 梯度消失／爆炸。這些關鍵詞未出現時不要選；已知最佳（exploitation）vs. 未知可能有更佳（exploration）是一組固定搭配，看到其中一邊就找另一邊
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查兩難定義
+              <span>Wikipedia：exploitation 依當前知識選最佳；exploration 試新選項、犧牲當次機會換未來更好</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 RL 條目
+              <span>Wikipedia：agent makes decisions between trying new actions (</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題幹前半
+              <span>「總是推薦過去表現良好的商品」＝ exploitation（用已知最佳）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對題幹後半
+              <span>「頻繁嘗試未知商品」＝ exploration（試新動作）；「影響短期推薦成效」即 exploration 的代價</span>
             </div>
           </div>
 
@@ -651,8 +668,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(24)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題幹未直接出現「探索」「利用」字眼，需把「推薦過去表現良好」與「嘗試未知商品」轉譯成 RL 術語；三個干擾項皆為耳熟能詳的 ML 問題，具備一定辨識難度，故列偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把強化學習的專屬核心議題（探索 vs. 利用）從一般機器學習常見難題（過擬合、梯度、偏差變異）中分辨出來；同時理解「短期成效 vs. 長期收益」是 RL 決策的本質張力。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">探索與利用權衡（exploration–exploitation dilemma／tradeoff）</span>
+            <span class="hash-tag">利用（exploitation）＝用當前已知最佳</span>
+            <span class="hash-tag">探索（exploration）＝試新動作換長期收益</span>
+            <span class="hash-tag">長期報酬極大化</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>探索與利用兩難定義</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RL 中 agent 在探索與利用間取捨</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>多臂老虎機與 ε-greedy 機制</strong><br>
+            一致
           </div>
         </div>
       </article>

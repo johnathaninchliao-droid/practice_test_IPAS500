@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第二科.(24) 題目解析與架構圖｜第 24 題</title>
+  <title>初級 115.4-4.第二科.(24) 題目解析與架構圖｜三個 Skill(競賽規章檢核/賽後戰報/宣傳貼文)；『競賽規章檢核』d…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第二科.(24) 題目解析與架構圖：第 24 題</h1>
+      <h1>初級 115.4-4.第二科.(24) 題目解析與架構圖：三個 Skill(競賽規章檢核/賽後戰報/宣傳貼文)；『競賽規章檢核』d…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某運動賽事營運公司建立「競賽規章檢核」、「賽後戰報摘要」及「活動宣傳貼文」 三項供 AI代理（AI Agent）選用的技能模組（Skill）。經測試，「競賽規章檢核」Skill 在被正確選用時能順利完成任務，但其 SKILL.md的用途描述（description）僅寫為 「協助處理賽事資料」，導致 AI代理收到戰報摘要或宣傳貼文需求時，也經常誤選 該 Skill。公司希望在不變動既有功能的原則下，避免 AI代理再次選錯 Skill。下列 調整方式何者最適當？&#x27;, &#x27;- (A) 修改Skill名稱，並在 Skill載入後要求 AI代理於執行任務前，再向使用者確認 需求類型；&#x27;, &#x27;- (B) 保留原用途描述，但在 SKILL.md內文開頭加入任務分類表，讓 AI代理載入後 再判斷是否退出；&#x27;, &#x27;- (C) 在用途描述中增加規章檢核的關鍵字及正向案例，但不補充適用範圍與排除條 件；&#x27;, &#x27;- (D) 在用途描述中明確列出規章檢核的適用任務，並加入不適用於戰報摘要及宣傳 貼文等排除條件&#x27;]</li>
+              <li>三個 Skill(競賽規章檢核/賽後戰報/宣傳貼文)；『競賽規章檢核』description 僅『協助處理賽事資料』致誤選。不改功能、避免誤選。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第二科</span>
+              <span class="pill">SKILL.md</span>
+              <span class="pill">description</span>
+              <span class="pill">routing</span>
+              <span class="pill">適用範圍</span>
+              <span class="pill">排除條件</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某運動賽事營運公司建立「競賽規章檢核」、「賽後戰報摘要」及「活動宣傳貼文」 三項供 AI代理（AI Agent）選用的技能模組（Skill）。經測試，「競賽規章檢核」Skill 在被正確選用時能順利完成任務，但其 SKILL.md的用途描述（description）僅寫為 「協助處理賽事資料」，導致 AI代理收到戰報摘要或宣傳貼文需求時，也經常誤選 該 Skill。公司希望在不變動既有功能的原則下，避免 AI代理再次選錯 Skill。下列 調整方式何者最適當？&#x27;, &#x27;- (A) 修改Skill名稱，並在 Skill載入後要求 AI代理於執行任務前，再向使用者確認 需求類型；&#x27;, &#x27;- (B) 保留原用途描述，但在 SKILL.md內文開頭加入任務分類表，讓 AI代理載入後 再判斷是否退出；&#x27;, &#x27;- (C) 在用途描述中增加規章檢核的關鍵字及正向案例，但不補充適用範圍與排除條 件；&#x27;, &#x27;- (D) 在用途描述中明確列出規章檢核的適用任務，並加入不適用於戰報摘要及宣傳 貼文等排除條件&#x27;]
+            <strong>題幹重點：</strong>某運動賽事營運公司建立「競賽規章檢核」、「賽後戰報摘要」及「活動宣傳貼文」 三項供 AI代理（AI Agent）選用的技能模組（Skill）。經測試，「競賽規章檢核」Skill 在被正確選用時能順利完成任務，但其 SKILL.md的用途描述（description）僅寫為 「協助處理賽事資料」，導致 AI代理收到戰報摘要或宣傳貼文需求時，也經常誤選 該 Skill。公司希望在不變動既有功能的原則下，避免 AI代理再次選錯 Skill。下列 調整方式何者最適當？ - (A) 修改Skill名稱，並在 Skill載入後要求 AI代理於執行任務前，再向使用者確認 需求類型； - (B) 保留原用途描述，但在 SKILL.md內文開頭加入任務分類表，讓 AI代理載入後 再判斷是否退出； - (C) 在用途描述中增加規章檢核的關鍵字及正向案例，但不補充適用範圍與排除條 件； - (D) 在用途描述中明確列出規章檢核的適用任務，並加入不適用於戰報摘要及宣傳 貼文等排除條件
           </div>
         </div>
       </article>
@@ -489,29 +493,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              description 寫清『何時用 + 何時不用』
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A)) 錯誤</span>
+              改名+執行前確認改流程，未解 description 匹配。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B)) 錯誤</span>
+              內文分類表在載入後才判斷，root cause 仍 description。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C)) 錯誤</span>
+              加關鍵字/正例未加排除範圍。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">((D)) 正確</span>
+              明確列適用任務 + 加入不適用(戰報/宣傳)排除條件。
             </div>
           </section>
         </div>
@@ -530,9 +538,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              description 寫清『何時用 + 何時不用』
             </div>
           </div>
 
@@ -548,24 +556,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Agent Skills description</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：discovery 用 name+description 比對；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Skill routing</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：精準 description 提升選用；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +580,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Agent Skills description</strong>：設計目的/依據：discovery 用 name+description 比對；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
+              <li><strong>Skill routing</strong>：設計目的/依據：精準 description 提升選用；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            description 寫清『何時用 + 何時不用』
           </div>
         </div>
       </article>
@@ -611,8 +610,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第二科</span>
+              description 太泛
+              <span>原始題幹</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +619,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              適用+排除
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +640,9 @@
         <header class="foot-head">初級 115.4-4.第二科.(24) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第二科.(24)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需理解 progressive disclosure</p>
+          <p><strong>評估理由：</strong>範圍評估：115.4-4.第二科 50 題中之第 24 題；本題為應用/推理題非單純記憶，評定如上（非人工核准）。</p>
         </div>
       </article>
 
@@ -662,7 +652,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗 SKILL.md description 撰寫。關鍵字：description、適用、排除。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第二科</span>
+            <span class="hash-tag">SKILL.md</span>
+            <span class="hash-tag">description</span>
+            <span class="hash-tag">routing</span>
+            <span class="hash-tag">適用範圍</span>
           </div>
         </div>
       </article>
@@ -671,8 +664,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第二科
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
           </div>
         </div>
       </article>

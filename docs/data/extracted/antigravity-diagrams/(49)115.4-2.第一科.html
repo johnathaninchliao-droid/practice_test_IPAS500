@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(49) 題目解析與架構圖｜第 49 題</title>
+  <title>初級 115.4-2.第一科.(49) 題目解析與架構圖｜場景：已知攻擊的鑑別式模型搭配生成式 AI 模擬變種流量，擴充訓練資料以…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(49) 題目解析與架構圖：第 49 題</h1>
+      <h1>初級 115.4-2.第一科.(49) 題目解析與架構圖：場景：已知攻擊的鑑別式模型搭配生成式 AI 模擬變種流量，擴充訓練資料以…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某資安公司目前以鑑別式 AI 偵測已知網路攻擊。為因應新型變種攻擊，研究人員計劃利用生成式 AI 模擬可能的攻擊流量，並納入防禦模型訓練。下列何者最能說明此做法對鑑別式 AI 防禦模型的主要助益？&#x27;]</li>
+              <li>場景：已知攻擊的鑑別式模型搭配生成式 AI 模擬變種流量，擴充訓練資料以面對未知攻擊。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">generative AI</span>
+              <span class="pill">GAN</span>
+              <span class="pill">synthetic attack traffic</span>
+              <span class="pill">NIDS</span>
+              <span class="pill">data augmentation</span>
+              <span class="pill">unknown attacks</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某資安公司目前以鑑別式 AI 偵測已知網路攻擊。為因應新型變種攻擊，研究人員計劃利用生成式 AI 模擬可能的攻擊流量，並納入防禦模型訓練。下列何者最能說明此做法對鑑別式 AI 防禦模型的主要助益？&#x27;]
+            <strong>題幹重點：</strong>某資安公司目前以鑑別式 AI 偵測已知網路攻擊。為因應新型變種攻擊，研究人員計劃利用生成式 AI 模擬可能的攻擊流量，並納入防禦模型訓練。下列何者最能說明此做法對鑑別式 AI 防禦模型的主要助益？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              生成式 AI 在資安訓練中通常是 資料增強（data augmentation）／合成資料，不是決策代理，也不會改寫模型架構
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 取代真實資料) ❌ 錯誤</span>
+              模擬資料是補充真實資料、緩解資料稀缺，不是完全取代真實蒐集。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 取代防禦決策) ❌ 錯誤</span>
+              生成式模型負責產生資料，防禦決策仍由原有鑑別式模型執行。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 自動轉為生成式架構) ❌ 錯誤</span>
+              增加訓練資料不會把鑑別式模型自動改成生成式架構。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 提升未知攻擊辨識) **最正確**</span>
+              SynGAN 與 2024 NIDS 研究都指出 GAN 生成接近真實的攻擊流量可補充訓練資料、改善偵測。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              生成式 AI 在資安訓練中通常是 資料增強（data augmentation）／合成資料，不是決策代理，也不會改寫模型架構
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>合成流量強化 NIDS</strong></td>
+                  <td>已查證</td>
+                  <td>以 GAN 產生模擬真實網路行為的合成流量，解決訓練資料稀缺並提升 NIDS；沒有單一 inventor，以代表研究呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>攻擊變體生成</strong></td>
+                  <td>已查證</td>
+                  <td>以 GAN 產生惡意封包流變體，用於持續測試與改進入侵偵測系統</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>合成流量強化 NIDS</strong>：以 GAN 產生模擬真實網路行為的合成流量，解決訓練資料稀缺並提升 NIDS；沒有單一 inventor，以代表研究呈現</li>
+              <li><strong>攻擊變體生成</strong>：以 GAN 產生惡意封包流變體，用於持續測試與改進入侵偵測系統</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            生成式 AI 在資安訓練中通常是 資料增強（data augmentation）／合成資料，不是決策代理，也不會改寫模型架構
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查合成流量研究
+              <span>2024 論文指出 GAN 合成流量能模擬真實網路行為並改善 NIDS 訓練。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查變體生成
+              <span>SynGAN 以 GAN 產生惡意流量變體來測試與改進入侵偵測。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>生成式模擬攻擊納入訓練，正是補充資料以提升未知攻擊辨識。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／C
+              <span>生成式不取代真實資料、不取代防禦決策、也不改變模型架構。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(49) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(49)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道合成攻擊資料是訓練補充，不是取代決策模型。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解生成式 AI 與鑑別式防禦模型的互補關係：生成資料、強化訓練。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">generative AI</span>
+            <span class="hash-tag">GAN</span>
+            <span class="hash-tag">synthetic attack traffic</span>
+            <span class="hash-tag">NIDS</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>GAN 合成流量改善 NIDS</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>SynGAN 生成合成攻擊</strong><br>
+            一致
           </div>
         </div>
       </article>

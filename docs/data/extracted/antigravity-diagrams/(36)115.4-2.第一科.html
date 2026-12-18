@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(36) 題目解析與架構圖｜第 36 題</title>
+  <title>初級 115.4-2.第一科.(36) 題目解析與架構圖｜場景：訓練時比較預測與真實值的差距，並據此更新權重直到收斂；這是 los…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(36) 題目解析與架構圖：第 36 題</h1>
+      <h1>初級 115.4-2.第一科.(36) 題目解析與架構圖：場景：訓練時比較預測與真實值的差距，並據此更新權重直到收斂；這是 los…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;小明剛加入一間電商公司擔任 AI 專案的業務窗口，在與技術團隊的交接會議中，工程師說明模型訓練時，會持續比對預測值與實際值之間的差距，並透過一套機制逐步調整模型內部參數，直到預測結果趨於穩定為止。請問工程師敘述的是深度學習中哪個元件的功能？&#x27;]</li>
+              <li>場景：訓練時比較預測與真實值的差距，並據此更新權重直到收斂；這是 loss 加上 optimizer 的循環。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">optimizer</span>
+              <span class="pill">loss</span>
+              <span class="pill">gradient descent</span>
+              <span class="pill">權重更新</span>
+              <span class="pill">收斂</span>
+              <span class="pill">訓練迴圈</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;小明剛加入一間電商公司擔任 AI 專案的業務窗口，在與技術團隊的交接會議中，工程師說明模型訓練時，會持續比對預測值與實際值之間的差距，並透過一套機制逐步調整模型內部參數，直到預測結果趨於穩定為止。請問工程師敘述的是深度學習中哪個元件的功能？&#x27;]
+            <strong>題幹重點：</strong>小明剛加入一間電商公司擔任 AI 專案的業務窗口，在與技術團隊的交接會議中，工程師說明模型訓練時，會持續比對預測值與實際值之間的差距，並透過一套機制逐步調整模型內部參數，直到預測結果趨於穩定為止。請問工程師敘述的是深度學習中哪個元件的功能？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 loss、梯度、調整權重、收斂，直接聯想 optimizer；看到非線性才想 activation
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 優化器) **最正確**</span>
+              優化器依梯度或近似梯度更新模型參數，目的在降低 loss，例如 SGD、Adam。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 資料前處理) ❌ 錯誤</span>
+              前處理負責清洗、編碼、正規化，不負責比較 loss 與更新參數。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 模型架構) ❌ 錯誤</span>
+              架構決定層數與連接方式，不是參數更新機制。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 激活函數) ❌ 錯誤</span>
+              激活函數提供非線性轉換，本身不計算 loss 或更新權重。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 loss、梯度、調整權重、收斂，直接聯想 optimizer；看到非線性才想 activation
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>優化器定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明 optimizer 是用來改變神經網路權重等屬性以降低 loss 的方法；沒有單一 inventor，以官方指南呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>梯度下降機制</strong></td>
+                  <td>已查證</td>
+                  <td>說明以損失函數梯度逐步調整參數，朝最小化 loss 的方向更新</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>優化器定義</strong>：說明 optimizer 是用來改變神經網路權重等屬性以降低 loss 的方法；沒有單一 inventor，以官方指南呈現</li>
+              <li><strong>梯度下降機制</strong>：說明以損失函數梯度逐步調整參數，朝最小化 loss 的方向更新</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 loss、梯度、調整權重、收斂，直接聯想 optimizer；看到非線性才想 activation
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 optimizer 功能
+              <span>Google 指南與 IBM 說明都指出優化器／梯度下降會調整參數以降低 loss。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對題目
+              <span>持續比對差距並逐步調整內部參數，正是 optimizer 的工作。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除其他
+              <span>前處理、架構、激活函數都不更新權重。</span>
             </div>
           </div>
 
@@ -652,7 +652,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(36)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已把 loss 比較與參數更新描述得很直白。</p>
         </div>
       </article>
 
@@ -662,7 +662,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗初級考生是否能把訓練迴圈中的 loss 與 optimizer 角色分開，不與前處理或激活函數混淆。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">optimizer</span>
+            <span class="hash-tag">loss</span>
+            <span class="hash-tag">gradient descent</span>
+            <span class="hash-tag">權重更新</span>
           </div>
         </div>
       </article>
@@ -671,8 +674,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>optimizer 更新權重降低 loss</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>梯度下降逐步調整參數</strong><br>
+            一致
           </div>
         </div>
       </article>

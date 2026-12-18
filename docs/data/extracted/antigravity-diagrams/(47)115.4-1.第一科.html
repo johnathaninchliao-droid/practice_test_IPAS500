@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 115.4-1.第一科.(47) 題目解析與架構圖｜場景：從四個任務中辨識哪一個輸出是「有結構的物件」而非單一類別或單一數值…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 115.4-1.第一科.(47) 題目解析與架構圖：場景：從四個任務中辨識哪一個輸出是「有結構的物件」而非單一類別或單一數值…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業規劃導入 AI 技術支援多項資料分析任務中，下列何種屬於結構化預測（Structured Prediction）問題？&#x27;]</li>
+              <li>場景：從四個任務中辨識哪一個輸出是「有結構的物件」而非單一類別或單一數值。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">結構化預測</span>
+              <span class="pill">structured output</span>
+              <span class="pill">序列標註</span>
+              <span class="pill">逐詞標註</span>
+              <span class="pill">POS tagging</span>
+              <span class="pill">HMM／CRF</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業規劃導入 AI 技術支援多項資料分析任務中，下列何種屬於結構化預測（Structured Prediction）問題？&#x27;]
+            <strong>題幹重點：</strong>某企業規劃導入 AI 技術支援多項資料分析任務中，下列何種屬於結構化預測（Structured Prediction）問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「逐詞標註、序列標註、解析樹、分割、翻譯」→ 想 structured prediction；看到「是否、判定、預測需求量」→ 先想分類或迴歸；補充：即使逐詞可切成多筆獨立分類，文獻仍指出標籤間有條件依賴，整體最佳序列需用 HMM／CRF 等方式解碼，這正是「結構」的所在
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 垃圾郵件判斷) ❌ 錯誤</span>
+              輸出是「垃圾／非垃圾」單一離散標籤，屬二分類，不是 structured prediction。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 未來一週需求量) ❌ 錯誤</span>
+              輸出是連續數值（或一組數值預測），屬迴歸／時間序列預測，不是具有相互依賴的結構化標籤序列。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 客戶是否流失) ❌ 錯誤</span>
+              輸出是「流失／不流失」二元標籤，屬二分類。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 文字逐詞標註) **最正確**</span>
+              對每個詞給標籤，輸出是與輸入等長的**標籤序列**，且相鄰標籤彼此依賴；這是序列標註，也是結構化預測的典型案例。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「逐詞標註、序列標註、解析樹、分割、翻譯」→ 想 structured prediction；看到「是否、判定、預測需求量」→ 先想分類或迴歸；補充：即使逐詞可切成多筆獨立分類，文獻仍指出標籤間有條件依賴，整體最佳序列需用 HMM／CRF 等方式解碼，這正是「結構」的所在
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>結構化預測定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義輸出為 sequence／tree／clustering 等結構化物件，需考量輸出變數間依賴</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>序列標註案例</strong></td>
+                  <td>已查證</td>
+                  <td>以 POS tagging／NER 說明逐詞標註是 structured prediction／sequence labeling</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>解碼方法</strong></td>
+                  <td>已查證</td>
+                  <td>以 CRF／HMM 求整個序列的最佳標籤組合，反射標籤依賴</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>結構化預測定義</strong>：定義輸出為 sequence／tree／clustering 等結構化物件，需考量輸出變數間依賴</li>
+              <li><strong>序列標註案例</strong>：以 POS tagging／NER 說明逐詞標註是 structured prediction／sequence labeling</li>
+              <li><strong>解碼方法</strong>：以 CRF／HMM 求整個序列的最佳標籤組合，反射標籤依賴</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「逐詞標註、序列標註、解析樹、分割、翻譯」→ 想 structured prediction；看到「是否、判定、預測需求量」→ 先想分類或迴歸；補充：即使逐詞可切成多筆獨立分類，文獻仍指出標籤間有條件依賴，整體最佳序列需用 HMM／CRF 等方式解碼，這正是「結構」的所在
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 structured prediction 定義
+              <span>IJCAI 2019：輸出是 sequence／tree／clustering；需處理輸出變數間依賴</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查典型範例
+              <span>Wikipedia／Jurafsky Ch. 17：POS tagging、NER 屬 sequence labelin</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照 D
+              <span>「逐詞標註」＝對詞序列輸出等長標籤序列，符合定義</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A、B、C
+              <span>A／C 是二元分類；B 是數值預測；都不是結構化輸出</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(47)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道 structured prediction 指的是輸出有結構；但 D 的「逐詞標註」是非常典型的例子，其他三項明顯是二分類或數值預測。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從輸出空間判斷問題類型，而不是被「AI 技術」或「語音」表層詞誤導；對比單一標籤／數值與整段結構化輸出。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">結構化預測</span>
+            <span class="hash-tag">structured output</span>
+            <span class="hash-tag">序列標註</span>
+            <span class="hash-tag">逐詞標註</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>結構化預測＝輸出 sequence／tree／clustering，需處理依賴</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>序列標註／POS tagging 是結構化預測案例</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>HMM／CRF 用於求最佳標籤序列</strong><br>
+            一致
           </div>
         </div>
       </article>

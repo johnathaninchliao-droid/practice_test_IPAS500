@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(21) 題目解析與架構圖｜第 21 題</title>
+  <title>初級 115.4-1.第二科.(21) 題目解析與架構圖｜場景：2025 年 OpenAI 於 DevDay 發表 AgentKi…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(21) 題目解析與架構圖：第 21 題</h1>
+      <h1>初級 115.4-1.第二科.(21) 題目解析與架構圖：場景：2025 年 OpenAI 於 DevDay 發表 AgentKi…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;關於 2025 年 OpenAI 提供的 AgentKit，下列何者最能描述其主要用途？&#x27;]</li>
+              <li>場景：2025 年 OpenAI 於 DevDay 發表 AgentKit，題目問其主要用途；需與 RL 模擬環境、模型預訓練、A2A 通訊協定等相鄰概念區分。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">OpenAI AgentKit</span>
+              <span class="pill">DevDay 2025（2025-10-06）</span>
+              <span class="pill">Agent Builder</span>
+              <span class="pill">Connector Registry</span>
+              <span class="pill">ChatKit</span>
+              <span class="pill">Evals</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;關於 2025 年 OpenAI 提供的 AgentKit，下列何者最能描述其主要用途？&#x27;]
+            <strong>題幹重點：</strong>關於 2025 年 OpenAI 提供的 AgentKit，下列何者最能描述其主要用途？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 AgentKit → 聯想 OpenAI 2025 DevDay 的「build, deploy, optimize agents」工具組；四個元件記一口訣：Builder（流程）／Registry（工具連線）／ChatKit（介面）／Evals（評估）；看到 RL 環境、模型預訓練、A2A 協定 → 都不是 AgentKit 主用途
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A RL 訓練的互動式模擬環境) ❌ 錯誤</span>
+              AgentKit 官方內容為 Agent Builder、Connector Registry、ChatKit 與 Evals，沒有提供 RL 模擬環境；RL 訓練環境屬 Gym 等工具範疇。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 大規模預訓練與權重優化) ❌ 錯誤</span>
+              AgentKit 是代理開發工具組，不是模型訓練／權重優化平台；官方定位為「build, deploy, and optimize agents」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C「Agent-to-Agent」通訊協議) ❌ 錯誤</span>
+              A2A 是 Google 提出的代理互通協定；OpenAI 在 AgentKit 中提供的是 Connector Registry（資料與工具連接治理），不是 A2A 協定本身。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 支援 Agents 建構、工具整合與任務流程開發) **最正確**</span>
+              OpenAI 官方（2025-10-06）：AgentKit 是完整工具組，Agent Builder 用視覺畫布建立與版本化多代理工作流程，Connector Registry 集中管理工具與資料連線，ChatKit 嵌入聊天體驗，Evals 評估代理表現。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 AgentKit → 聯想 OpenAI 2025 DevDay 的「build, deploy, optimize agents」工具組；四個元件記一口訣：Builder（流程）／Registry（工具連線）／ChatKit（介面）／Evals（評估）；看到 RL 環境、模型預訓練、A2A 協定 → 都不是 AgentKit 主用途
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>AgentKit 發表與四大元件</strong></td>
+                  <td>已查證</td>
+                  <td>完整工具組：Agent Builder（視覺化多代理流程）、Connector Registry（工具與資料集中治理）、ChatKit（嵌入式聊天體驗）、Eva</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>DevDay 發表脈絡</strong></td>
+                  <td>已查證</td>
+                  <td>記載 Sam Altman 於 DevDay 宣布；屬公司產品發表，非個人發明</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>products 後續狀態</strong></td>
+                  <td>已查證</td>
+                  <td>誠實標註 Agent Builder 與 Evals 逐步退出，避免把 2025 年狀態說成現行不變</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>AgentKit 發表與四大元件</strong>：完整工具組：Agent Builder（視覺化多代理流程）、Connector Registry（工具與資料集中治理）、ChatKit（嵌入式聊天體驗）、Evals（代理評估）</li>
+              <li><strong>DevDay 發表脈絡</strong>：記載 Sam Altman 於 DevDay 宣布；屬公司產品發表，非個人發明</li>
+              <li><strong>products 後續狀態</strong>：誠實標註 Agent Builder 與 Evals 逐步退出，避免把 2025 年狀態說成現行不變</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 AgentKit → 聯想 OpenAI 2025 DevDay 的「build, deploy, optimize agents」工具組；四個元件記一口訣：Builder（流程）／Registry（工具連線）／ChatKit（介面）／Evals（評估）；看到 RL 環境、模型預訓練、A2A 協定 → 都不是 AgentKit 主用途
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查 OpenAI 官方 2025-10-06 公告
+              <span>AgentKit = complete set of tools to build, deploy, and optim</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照四大元件
+              <span>Agent Builder（建構流程）＋Connector Registry（工具整合）＋ChatKit（介面）＋Eva</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A／B
+              <span>官方未提 RL 模擬環境或大規模預訓練</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>A2A 屬代理通訊協定，不是 AgentKit 工具組的定位</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(21) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(21)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 AgentKit 四個元件的用途，且易與 A2A、RL 訓練混淆；但答題只需掌握「代理建構與工具整合工具組」的層次定位，未涉及操作流程細節，故仍偏向初級。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道 2025 年 AgentKit 的產品定位，並能與 RL 訓練、模型預訓練、A2A 協定等相鄰名詞區隔；也測試對「公司產品發表的年份與場合」的記憶。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">OpenAI AgentKit</span>
+            <span class="hash-tag">DevDay 2025（2025-10-06）</span>
+            <span class="hash-tag">Agent Builder</span>
+            <span class="hash-tag">Connector Registry</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>AgentKit 四大元件與 2025-10-06 發表</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Sam Altman 於 DevDay 宣布</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>DevDay 2025 內容整理</strong><br>
+            一致
           </div>
         </div>
       </article>

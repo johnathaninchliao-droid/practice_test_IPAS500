@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(15) 題目解析與架構圖｜第 15 題</title>
+  <title>初級 115.4-3.第一科.(15) 題目解析與架構圖｜場景：公開去識別化資料時，擔心郵遞區號、性別等準識別碼被交叉比對重新識別…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(15) 題目解析與架構圖：第 15 題</h1>
+      <h1>初級 115.4-3.第一科.(15) 題目解析與架構圖：場景：公開去識別化資料時，擔心郵遞區號、性別等準識別碼被交叉比對重新識別…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;企業在公開去識別化的消費資料集前，為避免他人透過郵遞區號、性別等間接識別資訊交叉比對後重新識別特定個人身分，同時保留資料的分析價值，最適合採用下列哪一種隱私保護技術？&#x27;]</li>
+              <li>場景：公開去識別化資料時，擔心郵遞區號、性別等準識別碼被交叉比對重新識別，要選合適的隱私保護技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">準識別碼（Quasi-identifier）</span>
+              <span class="pill">交叉比對重新識別</span>
+              <span class="pill">k-匿名化</span>
+              <span class="pill">保留分析價值；對照：差分隱私加噪</span>
+              <span class="pill">隨機抽樣</span>
+              <span class="pill">雜湊</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;企業在公開去識別化的消費資料集前，為避免他人透過郵遞區號、性別等間接識別資訊交叉比對後重新識別特定個人身分，同時保留資料的分析價值，最適合採用下列哪一種隱私保護技術？&#x27;]
+            <strong>題幹重點：</strong>企業在公開去識別化的消費資料集前，為避免他人透過郵遞區號、性別等間接識別資訊交叉比對後重新識別特定個人身分，同時保留資料的分析價值，最適合採用下列哪一種隱私保護技術？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> k-匿名化要求每筆紀錄至少有 k−1 筆其他紀錄具有相同的準識別碼組合，使重新識別不可能唯一指向一人。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「郵遞區號、性別、出生日期等間接識別資訊交叉比對」→ k-匿名化；看到「統計查詢加入隨機雜訊、增刪一人不影響結果」→ 差分隱私；看到「姓名／身分證號轉成不可逆字串」→ 雜湊；看到「隨機抽樣」先問：是否真的保證重新識別風險下降？通常不是最佳解
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              差分隱私是在統計查詢結果加入校準過的隨機雜訊；題幹是防止準識別碼交叉比對，k-匿名化更直接對應。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              隨機抽樣只減少資料量，不保證每筆紀錄與至少 k−1 筆其他紀錄在準識別碼上不可區分。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              雜湊主要處理姓名、身分證號等直接識別碼的不可逆化，無法解決郵遞區號與性別的交叉比對問題。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「郵遞區號、性別、出生日期等間接識別資訊交叉比對」→ k-匿名化；看到「統計查詢加入隨機雜訊、增刪一人不影響結果」→ 差分隱私；看到「姓名／身分證號轉成不可逆字串」→ 雜湊；看到「隨機抽樣」先問：是否真的保證重新識別風險下降？通常不是最佳解
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>k-匿名化模型</strong></td>
+                  <td>已查證</td>
+                  <td>以準識別碼分組，使每筆紀錄至少與 k−1 筆其他紀錄不可區分</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>技術條目佐證</strong></td>
+                  <td>已查證</td>
+                  <td>說明泛化與抑制如何防止交叉比對重新識別</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>k-匿名化模型</strong>：以準識別碼分組，使每筆紀錄至少與 k−1 筆其他紀錄不可區分</li>
+              <li><strong>技術條目佐證</strong>：說明泛化與抑制如何防止交叉比對重新識別</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「郵遞區號、性別、出生日期等間接識別資訊交叉比對」→ k-匿名化；看到「統計查詢加入隨機雜訊、增刪一人不影響結果」→ 差分隱私；看到「姓名／身分證號轉成不可逆字串」→ 雜湊；看到「隨機抽樣」先問：是否真的保證重新識別風險下降？通常不是最佳解
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 k-匿名化定義
+              <span>Sweeney（2002）：每筆紀錄在準識別碼上至少與 k−1 筆其他紀錄相同</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>郵遞區號、性別屬準識別碼 → 交叉比對可重新識別 → 需 k-匿名化</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>差分隱私加噪於查詢結果，不是此處的資料集公開手法</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B、D
+              <span>抽樣無 k 人保證；雜湊只處理直接識別碼</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(15) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(15)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>k-匿名化與差分隱私都是隱私技術，需依「公開資料集」與「加噪查詢」的差異判別。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「去識別化資料公開」與「統計查詢釋出」兩種不同場景，並辨識準識別碼的風險來源。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">準識別碼（Quasi-identifier）</span>
+            <span class="hash-tag">交叉比對重新識別</span>
+            <span class="hash-tag">k-匿名化</span>
+            <span class="hash-tag">保留分析價值；對照：差分隱私加噪</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>Sweeney 2002 提出 k-anonymity 模型</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>k-匿名化防止準識別碼重新識別</strong><br>
+            一致
           </div>
         </div>
       </article>

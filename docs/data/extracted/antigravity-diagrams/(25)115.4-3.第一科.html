@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-3.第一科.(25) 題目解析與架構圖｜場景：資料分 5 等份，輪流 1 份測試、4 份訓練，重複 5 次取平均…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-3.第一科.(25) 題目解析與架構圖：場景：資料分 5 等份，輪流 1 份測試、4 份訓練，重複 5 次取平均…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;為了更客觀地評估 AI 模型的效能，資料科學家將資料集分成 5 等份，輪流以其中 1 等份作為測試資料，其餘 4 等份作為訓練資料，重複進行 5 次訓練與評估，最後將各次評估結果取平均。上述方法稱為下列何者？&#x27;]</li>
+              <li>場景：資料分 5 等份，輪流 1 份測試、4 份訓練，重複 5 次取平均，要辨識此評估方法。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">分成 5 等份</span>
+              <span class="pill">輪流 1 份測試</span>
+              <span class="pill">重複 5 次取平均</span>
+              <span class="pill">k-fold 交叉驗證；對照：隨機森林</span>
+              <span class="pill">保留法</span>
+              <span class="pill">自助抽樣</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;為了更客觀地評估 AI 模型的效能，資料科學家將資料集分成 5 等份，輪流以其中 1 等份作為測試資料，其餘 4 等份作為訓練資料，重複進行 5 次訓練與評估，最後將各次評估結果取平均。上述方法稱為下列何者？&#x27;]
+            <strong>題幹重點：</strong>為了更客觀地評估 AI 模型的效能，資料科學家將資料集分成 5 等份，輪流以其中 1 等份作為測試資料，其餘 4 等份作為訓練資料，重複進行 5 次訓練與評估，最後將各次評估結果取平均。上述方法稱為下列何者？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> 分 5 等份、每次用 1 份測試其餘訓練、重複 5 次取平均，正是 5-fold 交叉驗證。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「分 k 等份、輪流 1 份測試、重複 k 次取平均」→ k-fold 交叉驗證；看到「只切一次訓練／測試」→ 保留法；看到「有放回重複抽樣」→ 自助抽樣；看到「多棵決策樹整合」→ 隨機森林，是模型不是驗證法
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              隨機森林是結合多棵決策樹的整合模型，不是資料切分與驗證方法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              保留法只切一次訓練集與測試集，不會輪流 5 次並取平均。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              自助抽樣是從資料中有放回地重複抽樣，不是固定切成 5 等份輪替。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「分 k 等份、輪流 1 份測試、重複 k 次取平均」→ k-fold 交叉驗證；看到「只切一次訓練／測試」→ 保留法；看到「有放回重複抽樣」→ 自助抽樣；看到「多棵決策樹整合」→ 隨機森林，是模型不是驗證法
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>k-fold 程序</strong></td>
+                  <td>已查證</td>
+                  <td>將資料分為 k 份，輪流以每份驗證、其餘訓練，再平均結果</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作佐證</strong></td>
+                  <td>已查證</td>
+                  <td>提供固定折數的交叉驗證切分</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>k-fold 程序</strong>：將資料分為 k 份，輪流以每份驗證、其餘訓練，再平均結果</li>
+              <li><strong>實作佐證</strong>：提供固定折數的交叉驗證切分</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「分 k 等份、輪流 1 份測試、重複 k 次取平均」→ k-fold 交叉驗證；看到「只切一次訓練／測試」→ 保留法；看到「有放回重複抽樣」→ 自助抽樣；看到「多棵決策樹整合」→ 隨機森林，是模型不是驗證法
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查交叉驗證定義
+              <span>Wikipedia：k-fold 將資料分成 k 份，輪流以 1 份驗證、其餘訓練，最後平均</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>5 等份、每次 1 份測試、4 份訓練、重複 5 次取平均 → k＝5</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>隨機森林是模型，不是切分驗證法</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B、D
+              <span>保留法只切一次；自助抽樣為有放回抽樣</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(25) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(25)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「5 等份輪流 5 次」是交叉驗證的教科書定義，屬定義題。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識標準的 k-fold 程序，並與保留法、自助抽樣及整合模型清楚區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">分成 5 等份</span>
+            <span class="hash-tag">輪流 1 份測試</span>
+            <span class="hash-tag">重複 5 次取平均</span>
+            <span class="hash-tag">k-fold 交叉驗證；對照：隨機森林</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>k-fold 交叉驗證程序</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn KFold 文件</strong><br>
+            一致
           </div>
         </div>
       </article>

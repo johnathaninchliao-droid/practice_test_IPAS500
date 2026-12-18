@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(10) 題目解析與架構圖｜第 10 題</title>
+  <title>初級 115.4-3.第一科.(10) 題目解析與架構圖｜場景：年消費總額平均 30,000、標準差 5,000，VIP 為 40…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(10) 題目解析與架構圖：第 10 題</h1>
+      <h1>初級 115.4-3.第一科.(10) 題目解析與架構圖：場景：年消費總額平均 30,000、標準差 5,000，VIP 為 40…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異較大，可能影響部分機器學習模型的訓練效果，因此決定採用 Z-Score 標準化（Standardization）進行特徵縮放。已知該平台全體會員的「年消費總額」平均值為 30,000 元，標準差為 5,000 元。若某位 VIP 會員的年消費總額為 40,000 元，下列敘述何者正確？&#x27;]</li>
+              <li>場景：年消費總額平均 30,000、標準差 5,000，VIP 為 40,000；要算 Z-Score 並辨析標準化的意義。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">Z-Score 標準化</span>
+              <span class="pill">μ 與 σ</span>
+              <span class="pill">逐步驗算</span>
+              <span class="pill">特徵縮放；對照：Min-Max 0–1 正規化</span>
+              <span class="pill">常態分配誤解</span>
+              <span class="pill">量綱不同不宜輸入的誤解</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異較大，可能影響部分機器學習模型的訓練效果，因此決定採用 Z-Score 標準化（Standardization）進行特徵縮放。已知該平台全體會員的「年消費總額」平均值為 30,000 元，標準差為 5,000 元。若某位 VIP 會員的年消費總額為 40,000 元，下列敘述何者正確？&#x27;]
+            <strong>題幹重點：</strong>某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異較大，可能影響部分機器學習模型的訓練效果，因此決定採用 Z-Score 標準化（Standardization）進行特徵縮放。已知該平台全體會員的「年消費總額」平均值為 30,000 元，標準差為 5,000 元。若某位 VIP 會員的年消費總額為 40,000 元，下列敘述何者正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> (40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到平均值 μ、標準差 σ 與 Z-Score → 直接用 Z＝(x−μ)/σ；0 至 1 範圍是 Min-Max，不是 Z-Score；標準化不改變分佈型態，不會自動變常態；量綱不同正是需要標準化的原因，不是不能同時輸入的理由
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              標準化只是平移與縮放，不會把任意分佈變成標準常態分配。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到平均值 μ、標準差 σ 與 Z-Score → 直接用 Z＝(x−μ)/σ；0 至 1 範圍是 Min-Max，不是 Z-Score；標準化不改變分佈型態，不會自動變常態；量綱不同正是需要標準化的原因，不是不能同時輸入的理由
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>標準分數定義</strong></td>
+                  <td>已查證</td>
+                  <td>以平均值與標準差表示數值相對位置</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>StandardScaler 實作</strong></td>
+                  <td>已查證</td>
+                  <td>以 μ 與 σ 縮放特徵，使不同量綱可比較</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>標準分數定義</strong>：以平均值與標準差表示數值相對位置</li>
+              <li><strong>StandardScaler 實作</strong>：以 μ 與 σ 縮放特徵，使不同量綱可比較</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到平均值 μ、標準差 σ 與 Z-Score → 直接用 Z＝(x−μ)/σ；0 至 1 範圍是 Min-Max，不是 Z-Score；標準化不改變分佈型態，不會自動變常態；量綱不同正是需要標準化的原因，不是不能同時輸入的理由
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 Z-Score 定義
+              <span>Wikipedia：z＝(x−μ)/σ，以標準差為單位表示偏離平均的程度</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              代入題幹數值
+              <span>x＝40,000，μ＝30,000，σ＝5,000</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              逐步驗算
+              <span>40,000−30,000＝10,000；10,000÷5,000＝2</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A/C/D
+              <span>Z 不受 0–1 限制；不保證常態；標準化正為處理不同量綱</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(10) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(10)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>代入公式即得 2，屬標準計算題；錯項也都是常見誤解，難度不高。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>同時考計算與觀念：要能逐步驗算 Z 值，也要能分辨 Z-Score、Min-Max、常態化與量綱問題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">Z-Score 標準化</span>
+            <span class="hash-tag">μ 與 σ</span>
+            <span class="hash-tag">逐步驗算</span>
+            <span class="hash-tag">特徵縮放；對照：Min-Max 0–1 正規化</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>Z-Score 計算公式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn StandardScaler 以 μ、σ 縮放</strong><br>
+            一致
           </div>
         </div>
       </article>

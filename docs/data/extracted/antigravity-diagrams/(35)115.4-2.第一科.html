@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-2.第一科.(35) 題目解析與架構圖｜場景：長篇法規問答需要把散落在全文的相關片段整合起來；傳統 Transf…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-2.第一科.(35) 題目解析與架構圖：場景：長篇法規問答需要把散落在全文的相關片段整合起來；傳統 Transf…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統 Transformer 在此情境下的限制？&#x27;]</li>
+              <li>場景：長篇法規問答需要把散落在全文的相關片段整合起來；傳統 Transformer 受固定上下文窗口與 lost in the middle 現象影響。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">context window</span>
+              <span class="pill">lost in the middle</span>
+              <span class="pill">long context</span>
+              <span class="pill">分散資訊</span>
+              <span class="pill">推理時脈絡</span>
+              <span class="pill">Transformer</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統 Transformer 在此情境下的限制？&#x27;]
+            <strong>題幹重點：</strong>某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統 Transformer 在此情境下的限制？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到長文件＋分散資訊＋準確率下降，想到 context window 與 lost in the middle；但要留意『完全無法』這種絕對化措辭
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 固定上下文與分散資訊) **最接近官方答案**</span>
+              固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段資訊容易被忽略。惟 A 的『無法同時處理分散於全文的資訊』語意略絕對，應理解為容易忽略而非數學上完全不能。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 只靠訓練語料) ❌ 錯誤</span>
+              LLM 可在推理時利用提示中的新內容做 in-context learning；問題不是遇到新內容就完全無法應對。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 效率下降但完整處理) ❌ 錯誤</span>
+              在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，C 反而說仍完整處理。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 每次推理重新訓練) ❌ 錯誤</span>
+              推理不會修改權重，也不需要每次重新訓練。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到長文件＋分散資訊＋準確率下降，想到 context window 與 lost in the middle；但要留意『完全無法』這種絕對化措辭
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Lost in the Middle</strong></td>
+                  <td>已查證</td>
+                  <td>實證模型對長脈絡中不同位置資訊的利用率不均，中段資訊易被忽略；沒有單一 inventor，以代表研究呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>長脈絡使用行為</strong></td>
+                  <td>已查證</td>
+                  <td>提供同研究的可引用出版版本與實驗結論</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Lost in the Middle</strong>：實證模型對長脈絡中不同位置資訊的利用率不均，中段資訊易被忽略；沒有單一 inventor，以代表研究呈現</li>
+              <li><strong>長脈絡使用行為</strong>：提供同研究的可引用出版版本與實驗結論</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到長文件＋分散資訊＋準確率下降，想到 context window 與 lost in the middle；但要留意『完全無法』這種絕對化措辭
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查長上下文研究
+              <span>Lost in the Middle 顯示模型對長脈絡中分散資訊的整合能力會下降。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查架構限制
+              <span>傳統 Transformer 的上下文窗口固定，超出或缺省位置都可能無法被有效利用。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>長篇法規、分散資訊、連貫性下降，與 A 的現象描述最接近。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              檢查絕對化用語
+              <span>研究支持能力下降，不支持『數學上完全不能』；但 B／C／D 更不符合，故 A 仍是最優選項。</span>
             </div>
           </div>
 
@@ -651,8 +660,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(35)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>A 最符合但文字略絕對，需比較四個選項的相對貼切程度。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道 LLM 的上下文窗口限制，以及長文件或分散證據整合的失效模式。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">context window</span>
+            <span class="hash-tag">lost in the middle</span>
+            <span class="hash-tag">long context</span>
+            <span class="hash-tag">分散資訊</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>長脈絡中段資訊易被忽略</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>正式出版版本</strong><br>
+            一致
           </div>
         </div>
       </article>

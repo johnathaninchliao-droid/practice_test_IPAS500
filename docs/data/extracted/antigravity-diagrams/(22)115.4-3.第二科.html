@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(22) 題目解析與架構圖｜第 22 題</title>
+  <title>初級 115.4-3.第二科.(22) 題目解析與架構圖｜場景：題幹已把角色分得很清楚：AI 客戶端負責互動與判斷，MCP Ser…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(22) 題目解析與架構圖：第 22 題</h1>
+      <h1>初級 115.4-3.第二科.(22) 題目解析與架構圖：場景：題幹已把角色分得很清楚：AI 客戶端負責互動與判斷，MCP Ser…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業導入模型內容協定（Model Context Protocol, MCP）架構，建立一個 AI客服助理。系統中：AI 客戶端負責與使用者互動並決定何時需要外部資訊；MCP Server 提供查詢訂單狀態、取得產品資訊等能力；後端資料庫保存交易資料。下列敘述何者正確？&#x27;]</li>
+              <li>場景：題幹已把角色分得很清楚：AI 客戶端負責互動與判斷，MCP Server 提供工具／資料存取，資料庫保存資料。問的是你能否守住這個職責分工。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">MCP（Model Context Protocol）</span>
+              <span class="pill">MCP Server</span>
+              <span class="pill">標準化工具與資料存取</span>
+              <span class="pill">Client-Server 架構</span>
+              <span class="pill">不是 LLM 本身</span>
+              <span class="pill">不取代資料庫</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業導入模型內容協定（Model Context Protocol, MCP）架構，建立一個 AI客服助理。系統中：AI 客戶端負責與使用者互動並決定何時需要外部資訊；MCP Server 提供查詢訂單狀態、取得產品資訊等能力；後端資料庫保存交易資料。下列敘述何者正確？&#x27;]
+            <strong>題幹重點：</strong>某企業導入模型內容協定（Model Context Protocol, MCP）架構，建立一個 AI客服助理。系統中：AI 客戶端負責與使用者互動並決定何時需要外部資訊；MCP Server 提供查詢訂單狀態、取得產品資訊等能力；後端資料庫保存交易資料。下列敘述何者正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              記 MCP 三角色：Host（AI 應用）→ Client（連線）→ Server（提供工具／資料）；看到「MCP Server 負責生成回應／取代資料庫／必須直連 UI」通常錯；MCP 像 AI 應用的 USB-C：統一外接資料與工具，不改寫模型或資料庫
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A Server 等同 LLM) ❌ 錯誤</span>
+              MCP Server 是「提供 context 給客戶端的程式」，不是生成自然語言的模型；生成回應是 LLM／host 的工作。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Server 提供標準化工具與資料存取) **最正確**</span>
+              MCP 官方架構文件指出 MCP server 是提供 context 的程式，並可對外提供工具與資料；intro 更直接說 AI 應用可透過 MCP 連接到資料來源與工具。B 完全吻合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 資料庫要直連 UI) ❌ 錯誤</span>
+              MCP 是客戶端—伺服器架構，資料庫經由 server 提供，不必也不應直接連到使用者介面。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D MCP 取代 DBMS) ❌ 錯誤</span>
+              MCP 是連接標準，目的在於互通，不是取代資料庫管理系統。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              記 MCP 三角色：Host（AI 應用）→ Client（連線）→ Server（提供工具／資料）；看到「MCP Server 負責生成回應／取代資料庫／必須直連 UI」通常錯；MCP 像 AI 應用的 USB-C：統一外接資料與工具，不改寫模型或資料庫
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>MCP 參與者</strong></td>
+                  <td>已查證</td>
+                  <td>定義 host、client、server；server 是提供 context 的程式</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>連接資料與工具</strong></td>
+                  <td>已查證</td>
+                  <td>說明 AI 應用可透過 MCP 連接資料來源與工具</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>開放標準定位</strong></td>
+                  <td>已查證</td>
+                  <td>以 USB-C 比喻：統一外接能力，不是取代既有系統</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>MCP 參與者</strong>：定義 host、client、server；server 是提供 context 的程式</li>
+              <li><strong>連接資料與工具</strong>：說明 AI 應用可透過 MCP 連接資料來源與工具</li>
+              <li><strong>開放標準定位</strong>：以 USB-C 比喻：統一外接能力，不是取代既有系統</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            記 MCP 三角色：Host（AI 應用）→ Client（連線）→ Server（提供工具／資料）；看到「MCP Server 負責生成回應／取代資料庫／必須直連 UI」通常錯；MCP 像 AI 應用的 USB-C：統一外接資料與工具，不改寫模型或資料庫
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              對照題幹角色
+              <span>客戶端互動判斷；Server 提供工具；資料庫存資料</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 MCP 架構
+              <span>官方文件：server 提供 context，AI 應用透過 MCP 連接資料來源與工具</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>Server 不生成自然語言回應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>資料庫不需直連使用者介面</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(22) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(22)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已直接描述 Server「提供查詢訂單、取得產品資訊」能力，B 幾乎是逐字改寫；其餘選項都是常見角色混淆。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否清楚 MCP 的 client-server 職責分工，並避免把 Server 誤當 LLM、把協定誤當資料庫替代品。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">MCP（Model Context Protocol）</span>
+            <span class="hash-tag">MCP Server</span>
+            <span class="hash-tag">標準化工具與資料存取</span>
+            <span class="hash-tag">Client-Server 架構</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>MCP server 提供 context</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>MCP 連接資料來源與工具</strong><br>
+            一致
           </div>
         </div>
       </article>

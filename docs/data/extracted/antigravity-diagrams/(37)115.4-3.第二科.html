@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(37) 題目解析與架構圖｜第 37 題</title>
+  <title>初級 115.4-3.第二科.(37) 題目解析與架構圖｜場景：供應鏈預測需要各家供應商的機密庫存／製程資料，但他們不願上傳原始資…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(37) 題目解析與架構圖：第 37 題</h1>
+      <h1>初級 115.4-3.第二科.(37) 題目解析與架構圖：場景：供應鏈預測需要各家供應商的機密庫存／製程資料，但他們不願上傳原始資…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某高科技製造商希望利用 AI預測上下游供應商的產能與交期，以降低供應鏈中斷的風險。然而，多數零件供應商因涉及商業機密，不願將庫存與製程資料上傳至製造商的中央雲端平台。若希望在保護各供應商資料隱私的前提下，共同訓練供應鏈預測模型，最適合採用下列哪一種AI 技術或架構？&#x27;]</li>
+              <li>場景：供應鏈預測需要各家供應商的機密庫存／製程資料，但他們不願上傳原始資料到中央平台；題目問「兼顧隱私又能共同訓練模型」的架構。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">聯邦學習（Federated Learning）</span>
+              <span class="pill">本地訓練</span>
+              <span class="pill">模型參數／梯度聚合</span>
+              <span class="pill">不共享原始資料</span>
+              <span class="pill">McMahan 等人 2017</span>
+              <span class="pill">集中式資料倉儲</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某高科技製造商希望利用 AI預測上下游供應商的產能與交期，以降低供應鏈中斷的風險。然而，多數零件供應商因涉及商業機密，不願將庫存與製程資料上傳至製造商的中央雲端平台。若希望在保護各供應商資料隱私的前提下，共同訓練供應鏈預測模型，最適合採用下列哪一種AI 技術或架構？&#x27;]
+            <strong>題幹重點：</strong>某高科技製造商希望利用 AI預測上下游供應商的產能與交期，以降低供應鏈中斷的風險。然而，多數零件供應商因涉及商業機密，不願將庫存與製程資料上傳至製造商的中央雲端平台。若希望在保護各供應商資料隱私的前提下，共同訓練供應鏈預測模型，最適合採用下列哪一種AI 技術或架構？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「資料不能離開本地／隱私保護／共同訓練」→ 想聯邦學習；看到「集中式資料倉儲／上傳原始資料」→ 與隱私要求衝突；看到「只分享模型參數更新／梯度聚合」→ 聯邦學習的標準描述；看到「數位雙生」要注意它通常需要完整即時資料，不是隱私解法
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 建立集中式資料倉儲（Centralized Data Warehouse），要求所有供應商集中提供原始資料進行模型訓練；) ❌ 錯誤（與隱私要求相反）</span>
+              集中式資料倉儲正是要供應商把原始資料集中上傳，與「不願上傳機密資料」的前提直接衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 導入數位雙生（Digital Twin）技術，要求各供應商提供完整製程資料與即時物聯網資料建立模擬模型；) ❌ 錯誤（仍要求完整資料）</span>
+              數位雙生需要完整製程資料與即時物聯網資料來建立模擬模型；題幹要求供應商提供完整資料，同樣不符合隱私限制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 採用聯邦學習（Federated Learning）架構，由各供應商於本地訓練模型，僅分享模型參數更新；) **最正確**</span>
+              聯邦學習由 McMahan 等人（2017）提出：各參與方在本地以自身資料訓練，只把模型更新（如梯度或權重）傳到伺服器聚合，原始資料不離開本地。這正符合「保護隱私＋共同訓練」的需求，故 C 正確。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅利用公開市場資料建立預測模型，以避免使用供應商內部資料) ❌ 錯誤（放棄關鍵資料）</span>
+              只用公開市場資料雖然不侵犯隱私，但失去了最具預測力的內部產能與交期資訊，不符「共同訓練供應鏈預測模型」的目標。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「資料不能離開本地／隱私保護／共同訓練」→ 想聯邦學習；看到「集中式資料倉儲／上傳原始資料」→ 與隱私要求衝突；看到「只分享模型參數更新／梯度聚合」→ 聯邦學習的標準描述；看到「數位雙生」要注意它通常需要完整即時資料，不是隱私解法
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>聯邦學習（2017）</strong></td>
+                  <td>已查證</td>
+                  <td>提出以本地訓練＋模型平均（FedAvg）取代集中收集資料，原始資料留在參與端</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明「共同學習但不需要集中訓練資料」的設計目的</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 A／B／D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>聯邦學習（2017）</strong>：提出以本地訓練＋模型平均（FedAvg）取代集中收集資料，原始資料留在參與端</li>
+              <li><strong>官方說明</strong>：說明「共同學習但不需要集中訓練資料」的設計目的</li>
+              <li><strong>對比</strong>：用來排除 A／B／D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「資料不能離開本地／隱私保護／共同訓練」→ 想聯邦學習；看到「集中式資料倉儲／上傳原始資料」→ 與隱私要求衝突；看到「只分享模型參數更新／梯度聚合」→ 聯邦學習的標準描述；看到「數位雙生」要注意它通常需要完整即時資料，不是隱私解法
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出限制條件：資料含商業機密，不願上傳中央平台
+              <span>題幹「不願將庫存與製程資料上傳」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              找出目標：仍要共同訓練預測模型
+              <span>題幹「共同訓練供應鏈預測模型」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              聯邦學習：本地訓練、只分享模型更新，原始資料不離開本地
+              <span>McMahan 等人 2017；Google Research Blog</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 與 B 都要求集中原始資料，與隱私限制衝突
+              <span>選項原文對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(37) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(37)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>「不願上傳原始資料但仍要共同訓練」是明確線索；需與集中式倉儲、數位雙生比較，並理解只分享參數更新這個關鍵機制。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解聯邦學習的核心取捨：以模型更新交換取代原始資料交換，讓多方在隱私限制下共同訓練；干擾項分別違反隱私前提或放棄預測所需的內部資料。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">聯邦學習（Federated Learning）</span>
+            <span class="hash-tag">本地訓練</span>
+            <span class="hash-tag">模型參數／梯度聚合</span>
+            <span class="hash-tag">不共享原始資料</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>聯邦學習由 McMahan 等人提出，以本地更新聚合取代集中資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>原始資料留在本地、僅分享模型參數更新</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>集中式與數位雙生方案需完整資料</strong><br>
+            一致
           </div>
         </div>
       </article>

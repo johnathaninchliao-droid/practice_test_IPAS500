@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(10) 題目解析與架構圖｜第 10 題</title>
+  <title>初級 115.4-4.第一科.(10) 題目解析與架構圖｜某工廠設備故障預測。清理溫度資料發現少數讀值明顯高於正常；經比對系統紀錄…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(10) 題目解析與架構圖：第 10 題</h1>
+      <h1>初級 115.4-4.第一科.(10) 題目解析與架構圖：某工廠設備故障預測。清理溫度資料發現少數讀值明顯高於正常；經比對系統紀錄…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某工廠建立設備故障預測模型。資料科學團隊在清理設備溫度資料時，發現少數資 料讀值明顯高於正常範圍。團隊進一步比對系統紀錄、維修紀錄及其他感測器數據 後，下列哪一種情況最適合將此類極端值保留作為模型訓練資料？&#x27;]</li>
+              <li>某工廠設備故障預測。清理溫度資料發現少數讀值明顯高於正常；經比對系統紀錄、維修紀錄、其他感測器後，問何種情況最適合將極端值「保留」作為訓練資料。核心：離群值不一律刪；真實有意義的 outlier 保留。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">離群值 Outlier</span>
+              <span class="pill">極端值</span>
+              <span class="pill">交叉比對</span>
+              <span class="pill">故障前早期特徵</span>
+              <span class="pill">真實訊號</span>
+              <span class="pill">隨機雜訊</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某工廠建立設備故障預測模型。資料科學團隊在清理設備溫度資料時，發現少數資 料讀值明顯高於正常範圍。團隊進一步比對系統紀錄、維修紀錄及其他感測器數據 後，下列哪一種情況最適合將此類極端值保留作為模型訓練資料？&#x27;]
+            <strong>題幹重點：</strong>某工廠建立設備故障預測模型。資料科學團隊在清理設備溫度資料時，發現少數資 料讀值明顯高於正常範圍。團隊進一步比對系統紀錄、維修紀錄及其他感測器數據 後，下列哪一種情況最適合將此類極端值保留作為模型訓練資料？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 經多重交叉比對，確認為設備故障前的真實早期特徵訊號)</strong> 極端值經查證是真實有意義訊號（故障前兆），正是該保留的情況。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              離群值先交叉查證來源；確認為真實且有意義（如故障前兆）→保留；確認為感測器故障/傳輸遺失/輸入錯誤→清除/修正；不可僅因「拉高平均」保留；「維持完整性」不等於一律不刪
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 源於感測器傳輸封包遺失的隨機雜訊，保留可增加多樣性) ✗ 錯誤</span>
+              隨機雜訊/傳輸遺失是錯誤，保留會污染訓練，非增加有效多樣性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 能拉高整體平均數，有助提升模型對正常樣本的預測信心與穩定度) ✗ 錯誤</span>
+              拉高平均非保留理由；可能干擾正常樣本學習。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 為維持原始資料完整性，離群值皆不應被調整或刪除) ✗ 錯誤</span>
+              過於絕對；已確認雜訊/錯誤之離群值應處理，真實者才保留。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              離群值先交叉查證來源；確認為真實且有意義（如故障前兆）→保留；確認為感測器故障/傳輸遺失/輸入錯誤→清除/修正；不可僅因「拉高平均」保留；「維持完整性」不等於一律不刪
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Outlier</strong></td>
+                  <td>已查證</td>
+                  <td>極端值辨識與處理</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>scikit-learn Outlier det</strong></td>
+                  <td>已查證</td>
+                  <td>噪音 vs 真實離群</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Data cleaning</strong></td>
+                  <td>已查證</td>
+                  <td>錯誤/雜訊清理 vs 保留</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Outlier</strong>：極端值辨識與處理</li>
+              <li><strong>scikit-learn Outlier detection</strong>：噪音 vs 真實離群</li>
+              <li><strong>Data cleaning</strong>：錯誤/雜訊清理 vs 保留</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            離群值先交叉查證來源；確認為真實且有意義（如故障前兆）→保留；確認為感測器故障/傳輸遺失/輸入錯誤→清除/修正；不可僅因「拉高平均」保留；「維持完整性」不等於一律不刪
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 離群值可能是錯誤，也可能是真實重要訊號
+              <span>Outlier 定義</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 經系統/維修/其他感測器交叉比對確認真實
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 確認為故障前真實早期特徵→保留有助故障預測
+              <span>領域邏輯 + 題目目的</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A（隨機雜訊）/C（拉高平均）/D（一律不刪）
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(10) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(10)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需辨識離群值的不同性質與處置。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「離群值不一律刪」，且要先交叉查證：真實有意義的極端值（故障前兆）保留，隨機雜訊/輸入錯誤不保留。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">離群值 Outlier</span>
+            <span class="hash-tag">極端值</span>
+            <span class="hash-tag">交叉比對</span>
+            <span class="hash-tag">故障前早期特徵</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Outlier（離群值）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn Outlier detection</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Data cleaning</strong><br>
+            已查證
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-3.第二科.(28) 題目解析與架構圖｜場景：工廠設備異常分析：直接要答案會誤判，改為在**同一個提示詞**中要…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-3.第二科.(28) 題目解析與架構圖：場景：工廠設備異常分析：直接要答案會誤判，改為在**同一個提示詞**中要…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某工廠導入生成式 AI協助分析設備異常。工程師發現，若直接要求 AI一次判斷故障原因，經常出現誤判。於是改在同一個提示詞（Prompt）中要求 AI逐步分析感測器資料、設備警示紀錄及異常現象，再推論故障原因並提出檢修建議。上述作法屬於下列何種提示工程（Prompt Engineering）技術？&#x27;]</li>
+              <li>場景：工廠設備異常分析：直接要答案會誤判，改為在**同一個提示詞**中要求模型**逐步分析感測器資料→警示紀錄→異常現象→推論原因→檢修建議**；題目問這是哪種提示工程技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">思維鏈（Chain-of-Thought）</span>
+              <span class="pill">中間推理步驟</span>
+              <span class="pill">逐步推論</span>
+              <span class="pill">Wei 等人 2022</span>
+              <span class="pill">Zero-Shot CoT（Kojima 等人 2022）</span>
+              <span class="pill">Few-Shot 需範例</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某工廠導入生成式 AI協助分析設備異常。工程師發現，若直接要求 AI一次判斷故障原因，經常出現誤判。於是改在同一個提示詞（Prompt）中要求 AI逐步分析感測器資料、設備警示紀錄及異常現象，再推論故障原因並提出檢修建議。上述作法屬於下列何種提示工程（Prompt Engineering）技術？&#x27;]
+            <strong>題幹重點：</strong>某工廠導入生成式 AI協助分析設備異常。工程師發現，若直接要求 AI一次判斷故障原因，經常出現誤判。於是改在同一個提示詞（Prompt）中要求 AI逐步分析感測器資料、設備警示紀錄及異常現象，再推論故障原因並提出檢修建議。上述作法屬於下列何種提示工程（Prompt Engineering）技術？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「逐步分析／分步推論／先…再…最後…」→ 找 CoT；看到「提供 N 個範例」→ 找 Few-Shot；看到「不給範例」→ Zero-Shot；看到「查知識庫／向量資料庫／檢索文件」→ 找 RAG；若同時可稱 Zero-Shot 與 CoT，選點出「推理過程」的那一項（本題選 A）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 思維鏈提示（Chain-of-Thought Prompting）；) **最正確**</span>
+              CoT 的核心就是讓模型在給出最終答案前產生一連串中間推理步驟。Wei 等人（2022）顯示加入思維鏈示例可大幅提升多步驟推理任務表現；本題要求逐步分析再多步推論，正是 CoT 的應用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 零樣本提示（Zero-Shot Prompting）；) ⚠️ 廣義上相符但不是最佳</span>
+              Zero-Shot 指不提供示例；本題確實沒提供示例，技術上可歸為「Zero-Shot CoT」（Kojima 等人 2022 的「Let&#x27;s think step by step」），但題目問的是「逐步分析再推論」的技術本身，A 更具體精確；B 只描述有無範例，未點出逐步推理這個關鍵。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 少樣本提示（Few-Shot Prompting）；) ❌ 錯誤</span>
+              Few-Shot 必須在提示詞中提供若干問答範例；題幹完全沒有提到範例，故排除。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 檢索增強生成（Retrieval-Augmented Generation, RAG）) ❌ 錯誤</span>
+              RAG 需要從外部知識庫檢索文件再生成；題目中的感測器資料與警示紀錄是提示詞中直接給予的資訊，沒有檢索程序。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「逐步分析／分步推論／先…再…最後…」→ 找 CoT；看到「提供 N 個範例」→ 找 Few-Shot；看到「不給範例」→ Zero-Shot；看到「查知識庫／向量資料庫／檢索文件」→ 找 RAG；若同時可稱 Zero-Shot 與 CoT，選點出「推理過程」的那一項（本題選 A）
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Chain-of-Thought（2022）</strong></td>
+                  <td>已查證</td>
+                  <td>讓模型把多步驟問題拆解為中間推理步驟，再給出答案，提升算術、常識與符號推理表現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Zero-Shot CoT（2022）</strong></td>
+                  <td>已查證</td>
+                  <td>不加範例、僅以「Let&#x27;s think step-by-step」引出思維鏈，說明 B 與 A 可同時成立但 A 更貼題</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Few-Shot 的定義</strong></td>
+                  <td>已查證</td>
+                  <td>需提供少數輸入—輸出範例，本題未給範例</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Chain-of-Thought（2022）</strong>：讓模型把多步驟問題拆解為中間推理步驟，再給出答案，提升算術、常識與符號推理表現</li>
+              <li><strong>Zero-Shot CoT（2022）</strong>：不加範例、僅以「Let&#x27;s think step-by-step」引出思維鏈，說明 B 與 A 可同時成立但 A 更貼題</li>
+              <li><strong>Few-Shot 的定義</strong>：需提供少數輸入—輸出範例，本題未給範例</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「逐步分析／分步推論／先…再…最後…」→ 找 CoT；看到「提供 N 個範例」→ 找 Few-Shot；看到「不給範例」→ Zero-Shot；看到「查知識庫／向量資料庫／檢索文件」→ 找 RAG；若同時可稱 Zero-Shot 與 CoT，選點出「推理過程」的那一項（本題選 A）
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找題幹動詞：「逐步分析…再推論…提出建議」
+              <span>明確要求中間推理步驟</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              CoT 定義：產生一系列 intermediate reasoning steps 後再給最終答案
+              <span>Wei 等人 2022 摘要與 arXiv:2201.11903</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              本題沒有提供問答範例，因此不是典型 Few-Shot CoT
+              <span>Wei 等人使用 8 個 CoT exemplar；題幹未提及範例</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              可稱 Zero-Shot CoT，但 Zero-Shot 只說明「無範例」，未說明「逐步推理」
+              <span>Kojima 等人 2022；如實記錄於第 3 節</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(28)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「逐步分析」是直接線索，記得 CoT 定義即可作答；唯一需要稍作辨析的是 B 的廣義相符，屬可接受的小陷阱。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生對提示工程名詞的精準辨識：題幹刻意重複「逐步」「再推論」，卻同時放進 Zero-Shot 與 Few-Shot 兩個只描述範例數量的干擾項，測的是能否抓到「中間推理步驟」這個 CoT 本質。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">思維鏈（Chain-of-Thought）</span>
+            <span class="hash-tag">中間推理步驟</span>
+            <span class="hash-tag">逐步推論</span>
+            <span class="hash-tag">Wei 等人 2022</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>CoT 由 Wei 等人 2022 年提出，以中間推理步驟提升多步推理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Zero-Shot CoT 由 Kojima 等人 2022 年提出</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Few-Shot 需範例；RAG 需檢索</strong><br>
+            一致
           </div>
         </div>
       </article>

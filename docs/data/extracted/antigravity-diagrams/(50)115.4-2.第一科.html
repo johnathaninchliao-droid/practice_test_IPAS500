@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(50) 題目解析與架構圖｜第 50 題</title>
+  <title>初級 115.4-2.第一科.(50) 題目解析與架構圖｜場景：內部規範每月更新且要求立即反映，不能用需要重新訓練的 Fine-t…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(50) 題目解析與架構圖：第 50 題</h1>
+      <h1>初級 115.4-2.第一科.(50) 題目解析與架構圖：場景：內部規範每月更新且要求立即反映，不能用需要重新訓練的 Fine-t…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業已部署一套預訓練大型語言模型作為內部知識問答系統，主要用於查詢人資、財務與法遵相關的內部規範。由於公司內規每月都會滾動更新，管理層要求系統在文件更新後必須能立即反映最新內容，不能等待模型重新訓練。技術團隊正在評估應採用檢索增強生成（RAG）還是微調（Fine-tuning）來因應此需求。請問下列哪一項評估最為正確？&#x27;]</li>
+              <li>場景：內部規範每月更新且要求立即反映，不能用需要重新訓練的 Fine-tuning；RAG 更新索引／知識庫更適合。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">RAG</span>
+              <span class="pill">Fine-tuning</span>
+              <span class="pill">knowledge base</span>
+              <span class="pill">up-to-date</span>
+              <span class="pill">檢索依據</span>
+              <span class="pill">文件更新</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業已部署一套預訓練大型語言模型作為內部知識問答系統，主要用於查詢人資、財務與法遵相關的內部規範。由於公司內規每月都會滾動更新，管理層要求系統在文件更新後必須能立即反映最新內容，不能等待模型重新訓練。技術團隊正在評估應採用檢索增強生成（RAG）還是微調（Fine-tuning）來因應此需求。請問下列哪一項評估最為正確？&#x27;]
+            <strong>題幹重點：</strong>某企業已部署一套預訓練大型語言模型作為內部知識問答系統，主要用於查詢人資、財務與法遵相關的內部規範。由於公司內規每月都會滾動更新，管理層要求系統在文件更新後必須能立即反映最新內容，不能等待模型重新訓練。技術團隊正在評估應採用檢索增強生成（RAG）還是微調（Fine-tuning）來因應此需求。請問下列哪一項評估最為正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              頻繁變動的事實與內部文件首選 RAG；固定風格、格式、任務行為才考慮 Fine-tuning
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A Fine-tuning 即時更新) ❌ 錯誤</span>
+              Fine-tuning 必須準備資料並重新訓練；定期加入訓練資料不能做到每次更新就立即反映。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B RAG 搭配外部知識庫) **最正確**</span>
+              RAG 在查詢時檢索最新文件並以檢索內容為依據回答；同步知識庫不需重訓模型。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C Fine-tuning 品質必然較佳) ❌ 錯誤</span>
+              Fine-tuning 適合風格／格式／任務行為調整，不保證對頻繁變動事實的回答更準確。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 差異僅在成本) ❌ 錯誤</span>
+              兩者在能否即時反映更新內容上有本質差異，不只是成本。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              頻繁變動的事實與內部文件首選 RAG；固定風格、格式、任務行為才考慮 Fine-tuning
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明 RAG 以專有內容為依據的回應，並透過索引與查詢 API 取得內容；沒有單一 inventor，以官方文件呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Fine-tuning 用途</strong></td>
+                  <td>已查證</td>
+                  <td>官方指南以收集範例、建立訓練任務的流程調整模型行為，並列語氣與風格等用途</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 定義</strong>：說明 RAG 以專有內容為依據的回應，並透過索引與查詢 API 取得內容；沒有單一 inventor，以官方文件呈現</li>
+              <li><strong>Fine-tuning 用途</strong>：官方指南以收集範例、建立訓練任務的流程調整模型行為，並列語氣與風格等用途</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            頻繁變動的事實與內部文件首選 RAG；固定風格、格式、任務行為才考慮 Fine-tuning
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 RAG
+              <span>Microsoft 官方文件說明 RAG 以檢索到的專有內容作為模型回應依據。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查微調
+              <span>OpenAI 指南說明微調需準備資料集並建立訓練任務，主要調整模型行為與風格。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>內規每月更新且不重訓，RAG 最符合。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／C／D
+              <span>Fine-tuning 無法即時反映每次文件變動，差異也不只是成本。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(50)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題目明白要求不能等待重新訓練，RAG 的優勢相當明確。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依更新頻率選擇 RAG 或微調，而不是只比較建置成本或回答品質。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">Fine-tuning</span>
+            <span class="hash-tag">knowledge base</span>
+            <span class="hash-tag">up-to-date</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>RAG 以專有內容為依據回答</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Fine-tuning 需訓練任務且常用於風格／行為</strong><br>
+            一致
           </div>
         </div>
       </article>

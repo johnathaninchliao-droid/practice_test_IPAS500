@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(34) 題目解析與架構圖｜第 34 題</title>
+  <title>初級 115.4-1.第一科.(34) 題目解析與架構圖｜場景：每月約 50 萬筆理賠要自動識別可疑詐欺；限制條件是**缺乏 AI…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(34) 題目解析與架構圖：第 34 題</h1>
+      <h1>初級 115.4-1.第一科.(34) 題目解析與架構圖：場景：每月約 50 萬筆理賠要自動識別可疑詐欺；限制條件是**缺乏 AI…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司每月處理約 50 萬筆理賠申請，希望建立 AI 系統自動識別可疑的詐欺案件。由於公司內部缺乏 AI 專業人員，且需要快速上線驗證效果，IT 資訊主管正在評估不同的 AI 平台解決方案。在去識別化個人隱私資料後，下列哪一種平台類型最適合該公司的需求？&#x27;]</li>
+              <li>場景：每月約 50 萬筆理賠要自動識別可疑詐欺；限制條件是**缺乏 AI 專業人員＋需要快速上線驗證**，且資料已去識別化。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">AutoML</span>
+              <span class="pill">自動化模型訓練</span>
+              <span class="pill">缺乏 AI 人才</span>
+              <span class="pill">快速原型驗證</span>
+              <span class="pill">雲端平台</span>
+              <span class="pill">Hutter et al. 2019</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司每月處理約 50 萬筆理賠申請，希望建立 AI 系統自動識別可疑的詐欺案件。由於公司內部缺乏 AI 專業人員，且需要快速上線驗證效果，IT 資訊主管正在評估不同的 AI 平台解決方案。在去識別化個人隱私資料後，下列哪一種平台類型最適合該公司的需求？&#x27;]
+            <strong>題幹重點：</strong>某保險公司每月處理約 50 萬筆理賠申請，希望建立 AI 系統自動識別可疑的詐欺案件。由於公司內部缺乏 AI 專業人員，且需要快速上線驗證效果，IT 資訊主管正在評估不同的 AI 平台解決方案。在去識別化個人隱私資料後，下列哪一種平台類型最適合該公司的需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「缺乏 AI 專業人員＋快速上線＋要自己的模型」→ AutoML；有充足專家且要高度客製 → 開源框架；純研究或框架開發 → 從零建立；只要立刻用成品功能、不訓練模型 → 現成套件（但本題不是此需求）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 從零建立深度學習框架並自行訓練) ❌ 錯誤</span>
+              需大量演算法／工程人才與時間，與「缺乏 AI 專業人員、需快速上線」直接衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 開源機器學習框架客製化開發) ❌ 錯誤</span>
+              仍須專業人員選模型、調超參數、建管線，上線驗證速度不如自動化平台。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 雲端 AutoML 平台自動化模型訓練) **最正確**</span>
+              Hutter、Kotthoff 與 Vanschoren（2019）指出 AutoML 目標是讓現成機器學習方法「without expert knowledge」即可使用，以優化與機器學習原理逐步自動化模型選擇、超參數優化、神經架構搜索等；He、Zhao 與 Chu（2021）綜述亦將 AutoML 定位為自動化建構 ML 流程的熱門方案。正對應人才不足與快速驗證。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 購買現成詐欺偵測軟體直接部署) ❌ 錯誤（次要干擾項）</span>
+              雖可能更快，但它是**成品軟體**，不是題目所問的「AI 平台類型／自動化模型訓練」；也較難針對該公司去識別化後的自有資料快速訓練並驗證模型。相較之下 C 更精準命中「缺乏 AI 專業＋自動化訓練」的核心需求。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「缺乏 AI 專業人員＋快速上線＋要自己的模型」→ AutoML；有充足專家且要高度客製 → 開源框架；純研究或框架開發 → 從零建立；只要立刻用成品功能、不訓練模型 → 現成套件（但本題不是此需求）
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>AutoML 的定義與動機</strong></td>
+                  <td>已查證</td>
+                  <td>明確指出高需求來自「可輕易使用且無需專家知識的現成機器學習方法」，並整理超參數優化、meta-learning、NAS、Auto-sklearn 等系統 → 對</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>現況綜述</strong></td>
+                  <td>已查證</td>
+                  <td>全面回顧 AutoML 方法與系統，佐證其為自動化模型選擇／調參的主流解法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>限制說明</strong></td>
+                  <td>已查證</td>
+                  <td>誠實標註：AutoML 仍可能需要領域判斷與資料準備，並非完全無人化</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>AutoML 的定義與動機</strong>：明確指出高需求來自「可輕易使用且無需專家知識的現成機器學習方法」，並整理超參數優化、meta-learning、NAS、Auto-sklearn 等系統 → 對應 C</li>
+              <li><strong>現況綜述</strong>：全面回顧 AutoML 方法與系統，佐證其為自動化模型選擇／調參的主流解法</li>
+              <li><strong>限制說明</strong>：誠實標註：AutoML 仍可能需要領域判斷與資料準備，並非完全無人化</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「缺乏 AI 專業人員＋快速上線＋要自己的模型」→ AutoML；有充足專家且要高度客製 → 開源框架；純研究或框架開發 → 從零建立；只要立刻用成品功能、不訓練模型 → 現成套件（但本題不是此需求）
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              提取限制
+              <span>缺乏 AI 專業人員、需快速上線驗證、要自動識別可疑案件</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 AutoML 定義
+              <span>Hutter et al. 2019：AutoML 讓機器學習方法「易於使用且不需專家知識」，自動化模型選擇與調參</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查第二來源
+              <span>He et al. 2021：AutoML 是自動化 ML 流程的熱門解法與綜述主題</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／D
+              <span>A、B 需專業人才；D 是成品軟體而非訓練平台，且不易針對自有資料訓練驗證</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(34) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(34)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已給出「缺乏專業人員、快速上線」兩個強線索，直接對應 AutoML 的定義；屬情境配對題，不需比較平台細節。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 AutoML 的核心價值是「降低模型訓練的專業門檻並加速驗證」，而非單純比較演算法精度或套件功能。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">AutoML</span>
+            <span class="hash-tag">自動化模型訓練</span>
+            <span class="hash-tag">缺乏 AI 人才</span>
+            <span class="hash-tag">快速原型驗證</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>AutoML 讓非專家也能用現成 ML 方法、2019</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>AutoML 自動化流程與系統綜述、2021</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>去識別化個人資料的前提（見第 35 題）</strong><br>
+            一致
           </div>
         </div>
       </article>

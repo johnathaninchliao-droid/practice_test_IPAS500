@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(03) 題目解析與架構圖｜第 03 題</title>
+  <title>初級 115.4-2.第一科.(03) 題目解析與架構圖｜場景：電子製造產線以 AI 取代人工目視檢查，處理大量**產品外觀影像*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(03) 題目解析與架構圖：第 03 題</h1>
+      <h1>初級 115.4-2.第一科.(03) 題目解析與架構圖：場景：電子製造產線以 AI 取代人工目視檢查，處理大量**產品外觀影像*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電子製造公司在產線上導入 AI 系統，自動判斷電路板是否存在焊接瑕疵，並取代人工目視檢查。該系統需處理大量產品外觀影像，並在高產量環境下短時間內完成品質判定。下列何者最不符合此應用所展現的 AI 核心技術能力？&#x27;]</li>
+              <li>場景：電子製造產線以 AI 取代人工目視檢查，處理大量**產品外觀影像**，快速判斷電路板是否有焊接瑕疵；題目問「最不符合」的核心能力。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">產品外觀影像</span>
+              <span class="pill">焊接瑕疵</span>
+              <span class="pill">人工目視檢查取代</span>
+              <span class="pill">電腦視覺（Computer Vision）</span>
+              <span class="pill">異常偵測</span>
+              <span class="pill">診斷性分析</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電子製造公司在產線上導入 AI 系統，自動判斷電路板是否存在焊接瑕疵，並取代人工目視檢查。該系統需處理大量產品外觀影像，並在高產量環境下短時間內完成品質判定。下列何者最不符合此應用所展現的 AI 核心技術能力？&#x27;]
+            <strong>題幹重點：</strong>某電子製造公司在產線上導入 AI 系統，自動判斷電路板是否存在焊接瑕疵，並取代人工目視檢查。該系統需處理大量產品外觀影像，並在高產量環境下短時間內完成品質判定。下列何者最不符合此應用所展現的 AI 核心技術能力？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 自然語言處理)</strong> NLP 處理的是文字／語音；本系統輸入是「產品外觀影像」，輸出是瑕疵與否的判定，全程不涉及語言文本理解，故最不符合。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先看輸入資料型態：影像 → 電腦視覺；文字／語音 → NLP；看到「偏離正常、瑕疵、異常」→ 異常偵測；看到「判斷原因／Where、品質判定」→ 診斷性分析；遇到「最不符合」，找出與輸入模態最不匹配的一項，而不是「比較不重要」的一項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 電腦視覺) ✅ 符合</span>
+              Wikipedia：computer vision 讓電腦取得、處理、分析並理解數位影像，從真實世界抽取高維資料並產生決策；產線外觀瑕疵檢測正是典型應用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 異常偵測) ✅ 符合</span>
+              Wikipedia：anomaly detection 辨識偏離正常行為的稀有項目；「焊接瑕疵」即偏離正常電路板的異常，anomaly detection 條目亦列「defect detection in images using machine vision」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 診斷性分析) ✅ 符合</span>
+              判斷「是否存在瑕疵、瑕疵在哪裡」屬診斷性（為何發生／哪裡出問題）分析，而非單純描述統計，與品質判定情境相符。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先看輸入資料型態：影像 → 電腦視覺；文字／語音 → NLP；看到「偏離正常、瑕疵、異常」→ 異常偵測；看到「判斷原因／Where、品質判定」→ 診斷性分析；遇到「最不符合」，找出與輸入模態最不匹配的一項，而不是「比較不重要」的一項
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Computer Vision 定義</strong></td>
+                  <td>已查證</td>
+                  <td>讓電腦取得、處理、分析、理解影像並產出決策</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Anomaly detection 與瑕疵檢測</strong></td>
+                  <td>已查證</td>
+                  <td>明列「defect detection in images using machine vision」為應用</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>NLP 定義對照項</strong></td>
+                  <td>已查證</td>
+                  <td>NLP 以文字為對象，用來對照 A 為何不符合影像情境</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>診斷性分析</strong></td>
+                  <td>已查證</td>
+                  <td>判定「是否有瑕疵、原因為何」屬診斷性分析</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Computer Vision 定義</strong>：讓電腦取得、處理、分析、理解影像並產出決策</li>
+              <li><strong>Anomaly detection 與瑕疵檢測</strong>：明列「defect detection in images using machine vision」為應用</li>
+              <li><strong>NLP 定義對照項</strong>：NLP 以文字為對象，用來對照 A 為何不符合影像情境</li>
+              <li><strong>診斷性分析</strong>：判定「是否有瑕疵、原因為何」屬診斷性分析</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先看輸入資料型態：影像 → 電腦視覺；文字／語音 → NLP；看到「偏離正常、瑕疵、異常」→ 異常偵測；看到「判斷原因／Where、品質判定」→ 診斷性分析；遇到「最不符合」，找出與輸入模態最不匹配的一項，而不是「比較不重要」的一項
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              判定輸入模態
+              <span>題幹明確為「大量產品外觀影像」，非文字或語音</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 Computer vision 定義
+              <span>Wikipedia：取得、處理、分析、理解數位影像並產生決策 → 直接符合</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查 Anomaly detection 定義
+              <span>Wikipedia：辨識偏離正常行為的稀有項目，並列出影像瑕疵檢測應用 → 符合</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對診斷性分析
+              <span>判定瑕疵與否、歸因屬診斷性分析 → 符合</span>
             </div>
           </div>
 
@@ -652,7 +669,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(03)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只需知道 NLP 處理語言、其餘三項都與影像瑕疵判讀相關，即可選出「最不符合」的 A，屬基本定義辨識。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否會依「輸入資料模態」判別 AI 能力，而不是把所有 AI 名詞都當成通用能力；用負向詰問找出與影像最無關的 NLP。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">產品外觀影像</span>
+            <span class="hash-tag">焊接瑕疵</span>
+            <span class="hash-tag">人工目視檢查取代</span>
+            <span class="hash-tag">電腦視覺（Computer Vision）</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>電腦視覺處理並理解影像</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>異常偵測定義與影像瑕疵應用</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>NLP 以文字／主觀資訊為處理對象</strong><br>
+            一致
           </div>
         </div>
       </article>

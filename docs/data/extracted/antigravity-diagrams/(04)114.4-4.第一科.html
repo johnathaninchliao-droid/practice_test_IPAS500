@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(04) 題目解析與架構圖｜第 04 題</title>
+  <title>初級 114.4-4.第一科.(04) 題目解析與架構圖｜資料正則化 Regularization L1/L2</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(04) 題目解析與架構圖：第 04 題</h1>
+      <h1>初級 114.4-4.第一科.(04) 題目解析與架構圖：資料正則化 Regularization L1/L2</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;關於資料正則化（Regularization）L1、L2 方法，下列敘述何者正確？&#x27;]</li>
+              <li>資料正則化 Regularization L1/L2</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">L1</span>
+              <span class="pill">L2</span>
+              <span class="pill">Lasso</span>
+              <span class="pill">Ridge</span>
+              <span class="pill">權重</span>
+              <span class="pill">稀疏</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;關於資料正則化（Regularization）L1、L2 方法，下列敘述何者正確？&#x27;]
+            <strong>題幹重點：</strong>關於資料正則化（Regularization）L1、L2 方法，下列敘述何者正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> L1 加上權重絕對值之和 |  | w |  | 1 的懲罰，傾向把部分權重壓成零（稀疏）以控制模型複雜度；題目說「減少權重的絕對值來控制複雜度」即此。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              L1=Lasso、||w||1→稀疏/歸零；L2=Ridge、||w||2→權重收縮非必歸零
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              L1 權重個數愈多不代表愈可提升正確率；L1 反而傾向把部分權重壓成零（稀疏）以降複雜度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯項</span>
+              命名相反：L1=Lasso 正則化，L2=Ridge（Tikhonov）正則化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯項</span>
+              L1 才會將特徵權重趨近於零（甚至恰為零、稀疏）；L2 只縮小權重、不一定歸零，且相對 L1 不較會歸零。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              L1=Lasso、||w||1→稀疏/歸零；L2=Ridge、||w||2→權重收縮非必歸零
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>正則化 (Regularization)</strong></td>
+                  <td>已查證</td>
+                  <td>說明以懲罰項控制模型複雜度；無單一 inventor。</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Lasso (L1)</strong></td>
+                  <td>已查證</td>
+                  <td>L1 懲罰產生稀疏解；無單一 inventor。</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>正則化 (Regularization)</strong>：說明以懲罰項控制模型複雜度；無單一 inventor。</li>
+              <li><strong>Lasso (L1)</strong>：L1 懲罰產生稀疏解；無單一 inventor。</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            L1=Lasso、||w||1→稀疏/歸零；L2=Ridge、||w||2→權重收縮非必歸零
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              L1
+              <span>|  | w |  | 1→稀疏、歸零、Lasso。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              L2
+              <span>|  | w |  | 2→收縮非必歸零、Ridge。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對
+              <span>C 正確。</span>
             </div>
           </div>
 
@@ -650,9 +646,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(04) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(04)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需正確區分 L1/L2 與命名、歸零效果，屬初級偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>考查 L1/L2 定義、命名與效果；關鍵字：Lasso、Ridge、稀疏、權重、複雜度。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">L1</span>
+            <span class="hash-tag">L2</span>
+            <span class="hash-tag">Lasso</span>
+            <span class="hash-tag">Ridge</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>Regularization</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Lasso L1 稀疏</strong><br>
+            已查證
           </div>
         </div>
       </article>

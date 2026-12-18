@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第二科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 114.4-4.第二科.(29) 題目解析與架構圖｜投資公司用生成式 AI 即時分析股市波動+市場背景，要『即時性』與『可靠…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第二科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 114.4-4.第二科.(29) 題目解析與架構圖：投資公司用生成式 AI 即時分析股市波動+市場背景，要『即時性』與『可靠…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某投資公司導入生成式 AI，用於即時分析股市波動並提供市場背景資訊。若希望AI 能兼顧「即時性」與「可靠性」。下列哪一項設計最能有效提升 AI 在即時股市分析上的表現？&#x27;]</li>
+              <li>投資公司用生成式 AI 即時分析股市波動+市場背景，要『即時性』與『可靠性』，問最能有效提升即時股市分析表現。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第二科</span>
+              <span class="pill">即時性</span>
+              <span class="pill">可靠性</span>
+              <span class="pill">即時行情</span>
+              <span class="pill">外部即時資料源</span>
+              <span class="pill">同步查詢模組</span>
+              <span class="pill">RAG</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某投資公司導入生成式 AI，用於即時分析股市波動並提供市場背景資訊。若希望AI 能兼顧「即時性」與「可靠性」。下列哪一項設計最能有效提升 AI 在即時股市分析上的表現？&#x27;]
+            <strong>題幹重點：</strong>某投資公司導入生成式 AI，用於即時分析股市波動並提供市場背景資訊。若希望AI 能兼顧「即時性」與「可靠性」。下列哪一項設計最能有效提升 AI 在即時股市分析上的表現？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> 建立與外部即時行情來源同步的查詢模組，確保 AI 能即時擷取最新金融數據。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              『即時性+可靠性』→外部即時行情同步查詢模組（即時擷取最新資料）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯誤</span>
+              連結內部歷史資料庫偏歷史，非即時。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯誤</span>
+              優先輸出最新行情犧牲背景分析/可靠性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯誤</span>
+              增加模擬危機案例非即時最新。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              『即時性+可靠性』→外部即時行情同步查詢模組（即時擷取最新資料）
             </div>
           </div>
 
@@ -548,24 +553,9 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Real-time retrieval + RA</strong></td>
+                  <td>已查證</td>
+                  <td>即時資料+可靠性 | https://arxiv.org/abs/2005.11401</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +572,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Real-time retrieval + RAG</strong>：即時資料+可靠性 | https://arxiv.org/abs/2005.11401</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            『即時性+可靠性』→外部即時行情同步查詢模組（即時擷取最新資料）
           </div>
         </div>
       </article>
@@ -611,26 +601,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第二科</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              即時同步查詢
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +622,9 @@
         <header class="foot-head">初級 114.4-4.第二科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第二科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需區分即時 vs 歷史/犧牲</p>
+          <p><strong>評估理由：</strong>評定：【初級偏中級】，需區分即時 vs 歷史/犧牲。</p>
         </div>
       </article>
 
@@ -662,7 +634,10 @@
           <p><strong>題目設計目的／動機：</strong>考即時性+可靠性的設計；關鍵字 即時行情、同步查詢、外部資料源。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第二科</span>
+            <span class="hash-tag">即時性</span>
+            <span class="hash-tag">可靠性</span>
+            <span class="hash-tag">即時行情</span>
+            <span class="hash-tag">外部即時資料源</span>
           </div>
         </div>
       </article>
@@ -671,8 +646,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第二科
+            <strong>Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, arXiv:2005.11401</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Retrieval-augmented generation（維基百科條目）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>NIST AI Risk Management Framework（AI RMF 1.0）</strong><br>
+            已查證
           </div>
         </div>
       </article>

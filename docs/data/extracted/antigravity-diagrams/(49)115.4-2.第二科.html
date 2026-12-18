@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(49) 題目解析與架構圖｜第 49 題</title>
+  <title>初級 115.4-2.第二科.(49) 題目解析與架構圖｜場景：銀行 AI 理財助理主動提及**未出現在當次輸入**的客戶資產與交…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(49) 題目解析與架構圖：第 49 題</h1>
+      <h1>初級 115.4-2.第二科.(49) 題目解析與架構圖：場景：銀行 AI 理財助理主動提及**未出現在當次輸入**的客戶資產與交…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行導入 AI 理財助理供行員查詢客戶資訊。上線後發現，系統在部分對話中主動提及特定客戶的資產規模與交易紀錄，但這些資訊並未出現在當次輸入中。經調查已排除外部入侵、資料庫存取異常與輸入觸發問題。請問下列何者最可能是此次事件的根本原因？&#x27;]</li>
+              <li>場景：銀行 AI 理財助理主動提及**未出現在當次輸入**的客戶資產與交易紀錄；已排除外部入侵、資料庫異常、輸入觸發；問根本原因。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">模型記憶（memorization）與訓練資料逐字重現（verbatim extraction）</span>
+              <span class="pill">PII／敏感資訊洩漏</span>
+              <span class="pill">情報外洩的途徑排除法</span>
+              <span class="pill">D 的「共享上下文」是另一種可能機制（已如實並列說明）</span>
+              <span class="pill">行員關鍵字觸發（已被題幹排除）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行導入 AI 理財助理供行員查詢客戶資訊。上線後發現，系統在部分對話中主動提及特定客戶的資產規模與交易紀錄，但這些資訊並未出現在當次輸入中。經調查已排除外部入侵、資料庫存取異常與輸入觸發問題。請問下列何者最可能是此次事件的根本原因？&#x27;]
+            <strong>題幹重點：</strong>某銀行導入 AI 理財助理供行員查詢客戶資訊。上線後發現，系統在部分對話中主動提及特定客戶的資產規模與交易紀錄，但這些資訊並未出現在當次輸入中。經調查已排除外部入侵、資料庫存取異常與輸入觸發問題。請問下列何者最可能是此次事件的根本原因？
           </div>
         </div>
       </article>
@@ -489,29 +493,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「模型主動說出未出現在輸入的敏感資訊＋排除外部入侵／資料庫／輸入觸發」→ 訓練資料記憶（memorization）；注意題幹的「已排除」清單，可直接刪去對應選項（本題 A）；看到「共享上下文／session 混用」→ 也是隱私風險，但需看題幹是否排除；本題以 B 為官方答案；防護方向：訓練前去除個資（redaction）、避免 memorize，而不是事後 unlearn
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 行員輸入關鍵字觸發資料庫調用) ❌ 錯誤</span>
+              題幹已明確「排除輸入觸發問題」，故此項直接與前提衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 訓練階段過度記憶真實客戶資料，於特定情境重新輸出) **最正確**</span>
+              LLM 會逐字記憶部分訓練資料，包含 PII；日在特定線索下被提取重現（data extraction／memorization），且外部入侵、資料庫異常、輸入觸發皆已排除，剩餘最合理機制即模型記憶。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 客戶行為改變導致判斷力下降) ❌ 錯誤</span>
+              與「敏感資訊被主動提及」無因果關係，且無法解釋具體客戶資訊的來源。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 不同使用者短暫共享對話上下文) ⚠️ 另一種可能機制但非官方答案</span>
+              共享上下文確實可能造成資訊誤帶，但題幹強調「這些資訊並未出現在當次輸入中」且已排除數據庫異常；官方答案指向訓練資料記憶。此項雖邏輯上未必全然不可能，但與「理財助理供行員查詢客戶資訊、涵蓋資產與交易紀錄」的資料來源更符合「訓練記憶」。已如實並列，見第 3 節。
             </div>
           </section>
         </div>
@@ -530,9 +538,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「模型主動說出未出現在輸入的敏感資訊＋排除外部入侵／資料庫／輸入觸發」→ 訓練資料記憶（memorization）；注意題幹的「已排除」清單，可直接刪去對應選項（本題 A）；看到「共享上下文／session 混用」→ 也是隱私風險，但需看題幹是否排除；本題以 B 為官方答案；防護方向：訓練前去除個資（redaction）、避免 memorize，而不是事後 unlearn
             </div>
           </div>
 
@@ -548,24 +556,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>逐字記憶與提取</strong></td>
+                  <td>已查證</td>
+                  <td>示範可從模型擷取出訓練資料片段，包含敏感資訊</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>記憶與隱私風險</strong></td>
+                  <td>已查證</td>
+                  <td>模型記住訓練資料可能造成資訊被提取或推斷，導致隱私損失</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>PII 洩漏框架</strong></td>
+                  <td>已查證</td>
+                  <td>以 name／email／phone 等 PII 探討逐字記憶與提取管線</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實務緩解</strong></td>
+                  <td>已查證</td>
+                  <td>inference 時重現含個資的訓練片段即構成隱私侵犯；可靠控制在於訓練前 redaction</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +590,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>逐字記憶與提取</strong>：示範可從模型擷取出訓練資料片段，包含敏感資訊</li>
+              <li><strong>記憶與隱私風險</strong>：模型記住訓練資料可能造成資訊被提取或推斷，導致隱私損失</li>
+              <li><strong>PII 洩漏框架</strong>：以 name／email／phone 等 PII 探討逐字記憶與提取管線</li>
+              <li><strong>實務緩解</strong>：inference 時重現含個資的訓練片段即構成隱私侵犯；可靠控制在於訓練前 redaction</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「模型主動說出未出現在輸入的敏感資訊＋排除外部入侵／資料庫／輸入觸發」→ 訓練資料記憶（memorization）；注意題幹的「已排除」清單，可直接刪去對應選項（本題 A）；看到「共享上下文／session 混用」→ 也是隱私風險，但需看題幹是否排除；本題以 B 為官方答案；防護方向：訓練前去除個資（redaction）、避免 memorize，而不是事後 unlearn
           </div>
         </div>
       </article>
@@ -611,8 +622,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹：主動提及未出現在輸入的客戶資訊
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +631,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              題幹：已排除外部入侵、資料庫異常、輸入觸發
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +640,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              LLM 會逐字記憶訓練資料，特定線索下可被提取重現
+              <span>Carlini et al.（2020/2021）；NeurIPS 2025</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              記憶內容可能含 PII，造成隱私洩漏
+              <span>arXiv:2601.03791；Zilliz</span>
             </div>
           </div>
 
@@ -650,9 +670,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(49) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(49)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解「模型記憶」這一較深入的隱私概念；A 可直接由「已排除輸入觸發」刪去，但 D 的共享上下文機制具一定迷惑性，需比較題幹線索。</p>
         </div>
       </article>
 
@@ -662,7 +682,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「模型記憶」是 LLM 特有的隱私風險，並能利用題幹的「已排除」清單排除其他途徑；同時提醒共享上下文也是另一種風險，需依題幹線索判斷優先級。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">模型記憶（memorization）與訓練資料逐字重現（verbatim extraction）</span>
+            <span class="hash-tag">PII／敏感資訊洩漏</span>
+            <span class="hash-tag">情報外洩的途徑排除法</span>
+            <span class="hash-tag">D 的「共享上下文」是另一種可能機制（已如實並列說明）</span>
           </div>
         </div>
       </article>
@@ -671,8 +694,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>從 LLM 擷取訓練資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>逐字記憶與隱私風險</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>PII 洩漏與提取管線</strong><br>
+            一致
           </div>
         </div>
       </article>

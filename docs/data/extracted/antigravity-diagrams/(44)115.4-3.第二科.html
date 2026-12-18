@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-3.第二科.(44) 題目解析與架構圖｜場景：RLHF 只收到約 8% 員工評分，且集中在資訊部門；題目問對此「…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-3.第二科.(44) 題目解析與架構圖：場景：RLHF 只收到約 8% 員工評分，且集中在資訊部門；題目問對此「…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業將生成式 AI 導入內部知識問答系統，並建立強化學習從人類回饋（Reinforcement Learning from Human Feedback, RLHF）機制，定期依員工對AI生成答案的「按讚／按噓」評分作為後續微調模型的依據。系統上線半年後，資料分析部門發現，僅約 8%員工會主動評分，且多數評分者集中於資訊部門，其他部門員工鮮少提供回饋。技術團隊對此現象應有的正確認知為何？&#x27;]</li>
+              <li>場景：RLHF 只收到約 8% 員工評分，且集中在資訊部門；題目問對此「回饋分佈不均」的正確認知，核心是選擇性偏差與擴大樣本。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">RLHF</span>
+              <span class="pill">人類回饋</span>
+              <span class="pill">獎勵模型（Reward Model）</span>
+              <span class="pill">選擇性偏差</span>
+              <span class="pill">回饋樣本代表性</span>
+              <span class="pill">Ouyang 2022</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業將生成式 AI 導入內部知識問答系統，並建立強化學習從人類回饋（Reinforcement Learning from Human Feedback, RLHF）機制，定期依員工對AI生成答案的「按讚／按噓」評分作為後續微調模型的依據。系統上線半年後，資料分析部門發現，僅約 8%員工會主動評分，且多數評分者集中於資訊部門，其他部門員工鮮少提供回饋。技術團隊對此現象應有的正確認知為何？&#x27;]
+            <strong>題幹重點：</strong>某企業將生成式 AI 導入內部知識問答系統，並建立強化學習從人類回饋（Reinforcement Learning from Human Feedback, RLHF）機制，定期依員工對AI生成答案的「按讚／按噓」評分作為後續微調模型的依據。系統上線半年後，資料分析部門發現，僅約 8%員工會主動評分，且多數評分者集中於資訊部門，其他部門員工鮮少提供回饋。技術團隊對此現象應有的正確認知為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「回饋率低且集中在單一群體」→ 想選擇性偏差、擴大樣本；看到「不會影響品質／一定能代表／不必再蒐集」→ 絕對化干擾項；RLHF 的獎勵模型學自回饋資料，資料偏差會被學習；高風險或企業內部系統要檢查回饋是否覆蓋不同使用者群
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 生成式 AI的回答主要受預訓練模型影響，因此 RLHF 回饋資料分佈不均，通常不會明顯影響模型後續的回覆品質；) ❌ 錯誤（RLHF 會影響後續品質）</span>
+              RLHF 的目的正是用回饋調整模型行為；Ouyang 等人（2022）顯示人類回饋能明顯改善指令遵循與回答品質，因此分佈不均「不會明顯影響」的說法錯誤。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B RLHF建立的獎勵模型（Reward Model）具有泛化能力，因此資訊部門的評分結果通常也能代表其他部門的需求；) ❌ 錯誤（泛化不是保證）</span>
+              獎勵模型是從有限偏好資料學出來的，泛化能力有限且可能延續資料中的偏差；「資訊部門一定能代表其他部門」是沒有根據的樂觀假設。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 若資訊部門為 AI系統的主要使用者，其回饋即可作為模型最佳化的主要依據，不必再蒐集其他部門的意見；) ❌ 錯誤（忽視其他部門）</span>
+              即使資訊部門是主要使用者，其他部門的需求仍被忽略，且題幹已指出其他部門鮮少回饋，正是需要改善的偏差來源。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 回饋資料可能存在選擇性偏差，使模型逐漸偏向資訊部門的需求與用語習慣，因此應擴大不同部門的回饋樣本) **最正確**</span>
+              只有 8% 員工評分且集中在單一部門，屬典型的選擇性偏差／樣本不具代表性；繼續下去模型會偏向該部門的用語與需求，故應擴大不同部門回饋，D 正確。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「回饋率低且集中在單一群體」→ 想選擇性偏差、擴大樣本；看到「不會影響品質／一定能代表／不必再蒐集」→ 絕對化干擾項；RLHF 的獎勵模型學自回饋資料，資料偏差會被學習；高風險或企業內部系統要檢查回饋是否覆蓋不同使用者群
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RLHF（2022）</strong></td>
+                  <td>已查證</td>
+                  <td>以人類偏好回饋訓練獎勵模型並微調，證明回饋能明顯改變模型行為與回答品質</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>人類偏好學習（2017）</strong></td>
+                  <td>已查證</td>
+                  <td>建立從人類偏好訊號學習獎勵的基礎方法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>偏差與代表性</strong></td>
+                  <td>已查證</td>
+                  <td>回饋資料的分佈與代表性會影響模型，需涵蓋不同使用者群</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RLHF（2022）</strong>：以人類偏好回饋訓練獎勵模型並微調，證明回饋能明顯改變模型行為與回答品質</li>
+              <li><strong>人類偏好學習（2017）</strong>：建立從人類偏好訊號學習獎勵的基礎方法</li>
+              <li><strong>偏差與代表性</strong>：回饋資料的分佈與代表性會影響模型，需涵蓋不同使用者群</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「回饋率低且集中在單一群體」→ 想選擇性偏差、擴大樣本；看到「不會影響品質／一定能代表／不必再蒐集」→ 絕對化干擾項；RLHF 的獎勵模型學自回饋資料，資料偏差會被學習；高風險或企業內部系統要檢查回饋是否覆蓋不同使用者群
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出數據：僅 8% 員工評分，且集中在資訊部門
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              RLHF 以人類回饋訓練獎勵模型並微調，回饋分佈會影響模型
+              <span>Ouyang 2022；Christiano 2017</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              低參與率且集中單一部門→ 選擇性偏差，需擴大樣本
+              <span>NIST AI RMF；IBM HITL</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 低估 RLHF、B 過度相信泛化、C 忽略其他部門
+              <span>逐項排除</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(44) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(44)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題幹數據（8%、集中資訊部門）已強烈暗示偏差；需知道 RLHF 會把回饋分佈學進模型，才能排除 A／B／C 的樂觀說法。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 RLHF 的資料依賴性：回饋不是「多少的雜訊」，而是直接塑造模型行為的訓練訊號；低參與率與群體集中會造成選擇性偏差，必須擴大樣本。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">RLHF</span>
+            <span class="hash-tag">人類回饋</span>
+            <span class="hash-tag">獎勵模型（Reward Model）</span>
+            <span class="hash-tag">選擇性偏差</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>RLHF 以人類回饋改變模型行為</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>回饋偏差會被模型學習，需涵蓋不同群體</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>獎勵模型的泛化限制</strong><br>
+            一致
           </div>
         </div>
       </article>

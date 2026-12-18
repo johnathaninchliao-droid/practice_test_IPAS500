@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(07) 題目解析與架構圖｜第 07 題</title>
+  <title>初級 115.4-3.第二科.(07) 題目解析與架構圖｜場景：提示鏈三步：訂單解析→異常分類→補償方案生成。尖峰時段不穩定，且已…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(07) 題目解析與架構圖：第 07 題</h1>
+      <h1>初級 115.4-3.第二科.(07) 題目解析與架構圖：場景：提示鏈三步：訂單解析→異常分類→補償方案生成。尖峰時段不穩定，且已…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司開發一套「訂單異常即時處理系統」，採用提示鏈（Prompt Chaining）技術，依序完成訂單解析、異常分類及補償方案生成等步驟。系統上線後，維運團隊發現業務尖峰時段最終產出的補償方案穩定性明顯下降，例如偶爾出現格式錯誤或生成與訂單內容無關的補償方案。經分析發現，中間步驟偶爾產生細微偏差，且未經驗證便直接傳遞至後續步驟，導致誤差逐步累積並放大，下列哪一種設計最能從根本改善此流程的穩定性？&#x27;]</li>
+              <li>場景：提示鏈三步：訂單解析→異常分類→補償方案生成。尖峰時段不穩定，且已找出根因是「中間輸出未經驗證就往後續步驟傳，誤差逐步累積放大」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Prompt Chaining（提示鏈）</span>
+              <span class="pill">中間步驟驗證</span>
+              <span class="pill">Guardrails（護欄）</span>
+              <span class="pill">誤差累積</span>
+              <span class="pill">程式化檢查</span>
+              <span class="pill">穩定性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司開發一套「訂單異常即時處理系統」，採用提示鏈（Prompt Chaining）技術，依序完成訂單解析、異常分類及補償方案生成等步驟。系統上線後，維運團隊發現業務尖峰時段最終產出的補償方案穩定性明顯下降，例如偶爾出現格式錯誤或生成與訂單內容無關的補償方案。經分析發現，中間步驟偶爾產生細微偏差，且未經驗證便直接傳遞至後續步驟，導致誤差逐步累積並放大，下列哪一種設計最能從根本改善此流程的穩定性？&#x27;]
+            <strong>題幹重點：</strong>某物流公司開發一套「訂單異常即時處理系統」，採用提示鏈（Prompt Chaining）技術，依序完成訂單解析、異常分類及補償方案生成等步驟。系統上線後，維運團隊發現業務尖峰時段最終產出的補償方案穩定性明顯下降，例如偶爾出現格式錯誤或生成與訂單內容無關的補償方案。經分析發現，中間步驟偶爾產生細微偏差，且未經驗證便直接傳遞至後續步驟，導致誤差逐步累積並放大，下列哪一種設計最能從根本改善此流程的穩定性？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹已給根因（中間未驗證、誤差累積）時，要對症下藥選「驗證＋護欄」；提示鏈題看到「穩定度下降／格式錯誤／不相干輸出」先想中間檢查點；若選項只調整生成參數或換檢索機制，問一句「它能擋住錯誤往後續步驟傳嗎？」不能就淘汰
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 中間輸出驗證與護欄設計) **最正確**</span>
+              Anthropic 的 Building effective agents 明確指出：prompt chaining 可在任何中間步驟加入程式化檢查（programmatic checks），確認流程仍在軌道上；正對準「未驗證就往後傳」的根因。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B RAG 向量索引自動重建) ❌ 錯誤</span>
+              重建向量索引只影響 RAG 檢索新鮮度；本系統痛點在中間輸出偏差，不是檢索不到文件。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 降低各步驟溫度參數) ❌ 錯誤</span>
+              降低溫度可減少隨機性，但無法攔截已發生的格式錯誤或內容偏差，屬治標不治本。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 上下文動態摘要機制) ❌ 錯誤</span>
+              動態摘要可減輕上下文長度問題，但同樣不能驗證每一步的輸出。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹已給根因（中間未驗證、誤差累積）時，要對症下藥選「驗證＋護欄」；提示鏈題看到「穩定度下降／格式錯誤／不相干輸出」先想中間檢查點；若選項只調整生成參數或換檢索機制，問一句「它能擋住錯誤往後續步驟傳嗎？」不能就淘汰
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>提示鏈＋中間檢查</strong></td>
+                  <td>已查證</td>
+                  <td>定義 prompt chaining 可在中間步驟加入程式化檢查，改善可靠性</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>逐步指令與自我核驗</strong></td>
+                  <td>已查證</td>
+                  <td>建議使用順序式步驟與完成前自我檢查，印證驗證機制的設計方向</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>錯誤累積與護欄</strong></td>
+                  <td>已查證</td>
+                  <td>指出自主代理有錯誤累積風險，需要護欄與沙箱測試</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>提示鏈＋中間檢查</strong>：定義 prompt chaining 可在中間步驟加入程式化檢查，改善可靠性</li>
+              <li><strong>逐步指令與自我核驗</strong>：建議使用順序式步驟與完成前自我檢查，印證驗證機制的設計方向</li>
+              <li><strong>錯誤累積與護欄</strong>：指出自主代理有錯誤累積風險，需要護欄與沙箱測試</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹已給根因（中間未驗證、誤差累積）時，要對症下藥選「驗證＋護欄」；提示鏈題看到「穩定度下降／格式錯誤／不相干輸出」先想中間檢查點；若選項只調整生成參數或換檢索機制，問一句「它能擋住錯誤往後續步驟傳嗎？」不能就淘汰
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              讀出題幹給定的根因
+              <span>中間步驟偶爾偏差，未經驗證直接傳給後續步驟，誤差逐步放大</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查提示鏈設計建議
+              <span>Anthropic：prompt chaining 可在中間步驟加入程式化檢查；另建議完成前自我核驗</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B
+              <span>RAG 索引重建解決檢索新鮮度，不處理鏈內偏差</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>降溫度只降低隨機性，無法攔截格式錯誤或內容偏差</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(07)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解提示鏈的誤差傳播概念，但題幹已明說「未經驗證直接傳遞」，A 可直接對應；其餘選項偏離根因，仍有刪去線索。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「誤差逐步累積」的根因對應到提示鏈的中間驗證與護欄，而不是被溫度、RAG、摘要等看似相關的參數或機制帶偏。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Prompt Chaining（提示鏈）</span>
+            <span class="hash-tag">中間步驟驗證</span>
+            <span class="hash-tag">Guardrails（護欄）</span>
+            <span class="hash-tag">誤差累積</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>提示鏈可在中間步驟加程式化檢查</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>順序式步驟與自我核驗的提示建議</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>自主代理錯誤累積需護欄</strong><br>
+            一致
           </div>
         </div>
       </article>

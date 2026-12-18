@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-1.第一科.(25) 題目解析與架構圖｜場景：LLM 推論服務把同時到達的請求合批處理；要判斷其對**加速器利用…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-1.第一科.(25) 題目解析與架構圖：場景：LLM 推論服務把同時到達的請求合批處理；要判斷其對**加速器利用…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在大型語言模型（LLM）的推論服務中，常透過請求批次處理（Batching）來提升系統效能。關於批次處理（Batching）機制的影響，下列敘述何者最正確？&#x27;]</li>
+              <li>場景：LLM 推論服務把同時到達的請求合批處理；要判斷其對**加速器利用率、吞吐量、單筆延遲**的實際影響。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">Batching</span>
+              <span class="pill">加速器利用率</span>
+              <span class="pill">GPU</span>
+              <span class="pill">Throughput</span>
+              <span class="pill">單筆延遲</span>
+              <span class="pill">Time Per Output Token</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在大型語言模型（LLM）的推論服務中，常透過請求批次處理（Batching）來提升系統效能。關於批次處理（Batching）機制的影響，下列敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>在大型語言模型（LLM）的推論服務中，常透過請求批次處理（Batching）來提升系統效能。關於批次處理（Batching）機制的影響，下列敘述何者最正確？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 Batching → 先聯想 throughput ↑、GPU 利用率 ↑、單筆延遲可能 ↑；題目若問「加快單筆」，要懷疑是干擾項；若強調低併發，別選「明顯提升」；與第 23 題串聯：批次推論（服務模式）與 batching（服務內部機制）是不同層次，但都環繞吞吐／延遲取捨
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 提升資源效率與吞吐，但可能影響單筆延遲) **最正確**</span>
+              Anyscale（2023）：批次讓模型參數只載入一次、處理多序列，提高 compute utilization 與 throughput；Snowflake（2024）明確指出「大批次提高 GPU 利用率，但也增加平均 TPOT」，存在 throughput–latency tradeoff；HF（2025）亦說明 continuous batching 提高 throughput 且降低**平均**延遲，但個別請求仍有排隊／prefill 干擾。A 的「部分情境下可能影響單筆延遲」最為準確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 主要加快單筆回應) ❌ 錯誤</span>
+              批次的主要目的是**分攤模型載入與平行計算以提高整體吞吐**；對單筆請求反而可能因等待湊批、padding、與 prefill 競爭而變慢（Snowflake 2024；Hugging Face continuous batching 文件）。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 主要來自降低記憶體用量，對吞吐與延遲影響有限) ❌ 錯誤</span>
+              因果相反：batching 會增加 KV cache／logits 的記憶體壓力（HF 文件提到以 token budget、cache budget、request cap 控管），效益來自提升利用率與吞吐，不是省記憶體。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 低併發下仍明顯提升效能) ❌ 錯誤</span>
+              低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 Batching → 先聯想 throughput ↑、GPU 利用率 ↑、單筆延遲可能 ↑；題目若問「加快單筆」，要懷疑是干擾項；若強調低併發，別選「明顯提升」；與第 23 題串聯：批次推論（服務模式）與 batching（服務內部機制）是不同層次，但都環繞吞吐／延遲取捨
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>批次提升加速器利用率</strong></td>
+                  <td>已查證</td>
+                  <td>提出 iteration-level scheduling 與 selective batching；相同延遲下 throughput 提升 36.9 倍 →</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>吞吐／延遲取捨的量化說明</strong></td>
+                  <td>已查證</td>
+                  <td>明確指出較大批次提高 TFLOPS 利用率但增加 TPOT → 對應 A 的「部分情境影響單筆延遲」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Continuous batching 現行實作</strong></td>
+                  <td>已查證</td>
+                  <td>KV caching、chunked prefill、動態調度以兼顧吞吐與平均延遲，並說明排程預算與記憶體限制</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>批次提升加速器利用率</strong>：提出 iteration-level scheduling 與 selective batching；相同延遲下 throughput 提升 36.9 倍 → 對應 A 的資源效率與吞吐</li>
+              <li><strong>吞吐／延遲取捨的量化說明</strong>：明確指出較大批次提高 TFLOPS 利用率但增加 TPOT → 對應 A 的「部分情境影響單筆延遲」</li>
+              <li><strong>Continuous batching 現行實作</strong>：KV caching、chunked prefill、動態調度以兼顧吞吐與平均延遲，並說明排程預算與記憶體限制</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 Batching → 先聯想 throughput ↑、GPU 利用率 ↑、單筆延遲可能 ↑；題目若問「加快單筆」，要懷疑是干擾項；若強調低併發，別選「明顯提升」；與第 23 題串聯：批次推論（服務模式）與 batching（服務內部機制）是不同層次，但都環繞吞吐／延遲取捨
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查 batching 在 LLM serving 的目的
+              <span>Orca 2022：模型參數只載入一次處理多序列，提高 accelerator utilization 與 throug</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查是否犧牲單筆延遲
+              <span>Snowflake 2024：larger batches → higher GPU utilization，但 inc</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              檢查 C 的「省記憶體」說法
+              <span>HF continuous batching 文件：以 token/cache/request 預算限制批次，說明批次消</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              檢查 D 的低併發前提
+              <span>Anyscale／HF：效益來自填滿 GPU，低併發時可合併請求少</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(25)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解「整體吞吐 vs. 單筆延遲」的取捨，比單純定義題進一層；但仍屬推論服務的基礎概念，不需計算。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 LLM 服務的核心效能權衡（throughput vs. latency），並能辨識批次處理的受益人（系統整體）與代價（單筆延遲、記憶體）。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">Batching</span>
+            <span class="hash-tag">加速器利用率</span>
+            <span class="hash-tag">GPU</span>
+            <span class="hash-tag">Throughput</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>批次提高加速器利用率與吞吐、Orca 2022</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>大批次增加 TPOT（吞吐／延遲權衡）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Continuous batching 與記憶體預算</strong><br>
+            一致
           </div>
         </div>
       </article>

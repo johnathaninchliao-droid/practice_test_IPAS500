@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(18) 題目解析與架構圖｜第 18 題</title>
+  <title>初級 115.4-1.第一科.(18) 題目解析與架構圖｜場景：在已排序陣列上做標準二分搜尋，逐步排除中位數，計算找到目標值 27…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(18) 題目解析與架構圖：第 18 題</h1>
+      <h1>初級 115.4-1.第一科.(18) 題目解析與架構圖：場景：在已排序陣列上做標準二分搜尋，逐步排除中位數，計算找到目標值 27…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台工程師需在已排序的價格清單中，快速定位指定價格是否存在，給定排序後陣列：arr = [3, 8, 14, 19, 21, 27, 33, 45, 52]。若搜尋目標值為27，且採用標準二分搜尋（Binary Search）流程（每次比較後排除中位數），請問最多需要比較幾次即可找到目標？&#x27;]</li>
+              <li>場景：在已排序陣列上做標準二分搜尋，逐步排除中位數，計算找到目標值 27 所需的比較次數。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">二分搜尋（Binary Search）</span>
+              <span class="pill">已排序陣列</span>
+              <span class="pill">中位數（mid）</span>
+              <span class="pill">排除一半</span>
+              <span class="pill">比較次數</span>
+              <span class="pill">target = 27</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台工程師需在已排序的價格清單中，快速定位指定價格是否存在，給定排序後陣列：arr = [3, 8, 14, 19, 21, 27, 33, 45, 52]。若搜尋目標值為27，且採用標準二分搜尋（Binary Search）流程（每次比較後排除中位數），請問最多需要比較幾次即可找到目標？&#x27;]
+            <strong>題幹重點：</strong>某電商平台工程師需在已排序的價格清單中，快速定位指定價格是否存在，給定排序後陣列：arr = [3, 8, 14, 19, 21, 27, 33, 45, 52]。若搜尋目標值為27，且採用標準二分搜尋（Binary Search）流程（每次比較後排除中位數），請問最多需要比較幾次即可找到目標？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 3 次)</strong> 標準 mid = floor((low+high)/2) 流程：第 1 次比 21（偏小→右半）、第 2 次比 33（偏大→左半）、第 3 次比 27（命中），共 3 次。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先確認陣列已排序（本題已排序）；用 mid = low + (high − low) // 2（等價 floor((low+high)/2)）逐步寫出每次比較；每次比較後「排除中位數」並縮小區間，直到命中或區間為空，數比較次數；注意題目問「找到目標」的最大比較次數，不是最壞情況的 O(log n) 上界
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 2 次) ❌ 錯誤</span>
+              實際逐步驗算需 3 次比較（詳見第 7 節）；2 次不足以定位 27。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 4 次) ❌ 錯誤</span>
+              多算一次；在 mid 命中即停止，不需再比較。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 5 次) ❌ 錯誤</span>
+              明顯過多；5 次是線性搜尋或誤解流程的結果。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先確認陣列已排序（本題已排序）；用 mid = low + (high − low) // 2（等價 floor((low+high)/2)）逐步寫出每次比較；每次比較後「排除中位數」並縮小區間，直到命中或區間為空，數比較次數；注意題目問「找到目標」的最大比較次數，不是最壞情況的 O(log n) 上界
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>二分搜尋定義與流程</strong></td>
+                  <td>已查證</td>
+                  <td>比較中間元素，排除不可能的一半， logarithmic time</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>標準 pseudocode</strong></td>
+                  <td>已查證</td>
+                  <td>給出 `m = L + floor((R−L)/2)` 與三分支更新規則</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>複雜度分析</strong></td>
+                  <td>已查證</td>
+                  <td>說明每次減半、最多約 log₂n 次迭代</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>二分搜尋定義與流程</strong>：比較中間元素，排除不可能的一半， logarithmic time</li>
+              <li><strong>標準 pseudocode</strong>：給出 `m = L + floor((R−L)/2)` 與三分支更新規則</li>
+              <li><strong>複雜度分析</strong>：說明每次減半、最多約 log₂n 次迭代</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先確認陣列已排序（本題已排序）；用 mid = low + (high − low) // 2（等價 floor((low+high)/2)）逐步寫出每次比較；每次比較後「排除中位數」並縮小區間，直到命中或區間為空，數比較次數；注意題目問「找到目標」的最大比較次數，不是最壞情況的 O(log n) 上界
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              值
+              <span>3 | 8 | 14 | 19 | 21 | 27 | 33 | 45 | 52</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比較次數
+              <span>low | high | mid | arr[mid] | 與 target=27 比較 | 行動</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              第 1 次
+              <span>0 | 8 | 0+(8−0)//2 = 4 | 21 | 21 &lt; 27（偏小） | 排除中位數與左半 → low =</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              第 2 次
+              <span>5 | 8 | 5+(8−5)//2 = 6 | 33 | 33 &gt; 27（偏大） | 排除中位數與右半 → high</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(18) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(18)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需逐步模擬演算法而非只背複雜度；但陣列很短、步驟清楚，細心的初級考生可完成。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否真的會手算二分搜尋，而不是只背「O(log n)」；給出的陣列長度為 9，目標恰在中間偏後，需 3 次才能命中。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">二分搜尋（Binary Search）</span>
+            <span class="hash-tag">已排序陣列</span>
+            <span class="hash-tag">中位數（mid）</span>
+            <span class="hash-tag">排除一半</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>二分搜尋定義與 logarithmic time</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>標準 mid 公式與流程</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>每次減半的複雜度分析</strong><br>
+            一致
           </div>
         </div>
       </article>

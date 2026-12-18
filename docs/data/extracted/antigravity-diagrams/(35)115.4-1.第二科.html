@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(35) 題目解析與架構圖｜Encoder–Decoder 與 Decoder-only 架構差異</title>
+  <title>初級 115.4-1.第二科.(35) 題目解析與架構圖｜場景：生成式文字模型的兩種常見 Transformer 架構——**En…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(35) 題目解析與架構圖：Transformer 兩大架構：Encoder–Decoder vs Decoder-only</h1>
+      <h1>初級 115.4-1.第二科.(35) 題目解析與架構圖：場景：生成式文字模型的兩種常見 Transformer 架構——**En…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（生成式 AI 文字模型架構辨析）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>技術脈絡：</strong>現代文字生成模型多源自 Transformer，常見兩大架構流派為 <mark class="kw-mark">Encoder–Decoder</mark>（如 T5、BART）與 <mark class="kw-mark">Decoder-only</mark>（如 GPT 系列、LLaMA）。</li>
-              <li><strong>考題核心：</strong>比較兩者在「<mark class="kw-mark-blue">資訊處理流程</mark>」與「<mark class="kw-mark-blue">內容生成機制</mark>」上的核心架構差異。</li>
-              <li><strong>易混淆點：</strong>需精準區分「分階段理解與生成」與「單一自迴歸串列同時處理上下文與生成」，並避開錯誤的功能限制說法。</li>
+              <li>場景：生成式文字模型的兩種常見 Transformer 架構——**Encoder–Decoder** 與 **Decoder-only**——題目問「資訊處理與生成機制」的**核心差異**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Transformer</span>
-              <span class="pill">Encoder–Decoder</span>
-              <span class="pill">Decoder-only</span>
-              <span class="pill">雙向編碼</span>
-              <span class="pill">自迴歸生成</span>
+              <span class="pill">編碼器（_input representation）</span>
+              <span class="pill">解碼器（autoregressive generation）</span>
+              <span class="pill">cross-attention</span>
+              <span class="pill">masked self-attention</span>
+              <span class="pill">上下文理解與生成在同一堆疊</span>
+              <span class="pill">Vaswani et al. 2017</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>架構對比命題：</strong>重點不在「有幾個模型檔案」，而在於內部是否區分「<strong>雙向輸入理解階段</strong>」與「<strong>單向自迴歸生成階段</strong>」。
+            <strong>題幹重點：</strong>在生成式 AI 文字生成模型設計中，Encoder–Decoder 與 Decoder-only 為常見架構。下列何者最能正確說明兩者在資訊處理與生成機制上的核心差異？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) Encoder–Decoder 區分輸入理解與內容生成階段，Decoder-only 以單一模型同時處理上下文與生成</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong><mark class="kw-mark">Encoder–Decoder</mark> 先由 Encoder 以雙向自注意力完整理解輸入序列並編碼為語意表示，再由 Decoder 透過交叉注意力（Cross-Attention）生成輸出；<mark class="kw-mark">Decoder-only</mark> 則把輸入 Prompt 與輸出回應串接在同一因果遮罩（Causal Mask）序列中統一逐字生成。</li>
-              <li><strong>網路比對優勢：</strong>(B) 精準點出兩者在「階段劃分」與「上下文處理機制」的本質差異，描述比 (A) 更精確完整。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              比較 Encoder–Decoder 與 Decoder-only 核心差異 → 找同時出現「<strong>區分輸入理解與生成階段</strong>」vs「<strong>單一模型同時處理上下文與生成</strong>」的精確表述！
+              看到「資訊處理 vs 生成機制」→ 找功能分工（理解與生成是否分開）；看到「外部檢索／向量資料庫」→ 那是 RAG，不是架構；看到「僅適用某任務」→ 通常是過度限縮的干擾項；若兩個選項都部分正確，選點出機制而非只點出結構名稱的那一項
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) Encoder–Decoder 透過編碼與解碼階段處理序列，Decoder-only 則以單一模型完成處理：</span>
-              敘述過於籠統模糊——Encoder–Decoder 在執行推論時也是一個整合模型，且未點出 Decoder-only <mark class="kw-mark-red">如何同時處理上下文與生成</mark>的關鍵機制。
+              <span class="opt-tag">(A Encoder–Decoder 透過編碼／解碼階段處理序列，Decoder-only 單一模型完成處理) ⚠️ 部分正確但不夠精確</span>
+              「編碼＋解碼兩階段」與「Decoder-only 單一模型」在結構描述上並非全錯，但只講結構、未點出核心機制差異：Encoder 負責把輸入轉成表徵、Decoder 再依該表徵生成；Decoder-only 則是在同一個自回歸堆疊中**一邊讀上下文、一邊生成**。因此不是「最能正確說明」的選項。此為本題最容易被誤選的相近項，詳見第 3 節。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) Decoder-only 架構主要依賴外部知識檢索，Encoder–Decoder 則不需要：</span>
-              完全錯置！兩者皆屬語言模型骨幹架構，是否結合 <mark class="kw-mark-red">RAG 外部檢索</mark>取決於系統應用設計，與模型架構無必然綁定。
+              <span class="opt-tag">(B Encoder–Decoder 區分輸入理解與內容生成，Decoder-only 同時處理上下文與生成) **最正確**</span>
+              Vaswani et al.（2017）的原始 Transformer：encoder 將輸入序列轉為表徵，decoder 透過 masked self-attention 與 cross-attention 逐位置生成輸出；Decoder-only 家族則只保留解碼堆疊，在同一堆疊內以 masked self-attention 讀取上下文並延續生成，沒有獨立編碼階段。B 精確說出功能分工與「同一模型同時處理上下文與生成」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) Encoder–Decoder 架構僅適用於翻譯任務，Decoder-only 架構較適合對話任務：</span>
-              過度限縮用途！Encoder–Decoder（如 T5、BART）廣泛用於<mark class="kw-mark-red">摘要、問答與多任務轉換</mark>，Decoder-only 亦勝任翻譯、程式生成與寫作。
+              <span class="opt-tag">(C Decoder-only 主要依賴外部知識檢索，Encoder–Decoder 不需要) ❌ 錯誤</span>
+              是否使用外部檢索是 **RAG** 的設計選擇，與模型是 Encoder–Decoder 或 Decoder-only 無關； Lewis et al.（2020）的 RAG 反而使用 pretrained seq2seq（encoder–decoder）搭配 dense vector index。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D Encoder–Decoder 僅適用翻譯，Decoder-only 較適合對話) ❌ 錯誤</span>
+              Transformer 原始論文以機器翻譯做實驗，但 Encoder–Decoder 亦廣泛用於摘要等序列到序列任務；「僅適用翻譯」是過度限縮。「對話適合 Decoder-only」是常見實現選擇，但不足以成為核心機制差異。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（注意力遮罩原理與四選項比對）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【雙向理解 vs 因果自迴歸注意力】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>Encoder–Decoder（Vaswani et al., 2017）：</strong>Encoder 採雙向 Self-Attention 吃完整輸入 → Decoder 以 Masked Self-Attention + Cross-Attention 產出目標序列。<br><strong>Decoder-only（Radford et al., 2018）：</strong>統一採 Causal Masked Self-Attention，透過 Next-Token Prediction 同時編碼 Prompt 上下文並接續生成。
+              看到「資訊處理 vs 生成機制」→ 找功能分工（理解與生成是否分開）；看到「外部檢索／向量資料庫」→ 那是 RAG，不是架構；看到「僅適用某任務」→ 通常是過度限縮的干擾項；若兩個選項都部分正確，選點出機制而非只點出結構名稱的那一項
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>籠統稱單一模型處理</td>
-                  <td>未說明同時處理上下文與生成之機制</td>
+                  <td><strong>Transformer（Encoder–Deco</strong></td>
+                  <td>已查證</td>
+                  <td>以純注意力機制取代遞迴與卷積；encoder 建立輸入表徵、decoder 以 masked self-attention 與 cross-attention</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>分階段 vs 統一上下文生成</strong></td>
-                  <td><strong>精準點出雙階段理解生成與單一因果自迴歸差異</strong></td>
+                  <td><strong>代表論文可追溯性</strong></td>
+                  <td>已查證</td>
+                  <td>確認作者名單、年份與「encoder-decoder configuration」的原始敘述</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>錯誤綁定外部檢索</td>
-                  <td>混淆模型架構與 RAG 系統設計</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>限縮翻譯／對話用途</td>
-                  <td>無視 T5/BART 泛用性與 GPT 多任務能力</td>
+                  <td><strong>Decoder-only 的自回歸生成</strong></td>
+                  <td>已查證</td>
+                  <td>說明當代生成式模型以單一模型接收上下文並產生輸出，對應 Decoder-only 的實際使用方式</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業模型架構選型實踐）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>Seq2Seq 轉換場景：</strong>若任務為明確「輸入文本 → 轉換輸出」（如特定格式翻譯、固定摘要管線），Encoder–Decoder（如 mT5）常具參數效率優勢。</li>
-              <li><strong>通用對話與長情境規劃：</strong>Decoder-only 搭配 KV Cache 快取機制與統一 Prompt 範式，在規模化擴展（Scaling Laws）與多輪互動上成為主流。</li>
-              <li><strong>推論最佳化：</strong>Decoder-only 的 Prefill（處理上下文）與 Decode（逐字生成）可各自針對吞吐量與延遲進行引擎調校。</li>
+              <li><strong>Transformer（Encoder–Decoder）</strong>：以純注意力機制取代遞迴與卷積；encoder 建立輸入表徵、decoder 以 masked self-attention 與 cross-attention 逐位置生成，提升平行化與訓練效率</li>
+              <li><strong>代表論文可追溯性</strong>：確認作者名單、年份與「encoder-decoder configuration」的原始敘述</li>
+              <li><strong>Decoder-only 的自回歸生成</strong>：說明當代生成式模型以單一模型接收上下文並產生輸出，對應 Decoder-only 的實際使用方式</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「資訊處理 vs 生成機制」→ 找功能分工（理解與生成是否分開）；看到「外部檢索／向量資料庫」→ 那是 RAG，不是架構；看到「僅適用某任務」→ 通常是過度限縮的干擾項；若兩個選項都部分正確，選點出機制而非只點出結構名稱的那一項
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（架構理解與實務選型 4 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 釐清任務輸入輸出結構
-              <span>判斷屬純轉換型或開放式多輪生成</span>
+              原始 Transformer 是 encoder-decoder 架構，encoder 處理輸入、decoder 生成輸出
+              <span>Vaswani et al. (2017)：dominant sequence transduction models</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 比對雙階段與單一因果架構
-              <span>評估雙向理解需求與 KV Cache 擴展性</span>
+              Decoder 以 masked self-attention 保證只依賴已生成位置
+              <span>arXiv:1706.03762 第 3.1 節：modify the self-attention sub-layer</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 驗證延遲、成本與微調彈性
-              <span>測試實際上下文長度與推論吞吐</span>
+              Decoder-only 以單一堆疊重複 masked self-attention，-input context 與生成在同一模型中完成
+              <span>Vaswani et al. 的 decoder 子層結構＋OpenAI Prompt engineering guid</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,63 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 部署服務並監控生成品質
-              <span>依長文本表現調整架構或檢索搭配</span>
+              外部檢索是 RAG，與架構無關；RAG 反而用 seq2seq（encoder-decoder）
+              <span>Lewis et al. (2020)：pretrained seq2seq as parametric memory、</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 4 品質監控回饋至 Step 1 任務定義與架構再評估">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">效能回饋／架構調整</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(35) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(35)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗生成式 AI 兩大基礎 Transformer 架構（Encoder–Decoder 與 Decoder-only）的運作本質差異，屬初級核心模型常識（A 與 B 的細微文字辨析為考題鑑別點）。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>屬架構定義題，不需計算；但 A 與 B 高度相近，考生必須辨別「結構描述」與「機制說明」的差異，比單純記憶名詞多一層判斷。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>確認考生不僅背誦架構名稱，更能精準理解「輸入理解與生成階段分離」與「單一模型因果注意力同時處理上下文與生成」的機制差別。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生是否真正理解兩種架構在「理解輸入」與「產生輸出」上的分工，而不是只背架構名；干擾項刻意放入「RAG 檢索」與「僅適用翻譯」兩個常見混淆，並用 A 這個「結構上不錯但不夠精確」的選項提高鑑別度。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#EncoderDecoder</span>
-            <span class="hash-tag">#DecoderOnly</span>
-            <span class="hash-tag">#Transformer架構</span>
-            <span class="hash-tag">#自迴歸生成</span>
-            <span class="hash-tag">#初級第二科(35)</span>
+            <span class="hash-tag">編碼器（_input representation）</span>
+            <span class="hash-tag">解碼器（autoregressive generation）</span>
+            <span class="hash-tag">cross-attention</span>
+            <span class="hash-tag">masked self-attention</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Transformer Encoder–Decoder：Ashish Vaswani et al. (2017, Google Brain)</strong><br>
-            論文《Attention Is All You Need》(NeurIPS 2017) — <strong>設計目的：</strong>提出純注意力機制之 Encoder–Decoder 架構，實現高效平行化序列理解與生成。<br><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv:1706.03762 ↗</a>（查核：2026-11-26）
+            <strong>Transformer 原始論文為 encoder-decoder、作者與年份</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Decoder-only GPT 典範：Alec Radford et al. (2018, OpenAI)</strong><br>
-            論文《Improving Language Understanding by Generative Pre-Training》— <strong>設計目的：</strong>驗證純 Decoder 自迴歸模型在單一架構內統一上下文表徵與生成任務的可擴展性。<br>依據：OpenAI GPT-1 原始論文（查核：2026-11-26）
+            <strong>Decoder 的 masked self-attention 與 cross-attention 機制</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>當代生成模型從 prompt 接收上下文並生成輸出</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(41) 題目解析與架構圖｜第 41 題</title>
+  <title>初級 115.4-4.第一科.(41) 題目解析與架構圖｜金融機構內部法規查詢，RAG：法規庫檢索→LLM 依文件產生。將生成隨機…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(41) 題目解析與架構圖：第 41 題</h1>
+      <h1>初級 115.4-4.第一科.(41) 題目解析與架構圖：金融機構內部法規查詢，RAG：法規庫檢索→LLM 依文件產生。將生成隨機…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;金融機構建置內部法規查詢系統，採用檢索增強生成（RAG）架構，先從法規資料 庫檢索相關文件，再由大語言模型依文件內容產生回答。團隊將生成內容的隨機性 調低後，發現回答雖較為一致，但偶爾仍引用文件中不存在的條文。從大語言模型 的生成原理判斷，造成此現象最主要的原因為何？&#x27;]</li>
+              <li>金融機構內部法規查詢，RAG：法規庫檢索→LLM 依文件產生。將生成隨機性調低後，回答較一致，但仍偶爾引用文件中不存在的條文。從生成原理判斷最主要原因。核心：降低 temperature/隨機性只讓 token 選擇偏向高機率，不保證 grounding/與來源一致；RAG 仍可 hallucinate；非檢索變單一/非縮短/非沿用首次。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">RAG</span>
+              <span class="pill">Retrieval-augmented generation</span>
+              <span class="pill">隨機性</span>
+              <span class="pill">temperature</span>
+              <span class="pill">token</span>
+              <span class="pill">預測機率</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;金融機構建置內部法規查詢系統，採用檢索增強生成（RAG）架構，先從法規資料 庫檢索相關文件，再由大語言模型依文件內容產生回答。團隊將生成內容的隨機性 調低後，發現回答雖較為一致，但偶爾仍引用文件中不存在的條文。從大語言模型 的生成原理判斷，造成此現象最主要的原因為何？&#x27;]
+            <strong>題幹重點：</strong>金融機構建置內部法規查詢系統，採用檢索增強生成（RAG）架構，先從法規資料 庫檢索相關文件，再由大語言模型依文件內容產生回答。團隊將生成內容的隨機性 調低後，發現回答雖較為一致，但偶爾仍引用文件中不存在的條文。從大語言模型 的生成原理判斷，造成此現象最主要的原因為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((C) 降低隨機性只讓模型偏向選擇預測機率較高的詞元，不能保證內容與來源文件一致)</strong> temperature↓→確定性+高機率 token；不保證 grounding；RAG 仍可 hallucinate 不存在條文。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              降 temperature≠grounding；RAG 需另做 citation 驗證/grounding 檢查；檢索品質與隨機性獨立；不把降隨機性當與來源一致保證；不存在條文需查證
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 降低隨機性→較短回答、條文被省略或改寫) ✗ 錯誤</span>
+              不保證較短；本題是「引用不存在條文」非縮短省略。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 降低隨機性→檢索只抓最前單一文件、忽略其他條文) ✗ 錯誤</span>
+              降隨機性不改檢索階段；本題「不存在條文」非漏檢索。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 降低隨機性→沿用首次回答、錯誤持續) ✗ 錯誤</span>
+              非必然沿用首次；本題是 grounding 非緩存。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              降 temperature≠grounding；RAG 需另做 citation 驗證/grounding 檢查；檢索品質與隨機性獨立；不把降隨機性當與來源一致保證；不存在條文需查證
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Retrieval-augmented gene</strong></td>
+                  <td>已查證</td>
+                  <td>檢索+生成；非保證 grounding</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>temperature / sampling</strong></td>
+                  <td>已查證</td>
+                  <td>隨機性 vs 確定性</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Hallucination</strong></td>
+                  <td>已查證</td>
+                  <td>RAG 仍可幻覺</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Retrieval-augmented generation</strong>：檢索+生成；非保證 grounding</li>
+              <li><strong>temperature / sampling</strong>：隨機性 vs 確定性</li>
+              <li><strong>Hallucination</strong>：RAG 仍可幻覺</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            降 temperature≠grounding；RAG 需另做 citation 驗證/grounding 檢查；檢索品質與隨機性獨立；不把降隨機性當與來源一致保證；不存在條文需查證
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. RAG=檢索+生成
+              <span>Lewis 2020</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 降隨機性→偏高機率 token+一致
+              <span>temperature</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 不保證與來源一致→仍 hallucinate 不存在條文
+              <span>RAG 文獻</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/D
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(41) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(41)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分隨機性/檢索/grounding。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「降隨機性≠與來源一致；RAG 仍可 hallucinate」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">Retrieval-augmented generation</span>
+            <span class="hash-tag">隨機性</span>
+            <span class="hash-tag">temperature</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>RAG（Lewis et al. 2020）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Retrieval-augmented generation</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Hallucination (AI)</strong><br>
+            已查證
           </div>
         </div>
       </article>

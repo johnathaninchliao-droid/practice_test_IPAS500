@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(08) 題目解析與架構圖｜第 08 題</title>
+  <title>初級 115.4-3.第一科.(08) 題目解析與架構圖｜場景：生產線攝影機即時檢查零件表面細微刮痕，需選擇能自動學會影像局部紋理…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(08) 題目解析與架構圖：第 08 題</h1>
+      <h1>初級 115.4-3.第一科.(08) 題目解析與架構圖：場景：生產線攝影機即時檢查零件表面細微刮痕，需選擇能自動學會影像局部紋理…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造企業欲建置 AI 品質檢測系統，利用生產線攝影機即時判斷零件表面是否存在細微刮痕。下列何種技術最適合用於此類應用？&#x27;]</li>
+              <li>場景：生產線攝影機即時檢查零件表面細微刮痕，需選擇能自動學會影像局部紋理特徵的技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">影像缺陷檢測</span>
+              <span class="pill">局部特徵／卷積核</span>
+              <span class="pill">卷積神經網路（CNN）；對照：強化學習的獎勵機制</span>
+              <span class="pill">人工規則決策樹</span>
+              <span class="pill">無標籤分群</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造企業欲建置 AI 品質檢測系統，利用生產線攝影機即時判斷零件表面是否存在細微刮痕。下列何種技術最適合用於此類應用？&#x27;]
+            <strong>題幹重點：</strong>某製造企業欲建置 AI 品質檢測系統，利用生產線攝影機即時判斷零件表面是否存在細微刮痕。下列何種技術最適合用於此類應用？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D)</strong> CNN 以卷積核自動學習影像局部特徵（邊緣、紋理、刮痕），最適合表面缺陷檢測。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「影像／攝影機／表面刮痕缺陷」→ 優先想 CNN；看到「獎勵機制、環境回饋」→ 才是強化學習；看到「人工設定規則」→ 決策樹，通常不是影像辨識首選；看到「沒有標籤、自動分組」→ 分群；缺陷檢測通常有標註，不屬分群
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              強化學習靠環境獎勵訊號學習決策策略，不是影像局部特徵擷取的主流做法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              決策樹依人工設定規則切割像素差異，難以自動學會多變的細微刮痕空間特徵。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              分群演算法只依距離分組，沒有「刮痕／正常」的監督訊號，無法勝任缺陷辨識。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「影像／攝影機／表面刮痕缺陷」→ 優先想 CNN；看到「獎勵機制、環境回饋」→ 才是強化學習；看到「人工設定規則」→ 決策樹，通常不是影像辨識首選；看到「沒有標籤、自動分組」→ 分群；缺陷檢測通常有標註，不屬分群
             </div>
           </div>
 
@@ -548,24 +552,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>局部感受野與卷積架構</strong></td>
+                  <td>已查證</td>
+                  <td>從影像中自動學習局部特徵並用於辨識</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>CNN 技術定義與卷積層</strong></td>
+                  <td>已查證</td>
+                  <td>以局部濾鏡擷取特徵，廣泛用於影像分類與缺陷檢測</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +576,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>局部感受野與卷積架構</strong>：從影像中自動學習局部特徵並用於辨識</li>
+              <li><strong>CNN 技術定義與卷積層</strong>：以局部濾鏡擷取特徵，廣泛用於影像分類與缺陷檢測</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「影像／攝影機／表面刮痕缺陷」→ 優先想 CNN；看到「獎勵機制、環境回饋」→ 才是強化學習；看到「人工設定規則」→ 決策樹，通常不是影像辨識首選；看到「沒有標籤、自動分組」→ 分群；缺陷檢測通常有標註，不屬分群
           </div>
         </div>
       </article>
@@ -611,8 +606,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 CNN 技術特點
+              <span>Wikipedia：CNN 使用卷積核擷取局部特徵，廣泛用於影像辨識</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +615,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹需求
+              <span>生產線攝影機即時判斷細微刮痕 → 影像局部紋理的缺陷辨識</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +624,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A、B、C
+              <span>強化學習、人工規則決策樹、無標籤分群都無法自動學習局部影像特徵</span>
             </div>
           </div>
 
@@ -650,9 +645,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(08) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(08)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「影像＋局部刮痕」與 CNN 的對應是經典搭配，屬典型架構辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +657,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依資料型態（影像）與任務（局部缺陷辨識）選對模型，而非被「獎勵」「規則」「分群」等關鍵詞帶偏。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">影像缺陷檢測</span>
+            <span class="hash-tag">局部特徵／卷積核</span>
+            <span class="hash-tag">卷積神經網路（CNN）；對照：強化學習的獎勵機制</span>
+            <span class="hash-tag">人工規則決策樹</span>
           </div>
         </div>
       </article>
@@ -671,8 +669,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>CNN 以卷積擷取影像局部特徵</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>TensorFlow Conv2D 卷積層實作</strong><br>
+            一致
           </div>
         </div>
       </article>

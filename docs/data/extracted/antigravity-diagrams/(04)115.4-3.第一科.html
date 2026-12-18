@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(04) 題目解析與架構圖｜第 04 題</title>
+  <title>初級 115.4-3.第一科.(04) 題目解析與架構圖｜場景：銀行信用評分模型已移除「職業別」欄位，但仍透過「居住地區」「消費類…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(04) 題目解析與架構圖：第 04 題</h1>
+      <h1>初級 115.4-3.第一科.(04) 題目解析與架構圖：場景：銀行信用評分模型已移除「職業別」欄位，但仍透過「居住地區」「消費類…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行導入 AI 信用貸款評分系統上線半年後，風險稽核部門發現，即使模型訓練資料中已不包含「職業別」欄位，仍可能透過「居住地區」與「消費類別」等高度相關特徵，對特定職業族群產生不合理差異待遇。依據 AI 治理精神，銀行應優先採取下列何種行動？&#x27;]</li>
+              <li>場景：銀行信用評分模型已移除「職業別」欄位，但仍透過「居住地區」「消費類別」等相關特徵，對特定職業族群產生不合理差異待遇；要依 AI 治理精神選出應優先處理的行動。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">間接偏誤／代理特徵（proxy）</span>
+              <span class="pill">移除敏感欄位不等於公平</span>
+              <span class="pill">居住地區與消費類別</span>
+              <span class="pill">公平性評估指標</span>
+              <span class="pill">模型調整優化；對照：人工逐案審查</span>
+              <span class="pill">提高資料準確度</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行導入 AI 信用貸款評分系統上線半年後，風險稽核部門發現，即使模型訓練資料中已不包含「職業別」欄位，仍可能透過「居住地區」與「消費類別」等高度相關特徵，對特定職業族群產生不合理差異待遇。依據 AI 治理精神，銀行應優先採取下列何種行動？&#x27;]
+            <strong>題幹重點：</strong>某銀行導入 AI 信用貸款評分系統上線半年後，風險稽核部門發現，即使模型訓練資料中已不包含「職業別」欄位，仍可能透過「居住地區」與「消費類別」等高度相關特徵，對特定職業族群產生不合理差異待遇。依據 AI 治理精神，銀行應優先採取下列何種行動？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 引入公平性指標並調整模型)</strong> NIST AI RMF 1.0（2023）把「公平且有害偏誤受控」列為可信賴 AI 特徵，並要求評估與計量公平性；IBM 亦提供間接偏誤評估。先量測、再調整，正是治理精神。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「移除敏感欄位後仍不公平」→ 想到 proxy／間接歧視，先做公平性量測；優先順序通常是：評估（fairness metrics）→ 緩解（調整模型／特徵）→ 人工覆核等補償措施；「提高準確度」「加註敏感標籤」都不是偏誤治理手段
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 所有核貸結果人工逐案重審) ❌ 非優先</span>
+              逐案重審是補償性人工關卡，成本極高且未找出並修正模型偏誤來源；可作為輔助但不能取代公平性評估。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 提高代理特徵資料準確度) ❌ 錯誤方向</span>
+              IBM 文件指出 Watson OpenScale 會找尋被排除欄位與訓練特徵的相關性，這些相關特徵即為代理（proxy）；把代理特徵做得更準，可能讓間接歧視更精準而非消失。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 核貸結果加註職業標籤) ❌ 錯誤</span>
+              把原本為避免歧視而移除的敏感屬性重新標註於結果，涉及敏感資料處理與隱私風險，且未提供任何偏誤矯正機制。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「移除敏感欄位後仍不公平」→ 想到 proxy／間接歧視，先做公平性量測；優先順序通常是：評估（fairness metrics）→ 緩解（調整模型／特徵）→ 人工覆核等補償措施；「提高準確度」「加註敏感標籤」都不是偏誤治理手段
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>可信賴 AI 與公平性</strong></td>
+                  <td>已查證</td>
+                  <td>將「公平且有害偏誤受控」列為可信賴特質，要求評估與管理</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>間接偏誤與代理特徵</strong></td>
+                  <td>已查證</td>
+                  <td>找出被排除欄位與訓練特徵的相關性，以代理變數偵測間接偏誤</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>郵遞區號做為種族代理</strong></td>
+                  <td>已查證</td>
+                  <td>說明信用風險模型中 ZIP code 可作為種族代理而產生歧視結果</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料偏誤定義</strong></td>
+                  <td>已查證</td>
+                  <td>界定訓練資料偏誤對模型結果的負面影響</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>可信賴 AI 與公平性</strong>：將「公平且有害偏誤受控」列為可信賴特質，要求評估與管理</li>
+              <li><strong>間接偏誤與代理特徵</strong>：找出被排除欄位與訓練特徵的相關性，以代理變數偵測間接偏誤</li>
+              <li><strong>郵遞區號做為種族代理</strong>：說明信用風險模型中 ZIP code 可作為種族代理而產生歧視結果</li>
+              <li><strong>資料偏誤定義</strong>：界定訓練資料偏誤對模型結果的負面影響</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「移除敏感欄位後仍不公平」→ 想到 proxy／間接歧視，先做公平性量測；優先順序通常是：評估（fairness metrics）→ 緩解（調整模型／特徵）→ 人工覆核等補償措施；「提高準確度」「加註敏感標籤」都不是偏誤治理手段
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查間接偏誤的技術定義
+              <span>IBM watsonx：系統會搜尋被排除欄位與訓練特徵的相關性，把相關特徵當作代理來評估間接偏誤</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查治理框架要求
+              <span>NIST AI RMF 1.0（2023）：公平性與有害偏誤管理屬可信賴 AI 特徵，需評估（MEASURE 2.11）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「已移除職業別但仍經由居住地區／消費類別產生差異待遇」正是 proxy 情境 → 需公平性指標</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>人工逐案重審未修正模型，且成本不合比例，非「優先」</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(04) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(04)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解「移除敏感欄位仍可能不公平」的代理特徵概念；但 C 的「公平性評估指標」字面上即對應治理精神，仍可由常識推出。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「公平不等於把敏感欄位刪掉」；要能識別代理特徵造成的間接歧視，並知道治理第一步是公平性評估與調整，而非人工補救或強化代理。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">間接偏誤／代理特徵（proxy）</span>
+            <span class="hash-tag">移除敏感欄位不等於公平</span>
+            <span class="hash-tag">居住地區與消費類別</span>
+            <span class="hash-tag">公平性評估指標</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>間接偏誤以相關特徵做代理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>公平且有害偏誤受控為可信賴 AI 特徵</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>信用風險中以郵遞區號做種族代理</strong><br>
+            一致
           </div>
         </div>
       </article>

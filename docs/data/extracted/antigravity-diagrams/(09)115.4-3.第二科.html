@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(09) 題目解析與架構圖｜第 09 題</title>
+  <title>初級 115.4-3.第二科.(09) 題目解析與架構圖｜場景：多個 AI Agent 協同完成專案，卻出現「不知道彼此做過什麼」…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(09) 題目解析與架構圖：第 09 題</h1>
+      <h1>初級 115.4-3.第二科.(09) 題目解析與架構圖：場景：多個 AI Agent 協同完成專案，卻出現「不知道彼此做過什麼」…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業建置多個 AI代理（AI Agent）協同完成專案，運作一段時間後，AI 代理之間無法得知彼此已完成的任務與取得的資訊，開始出現重複詢問相同問題，以及相互矛盾的回覆內容。若排除模型本身的推理能力差異，此現象最主要反映多代理架構下的哪一項挑戰？&#x27;]</li>
+              <li>場景：多個 AI Agent 協同完成專案，卻出現「不知道彼此做過什麼」：重複問相同問題、回覆互相矛盾；題目已排除模型推理能力差異。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">多代理協作</span>
+              <span class="pill">共享記憶（Shared Memory）</span>
+              <span class="pill">情境脈絡同步</span>
+              <span class="pill">重複提問</span>
+              <span class="pill">矛盾回覆</span>
+              <span class="pill">Memory 工具</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業建置多個 AI代理（AI Agent）協同完成專案，運作一段時間後，AI 代理之間無法得知彼此已完成的任務與取得的資訊，開始出現重複詢問相同問題，以及相互矛盾的回覆內容。若排除模型本身的推理能力差異，此現象最主要反映多代理架構下的哪一項挑戰？&#x27;]
+            <strong>題幹重點：</strong>某企業建置多個 AI代理（AI Agent）協同完成專案，運作一段時間後，AI 代理之間無法得知彼此已完成的任務與取得的資訊，開始出現重複詢問相同問題，以及相互矛盾的回覆內容。若排除模型本身的推理能力差異，此現象最主要反映多代理架構下的哪一項挑戰？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              多代理題先問：「它們看不到彼此的什麼？」看不到已完成任務就選共享記憶／脈絡同步；看到「重複問同一件事、答案互相打架」直接聯想到共用狀態或共用記憶；把資源競爭、模板、視窗大小當干擾項，除非題幹明說延遲、格式或容量不足
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 缺乏共享記憶或脈絡同步) **最正確**</span>
+              Anthropic 的多代理研究系統把計畫寫入 Memory 以保存脈絡，並指出某些領域需要所有代理共享相同脈絡；缺少共享記憶正會造成重複與矛盾。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 資料庫存取造成運算資源競爭) ❌ 錯誤</span>
+              資料庫存取競爭會造成效能或鎖定問題，不會直接讓代理「不知道彼此已完成什麼」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 各代理提示詞模板不同) ❌ 錯誤</span>
+              模板不同主要造成語氣或格式差異，題幹的「重複詢問、相互矛盾」指向狀態／記憶不同步。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 上下文視窗大小不同) ❌ 錯誤</span>
+              上下文視窗大小不同影響單次可讀取量；題幹已排除推理差異，矛盾來自缺少跨代理共享資訊。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              多代理題先問：「它們看不到彼此的什麼？」看不到已完成任務就選共享記憶／脈絡同步；看到「重複問同一件事、答案互相打架」直接聯想到共用狀態或共用記憶；把資源競爭、模板、視窗大小當干擾項，除非題幹明說延遲、格式或容量不足
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>代理共享脈絡與 Memory</strong></td>
+                  <td>已查證</td>
+                  <td>說明把計畫寫入 Memory 保留脈絡，且部分情境需要代理共享相同脈絡</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>記憶作為模型增強</strong></td>
+                  <td>已查證</td>
+                  <td>將 memory 列為增強型語言模型的核心能力之一</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>多代理平行脈絡</strong></td>
+                  <td>已查證</td>
+                  <td>指出子代理各自使用 context window 平行探索後再濃縮，印證共享機制的重要性</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>代理共享脈絡與 Memory</strong>：說明把計畫寫入 Memory 保留脈絡，且部分情境需要代理共享相同脈絡</li>
+              <li><strong>記憶作為模型增強</strong>：將 memory 列為增強型語言模型的核心能力之一</li>
+              <li><strong>多代理平行脈絡</strong>：指出子代理各自使用 context window 平行探索後再濃縮，印證共享機制的重要性</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            多代理題先問：「它們看不到彼此的什麼？」看不到已完成任務就選共享記憶／脈絡同步；看到「重複問同一件事、答案互相打架」直接聯想到共用狀態或共用記憶；把資源競爭、模板、視窗大小當干擾項，除非題幹明說延遲、格式或容量不足
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              抓出兩類症狀
+              <span>重複詢問相同問題、回覆相互矛盾，且已排除推理能力差異</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查多代理實作經驗
+              <span>Anthropic：把計畫寫入 Memory 保留脈絡；部分領域需要所有代理共享相同脈絡</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B
+              <span>運算資源競爭造成延遲或失敗，不是資訊不同步</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>提示詞模板不同不解釋「不知道彼此已完成任務」</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(09)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>關鍵字與共享記憶的對應直接；三個錯項分別指向效能、模板、視窗容量，容易排除。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「重複提問、相互矛盾」兩個現象推論出多代理缺乏共享記憶或脈絡同步，而不是誤判為資源、模板或視窗容量的問題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">多代理協作</span>
+            <span class="hash-tag">共享記憶（Shared Memory）</span>
+            <span class="hash-tag">情境脈絡同步</span>
+            <span class="hash-tag">重複提問</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>寫入 Memory 保留脈絡、部分情境需共享脈絡</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>記憶是增強型模型的核心能力</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>子代理各自脈絡平行探索後濃縮</strong><br>
+            一致
           </div>
         </div>
       </article>

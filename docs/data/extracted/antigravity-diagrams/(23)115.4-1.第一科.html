@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(23) 題目解析與架構圖｜第 23 題</title>
+  <title>初級 115.4-1.第一科.(23) 題目解析與架構圖｜場景：AI 推論服務選型；比較**批次推論（離線、大量、可容忍延遲）**…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(23) 題目解析與架構圖：第 23 題</h1>
+      <h1>初級 115.4-1.第一科.(23) 題目解析與架構圖：場景：AI 推論服務選型；比較**批次推論（離線、大量、可容忍延遲）**…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在 AI 推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常依任務特性選擇不同機制。下列關於兩者特性的敘述何者最正確？&#x27;]</li>
+              <li>場景：AI 推論服務選型；比較**批次推論（離線、大量、可容忍延遲）**與**即時推論（線上、低延遲、穩定回應）**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">Batch Inference／Batch Transform</span>
+              <span class="pill">Real-time／Online Inference</span>
+              <span class="pill">Throughput</span>
+              <span class="pill">Latency</span>
+              <span class="pill">同步／非同步</span>
+              <span class="pill">SLA</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在 AI 推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常依任務特性選擇不同機制。下列關於兩者特性的敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>在 AI 推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常依任務特性選擇不同機制。下列關於兩者特性的敘述何者最正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「大量、離線、可等、排程、GB～TB、SLA 以小時計」→ 批次推論；看到「毫秒／秒級、REST API、持續流量、穩定 p99」→ 即時推論；看到選項把同步／非同步寫反，或把模式跟影像／表格綁在一起 → 直接排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 批次同步、即時非同步) ❌ 錯誤（正反顛倒）</span>
+              Google Vertex AI 文件：online inferences 是 **synchronous**、低延遲；batch inferences 是 **asynchronous**、不需立即回覆。AWS 亦將 Batch Transform 歸為 offline／asynchronous。A 把兩者對調。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 批次強調吞吐量、即時強調低延遲且穩定) **最正確**</span>
+              AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time Inference 適合 sustained traffic 且需要 **lower and consistent latency**。AWS Architecture Blog（2021）表格：real-time 為 synchronous、subsecond prediction latency；batch 為 asynchronous、indefinite latency。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 批次僅影像、即時僅結構化) ❌ 錯誤</span>
+              推論模式與**資料型態無綁定關係**。AWS 明言 batch transform 可用於各類大資料（GB 級、可達數天），real-time 也常用於影像／ NLP； Vertex AI 亦以請求時效而非模態區分。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 即時只能單筆、批次同步即時回傳) ❌ 錯誤</span>
+              即時端點可透過 batching 一次處理多筆（見第 25 題）；批次推論則通常是**非同步**且整批完成後才回傳，不是「同步多筆即時回傳」。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「大量、離線、可等、排程、GB～TB、SLA 以小時計」→ 批次推論；看到「毫秒／秒級、REST API、持續流量、穩定 p99」→ 即時推論；看到選項把同步／非同步寫反，或把模式跟影像／表格綁在一起 → 直接排除
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>四種推論選項與適用情境</strong></td>
+                  <td>已查證</td>
+                  <td>定義 real-time（低且一致延遲）與 batch transform（大量離線、GB 級、可達數天）</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>同步／非同步與延遲量級</strong></td>
+                  <td>已查證</td>
+                  <td>表格明確：real-time＝synchronous／subsecond；batch＝asynchronous／indefinite</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Vertex AI 線上 vs. 批次</strong></td>
+                  <td>已查證</td>
+                  <td>online＝synchronous、部署端點、低延遲；batch＝asynchronous、直接對 Model 提交 BatchPredictionJob</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>四種推論選項與適用情境</strong>：定義 real-time（低且一致延遲）與 batch transform（大量離線、GB 級、可達數天）</li>
+              <li><strong>同步／非同步與延遲量級</strong>：表格明確：real-time＝synchronous／subsecond；batch＝asynchronous／indefinite</li>
+              <li><strong>Vertex AI 線上 vs. 批次</strong>：online＝synchronous、部署端點、低延遲；batch＝asynchronous、直接對 Model 提交 BatchPredictionJob</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「大量、離線、可等、排程、GB～TB、SLA 以小時計」→ 批次推論；看到「毫秒／秒級、REST API、持續流量、穩定 p99」→ 即時推論；看到選項把同步／非同步寫反，或把模式跟影像／表格綁在一起 → 直接排除
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              題目問兩者特性比較 → 查雲端官方定義
+              <span>AWS SageMaker：real-time 適合 low latency、consistent latency；ba</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              檢查同步性描述
+              <span>Vertex AI：online＝synchronous；batch＝asynchronous → A 寫反</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              檢查是否與模型／資料類型綁定
+              <span>AWS／Vertex 均以流量與時效分類，未限制影像或結構化 → C 錯</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              檢查「即時只能單筆、批次同步回傳」
+              <span>即時端點可搭配 batching（第 25 題）；batch 為非同步整批回傳 → D 錯</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(23) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(23)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只要掌握「大量可等→批次、低延遲→即時」與「批次非同步、即時同步」兩條判準即可排除三項，屬架構常識辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「推論架構選型」是服務等級（延遲／吞吐／同步性）問題，而非模型類型問題；三個錯項分別倒置同步性、綁錯資料模態、誤述批次回傳方式。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">Batch Inference／Batch Transform</span>
+            <span class="hash-tag">Real-time／Online Inference</span>
+            <span class="hash-tag">Throughput</span>
+            <span class="hash-tag">Latency</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>SageMaker 四種推論選項與適用情境</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>real-time／micro-batch／batch 的同步性與延遲</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Vertex AI online 同步、batch 非同步</strong><br>
+            一致
           </div>
         </div>
       </article>

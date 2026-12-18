@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(38) 題目解析與架構圖｜第 38 題</title>
+  <title>初級 115.4-1.第一科.(38) 題目解析與架構圖｜場景：果園用 AI 分析「果實特徵資訊」（影像中的顏色、紋理、形狀）判斷…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(38) 題目解析與架構圖：第 38 題</h1>
+      <h1>初級 115.4-1.第一科.(38) 題目解析與架構圖：場景：果園用 AI 分析「果實特徵資訊」（影像中的顏色、紋理、形狀）判斷…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某果園管理公司計畫導入 AI 系統協助農民判斷蘋果成熟度，透過分析果實特徵資訊，評估成熟狀態並自動判斷採收時機。根據 AI 應用領域的分類，這個系統主要屬於哪一個應用領域？&#x27;]</li>
+              <li>場景：果園用 AI 分析「果實特徵資訊」（影像中的顏色、紋理、形狀）判斷成熟度與採收時機。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">果實特徵</span>
+              <span class="pill">成熟度辨識</span>
+              <span class="pill">影像分析</span>
+              <span class="pill">顏色／紋理／形狀特徵</span>
+              <span class="pill">電腦視覺</span>
+              <span class="pill">非語言／非語音／非推薦情境</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某果園管理公司計畫導入 AI 系統協助農民判斷蘋果成熟度，透過分析果實特徵資訊，評估成熟狀態並自動判斷採收時機。根據 AI 應用領域的分類，這個系統主要屬於哪一個應用領域？&#x27;]
+            <strong>題幹重點：</strong>某果園管理公司計畫導入 AI 系統協助農民判斷蘋果成熟度，透過分析果實特徵資訊，評估成熟狀態並自動判斷採收時機。根據 AI 應用領域的分類，這個系統主要屬於哪一個應用領域？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「分析影像／特徵／顏色／外觀／瑕疵／成熟度」→ 先聯想電腦視覺；看到「文字／文件／對話」→ NLP；「聲音／語音」→ 語音識別；「偏好／個人化推薦」→ 推薦系統
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 自然語言處理) ❌ 錯誤</span>
+              NLP 處理的是文字／語言；本題是分析果實影像特徵，與語言無關
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 電腦視覺) **最正確**</span>
+              電腦視覺即「讓機器從影像中取下並分析物件資訊」；果實成熟度正是以顏色、紋理、形狀等視覺特徵自動判定。MDPI 2024 回顧明確列出 computer vision techniques 以 digital image processing 抽取 maturity-related features；蘋果偵測 mAP 可達 98.7%
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 語音識別) ❌ 錯誤</span>
+              語音識別處理音訊轉文字；題幹無任何聲音輸入
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 推薦系統) ❌ 錯誤</span>
+              推薦系統是根據使用者偏好推薦項目；本題是影像分類／辨識任務，非個人化推薦
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「分析影像／特徵／顏色／外觀／瑕疵／成熟度」→ 先聯想電腦視覺；看到「文字／文件／對話」→ NLP；「聲音／語音」→ 語音識別；「偏好／個人化推薦」→ 推薦系統
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>電腦視覺理論基礎</strong></td>
+                  <td>已查證</td>
+                  <td>建立從影像重建物體描述的計算框架，是「讓機器解讀影像」的代表性理論源頭</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>以視覺特徵判斷成熟度</strong></td>
+                  <td>已查證</td>
+                  <td>從果實影像抽取顏色／紋理／幾何特徵，自動分類成熟度，取代人工主觀判斷</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>農業分級與熟度偵測</strong></td>
+                  <td>已查證</td>
+                  <td>自動化水果分級與熟度偵測，降低人力、提升速度與準確度</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>電腦視覺理論基礎</strong>：建立從影像重建物體描述的計算框架，是「讓機器解讀影像」的代表性理論源頭</li>
+              <li><strong>以視覺特徵判斷成熟度</strong>：從果實影像抽取顏色／紋理／幾何特徵，自動分類成熟度，取代人工主觀判斷</li>
+              <li><strong>農業分級與熟度偵測</strong>：自動化水果分級與熟度偵測，降低人力、提升速度與準確度</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「分析影像／特徵／顏色／外觀／瑕疵／成熟度」→ 先聯想電腦視覺；看到「文字／文件／對話」→ NLP；「聲音／語音」→ 語音識別；「偏好／個人化推薦」→ 推薦系統
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              果實成熟度以影像顏色／紋理／形狀特徵自動判定，屬 computer vision
+              <span>MDPI Agronomy 2024：`Computer vision techniques are based on</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              computer vision 定義是從影像抽取並分析物件資訊
+              <span>SciELO：`Computer vision is the science that develops the the</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              農業熟度偵測／分級已廣泛使用 machine vision
+              <span>Mavridou et al. 2019：`machine vision is used for the automat</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              NLP／語音／推薦的輸入與任務都與本題不符
+              <span>各定義對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(38) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(38)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只需辨識「果實特徵資訊＝影像」即可選出電腦視覺；其餘三個選項是不同的輸入模態或任務，靠常識即可排除。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「分析果實特徵資訊」判斷輸入模態是影像，並正確對應 AI 四大應用領域之一；三個錯項分別落在文字、語音、推薦，屬入門級辨識題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">果實特徵</span>
+            <span class="hash-tag">成熟度辨識</span>
+            <span class="hash-tag">影像分析</span>
+            <span class="hash-tag">顏色／紋理／形狀特徵</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>電腦視覺以影像特徵判斷果實成熟度</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>電腦視覺定義</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>農業影像分級與熟度偵測</strong><br>
+            一致
           </div>
         </div>
       </article>

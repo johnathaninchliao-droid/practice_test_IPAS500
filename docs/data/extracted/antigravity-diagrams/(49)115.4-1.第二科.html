@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(49) 題目解析與架構圖｜Low-Code 跨系統整合測試與服務模擬</title>
+  <title>初級 115.4-1.第二科.(49) 題目解析與架構圖｜場景：Low-Code 平台建置內部營運系統，需整合財務、庫存與**第三…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(49) 題目解析與架構圖：Low-Code 跨部門系統整合：自動化測試 × 外部服務模擬</h1>
+      <h1>初級 115.4-1.第二科.(49) 題目解析與架構圖：場景：Low-Code 平台建置內部營運系統，需整合財務、庫存與**第三…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（整合財務、庫存與第三方物流的營運系統）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>建置方式：</strong>某企業使用 <mark class="kw-mark">Low-Code 平台</mark>建置跨部門內部營運系統。</li>
-              <li><strong>整合複雜度：</strong>系統橫跨<mark class="kw-mark">財務、庫存與第三方物流服務</mark>等內外部 API 串接流程。</li>
-              <li><strong>品質目標：</strong>團隊希望確保跨部門流程與外部服務整合下，系統具備「<mark class="kw-mark-blue">高可靠性（Reliability）</mark>」與「<mark class="kw-mark-blue">可測試性（Testability）</mark>」。</li>
+              <li>場景：Low-Code 平台建置內部營運系統，需整合財務、庫存與**第三方物流服務**；目標是跨部門流程與外部整合下的**高可靠性與可測試性**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Low-Code 測試</span>
               <span class="pill">自動化測試</span>
-              <span class="pill">外部服務模擬</span>
-              <span class="pill">整合測試</span>
-              <span class="pill">可靠性與可測試性</span>
+              <span class="pill">模擬外部服務（connector mocking）</span>
+              <span class="pill">可重複執行的整合測試</span>
+              <span class="pill">CI/CD</span>
+              <span class="pill">Low-Code</span>
+              <span class="pill">跨部門流程</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>整合測試工程命題：</strong>只要牽涉「<strong>第三方外部服務</strong>」，真實 API 常受限於網路、計費或無法任意造假異常——因此要達到高可測試性，關鍵就在「<strong>Mock/Stub 模擬外部服務 ＋ 自動化可重複整合測試</strong>」！
+            <strong>題幹重點：</strong>某企業使用 Low-Code平台建置內部營運系統，系統需整合財務、庫存與第三方物流服務。團隊希望確保系統在跨部門流程與外部服務整合下，具高可靠性與可測試性。下列哪一項作法最能達成目標？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 建立自動化測試流程，結合模擬外部服務與可重複執行的整合測試</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>透過 <mark class="kw-mark">Service Virtualization / Mocking</mark> 模擬第三方物流回傳（含正常、逾時、錯誤碼），讓跨財務與庫存的<mark class="kw-mark">端到端整合測試可自動化、可重複執行</mark>，每次修改低程式碼流程都能立即回歸驗證。</li>
-              <li><strong>網路比對優勢：</strong>完全符合軟體測試工程（xUnit Test Patterns / Martin Fowler Test Pyramid）對跨系統可測試性與持續整合（CI）的要求。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹問跨部門＋第三方服務下確保「<strong>高可靠性與可測試性</strong>」→ 鎖定「<strong>自動化測試 ＋ 模擬外部服務（Mock）＋ 可重複整合測試</strong>」！
+              看到「跨系統／第三方整合＋可靠性＋可測試性」→ 找整合測試＋模擬外部服務＋自動化可重複；看到「只」「聚焦 UI」「上線後再說」等限定詞，通常是要排除的訊號；自動化測試要能進 CI/CD 重複執行，才能支撐回歸與長期可靠性
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 只透過平台提供的流程模擬與即時預覽，檢查常用操作路徑：</span>
-              僅人工點選「常用路徑（Happy Path）」既<mark class="kw-mark-red">遺漏異常邊界與外部 API 失敗情境</mark>，也無法形成可重複自動化回歸測試。
+              <span class="opt-tag">(A 只用流程模擬與即時預覽檢查常用路徑) ❌ 錯誤</span>
+              「只檢查常用路徑」覆蓋率低，且即時預覽不是可重複的自動化驗證；Microsoft 官方指出整合測試應涵蓋 end-to-end 情境與邊界／例外情境。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 將測試重點放在使用者介面操作，確認操作流程是否順暢：</span>
-              UI 操作順暢不代表跨財務、庫存與第三方物流的<mark class="kw-mark-red">後端資料一致性、交易回滾與 API 整合邏輯</mark>正確。
+              <span class="opt-tag">(B 自動化測試＋模擬外部服務＋可重複整合測試) **最正確**</span>
+              Microsoft Power Platform 官方文件：整合測試驗證「everything works together, including integrated services and data from other sources」；Test Engine 提供 connector mocking（模擬付費或外部服務）、CLI/CI-CD 執行與可重複測試；Playwright 範例支援 network request mocking。完全對應題目需求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 上線後再透過使用者回饋與報表監控系統行為，進行修正：</span>
-              屬於被動的線上事後救火，在生產環境踩雷會直接損及財務與庫存正確性，嚴重違背<mark class="kw-mark-red">事前可靠性與可測試性</mark>。
+              <span class="opt-tag">(C 測試重點放在 UI 操作順暢) ❌ 錯誤</span>
+              UI 測試只能驗證介面，無法保證財務／庫存／物流整合的正確性；屬覆蓋範圍不足。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 上線後靠使用者回饋與報表修正) ❌ 錯誤</span>
+              是被動的事後處理，無法在上線前確保可靠性，也不符合「可測試性」的建置要求。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（軟體測試金字塔與四作法覆蓋度比對）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Mock / Stub 解決外部相依測試瓶頸】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>無模擬外部服務的痛點：</strong>第三方物流沙盒不穩、難以重現超時或部分出貨失敗、測試不可重複。<br><strong>導入 Mock + 自動化整合測試（選項 B）：</strong>隔離外部不可控因素，穩定驗證「庫存扣減 ↔ 財務入帳 ↔ 物流單狀態」跨系統狀態機。
+              看到「跨系統／第三方整合＋可靠性＋可測試性」→ 找整合測試＋模擬外部服務＋自動化可重複；看到「只」「聚焦 UI」「上線後再說」等限定詞，通常是要排除的訊號；自動化測試要能進 CI/CD 重複執行，才能支撐回歸與長期可靠性
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>手動預覽常用路徑</td>
-                  <td>涵蓋率低、漏測異常、難以重複回歸</td>
+                  <td><strong>整合測試定義</strong></td>
+                  <td>已查證</td>
+                  <td>integration tests 驗證所有整合服務與外部資料能一起運作；應使用測試環境避免影響生產資料</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>自動化＋Mock整合測試</strong></td>
-                  <td><strong>可重複驗證跨部門與外部異常，可靠性最高</strong></td>
+                  <td><strong>自動化與 CI/CD</strong></td>
+                  <td>已查證</td>
+                  <td>命令列執行、CI/CD 管線整合、可重複執行的測試模式</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>偏重 UI 操作測試</td>
-                  <td>忽略底層系統間資料串接與邏輯校驗</td>
+                  <td><strong>模擬外部服務（connector mocking</strong></td>
+                  <td>已查證</td>
+                  <td>以 Preview.SimulateConnector／page.route 模擬連接器與 API 回應，含錯誤情境，不依賴真實外部服務</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>上線後再依回饋修</td>
-                  <td>把正式營運當測試場，風險極高</td>
+                  <td><strong>端到端與回歸測試</strong></td>
+                  <td>已查證</td>
+                  <td>驗證完整商業流程跨元件運作，並在每次變更後自動重跑</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（Low-Code 整合測試管線落地實踐）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>外部 API 測試替身（Test Doubles）：</strong>針對第三方物流建立可控 Mock Server，模擬成功簽收、延遲逾時與格式錯誤等劇本。</li>
-              <li><strong>跨模組契約與回歸測試：</strong>驗證訂單取消時庫存是否正確回補、財務帳目是否同步沖銷。</li>
-              <li><strong>CI/CD 閘道整合：</strong>每次 Low-Code 應用發布至正式環境前，強制自動跑完整合測試套件，全部通過才允許部署。</li>
+              <li><strong>整合測試定義</strong>：integration tests 驗證所有整合服務與外部資料能一起運作；應使用測試環境避免影響生產資料</li>
+              <li><strong>自動化與 CI/CD</strong>：命令列執行、CI/CD 管線整合、可重複執行的測試模式</li>
+              <li><strong>模擬外部服務（connector mocking）</strong>：以 Preview.SimulateConnector／page.route 模擬連接器與 API 回應，含錯誤情境，不依賴真實外部服務</li>
+              <li><strong>端到端與回歸測試</strong>：驗證完整商業流程跨元件運作，並在每次變更後自動重跑</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「跨系統／第三方整合＋可靠性＋可測試性」→ 找整合測試＋模擬外部服務＋自動化可重複；看到「只」「聚焦 UI」「上線後再說」等限定詞，通常是要排除的訊號；自動化測試要能進 CI/CD 重複執行，才能支撐回歸與長期可靠性
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（高可靠整合測試建置 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點跨部門流程與外部介面契約
-              <span>釐清財務、庫存與物流 API 互動與異常情境</span>
+              整合測試的目的就是驗證跨服務協同
+              <span>Microsoft Learn（2025）：integration tests verify everything wo</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建置外部物流服務模擬器（Mock）
-              <span>可控制正常回應、逾時與錯誤碼</span>
+              外部服務可用模擬方式進行可靠測試
+              <span>Microsoft Learn Test Engine simulation（2025）：Preview.Simulat</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 撰寫可重複執行的自動化整合測試
-              <span>涵蓋正常交易與異常補償回滾路徑</span>
+              自動化＋CI/CD 才能可重複執行
+              <span>Microsoft Learn Test Engine overview：CLI execution、CI/CD pip</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 納入發布前自動回歸測試閘道
-              <span>每次 Low-Code 修改即自動執行驗證</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 整合線上監控並補寫缺陷回歸案例
-              <span>確保相同跨系統錯誤不再復發</span>
+              A/C/D 分別是覆蓋不足、層級不足、時點不足
+              <span>與上述官方最佳實務比對</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 線上監控與異常紀錄回饋至 Step 3 新增自動化回歸測試案例">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">缺陷回饋／補齊測試案例</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(49) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(49)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗企業使用 Low-Code 整合關鍵營運系統時，應具備的現代軟體測試觀念（自動化測試、外部服務模擬、回歸可重複性），屬應用規劃基礎工程素養。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>「外部服務＋可測試性」直接指向模擬外部服務與自動化整合測試；三個錯項都有明顯的「只」「UI」「上線後」限定詞，排除不難。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生理解「Low-Code 不等於免測試」，面對跨部門與第三方外部服務串接時，唯有結合服務模擬與自動化整合測試才能達成高可靠性與可測試性。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識「可靠性與可測試性」在整合型系統中的具體做法，並排除只測表面、只測 UI 或事後補救的選項；屬 Low-Code 治理常見考點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#LowCode測試</span>
-            <span class="hash-tag">#自動化整合測試</span>
-            <span class="hash-tag">#Mock模擬服務</span>
-            <span class="hash-tag">#系統可靠性</span>
-            <span class="hash-tag">#初級第二科(49)</span>
+            <span class="hash-tag">自動化測試</span>
+            <span class="hash-tag">模擬外部服務（connector mocking）</span>
+            <span class="hash-tag">可重複執行的整合測試</span>
+            <span class="hash-tag">CI/CD</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Test Doubles 與整合可測試性：Gerard Meszaros (2007)</strong><br>
-            著作《xUnit Test Patterns: Refactoring Test Code》(Addison-Wesley, Martin Fowler Signature Series) — <strong>設計目的：</strong>系統化定義 Stub、Mock 等測試替身模式，以隔離不可控外部依賴並實現可重複自動化測試。<br>依據：Meszaros 2007 原著（查核：2026-11-26）
+            <strong>整合測試定義與測試環境</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Low-Code 應用程式生命週期管理（ALM）：Mendix / Power Platform 測試最佳實務</strong><br>
-            企業級低程式碼治理指引強調在發布前建置自動化回歸與整合測試，不能僅靠手工介面預覽。<br>依據：企業低程式碼 ALM 測試規範（查核：2026-11-26）
+            <strong>自動化、connector mocking、CI/CD</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>模擬外部服務與錯誤情境</strong><br>
+            一致
           </div>
         </div>
       </article>

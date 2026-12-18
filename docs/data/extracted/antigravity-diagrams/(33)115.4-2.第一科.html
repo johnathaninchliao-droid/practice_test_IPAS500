@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(33) 題目解析與架構圖｜第 33 題</title>
+  <title>初級 115.4-2.第一科.(33) 題目解析與架構圖｜場景：要把照片轉成公仔風格，同時強調模型規模大但仍要兼顧推理效率；稀疏 …</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(33) 題目解析與架構圖：第 33 題</h1>
+      <h1>初級 115.4-2.第一科.(33) 題目解析與架構圖：場景：要把照片轉成公仔風格，同時強調模型規模大但仍要兼顧推理效率；稀疏 …</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;小明在 2025 年使用 AI 模型，將自己的照片轉換為公仔風格影像。該模型在維持生成品質的同時，也能在模型規模較大的情況下兼顧運算效率。下列何者最能敘述此模型可能採用的設計方式？&#x27;]</li>
+              <li>場景：要把照片轉成公仔風格，同時強調模型規模大但仍要兼顧推理效率；稀疏 MoE 用路由器只啟動少數專家。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">Sparse Mixture-of-Experts</span>
+              <span class="pill">MoE</span>
+              <span class="pill">router</span>
+              <span class="pill">top-k</span>
+              <span class="pill">active parameters</span>
+              <span class="pill">稠密 Transforme</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;小明在 2025 年使用 AI 模型，將自己的照片轉換為公仔風格影像。該模型在維持生成品質的同時，也能在模型規模較大的情況下兼顧運算效率。下列何者最能敘述此模型可能採用的設計方式？&#x27;]
+            <strong>題幹重點：</strong>小明在 2025 年使用 AI 模型，將自己的照片轉換為公仔風格影像。該模型在維持生成品質的同時，也能在模型規模較大的情況下兼顧運算效率。下列何者最能敘述此模型可能採用的設計方式？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到大模型、高品質、運算效率同時出現，優先找 sparse MoE、top-k routing、active parameters
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 稠密 Transformer 全參數) ❌ 錯誤</span>
+              稠密模型每次運算用全部參數，雖然能做影像生成，但不符合『大規模又兼顧效率』的關鍵提示。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 稀疏專家混合) **最正確**</span>
+              Switch Transformer 與 Mixtral 都顯示路由器每個 token 只選少數專家，讓總參數大而單次運算只動用部分參數。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C GAN) ❌ 錯誤</span>
+              GAN 提升到影像品質是對的，但『兩個模型對抗』不是大規模模型節省運算的主要設計。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D CNN) ❌ 錯誤</span>
+              CNN 可做影像轉換，但沒有回答大規模模型如何兼顧效率的設計重點。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到大模型、高品質、運算效率同時出現，優先找 sparse MoE、top-k routing、active parameters
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>稀疏啟動 MoE</strong></td>
+                  <td>已查證</td>
+                  <td>以路由器將 token 分配給少數專家，擴大總參數而控制每次計算；沒有單一 inventor，以代表論文呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>top-k 專家選擇</strong></td>
+                  <td>已查證</td>
+                  <td>每層 8 個專家、每 token 選 2 個，僅 13B 個 active parameters，直接支持部分啟動</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>大 MoE 訓練穩定性</strong></td>
+                  <td>已查證</td>
+                  <td>說明稀疏專家混合在品質與效率間的設計取捨</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>稀疏啟動 MoE</strong>：以路由器將 token 分配給少數專家，擴大總參數而控制每次計算；沒有單一 inventor，以代表論文呈現</li>
+              <li><strong>top-k 專家選擇</strong>：每層 8 個專家、每 token 選 2 個，僅 13B 個 active parameters，直接支持部分啟動</li>
+              <li><strong>大 MoE 訓練穩定性</strong>：說明稀疏專家混合在品質與效率間的設計取捨</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到大模型、高品質、運算效率同時出現，優先找 sparse MoE、top-k routing、active parameters
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 Sparse MoE 定義
+              <span>Switch Transformer 與 Mixtral 論文都說明每次只啟動被選中的專家。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查效率來源
+              <span>Mixtral 摘要指出每 token 可存取 47B 參數但推理只使用 13B active parameters。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>Model 規模大但兼顧效率，正是稀疏 MoE 的設計動機。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他選項
+              <span>稠密全參數、GAN 對抗、CNN 轉換都未命中稀疏啟動。</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(33) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(33)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道 MoE 的稀疏啟動特性，但題幹給的效率提示相當明確。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從『大規模＋效率』辨識 sparse MoE，而非只看到影像生成就選 GAN 或 CNN。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">Sparse Mixture-of-Experts</span>
+            <span class="hash-tag">MoE</span>
+            <span class="hash-tag">router</span>
+            <span class="hash-tag">top-k</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>每次僅啟動部分專家</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Mixtral 每 token 選 2/8 專家且僅用部分參數</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>大規模稀疏專家設計</strong><br>
+            一致
           </div>
         </div>
       </article>

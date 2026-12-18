@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(39) 題目解析與架構圖｜第 39 題</title>
+  <title>初級 115.4-1.第一科.(39) 題目解析與架構圖｜場景：四個情境各自描述一種「資料／回饋型態」，要判斷是否與所標示的學習類…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(39) 題目解析與架構圖：第 39 題</h1>
+      <h1>初級 115.4-1.第一科.(39) 題目解析與架構圖：場景：四個情境各自描述一種「資料／回饋型態」，要判斷是否與所標示的學習類…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業評估於不同業務場景導入機器學習技術。下列哪一項應用情境與機器學習類型的搭配最為適當？&#x27;]</li>
+              <li>場景：四個情境各自描述一種「資料／回饋型態」，要判斷是否與所標示的學習類型（監督式／非監督式／半監督式／強化學習）相符。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">有無人工標註（label）</span>
+              <span class="pill">少量標註＋大量未標註</span>
+              <span class="pill">歷史標籤</span>
+              <span class="pill">損失回饋訊號</span>
+              <span class="pill">群集（clustering）</span>
+              <span class="pill">半監督式學習</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業評估於不同業務場景導入機器學習技術。下列哪一項應用情境與機器學習類型的搭配最為適當？&#x27;]
+            <strong>題幹重點：</strong>某企業評估於不同業務場景導入機器學習技術。下列哪一項應用情境與機器學習類型的搭配最為適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              有沒有人工標註／明確標籤？ 有 → 監督式；沒有 → 非監督式；只有少量標註＋大量未標註？ → 半監督式；是(env) 用評量式 reward／loss 回饋去調整策略，而非用標準答案指導？ → 強化學習
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 少量標註＋大量未標註 → 監督式) ❌ 錯誤</span>
+              此情境正是**半監督式學習（semi-supervised）**的定義：少數樣本有標籤、多數沒有；不應標為監督式。NIST CSRC 定義：「A type of machine learning in which a small number of training samples are labeled, while the majority are unlabeled.」
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 顧客是否點擊的歷史標籤 → 非監督式) ❌ 錯誤</span>
+              「是否點擊」是**明確標籤**，用標籤預測未來偏好屬**監督式學習**；非監督式處理的是沒有標籤的資料。NIST：supervised = 預測 explicit labels；unsupervised = 從 unlabeled data 找結構。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 錯誤判斷的損失作為回饋、持續調整策略 → 監督式) ❌ 錯誤</span>
+              以「評量式回饋訊號（evaluative reward/loss）」調整策略、且沒有標準答案直接指導，是**強化學習（RL）**，不是監督式。Barto &amp; Dietterich (2003)：RL 的 reward 只評量行動好壞，不像 supervised 的 label 直接告訴正確答案。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 股價趨勢型態劃分、未使用人工標註 → 非監督式) **最正確**</span>
+              「未使用人工標註」＋「將資料劃分為若干型態」＝**群集（clustering）**，屬非監督式學習。scikit-learn：`Clustering of unlabeled data`；NIST：unsupervised = learns from patterns in unlabeled data, e.g. cluster/group data points。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              有沒有人工標註／明確標籤？ 有 → 監督式；沒有 → 非監督式；只有少量標註＋大量未標註？ → 半監督式；是(env) 用評量式 reward／loss 回饋去調整策略，而非用標準答案指導？ → 強化學習
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>監督式／非監督式定義</strong></td>
+                  <td>已查證</td>
+                  <td>以「有無 explicit labels」區分：監督式學 predicts labels，非監督式學 unlabeled data 的結構（cluster/gr</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>半監督式學習</strong></td>
+                  <td>已查證</td>
+                  <td>結合少量標註與大量未標註資料，改善標註稀缺時的分類成效 → 對應本題 A 的正確類型</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>強化學習</strong></td>
+                  <td>已查證</td>
+                  <td>以環境的 scalar reward／loss 回饋調整 policy，區別於監督式的 instructive label → 對應本題 C 的正確類型</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>群集（非監督式）</strong></td>
+                  <td>已查證</td>
+                  <td>在無標註資料中自動分群，找出潛在結構 → 對應本題 D 的正解依據</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>監督式／非監督式定義</strong>：以「有無 explicit labels」區分：監督式學 predicts labels，非監督式學 unlabeled data 的結構（cluster/group）</li>
+              <li><strong>半監督式學習</strong>：結合少量標註與大量未標註資料，改善標註稀缺時的分類成效 → 對應本題 A 的正確類型</li>
+              <li><strong>強化學習</strong>：以環境的 scalar reward／loss 回饋調整 policy，區別於監督式的 instructive label → 對應本題 C 的正確類型</li>
+              <li><strong>群集（非監督式）</strong>：在無標註資料中自動分群，找出潛在結構 → 對應本題 D 的正解依據</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            有沒有人工標註／明確標籤？ 有 → 監督式；沒有 → 非監督式；只有少量標註＋大量未標註？ → 半監督式；是(env) 用評量式 reward／loss 回饋去調整策略，而非用標準答案指導？ → 強化學習
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              D「未使用人工標註＋劃分趨勢型態」＝群集＝非監督式
+              <span>NIST CSRC：`unsupervised learning ... learns based on pattern</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              A「少量標註＋大量未標註」應為半監督式，非監督式
+              <span>NIST CSRC：`semi-supervised learning ... a small number of tr</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              B「是否點擊的歷史標籤」有明確 label，應為監督式，非非監督式
+              <span>NIST CSRC：`supervised learning ... learns to predict explici</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              C「損失當回饋、持續調整策略」是 RL 的 evaluative reward，非監督式的 instructive label
+              <span>Barto &amp; Dietterich (2003)：RL reward 只評量行動好壞，不像 label 直接給正確答案</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(39) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(39)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只需掌握「有無標註」與「回饋是 label 還是 reward」兩個判準即可逐一排除，不需推導演算法或公式；錯項都是典型名詞錯配，屬定義層次的辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從情境描述中的「標註有無、回饋型態」反推正確的機器學習類型，而非只背誦名詞；三個錯項各自把相鄰概念錯配（半監督→監督、監督→非監督、強化→監督），屬初級常見混淆點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">有無人工標註（label）</span>
+            <span class="hash-tag">少量標註＋大量未標註</span>
+            <span class="hash-tag">歷史標籤</span>
+            <span class="hash-tag">損失回饋訊號</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>半監督式＝少量標註＋大量未標註</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>監督式＝predict explicit labels</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>非監督式＝unlabeled data 找結構／群集</strong><br>
+            一致
           </div>
         </div>
       </article>

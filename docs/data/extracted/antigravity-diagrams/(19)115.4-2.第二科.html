@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(19) 題目解析與架構圖｜第 19 題</title>
+  <title>初級 115.4-2.第二科.(19) 題目解析與架構圖｜場景：客服系統先從知識庫檢索文件，再依查詢內容生成回覆；題目問其技術本質…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(19) 題目解析與架構圖：第 19 題</h1>
+      <h1>初級 115.4-2.第二科.(19) 題目解析與架構圖：場景：客服系統先從知識庫檢索文件，再依查詢內容生成回覆；題目問其技術本質…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某客服系統導入 AI 技術，能先從知識庫中檢索相關文件，再依據查詢內容生成回覆。若需判斷其技術本質，下列敘述何者最適當？&#x27;]</li>
+              <li>場景：客服系統先從知識庫檢索文件，再依查詢內容生成回覆；題目問其技術本質歸類。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">RAG（檢索增強生成）</span>
+              <span class="pill">先檢索後生成</span>
+              <span class="pill">生成式 AI 應用</span>
+              <span class="pill">知識庫</span>
+              <span class="pill">規則式系統</span>
+              <span class="pill">預測分析</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某客服系統導入 AI 技術，能先從知識庫中檢索相關文件，再依據查詢內容生成回覆。若需判斷其技術本質，下列敘述何者最適當？&#x27;]
+            <strong>題幹重點：</strong>某客服系統導入 AI 技術，能先從知識庫中檢索相關文件，再依據查詢內容生成回覆。若需判斷其技術本質，下列敘述何者最適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 結合檢索與生成，仍屬生成式 AI)</strong> RAG 是生成式 AI 的應用架構：檢索外部知識以增強提示，再由模型生成回答，本質仍是生成式 AI。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「先檢索、再生成」直接判定為 RAG／生成式 AI 應用；不要因為有檢索就以為不是生成式
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 純粹檢索、未涉及生成式 AI) ❌ 錯</span>
+              題幹明確說「生成回覆」；AWS 與 Google Cloud 的 RAG 定義即在檢索後由 LLM 生成答案。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 傳統規則式系統) ❌ 錯</span>
+              規則式系統依固定 if-then 回應，不會從知識庫檢索再生成自然語言回覆。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 預測分析系統) ❌ 錯</span>
+              預測分析推估結果或數值，不是「檢索文件後生成文字回覆」。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「先檢索、再生成」直接判定為 RAG／生成式 AI 應用；不要因為有檢索就以為不是生成式
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 架構</strong></td>
+                  <td>已查證</td>
+                  <td>結合檢索模型與生成模型處理知識密集任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明先從權威知識庫檢索，再讓 LLM 生成回覆</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 與長上下文</strong></td>
+                  <td>已查證</td>
+                  <td>補充檢索與生成的實務取捨</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 架構</strong>：結合檢索模型與生成模型處理知識密集任務</li>
+              <li><strong>RAG 定義</strong>：說明先從權威知識庫檢索，再讓 LLM 生成回覆</li>
+              <li><strong>RAG 與長上下文</strong>：補充檢索與生成的實務取捨</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「先檢索、再生成」直接判定為 RAG／生成式 AI 應用；不要因為有檢索就以為不是生成式
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              拆解流程
+              <span>第一步檢索知識庫文件；第二步依查詢生成回覆</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查代表定義
+              <span>Lewis et al.（2020）與 AWS：RAG 結合檢索與生成；Google Cloud 補充實務說明</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定本質
+              <span>最終輸出是模型生成的文字，故屬生成式 AI 應用</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他
+              <span>非純檢索、非規則式、非預測分析</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(19) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(19)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>RAG 是常見基礎概念，題幹已明說「生成回覆」，辨識容易。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 RAG 的分類本質——檢索只是-Augment 上下文的步驟，最終仍由生成模型產出回覆，因此屬生成式 AI 應用。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">RAG（檢索增強生成）</span>
+            <span class="hash-tag">先檢索後生成</span>
+            <span class="hash-tag">生成式 AI 應用</span>
+            <span class="hash-tag">知識庫</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>RAG 結合檢索與生成</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 實務說明</strong><br>
+            一致
           </div>
         </div>
       </article>

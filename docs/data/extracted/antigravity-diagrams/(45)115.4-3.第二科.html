@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(45) 題目解析與架構圖｜第 45 題</title>
+  <title>初級 115.4-3.第二科.(45) 題目解析與架構圖｜場景：AI 維護報告建議立即停機，但主管看不到「為何這樣判」「哪些數值促…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(45) 題目解析與架構圖：第 45 題</h1>
+      <h1>初級 115.4-3.第二科.(45) 題目解析與架構圖：場景：AI 維護報告建議立即停機，但主管看不到「為何這樣判」「哪些數值促…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某大型電力公司導入生成式 AI自動產生發電機組維護報告。某份報告建議「該機組應立即停機檢修」，但廠務主管檢視報告後，只看到一段完整的建議內容，卻不清楚 AI為何提出此建議，也不知道哪些檢測數值促成此判斷，因此不敢直接依據報告安排停機檢修。若要提升系統的可解釋性（Explainability），技術團隊應優先採取下列何種作法？&#x27;]</li>
+              <li>場景：AI 維護報告建議立即停機，但主管看不到「為何這樣判」「哪些數值促成」；題目問提升可解釋性的優先作法。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">可解釋性（Explainability／XAI）</span>
+              <span class="pill">決策依據與證據</span>
+              <span class="pill">異常檢測數值</span>
+              <span class="pill">維護規範</span>
+              <span class="pill">資訊揭露不等於解釋</span>
+              <span class="pill">說服力不等於可解釋</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某大型電力公司導入生成式 AI自動產生發電機組維護報告。某份報告建議「該機組應立即停機檢修」，但廠務主管檢視報告後，只看到一段完整的建議內容，卻不清楚 AI為何提出此建議，也不知道哪些檢測數值促成此判斷，因此不敢直接依據報告安排停機檢修。若要提升系統的可解釋性（Explainability），技術團隊應優先採取下列何種作法？&#x27;]
+            <strong>題幹重點：</strong>某大型電力公司導入生成式 AI自動產生發電機組維護報告。某份報告建議「該機組應立即停機檢修」，但廠務主管檢視報告後，只看到一段完整的建議內容，卻不清楚 AI為何提出此建議，也不知道哪些檢測數值促成此判斷，因此不敢直接依據報告安排停機檢修。若要提升系統的可解釋性（Explainability），技術團隊應優先採取下列何種作法？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「為何這樣判／哪些數據促成／依據與規則」→ 想可解釋性、佐證資訊；看到「僅供參考／由 AI 生成」→ 是來源揭露，不等於解釋；看到「更大模型／更專業語氣」→ 不可當成可解釋性；高風險決策（停機、醫療、金融）要能追溯到具體證據
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 於報告末端加註「本建議由人工智慧系統生成，僅供參考」，落實系統來源的資訊揭露；) ❌ 錯誤（只是揭露來源）</span>
+              加註「由 AI 生成、僅供參考」是來源揭露，並未說明判定理由或資料依據；主管仍然不知道為何停機。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 更換為參數規模更大的語言模型，以產出文字量更豐富、語氣更具專業說服力的報告內容；) ❌ 錯誤（說服力不等於解釋）</span>
+              更大模型與更專業語氣只增加說服力，沒有提供可查核的依據，甚至可能讓錯誤建議更難被質疑，不是可解釋性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 於報告中加入本次維護工作的排程建議及資源配置資訊，供主管安排後續維護作業；) ❌ 錯誤（與決策依據無關）</span>
+              排程與資源配置是後續執行資訊，與「為何做出此判斷」無關；題目問的是解釋建議本身。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 於產生報告時，同步標示支持該建議的具體依據，例如異常檢測數值及對應的維護作業規範) **最正確**</span>
+              同步標示異常檢測數值與對應維護規範，讓主管看見「哪個證據→哪條規則→哪個結論」，正是可解釋性的核心，故 D 正確。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「為何這樣判／哪些數據促成／依據與規則」→ 想可解釋性、佐證資訊；看到「僅供參考／由 AI 生成」→ 是來源揭露，不等於解釋；看到「更大模型／更專業語氣」→ 不可當成可解釋性；高風險決策（停機、醫療、金融）要能追溯到具體證據
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>可解釋 AI（XAI）</strong></td>
+                  <td>已查證</td>
+                  <td>讓使用者理解模型為何做出某項輸出，並能查核其依據，而非只看到結論</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>高風險領域的透明與佐證</strong></td>
+                  <td>已查證</td>
+                  <td>高風險決策需提供可理解的邏輯與依據，供人工覆核</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：來源揭露</strong></td>
+                  <td>已查證</td>
+                  <td>「由 AI 產生」只是揭露，無法回答「為什麼」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>可解釋 AI（XAI）</strong>：讓使用者理解模型為何做出某項輸出，並能查核其依據，而非只看到結論</li>
+              <li><strong>高風險領域的透明與佐證</strong>：高風險決策需提供可理解的邏輯與依據，供人工覆核</li>
+              <li><strong>對比：來源揭露</strong>：「由 AI 產生」只是揭露，無法回答「為什麼」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「為何這樣判／哪些數據促成／依據與規則」→ 想可解釋性、佐證資訊；看到「僅供參考／由 AI 生成」→ 是來源揭露，不等於解釋；看到「更大模型／更專業語氣」→ 不可當成可解釋性；高風險決策（停機、醫療、金融）要能追溯到具體證據
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出主管的疑問：不清楚「為何提出」「哪些檢測數值促成」
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              XAI 定義：提供可理解的決策邏輯與佐證
+              <span>IBM XAI；NIST AI RMF</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              D 標示異常數值與維護規範，直接回答兩個疑問
+              <span>交叉比對</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 是來源揭露、B 是說服力、C 是執行資訊
+              <span>逐項排除</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(45) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(45)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹反覆出現「為何」「哪些數值」兩個線索，D 直接對應；其餘選項都是典型但容易辨識的錯置。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「可解釋性」與「來源揭露」「說服力」「執行資訊」分開；題幹用停機檢修這種高風險決策，強化「必須看到具體證據」的必要性。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">可解釋性（Explainability／XAI）</span>
+            <span class="hash-tag">決策依據與證據</span>
+            <span class="hash-tag">異常檢測數值</span>
+            <span class="hash-tag">維護規範</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>可解釋性需提供決策邏輯與佐證</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>高風險決策需可追溯與人工覆核</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>來源揭露不等於解釋</strong><br>
+            一致
           </div>
         </div>
       </article>

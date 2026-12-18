@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(48) 題目解析與架構圖｜第 48 題</title>
+  <title>初級 115.4-2.第一科.(48) 題目解析與架構圖｜場景：甲是輸入分布相近但特徵與結果的關係變了；乙是新用戶特徵分布明顯改變…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(48) 題目解析與架構圖：第 48 題</h1>
+      <h1>初級 115.4-2.第一科.(48) 題目解析與架構圖：場景：甲是輸入分布相近但特徵與結果的關係變了；乙是新用戶特徵分布明顯改變…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台建置機器學習模型，用於預測用戶在瀏覽特定商品後的購買機率。模型上線初期表現穩定，但維運團隊在定期審查中發現兩種不同情形：情形甲：模型上線半年後恰逢消費趨勢轉變，過去高購買意願的用戶行為模式（如長時間停留商品頁）不再是強烈的購買訊號，即便輸入特徵分布與訓練期相近，模型預測準確率仍明顯下降。情形乙：平台新增了行動裝置端的入口，新用戶的年齡分布、裝置類型與使用時段特徵與原訓練資料差異顯著，導致模型對這批用戶的預測偏差增大。下列哪一項最能正確對應兩種情形所屬的模型劣化類型？&#x27;]</li>
+              <li>場景：甲是輸入分布相近但特徵與結果的關係變了；乙是新用戶特徵分布明顯改變。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">concept drift</span>
+              <span class="pill">data drift</span>
+              <span class="pill">input distribution</span>
+              <span class="pill">feature-label relationship</span>
+              <span class="pill">model monitoring</span>
+              <span class="pill">電商購買預測</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台建置機器學習模型，用於預測用戶在瀏覽特定商品後的購買機率。模型上線初期表現穩定，但維運團隊在定期審查中發現兩種不同情形：情形甲：模型上線半年後恰逢消費趨勢轉變，過去高購買意願的用戶行為模式（如長時間停留商品頁）不再是強烈的購買訊號，即便輸入特徵分布與訓練期相近，模型預測準確率仍明顯下降。情形乙：平台新增了行動裝置端的入口，新用戶的年齡分布、裝置類型與使用時段特徵與原訓練資料差異顯著，導致模型對這批用戶的預測偏差增大。下列哪一項最能正確對應兩種情形所屬的模型劣化類型？&#x27;]
+            <strong>題幹重點：</strong>某電商平台建置機器學習模型，用於預測用戶在瀏覽特定商品後的購買機率。模型上線初期表現穩定，但維運團隊在定期審查中發現兩種不同情形：情形甲：模型上線半年後恰逢消費趨勢轉變，過去高購買意願的用戶行為模式（如長時間停留商品頁）不再是強烈的購買訊號，即便輸入特徵分布與訓練期相近，模型預測準確率仍明顯下降。情形乙：平台新增了行動裝置端的入口，新用戶的年齡分布、裝置類型與使用時段特徵與原訓練資料差異顯著，導致模型對這批用戶的預測偏差增大。下列哪一項最能正確對應兩種情形所屬的模型劣化類型？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              資料漂移看 x 的分布是否變；概念漂移看 P(y|x) 或特徵與標籤的關係是否變，即使 x 分布相近
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 兩者對調) ❌ 錯誤</span>
+              甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 甲概念、乙資料) **最正確**</span>
+              Wikipedia 定義概念漂移為特徵與標籤關係隨時間改變；Google Vertex AI 定義資料漂移為輸入特徵分布相對基準改變。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 甲過擬合) ❌ 錯誤</span>
+              過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 兩者都概念漂移) ❌ 錯誤</span>
+              兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              資料漂移看 x 的分布是否變；概念漂移看 P(y|x) 或特徵與標籤的關係是否變，即使 x 分布相近
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>概念漂移定義</strong></td>
+                  <td>已查證</td>
+                  <td>明確說明 input features 與 label 的關係隨時間改變即概念漂移，並列資料配置衰退；沒有單一 inventor，以公開條目呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料漂移定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義 input feature data drift 為輸入特徵分布與基準分布的差異</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>概念漂移定義</strong>：明確說明 input features 與 label 的關係隨時間改變即概念漂移，並列資料配置衰退；沒有單一 inventor，以公開條目呈現</li>
+              <li><strong>資料漂移定義</strong>：定義 input feature data drift 為輸入特徵分布與基準分布的差異</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            資料漂移看 x 的分布是否變；概念漂移看 P(y|x) 或特徵與標籤的關係是否變，即使 x 分布相近
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查概念漂移
+              <span>公開條目定義為輸入特徵與標籤關係隨時間改變。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查資料漂移
+              <span>Google Vertex AI 定義為輸入特徵分布與基準分布的差異。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對情形甲
+              <span>停留時間不再代表高購買意願，但特徵分布相近，屬概念漂移。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對情形乙
+              <span>年齡、裝置、時段分布顯著改變，屬資料漂移。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(48) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(48)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題目刻意讓甲的輸入分布相近，需抓到關係改變這個關鍵。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分資料分布改變與特徵—標籤關係改變，這是模型監控的基礎。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">concept drift</span>
+            <span class="hash-tag">data drift</span>
+            <span class="hash-tag">input distribution</span>
+            <span class="hash-tag">feature-label relationship</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>概念漂移為特徵與標籤關係改變</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>資料漂移為輸入分布與基準差異</strong><br>
+            一致
           </div>
         </div>
       </article>

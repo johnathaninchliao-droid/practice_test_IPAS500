@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(50) 題目解析與架構圖｜第 50 題</title>
+  <title>初級 115.4-2.第二科.(50) 題目解析與架構圖｜場景：醫院 AI 輔助診斷誤判造成醫療爭議，**院方與供應商皆無法說明判…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(50) 題目解析與架構圖：第 50 題</h1>
+      <h1>初級 115.4-2.第二科.(50) 題目解析與架構圖：場景：醫院 AI 輔助診斷誤判造成醫療爭議，**院方與供應商皆無法說明判…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某醫院導入 AI 輔助診斷系統。發生誤判導致醫療爭議時，院方與系統供應商皆無法說明模型的判斷依據。請問此案例最主要反映 AI 黑箱特性在高風險應用中的哪項法律與倫理挑戰？&#x27;]</li>
+              <li>場景：醫院 AI 輔助診斷誤判造成醫療爭議，**院方與供應商皆無法說明判斷依據**；問 AI 黑箱在高風險應用中的法律與倫理挑戰。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">黑箱（black box）／不透明（opacity）</span>
+              <span class="pill">可解釋性（explainability）與透明度（transparency）</span>
+              <span class="pill">責任歸屬（accountability／liability）</span>
+              <span class="pill">EU AI Act Article 13（對部署者的透明度與資訊提供）</span>
+              <span class="pill">EDPS「避免把 AI 當黑箱」指引</span>
+              <span class="pill">個資外洩（另一風險）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某醫院導入 AI 輔助診斷系統。發生誤判導致醫療爭議時，院方與系統供應商皆無法說明模型的判斷依據。請問此案例最主要反映 AI 黑箱特性在高風險應用中的哪項法律與倫理挑戰？&#x27;]
+            <strong>題幹重點：</strong>某醫院導入 AI 輔助診斷系統。發生誤判導致醫療爭議時，院方與系統供應商皆無法說明模型的判斷依據。請問此案例最主要反映 AI 黑箱特性在高風險應用中的哪項法律與倫理挑戰？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「無法說明判斷依據／黑箱／誤判難追責」→ 透明度＋責任歸屬（accountability）；看到「個資外洩／儲存不當」→ 隱私風險（本題非此）；看到「知識過時／影像品質」→ 技術限制，非法律倫理核心；高風險應用（醫療、金融、執法）常考「可解釋性＋問責」；EU AI Act Article 13 可做為依據
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 無法即時更新醫療知識) ❌ 錯誤</span>
+              屬模型時效性問題，與「無法說明判斷依據」的黑箱／問責挑戰無關。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 對影像品質敏感) ❌ 錯誤</span>
+              屬技術準確性限制，不是法律與倫理上的「說明責任」問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 個資外洩風險) ❌ 錯誤</span>
+              屬隱私風險；題幹焦點在「說不出判斷依據、難以釐清責任」，不是資料外洩。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 判斷不透明、難以釐清責任歸屬) **最正確**</span>
+              直接對應題幹「皆無法說明判斷依據」；黑箱特性使高風險應用中的可解釋性與問責成為核心法律／倫理挑戰，EU AI Act 與 EDPS 皆要求透明度與可解釋性。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「無法說明判斷依據／黑箱／誤判難追責」→ 透明度＋責任歸屬（accountability）；看到「個資外洩／儲存不當」→ 隱私風險（本題非此）；看到「知識過時／影像品質」→ 技術限制，非法律倫理核心；高風險應用（醫療、金融、執法）常考「可解釋性＋問責」；EU AI Act Article 13 可做為依據
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>高風險 AI 透明度</strong></td>
+                  <td>已查證</td>
+                  <td>要求適當透明度，使部署者能解讀並正確使用高風險 AI 系統輸出</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>避免黑箱</strong></td>
+                  <td>已查證</td>
+                  <td>文件化 AI 系統如何處理透明度、可解釋性與可說明性，避免以黑箱方式運作</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>法律見解（解釋權）</strong></td>
+                  <td>已查證</td>
+                  <td>以 Euclidean AI Act Art. 13 要求部署者能「interpret the system&#x27;s output」</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>GDPR 與 AI Act 的透明要求</strong></td>
+                  <td>已查證</td>
+                  <td>需提供足夠資訊使使用者理解系統運作與資料處理，並能解釋決策</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>高風險 AI 透明度</strong>：要求適當透明度，使部署者能解讀並正確使用高風險 AI 系統輸出</li>
+              <li><strong>避免黑箱</strong>：文件化 AI 系統如何處理透明度、可解釋性與可說明性，避免以黑箱方式運作</li>
+              <li><strong>法律見解（解釋權）</strong>：以 Euclidean AI Act Art. 13 要求部署者能「interpret the system&#x27;s output」</li>
+              <li><strong>GDPR 與 AI Act 的透明要求</strong>：需提供足夠資訊使使用者理解系統運作與資料處理，並能解釋決策</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「無法說明判斷依據／黑箱／誤判難追責」→ 透明度＋責任歸屬（accountability）；看到「個資外洩／儲存不當」→ 隱私風險（本題非此）；看到「知識過時／影像品質」→ 技術限制，非法律倫理核心；高風險應用（醫療、金融、執法）常考「可解釋性＋問責」；EU AI Act Article 13 可做為依據
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹核心：無法說明判斷依據、 Legal／ethical 挑戰
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              黑箱問題的核心是透明度／可解釋性與問責
+              <span>EU AI Act Art. 13；EDPS guidance</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              高風險 AI（醫療）需讓部署者能解讀輸出、清楚責任
+              <span>AAAI AIES；Fieldfisher</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 知識更新、B 影像品質屬技術限制
+              <span>與題幹焦點比對</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(50)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹「院方與供應商皆無法說明判斷依據」與 D 高度吻合；C 雖也是法律倫理議題，但與題幹焦點明顯不同，不易誤選。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「無法說明判斷依據」辨識黑箱的法律與倫理核心是「透明度／可解釋性＋責任歸屬」，並排除 Knowledge 更新、影像品質、個資外洩三種不同性質的問題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">黑箱（black box）／不透明（opacity）</span>
+            <span class="hash-tag">可解釋性（explainability）與透明度（transparency）</span>
+            <span class="hash-tag">責任歸屬（accountability／liability）</span>
+            <span class="hash-tag">EU AI Act Article 13（對部署者的透明度與資訊提供）</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>高風險 AI 透明度義務（Article 13）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>避免把 AI 當黑箱、文件化可解釋性</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>部署者須能解讀系統輸出</strong><br>
+            一致
           </div>
         </div>
       </article>

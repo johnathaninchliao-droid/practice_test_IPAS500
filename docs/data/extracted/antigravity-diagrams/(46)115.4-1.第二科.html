@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(46) 題目解析與架構圖｜高機敏金融監理 AI 導入策略</title>
+  <title>初級 115.4-1.第二科.(46) 題目解析與架構圖｜場景：金融監理機構要分析申報文件與監理報告，資料含企業敏感資料與未公開資…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(46) 題目解析與架構圖：資安法遵絕對優先：自訓私有化部署＋存取控管與稽核</h1>
+      <h1>初級 115.4-1.第二科.(46) 題目解析與架構圖：場景：金融監理機構要分析申報文件與監理報告，資料含企業敏感資料與未公開資…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（金融監理機構申報文件與未公開資訊分析）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>機構屬性：</strong><mark class="kw-mark">金融監理機構</mark>，需分析大量涉及<mark class="kw-mark">企業敏感資料與未公開資訊</mark>的申報文件與監理報告。</li>
-              <li><strong>最高指導原則：</strong>主管機關明確要求「<mark class="kw-mark-red">資料安全與法規遵循必須優先於導入速度與成本考量</mark>」。</li>
-              <li><strong>策略抉擇：</strong>在「速度與成本居次、安全與合規至上」的嚴格約束下，何種建置策略最為適當？</li>
+              <li>場景：金融監理機構要分析申報文件與監理報告，資料含企業敏感資料與未公開資訊；主管機關明定**資料安全與法規遵循優先於速度與成本**，要選出最符合此 Constraint 的策略。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">金融監理</span>
-              <span class="pill">資安合規優先</span>
-              <span class="pill">自行訓練私有化</span>
+              <span class="pill">資料安全與法規遵循優先</span>
+              <span class="pill">敏感資料／未公開資訊</span>
+              <span class="pill">私有化部署</span>
+              <span class="pill">自行訓練</span>
               <span class="pill">存取控管</span>
-              <span class="pill">稽核機制</span>
+              <span class="pill">稽核軌跡</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>極端約束條件選型命題：</strong>題幹已主動幫你排除「成本考量」與「導入速度」——這代表不要選強調「兼顧成本彈性」或「雲端快速上線」的折衷方案，而要選<strong>自主可控度、存取控管與稽核最完整</strong>的最高防護方案！
+            <strong>題幹重點：</strong>某金融監理機構規劃導入生成式 AI 以協助內部人員分析申報文件與監理報告，系統需處理大量涉及企業敏感資料與未公開資訊。主管機關明確要求「資料安全與法規遵循必須優先於導入速度與成本考量」。在此條件下，下列哪一種策略最為適當？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) 自行訓練並私有化部署模型，同時建立存取控管與稽核機制</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>從模型訓練權重來源、私有化隔離運算環境，到嚴格的<mark class="kw-mark">存取控管（Access Control）與稽核軌跡（Audit Trail）</mark>全鏈條自主掌握，確保未公開監理機敏資料零外流且全程可追責。</li>
-              <li><strong>網路比對優勢：</strong>對照 NIST SP 800-207（零信任存取控管）與高度監理機構合規準則，最高機敏場域不僅要求「不送外部雲端」，更強調訓練供應鏈可控與不可否認稽核紀錄。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹明訂「<strong>資料安全與法規遵循必須優先於導入速度與成本</strong>」＋「極機敏／監理機構」→ 直接鎖定防護最嚴密完整的「<strong>自行訓練＋私有化部署＋存取控管與稽核</strong>」！
+              看到「安全／法規優先於速度成本」→ 先排除 任何以成本、速度為賣點的選項，以及「先上線再補合規」的選項；再問：是否同時具備可管理環境＋存取控管＋可查驗紀錄？ 三者皆備才選；外部 API＋遮罩是風險緩解，不是風險消除；有更完整的在地可控方案時不應優先
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 採用雲端大型語言模型 API，並透過資料遮罩與加密機制降低外洩風險：</span>
-              資料仍須離開機構邊界送往第三方雲端 API；對於<mark class="kw-mark-red">未公開金融監理資料</mark>，遮罩不當或供應商端風險仍難以滿足最高合規要求。
+              <span class="opt-tag">(A 雲端 LLM API＋遮罩與加密) ❌ 錯誤</span>
+              仍須把資料送往外部服務；金管會 AI 指引要求資料最小化、避免外洩，並指出使用第三方生成式 AI 若無法掌握訓練過程，機構仍須由人員管控產出風險。遮罩／加密是緩解，不能取代「不外傳」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 導入開源模型進行私有化部署，以兼顧成本彈性與模型可控性：</span>
-              本題刻意設定「安全合規優先於成本與速度」，(B) 著眼於<mark class="kw-mark-red">兼顧成本彈性</mark>，且未完整納入金融監理必備的<mark class="kw-mark-red">存取控管與稽核機制</mark>與自訓供應鏈可控性。
+              <span class="opt-tag">(B 開源模型私有化，兼顧成本彈性與模型可控性) ❌ 錯誤（不足）</span>
+              私有化方向正確，但以「成本彈性」為訴求，與題目「成本不是優先」衝突；且未提及存取控管與稽核機制，也未處理開源元件的第三方盡職調查。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 先驗證模型效益，再逐步補強合規與資安架構：</span>
-              嚴重違反前提！「先求快與效益、後補資安合規」正是拿敏感未公開資訊冒險，直接與題幹<mark class="kw-mark-red">資安法遵優先</mark>衝突。
+              <span class="opt-tag">(C 自行訓練＋私有化部署＋存取控管與稽核機制) **最正確**</span>
+              同時滿足三項要求：資料留在可管理環境、全程可追溯（銀行公會規範第 10 條保存紀錄以備查驗、第 15 條納入內控內稽定期查核）、敏感資料保護（第 8 條避免資料洩露）；金管會指引亦要求加密、存取控管、定期安全監控及審查、部署前安全評估。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 先驗證效益，再補強合規與資安) ❌ 錯誤</span>
+              直接違反題目「安全與法規遵循必須優先於導入速度」，把合規資安放到後面。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（四種導入策略的資安、合規與成本光譜）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【金融監理 AI 治理三支柱（可控 × 控管 × 稽核）】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              高度監理單位之 AI 架構設計：<br><strong>1. 模型可控性：</strong>自訓並私有化部署，杜絕外部供應鏈後門與資料回傳。<br><strong>2. 存取控管：</strong>依零信任與最小權限（RBAC/ABAC）隔離不同監理案件。<br><strong>3. 稽核機制：</strong>完整保存誰在何時查詢了哪份未公開申報文件。
+              看到「安全／法規優先於速度成本」→ 先排除 任何以成本、速度為賣點的選項，以及「先上線再補合規」的選項；再問：是否同時具備可管理環境＋存取控管＋可查驗紀錄？ 三者皆備才選；外部 API＋遮罩是風險緩解，不是風險消除；有更完整的在地可控方案時不應優先
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>雲端 API＋遮罩</td>
-                  <td>仍有第三方傳輸與外部托管合規風險</td>
+                  <td><strong>金融業 AI 指引（資料最小化、存取控管、定期安</strong></td>
+                  <td>已查證</td>
+                  <td>保護客戶隱私、避免資料外洩；部署前安全評估並監控輸出 → 對應本題安全優先</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>開源私有（顧成本）</td>
-                  <td>缺明示存取控管與稽核，且主打成本折衷</td>
+                  <td><strong>第三方生成式 AI 的問責</strong></td>
+                  <td>已查證</td>
+                  <td>避免把責任外包給雲端 API → 對應本題 A 不足</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>自訓私有＋控管稽核</strong></td>
-                  <td><strong>最高可控性、零外流且具完整法遵稽核軌跡</strong></td>
+                  <td><strong>可查驗紀錄與內控內稽</strong></td>
+                  <td>已查證</td>
+                  <td>遵循資安法規、避免資料洩露、保存紀錄必要時可查驗、納入內控內稽定期查核 → 對應本題 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>先效益後補合規</td>
-                  <td>直接違反「合規優先於導入速度」要求</td>
+                  <td><strong>風險導向的 AI 管理框架</strong></td>
+                  <td>已查證</td>
+                  <td>以 TEVV、 human oversight 與風險容忍度決定是否部署，作為公開國際對照</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（金融監理機構安全落地設計）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>實體／專網隔離部署：</strong>於機構內部機房訓練與推論，阻斷與公網之資料連線通道。</li>
-              <li><strong>細粒度權限與資料標記：</strong>針對不同金融機構申報案件設定專案級存取隔離，防止越權交叉檢索。</li>
-              <li><strong>不可竄改稽核日誌：</strong>記錄每次提示詞輸入、檢索文件編號、模型回應與調閱人員，符合法規查核要求。</li>
+              <li><strong>金融業 AI 指引（資料最小化、存取控管、定期安全監控及審查）</strong>：保護客戶隱私、避免資料外洩；部署前安全評估並監控輸出 → 對應本題安全優先</li>
+              <li><strong>第三方生成式 AI 的問責</strong>：避免把責任外包給雲端 API → 對應本題 A 不足</li>
+              <li><strong>可查驗紀錄與內控內稽</strong>：遵循資安法規、避免資料洩露、保存紀錄必要時可查驗、納入內控內稽定期查核 → 對應本題 C</li>
+              <li><strong>風險導向的 AI 管理框架</strong>：以 TEVV、 human oversight 與風險容忍度決定是否部署，作為公開國際對照</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「安全／法規優先於速度成本」→ 先排除 任何以成本、速度為賣點的選項，以及「先上線再補合規」的選項；再問：是否同時具備可管理環境＋存取控管＋可查驗紀錄？ 三者皆備才選；外部 API＋遮罩是風險緩解，不是風險消除；有更完整的在地可控方案時不應優先
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（高合規監理 AI 建置 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 確立監理法規與安全紅線規範
-              <span>明訂未公開資訊不得出境或送外部 API</span>
+              金管會指引要求敏感資料最小化並避免外洩，措施包含加密、存取控管、定期安全監控及審查
+              <span>金管會《金融業運用 AI 指引》第三章（2024）：加密敏感資料、設置存取控管機制、定期進行安全監控及審查</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建置私有隔離訓練與推論環境
-              <span>實體／網路隔離並管控訓練資料來源</span>
+              銀行公會規範要求保存可查驗紀錄並納入內控內稽
+              <span>《金融機構運用人工智慧技術作業規範》第 10 條（紀錄可查驗）、第 15 條（納入內控內稽，定期查核）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 導入模型自訓與領域知識微調
-              <span>確保模型權重與行為完全自主可控</span>
+              第三方／雲端 API 無法免除機構對產出的管控責任
+              <span>金管會 2024-06-20 新聞稿：使用第三方生成式 AI 如無法掌握訓練過程，機構仍需就產出風險客觀專業管控 → A</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 部署零信任存取控管與稽核日誌
-              <span>強制最小權限與全操作留痕追蹤</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 執行定期資安滲透與合規稽核
-              <span>驗證存取異常與機敏資料隔離度</span>
+              私有化但以成本為訴求且無稽核機制，不符「安全優先」
+              <span>題目條件＋上述規範 → B 不足</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 定期安全稽核結果回饋更新 Step 1 合規規範與 Step 4 存取控管規則">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">合規稽核／強化控管規範</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(46) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(46)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗考生是否能讀懂題幹給定的決策優先序（「安全與合規優先於速度與成本」），據此選出防護與治理最完備的方案（並注意 B 與 C 的細微差異）。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需把主管機關的抽象要求映射到具體控制組合；A、B 都有部分正確（加密／私有化），要選「最完整且無衝突」者，比單純定義題多一層取捨判斷。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生在面對極高法遵要求的金融監理場景時，能克服「省錢／求快」慣性思維，正確選擇涵蓋自訓私有化、存取控管與稽核機制的完整策略。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把抽象原則「安全與法規優先」落到具體控制措施（可管理環境、存取控管、稽核軌跡），並辨識「成本彈性」「先上線再補」等常見但不符合約束的說法。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#金融監理</span>
-            <span class="hash-tag">#資安合規優先</span>
-            <span class="hash-tag">#私有化部署</span>
-            <span class="hash-tag">#存取控管與稽核</span>
-            <span class="hash-tag">#初級第二科(46)</span>
+            <span class="hash-tag">資料安全與法規遵循優先</span>
+            <span class="hash-tag">敏感資料／未公開資訊</span>
+            <span class="hash-tag">私有化部署</span>
+            <span class="hash-tag">自行訓練</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 零信任架構存取控管：NIST SP 800-207 (2020)</strong><br>
-            Scott Rose et al.《Zero Trust Architecture》— <strong>設計目的：</strong>廢除預設內網信任，針對每次敏感資源存取實施嚴格身分驗證、授權控管與持續稽核紀錄。<br>依據：NIST SP 800-207 官方出版品（查核：2026-11-26）
+            <strong>金管會發布金融業 AI 指引與第三方管控說明</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. AI 風險治理框架：NIST AI RMF (AI 100-1, 2023)</strong><br>
-            NIST AI 風險管理框架 — <strong>設計目的：</strong>在 Govern 與 Manage 階段要求高風險與受監管機構將法規遵循、問責與稽核軌跡置於系統部署最高優先序。<br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov/itl/ai-rmf ↗</a>（查核：2026-11-26）
+            <strong>指引全文：資料最小化、加密、存取控管、安全監控審查、部署前評估</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>銀行公會作業規範條文與年份</strong><br>
+            一致
           </div>
         </div>
       </article>

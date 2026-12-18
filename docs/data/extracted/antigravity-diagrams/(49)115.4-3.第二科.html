@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(49) 題目解析與架構圖｜第 49 題</title>
+  <title>初級 115.4-3.第二科.(49) 題目解析與架構圖｜場景：金控銀行有自建交易資料，但缺機器學習與特徵工程人才；希望工具能自動…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(49) 題目解析與架構圖：第 49 題</h1>
+      <h1>初級 115.4-3.第二科.(49) 題目解析與架構圖：場景：金控銀行有自建交易資料，但缺機器學習與特徵工程人才；希望工具能自動…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金控銀行計劃利用內部累積的自建交易歷史資料，快速建立專屬的「洗錢防制異常交易偵測模型」。由於內部目前缺乏編寫機器學習演算法與進行特徵工程的專業人才，銀行希望導入一項能自動執行資料特徵轉換、自動篩選與比較多種機器學習演算法，並能自動完成超參數調校的解決方案。請問該銀行優先引進下列哪一種工具？&#x27;]</li>
+              <li>場景：金控銀行有自建交易資料，但缺機器學習與特徵工程人才；希望工具能自動做特徵轉換、自動比較多種演算法、自動超參數調校；題目問優先引進哪種工具。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">AutoML</span>
+              <span class="pill">自動化特徵工程</span>
+              <span class="pill">自動模型選擇</span>
+              <span class="pill">超參數調校（hyperparameter optimization）</span>
+              <span class="pill">H2O AutoML</span>
+              <span class="pill">Google Cloud AutoML</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金控銀行計劃利用內部累積的自建交易歷史資料，快速建立專屬的「洗錢防制異常交易偵測模型」。由於內部目前缺乏編寫機器學習演算法與進行特徵工程的專業人才，銀行希望導入一項能自動執行資料特徵轉換、自動篩選與比較多種機器學習演算法，並能自動完成超參數調校的解決方案。請問該銀行優先引進下列哪一種工具？&#x27;]
+            <strong>題幹重點：</strong>某金控銀行計劃利用內部累積的自建交易歷史資料，快速建立專屬的「洗錢防制異常交易偵測模型」。由於內部目前缺乏編寫機器學習演算法與進行特徵工程的專業人才，銀行希望導入一項能自動執行資料特徵轉換、自動篩選與比較多種機器學習演算法，並能自動完成超參數調校的解決方案。請問該銀行優先引進下列哪一種工具？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「自動特徵轉換＋自動比較演算法＋自動調參」→ AutoML；看到「PyTorch／TensorFlow」→ 需自行實作的框架；看到「預訓練服務／Pre-trained」→ 直接用現成模型；看到「規則引擎／專家系統」→ 人工規則，不是自動學習
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 自動化機器學習工具（AutoML）；) **最正確**</span>
+              AutoML 正是把特徵轉換、模型／演算法選擇與超參數調校自動化，讓不具備機器學習專業的人才也能用自建資料快速建立模型，與題幹三項需求逐項對應。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 開源深度學習開發框架（如 PyTorch、TensorFlow）；) ❌ 錯誤（仍需專業人才自行實作）</span>
+              PyTorch、TensorFlow 是強大的深度學習框架，但仍需自行撰寫模型、做特徵工程與調參；題幹的前提正是「缺乏這些專業人才」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 預先訓練的 AI模型服務（Pre-trained AI Services）；) ❌ 錯誤（是現成模型，非自動建模流程）</span>
+              預訓練 AI 模型服務提供現成模型，適合直接使用，但題目要的是「利用自建資料快速建立專屬模型」的自動化流程，不是套用現成服務。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 專家系統與智慧規則引擎（Expert Systems & Rule Engines）) ❌ 錯誤（靠人工規則，不能自動調校）</span>
+              專家系統與規則引擎依賴人工撰寫規則，無法自動從資料學習特徵、比較演算法或調校超參數。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「自動特徵轉換＋自動比較演算法＋自動調參」→ AutoML；看到「PyTorch／TensorFlow」→ 需自行實作的框架；看到「預訓練服務／Pre-trained」→ 直接用現成模型；看到「規則引擎／專家系統」→ 人工規則，不是自動學習
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>AutoML（Wikipedia《Automat</strong></td>
+                  <td>已查證</td>
+                  <td>讓非專家自動完成資料準備、特徵轉換、模型選擇與超參數調校，正對應題幹三項需求</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>常見 AutoML 技術（Wikipedia：h</strong></td>
+                  <td>已查證</td>
+                  <td>說明「自動比較演算法」與「自動調參」背後的方法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：深度學習框架／預訓練服務／規則引擎</strong></td>
+                  <td>已查證</td>
+                  <td>需人工實作、現成模型或人工規則，用來排除 B／C／D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>AutoML（Wikipedia《Automated machine learning》，查核 2026-11-26；H2O AutoML 官方頁）</strong>：讓非專家自動完成資料準備、特徵轉換、模型選擇與超參數調校，正對應題幹三項需求</li>
+              <li><strong>常見 AutoML 技術（Wikipedia：hyperparameter optimization、meta-learning、neural architecture search）</strong>：說明「自動比較演算法」與「自動調參」背後的方法</li>
+              <li><strong>對比：深度學習框架／預訓練服務／規則引擎</strong>：需人工實作、現成模型或人工規則，用來排除 B／C／D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「自動特徵轉換＋自動比較演算法＋自動調參」→ AutoML；看到「PyTorch／TensorFlow」→ 需自行實作的框架；看到「預訓練服務／Pre-trained」→ 直接用現成模型；看到「規則引擎／專家系統」→ 人工規則，不是自動學習
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              拆解需求一：自動執行資料特徵轉換
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              拆解需求二：自動篩選與比較多種機器學習演算法
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              拆解需求三：自動完成超參數調校
+              <span>題幹原文</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              三項需求正是 AutoML 的定義範圍
+              <span>Wikipedia AutoML；H2O AutoML</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(49)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已把 AutoML 的三個核心功能逐條寫出，直接對應 A；其餘選項都有明確的「需專業／現成／人工規則」標記。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「自動特徵轉換、自動比較演算法、自動超參數調校」三項具體需求對應到 AutoML，而不是誤選需要更多專業人才的框架或現成模型服務。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">AutoML</span>
+            <span class="hash-tag">自動化特徵工程</span>
+            <span class="hash-tag">自動模型選擇</span>
+            <span class="hash-tag">超參數調校（hyperparameter optimization）</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>AutoML 定義與自動化範圍</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>常見 AutoML 技術</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>對比選項的定位</strong><br>
+            一致
           </div>
         </div>
       </article>

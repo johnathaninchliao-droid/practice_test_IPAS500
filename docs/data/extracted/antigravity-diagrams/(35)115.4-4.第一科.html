@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-4.第一科.(35) 題目解析與架構圖｜某企業財務部用 LLM 寫分析報告，文字流暢卻偶爾算錯簡單利息金額。從大…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-4.第一科.(35) 題目解析與架構圖：某企業財務部用 LLM 寫分析報告，文字流暢卻偶爾算錯簡單利息金額。從大…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯 簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因為何？&#x27;]</li>
+              <li>某企業財務部用 LLM 寫分析報告，文字流暢卻偶爾算錯簡單利息金額。從大型語言模型生成原理判斷最主要原因。核心：LLM 是 token 預測機，不是計算器；不保證確定性運算；流暢≠正確；需工具/驗證。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">大型語言模型</span>
+              <span class="pill">Token</span>
+              <span class="pill">語境預測</span>
+              <span class="pill">生成原理</span>
+              <span class="pill">不保證確定性運算</span>
+              <span class="pill">利息計算</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯 簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因為何？&#x27;]
+            <strong>題幹重點：</strong>某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯 簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((C) 模型依語境預測後續 Token，生成過程不保證依確定性運算規則執行計算)</strong> LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              數值計算要求正確→交給工具/程式/計算器+驗證，不靠 LLM token 預測；流暢≠正確；不要把溫度/上下文/注意力當算術正確主因
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 生成時具有取樣機制，數值正確性主要取決於取樣溫度) ✗ 錯誤</span>
+              取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 上下文長度有限，數值正確性主要受輸入長度限制) ✗ 錯誤</span>
+              簡單利息非上下文過長問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 透過注意力機制建立 Token 關聯，數值正確性主要取決於注意力分布) ✗ 錯誤</span>
+              注意力非算術保證。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              數值計算要求正確→交給工具/程式/計算器+驗證，不靠 LLM token 預測；流暢≠正確；不要把溫度/上下文/注意力當算術正確主因
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Transformer / token pred</strong></td>
+                  <td>已查證</td>
+                  <td>語境下一 token 預測</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Hallucination / 不保證正確</strong></td>
+                  <td>已查證</td>
+                  <td>流暢但事實/算術不保證</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>LLM limitations</strong></td>
+                  <td>已查證</td>
+                  <td>非計算器</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Transformer / token prediction</strong>：語境下一 token 預測</li>
+              <li><strong>Hallucination / 不保證正確</strong>：流暢但事實/算術不保證</li>
+              <li><strong>LLM limitations</strong>：非計算器</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            數值計算要求正確→交給工具/程式/計算器+驗證，不靠 LLM token 預測；流暢≠正確；不要把溫度/上下文/注意力當算術正確主因
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. LLM=token 預測
+              <span>Vaswani 2017；Transformer</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 不保證確定性運算
+              <span>LLM 非計算器</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 流暢≠正確（算錯利息）
+              <span>hallucination/limits</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/D
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(35) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(35)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念辨析。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解 LLM「token 預測非確定性計算」，流暢≠正確。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">大型語言模型</span>
+            <span class="hash-tag">Token</span>
+            <span class="hash-tag">語境預測</span>
+            <span class="hash-tag">生成原理</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Attention Is All You Need（Vaswani 2017）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Transformer（token 預測）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Hallucination (AI)</strong><br>
+            已查證
           </div>
         </div>
       </article>

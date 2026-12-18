@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(01) 題目解析與架構圖｜第 01 題</title>
+  <title>初級 115.4-1.第一科.(01) 題目解析與架構圖｜場景：以求「不屬於」的負向詰問，檢驗考生能否把「資料整合（Data In…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(01) 題目解析與架構圖：第 01 題</h1>
+      <h1>初級 115.4-1.第一科.(01) 題目解析與架構圖：場景：以求「不屬於」的負向詰問，檢驗考生能否把「資料整合（Data In…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;下列何者不屬於資料整合（Data Integration）的主要目的？&#x27;]</li>
+              <li>場景：以求「不屬於」的負向詰問，檢驗考生能否把「資料整合（Data Integration）」與「資料保存／留存政策（data retention）」區分開來。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">資料整合</span>
+              <span class="pill">多來源整併</span>
+              <span class="pill">格式與欄位定義一致</span>
+              <span class="pill">重複資料（deduplication）</span>
+              <span class="pill">資料完整性與應用價值</span>
+              <span class="pill">資料留存期限（retention policy）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;下列何者不屬於資料整合（Data Integration）的主要目的？&#x27;]
+            <strong>題幹重點：</strong>下列何者不屬於資料整合（Data Integration）的主要目的？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 延長原始資料留存期限)</strong> 「保存多久」屬於**資料治理／資料保存政策（data retention policy）**的範疇，主題是 storing/archiving 與合規，不是把異質來源「整併、對齊、清洗」的資料整合目的。題目問「不屬於」，故 D 正解。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不同來源、格式不一致、欄位對齊、去重、合併」→ 資料整合；看到「保存期限、保存政策、留存、封存、刪除時程」→ 資料保存／治理，不是整合；遇到「不屬於」題，先逐項貼上生命週期標籤，再找標籤不同的那一項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 統一格式與欄位定義) ✅ 屬於整合目的</span>
+              IBM／Oracle 均把「把不同來源、不同格式的資料轉換為一致格式與共同欄位定義」列為資料整合的核心工作（standardization / harmonization），以確保後續分析一致。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 識別並處理重複資料) ✅ 屬於整合目的</span>
+              整併多來源時必須做重複偵測與去除（data cleaning / deduplication），否則同一實體被重複計算會扭曲模型訓練與統計結果；IBM 明確把重複資料處理列為整合步驟。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 整併多來源提升完整性與應用價值) ✅ 屬於整合目的</span>
+              Oracle 定義資料整合為「將多個來源的資料合併，提供更完整、統一的視圖（single, consolidated view）」，正是提升完整性與應用價值。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不同來源、格式不一致、欄位對齊、去重、合併」→ 資料整合；看到「保存期限、保存政策、留存、封存、刪除時程」→ 資料保存／治理，不是整合；遇到「不屬於」題，先逐項貼上生命週期標籤，再找標籤不同的那一項
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Data Integration 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明整合是「將多來源資料合併為一致、可用的視圖」，目的在可用性與分析一致性</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>格式統一／欄位對齊</strong></td>
+                  <td>已查證</td>
+                  <td>以共同的 schema／格式對齊不同來源，降低分析落差</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>重複資料處理</strong></td>
+                  <td>已查證</td>
+                  <td>整併時去除重複，避免分析與模型訓練被扭曲</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料保存政策（對照項）</strong></td>
+                  <td>已查證</td>
+                  <td>用來辨識 D 是「保存多久」而非「合併成一致視圖」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Data Integration 定義</strong>：說明整合是「將多來源資料合併為一致、可用的視圖」，目的在可用性與分析一致性</li>
+              <li><strong>格式統一／欄位對齊</strong>：以共同的 schema／格式對齊不同來源，降低分析落差</li>
+              <li><strong>重複資料處理</strong>：整併時去除重複，避免分析與模型訓練被扭曲</li>
+              <li><strong>資料保存政策（對照項）</strong>：用來辨識 D 是「保存多久」而非「合併成一致視圖」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不同來源、格式不一致、欄位對齊、去重、合併」→ 資料整合；看到「保存期限、保存政策、留存、封存、刪除時程」→ 資料保存／治理，不是整合；遇到「不屬於」題，先逐項貼上生命週期標籤，再找標籤不同的那一項
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              先查「資料整合」的官方定義與目的
+              <span>IBM：data integration combines data from multiple sources int</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對 A（格式／欄位一致）
+              <span>官方文件均列 standardization／harmonization 為整合核心工作 → 屬整合目的</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對 B（重複資料）
+              <span>官方文件列 deduplication／data cleaning 為整合步驟 → 屬整合目的</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對 C（整併提升完整性）
+              <span>Oracle／IBM 的「consolidated view／完整視圖」直接對應 → 屬整合目的</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(01) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(01)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只需辨識「整合」與「保存」兩個基本概念的差異，A/B/C 都明顯落在整合範疇，D 明顯落在 retention 範疇，屬定義層次的單純辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>初級考生常把資料生命週期各環節（整合、清理、保存、治理）混為一談；本題用「不屬於」 forcing 考生找出唯一一個屬「留存政策」的選項，檢驗定義邊界。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">資料整合</span>
+            <span class="hash-tag">多來源整併</span>
+            <span class="hash-tag">格式與欄位定義一致</span>
+            <span class="hash-tag">重複資料（deduplication）</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>資料整合理論與目的（合併多來源、一致視圖）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>資料整合提供完整、統一視圖</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>格式／欄位對齊屬整合一環</strong><br>
+            一致
           </div>
         </div>
       </article>

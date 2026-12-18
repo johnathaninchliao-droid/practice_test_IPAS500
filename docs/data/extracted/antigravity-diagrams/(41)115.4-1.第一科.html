@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(41) 題目解析與架構圖｜第 41 題</title>
+  <title>初級 115.4-1.第一科.(41) 題目解析與架構圖｜場景：LLM 的 Transformer 注意力機制在長序列下需要處理大…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(41) 題目解析與架構圖：第 41 題</h1>
+      <h1>初級 115.4-1.第一科.(41) 題目解析與架構圖：場景：LLM 的 Transformer 注意力機制在長序列下需要處理大…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在大型語言模型（LLM）的效能優化中，Flash Attention 常被用來改善 Transformer 注意力機制的運算效率。關於 Flash Attention 的主要效益，下列敘述何者最正確？&#x27;]</li>
+              <li>場景：LLM 的 Transformer 注意力機制在長序列下需要處理大量 attention score；題目問 FlashAttention 的主要效益，不是問模型架構調整，也不是問稀疏化或快取策略。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">FlashAttention</span>
+              <span class="pill">IO-aware</span>
+              <span class="pill">tiling／分塊</span>
+              <span class="pill">HBM 與 SRAM</span>
+              <span class="pill">中間注意力矩陣</span>
+              <span class="pill">精確注意力（exact attention）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在大型語言模型（LLM）的效能優化中，Flash Attention 常被用來改善 Transformer 注意力機制的運算效率。關於 Flash Attention 的主要效益，下列敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>在大型語言模型（LLM）的效能優化中，Flash Attention 常被用來改善 Transformer 注意力機制的運算效率。關於 Flash Attention 的主要效益，下列敘述何者最正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題目出現「FlashAttention／長序列／記憶體瓶頸／中間結果／IO-aware／HBM」時，優先選「分塊、融合、減少讀寫與儲存」的選項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 忽略影響較小的注意力權重) ❌ 錯誤</span>
+              這是**稀疏／近似注意力**的思路；FlashAttention 是 **IO-aware 的精確注意力**，不靠丟棄較小權重來省計算。代表論文標題即為 *Fast and Memory-Efficient Exact Attention with IO-Awareness*。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 調整計算與資料處理，減少中間結果儲存) **最正確**</span>
+              FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM，並將 softmax 與矩陣乘融合計算，避免把完整 N×N 注意力矩陣寫回 HBM；因此降低記憶體讀寫並改善速度與資源使用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 增加並行程度、同時處理更多注意力頭部) ❌ 錯誤</span>
+              增加注意力頭數是改變模型架構，不是 FlashAttention 的核心效益。FlashAttention-2 確實改善了 work partitioning／並行安排，但目的是更充分利用 GPU 資源，而不是「讓模型可同時處理更多頭部」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 將注意力結果暫存於高速快取以避免重複計算) ❌ 錯誤</span>
+              FlashAttention 並非單純把結果放進快取；它重在**避免生成並存放大型中間矩陣**，以分塊與重計算策略換取較少 HBM 流量。把它說成 cache 機制會混淆核心。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題目出現「FlashAttention／長序列／記憶體瓶頸／中間結果／IO-aware／HBM」時，優先選「分塊、融合、減少讀寫與儲存」的選項
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>FlashAttention／IO-aware／</strong></td>
+                  <td>已查證</td>
+                  <td>針對 HBM 讀寫瓶頸設計分塊與融合計算，在不近似注意力的前提下減少中間結果儲存</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>開源實作與技術說明</strong></td>
+                  <td>已查證</td>
+                  <td>提供 FlashAttention／FlashAttention-2 的實作與說明，印證「分塊、減少 HBM 流量」的技術路線</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>補充：work partitioning</strong></td>
+                  <td>已查證</td>
+                  <td>改善 thread block／warp 的工作分配以更充分利用 GPU；可反射 C 的「並行」說法，但仍非「增加頭數」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>FlashAttention／IO-aware／exact attention</strong>：針對 HBM 讀寫瓶頸設計分塊與融合計算，在不近似注意力的前提下減少中間結果儲存</li>
+              <li><strong>開源實作與技術說明</strong>：提供 FlashAttention／FlashAttention-2 的實作與說明，印證「分塊、減少 HBM 流量」的技術路線</li>
+              <li><strong>補充：work partitioning</strong>：改善 thread block／warp 的工作分配以更充分利用 GPU；可反射 C 的「並行」說法，但仍非「增加頭數」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題目出現「FlashAttention／長序列／記憶體瓶頸／中間結果／IO-aware／HBM」時，優先選「分塊、融合、減少讀寫與儲存」的選項
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              先查 FlashAttention 的代表論文標題與摘要
+              <span>NeurIPS 2022 論文標題含 *Exact Attention with IO-Awareness*；arxiv</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              確認其主要機制是 tiling／融合而非稀疏化
+              <span>官方 repo 與論文說明以分塊把 Q/K/V 載入 SRAM，融合 softmax 與 matmul，降低 HBM 讀</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              反射選項 C
+              <span>FlashAttention-2（ICLR 2024）談 better parallelism / work parti</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              反射選項 D
+              <span>官方資料以「減少 HBM 讀寫、避免中間矩陣」描述效益；不是把注意力結果暫存高速快取</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(41) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(41)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>FlashAttention 是大模型效能優化的專門技術，需知道它屬於 IO-aware 的精確注意力；但題目用「減少中間結果儲存」作為明確線索，具備基礎觀念即可排除另外三項。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「注意力效能優化」定位在記憶體 IO 與中間結果，而非稀疏化、增加頭數或快取結果等相鄰但不同的技術。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">FlashAttention</span>
+            <span class="hash-tag">IO-aware</span>
+            <span class="hash-tag">tiling／分塊</span>
+            <span class="hash-tag">HBM 與 SRAM</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>FlashAttention 是 IO-aware 的精確注意力，重在減少 HBM 讀寫與中間矩陣</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>官方實作以分塊／fusion 降低記憶體流量</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>並行與 work partitioning 的補充說明（非增加頭數）</strong><br>
+            一致
           </div>
         </div>
       </article>

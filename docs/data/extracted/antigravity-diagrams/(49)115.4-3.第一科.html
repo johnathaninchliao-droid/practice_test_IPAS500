@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(49) 題目解析與架構圖｜第 49 題</title>
+  <title>初級 115.4-3.第一科.(49) 題目解析與架構圖｜場景：理賠流程由 Model A 輸出**正常／疑似詐欺的機率**，再由…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(49) 題目解析與架構圖：第 49 題</h1>
+      <h1>初級 115.4-3.第一科.(49) 題目解析與架構圖：場景：理賠流程由 Model A 輸出**正常／疑似詐欺的機率**，再由…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融機構計劃開發一套智慧理賠防詐欺與自動化審查系統。該系統的運作流程為：先由模型 A 分析客戶上傳的診斷書與收據影像，評估並輸出該案件屬於「正常理賠」或「疑似詐欺（高風險）」的機率值；確認為正常案件後，再由模型 B 根據診斷書內容進行上下文語意推理，自動撰寫客製化的理賠通知信函與案件摘要報告。下列關於兩個模型的敘述，何者最正確？&#x27;]</li>
+              <li>場景：理賠流程由 Model A 輸出**正常／疑似詐欺的機率**，再由 Model B **自動撰寫通知信與摘要報告**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">機率判別（分類）</span>
+              <span class="pill">產生新文本</span>
+              <span class="pill">依輸出型態分類模型類型；對照關鍵字：把分數當生成</span>
+              <span class="pill">深度學習等同生成</span>
+              <span class="pill">只因都分析資料就都算鑑別</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融機構計劃開發一套智慧理賠防詐欺與自動化審查系統。該系統的運作流程為：先由模型 A 分析客戶上傳的診斷書與收據影像，評估並輸出該案件屬於「正常理賠」或「疑似詐欺（高風險）」的機率值；確認為正常案件後，再由模型 B 根據診斷書內容進行上下文語意推理，自動撰寫客製化的理賠通知信函與案件摘要報告。下列關於兩個模型的敘述，何者最正確？&#x27;]
+            <strong>題幹重點：</strong>某金融機構計劃開發一套智慧理賠防詐欺與自動化審查系統。該系統的運作流程為：先由模型 A 分析客戶上傳的診斷書與收據影像，評估並輸出該案件屬於「正常理賠」或「疑似詐欺（高風險）」的機率值；確認為正常案件後，再由模型 B 根據診斷書內容進行上下文語意推理，自動撰寫客製化的理賠通知信函與案件摘要報告。下列關於兩個模型的敘述，何者最正確？
           </div>
         </div>
       </article>
@@ -491,27 +495,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A A 鑑別、B 生成)</strong> Wikipedia《Discriminative model》：建模條件分布 P(Y∣X)，常用於分類；A 輸出兩類風險機率正屬此類。B 自動撰寫信函與摘要，屬產生新內容的生成式 AI。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「輸出機率／類別／是否風險」→ 鑑別式；看到「撰寫、生成、摘要、改寫」→ 生成式；「深度學習」不是判準；CNN 可分類也可用於生成架構的一環；一個系統可以同時包含兩種模型，依各自輸出分別判定（本題正是如此）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B A 生成、B 鑑別) ❌ 不符合</span>
+              「產生風險分數」是分類模型輸出機率，不是產生新內容；B 的「自動撰寫」才是生成。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 都用深度學習就都生成) ❌ 不符合</span>
+              深度學習是技術家族，鑑別式模型（如分類器）也常用深度學習。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 都分析資料就都鑑別) ❌ 不符合</span>
+              B 雖分析診斷書，但輸出是新撰寫的文本；判準在輸出而非有沒有分析。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「輸出機率／類別／是否風險」→ 鑑別式；看到「撰寫、生成、摘要、改寫」→ 生成式；「深度學習」不是判準；CNN 可分類也可用於生成架構的一環；一個系統可以同時包含兩種模型，依各自輸出分別判定（本題正是如此）
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>鑑別式模型</strong></td>
+                  <td>已查證</td>
+                  <td>說明其建模 P(Y∣X)，常用於分類與迴歸，對應 A 的風險機率輸出</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>生成式模型</strong></td>
+                  <td>已查證</td>
+                  <td>說明其描述資料生成過程，可用來產生新內容，對應 B 的信函與摘要</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>兩者對照</strong></td>
+                  <td>已查證</td>
+                  <td>對照「判別標籤」與「產生新資料」的基本差異</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>鑑別式模型</strong>：說明其建模 P(Y∣X)，常用於分類與迴歸，對應 A 的風險機率輸出</li>
+              <li><strong>生成式模型</strong>：說明其描述資料生成過程，可用來產生新內容，對應 B 的信函與摘要</li>
+              <li><strong>兩者對照</strong>：對照「判別標籤」與「產生新資料」的基本差異</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「輸出機率／類別／是否風險」→ 鑑別式；看到「撰寫、生成、摘要、改寫」→ 生成式；「深度學習」不是判準；CNN 可分類也可用於生成架構的一環；一個系統可以同時包含兩種模型，依各自輸出分別判定（本題正是如此）
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查鑑別式定義
+              <span>Wikipedia《Discriminative model》：建模條件分布，常用於分類</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查生成式定義
+              <span>Wikipedia《Generative model》：描述資料生成過程，可產生新資料點</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定 A
+              <span>輸出「正常／疑似詐欺」機率→分類→鑑別式</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 B
+              <span>自動撰寫通知信與案件摘要→產生新文本→生成式</span>
             </div>
           </div>
 
@@ -652,7 +662,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(49)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>與第 34 題同一判準，只是換成單一流程中兩個模型；「判斷機率」與「自動撰寫」的對比十分明確。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否在混合式 AI 系統中，依各模型輸出分別貼上鑑別式／生成式標籤，不被「機率」「深度學習」「分析資料」等詞誤導。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">機率判別（分類）</span>
+            <span class="hash-tag">產生新文本</span>
+            <span class="hash-tag">依輸出型態分類模型類型；對照關鍵字：把分數當生成</span>
+            <span class="hash-tag">深度學習等同生成</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>鑑別式模型常用於分類</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>生成式模型可產生新資料</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>兩類模型的對照</strong><br>
+            一致
           </div>
         </div>
       </article>

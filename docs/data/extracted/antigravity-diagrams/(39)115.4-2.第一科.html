@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(39) 題目解析與架構圖｜第 39 題</title>
+  <title>初級 115.4-2.第一科.(39) 題目解析與架構圖｜場景：NER 要對整句做序列標註，並建模相鄰標籤依賴；CRF 是條件式、…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(39) 題目解析與架構圖：第 39 題</h1>
+      <h1>初級 115.4-2.第一科.(39) 題目解析與架構圖：場景：NER 要對整句做序列標註，並建模相鄰標籤依賴；CRF 是條件式、…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在命名實體辨識（Named Entity Recognition, NER）任務中，模型需根據整句文字判斷每個詞的標籤，並考慮詞與詞之間的關聯性。若採用 Conditional Random Field（CRF）作為模型，下列何者最能描述其模型類型？&#x27;]</li>
+              <li>場景：NER 要對整句做序列標註，並建模相鄰標籤依賴；CRF 是條件式、無向圖模型。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">CRF</span>
+              <span class="pill">Conditional Random Field</span>
+              <span class="pill">discriminative</span>
+              <span class="pill">undirected graphical model</span>
+              <span class="pill">NER</span>
+              <span class="pill">序列標註</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在命名實體辨識（Named Entity Recognition, NER）任務中，模型需根據整句文字判斷每個詞的標籤，並考慮詞與詞之間的關聯性。若採用 Conditional Random Field（CRF）作為模型，下列何者最能描述其模型類型？&#x27;]
+            <strong>題幹重點：</strong>在命名實體辨識（Named Entity Recognition, NER）任務中，模型需根據整句文字判斷每個詞的標籤，並考慮詞與詞之間的關聯性。若採用 Conditional Random Field（CRF）作為模型，下列何者最能描述其模型類型？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              CRF＝Conditional＋Random Field：記『給定 x 判 y』的鑑別式無向圖；HMM 才是常見生成式序列模型
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 生成式模型) ❌ 錯誤</span>
+              生成式模型會建模 P(x,y)；CRF 建模的是給定觀測 x 下的條件 P(y | x)，屬鑑別式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 無監督模型) ❌ 錯誤</span>
+              CRF 是最典型的有監督序列標註模型之一。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 鑑別式模型) **最正確**</span>
+              Wikipedia 與 Lafferty 等人 2001 原論文都把 CRF 定位為 discriminative probabilistic graphical model，並列 NER 應用。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 自迴歸模型) ❌ 錯誤</span>
+              自迴歸逐位置生成；CRF 是對整段標註序列做條件建模的無向圖，不是逐 token 生成。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              CRF＝Conditional＋Random Field：記『給定 x 判 y』的鑑別式無向圖；HMM 才是常見生成式序列模型
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>CRF 原始論文</strong></td>
+                  <td>已查證</td>
+                  <td>提出用於序列切分與標註的條件機率圖模型；以三位作者代表來源呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>模型類型與應用</strong></td>
+                  <td>已查證</td>
+                  <td>明確指出 CRF 是 discriminative undirected probabilistic graphical model，並列 NER 應用</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>CRF 原始論文</strong>：提出用於序列切分與標註的條件機率圖模型；以三位作者代表來源呈現</li>
+              <li><strong>模型類型與應用</strong>：明確指出 CRF 是 discriminative undirected probabilistic graphical model，並列 NER 應用</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            CRF＝Conditional＋Random Field：記『給定 x 判 y』的鑑別式無向圖；HMM 才是常見生成式序列模型
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 CRF 定義
+              <span>公開條目明確寫CRF 是 discriminative undirected probabilistic graphic</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查原始論文
+              <span>Lafferty 等人 2001 標題即で Segmenting and Labeling Sequence Data。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>NER 序列標註正是 CRF 的經典任務。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／D
+              <span>生成式、無監督、自迴歸都不符合 CRF 的條件式監督序列模型定位。</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(39) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(39)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 CRF 的鑑別式本質，但題目已給 NER 與詞間關聯提示。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把 CRF 與 HMM、自迴歸生成模型、無監督分群區分開來。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">CRF</span>
+            <span class="hash-tag">Conditional Random Field</span>
+            <span class="hash-tag">discriminative</span>
+            <span class="hash-tag">undirected graphical model</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>CRF 為鑑別式無向圖模型並用於 NER</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>CRF 原始論文與序列標註</strong><br>
+            一致
           </div>
         </div>
       </article>

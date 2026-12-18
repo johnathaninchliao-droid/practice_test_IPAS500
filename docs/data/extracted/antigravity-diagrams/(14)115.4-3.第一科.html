@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(14) 題目解析與架構圖｜第 14 題</title>
+  <title>初級 115.4-3.第一科.(14) 題目解析與架構圖｜場景：房屋資料有高度相關的數值特徵，目標是降維並去除重複資訊。</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(14) 題目解析與架構圖：第 14 題</h1>
+      <h1>初級 115.4-3.第一科.(14) 題目解析與架構圖：場景：房屋資料有高度相關的數值特徵，目標是降維並去除重複資訊。</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某資料科學家利用房屋資料建立 AI 房價預測模型，資料中包含許多彼此高度相關的數值特徵（例如房屋總坪數、客廳坪數等）。為了降低資料維度並減少特徵間的重複資訊，最適合採用下列何種技術？&#x27;]</li>
+              <li>場景：房屋資料有高度相關的數值特徵，目標是降維並去除重複資訊。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">高度相關數值特徵</span>
+              <span class="pill">降維</span>
+              <span class="pill">去除重複資訊</span>
+              <span class="pill">主成分分析（PCA）；對照：類別編碼</span>
+              <span class="pill">標準化</span>
+              <span class="pill">異常值處理</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某資料科學家利用房屋資料建立 AI 房價預測模型，資料中包含許多彼此高度相關的數值特徵（例如房屋總坪數、客廳坪數等）。為了降低資料維度並減少特徵間的重複資訊，最適合採用下列何種技術？&#x27;]
+            <strong>題幹重點：</strong>某資料科學家利用房屋資料建立 AI 房價預測模型，資料中包含許多彼此高度相關的數值特徵（例如房屋總坪數、客廳坪數等）。為了降低資料維度並減少特徵間的重複資訊，最適合採用下列何種技術？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> PCA 將相關特徵線性組合成少數彼此正交的主成分，保留主要變異並去除重複資訊。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「高度相關、重複資訊、降維」→ PCA；看到「類別轉數值、one-hot」→ 類別編碼；看到「不同量綱／平均值與標準差」→ 標準化；看到「極端值、離群值」→ 異常值處理
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              類別編碼把類別欄位轉成數值形式，不會降低高度相關數值特徵的維度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              標準化處理量綱差異，讓特徵可比較，但不會減少維度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              異常值處理針對極端觀測值，與降低特徵維度無關。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「高度相關、重複資訊、降維」→ PCA；看到「類別轉數值、one-hot」→ 類別編碼；看到「不同量綱／平均值與標準差」→ 標準化；看到「極端值、離群值」→ 異常值處理
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>主成分分析起源</strong></td>
+                  <td>已查證</td>
+                  <td>以線性投影找出最大化變異的正交方向，後發展為 PCA</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>PCA 實務定義</strong></td>
+                  <td>已查證</td>
+                  <td>將相關變數轉為少數主成分以達到降維</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>主成分分析起源</strong>：以線性投影找出最大化變異的正交方向，後發展為 PCA</li>
+              <li><strong>PCA 實務定義</strong>：將相關變數轉為少數主成分以達到降維</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「高度相關、重複資訊、降維」→ PCA；看到「類別轉數值、one-hot」→ 類別編碼；看到「不同量綱／平均值與標準差」→ 標準化；看到「極端值、離群值」→ 異常值處理
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 PCA 定義
+              <span>Wikipedia／scikit-learn：PCA 將相關變數線性轉換為少數正交主成分，保留主要變異</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>房屋坪數等特徵高度相關，且要降低維度與重複資訊</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A/C/D
+              <span>類別編碼改型態；標準化改尺度；異常值處理改極端值</span>
             </div>
           </div>
 
@@ -650,9 +646,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(14) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(14)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「相關＋降維」幾乎直接寫出 PCA，屬典型技術配對題。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「問題型態」而不是「關鍵詞聯想」選技術：相關性與維度問題要找 PCA，不是把所有前處理都當成同一件事。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">高度相關數值特徵</span>
+            <span class="hash-tag">降維</span>
+            <span class="hash-tag">去除重複資訊</span>
+            <span class="hash-tag">主成分分析（PCA）；對照：類別編碼</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>PCA 將相關特徵轉為少數主成分</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn PCA 實作文件</strong><br>
+            一致
           </div>
         </div>
       </article>

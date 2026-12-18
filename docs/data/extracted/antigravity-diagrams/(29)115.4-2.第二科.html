@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 115.4-2.第二科.(29) 題目解析與架構圖｜場景：文字生成影片系統，題幹已給出線索——「**由隨機初始狀態開始，透過…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 115.4-2.第二科.(29) 題目解析與架構圖：場景：文字生成影片系統，題幹已給出線索——「**由隨機初始狀態開始，透過…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某 AI 團隊正在開發一套文字生成影片的系統，模型可根據輸入的描述，自動生成連續且具時間一致性的影像內容。該系統的生成過程是由隨機初始狀態開始，透過多步驟逐漸轉換為有意義的影像序列。請問下列哪一項最能敘述此類影片生成模型的核心機制？&#x27;]</li>
+              <li>場景：文字生成影片系統，題幹已給出線索——「**由隨機初始狀態開始，透過多步驟逐漸轉換**為有意義的影像序列」；問核心機制。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">擴散模型（Diffusion Model）</span>
+              <span class="pill">由高斯噪聲逐步去噪（iterative denoising）</span>
+              <span class="pill">DDPM（Ho et al.</span>
+              <span class="pill">2020）</span>
+              <span class="pill">Sohl-Dickstein et al. 2015</span>
+              <span class="pill">影片擴散（video diffusion）與時間一致性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某 AI 團隊正在開發一套文字生成影片的系統，模型可根據輸入的描述，自動生成連續且具時間一致性的影像內容。該系統的生成過程是由隨機初始狀態開始，透過多步驟逐漸轉換為有意義的影像序列。請問下列哪一項最能敘述此類影片生成模型的核心機制？&#x27;]
+            <strong>題幹重點：</strong>某 AI 團隊正在開發一套文字生成影片的系統，模型可根據輸入的描述，自動生成連續且具時間一致性的影像內容。該系統的生成過程是由隨機初始狀態開始，透過多步驟逐漸轉換為有意義的影像序列。請問下列哪一項最能敘述此類影片生成模型的核心機制？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「隨機／噪聲起始＋多步驟逐步轉換」→ 直接聯想擴散模型的反向去噪；看到「時間一致性」→ 排除「先生成獨立靜態圖再串接」；看到「一次生成」→ 排除 iterative／diffusion 以外的單次生成範式（如典型 GAN）；strong 線索 usually 藏在題幹描述裡（本題第一、二句已暗示答案）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 拼接既有影片片段) ❌ 錯誤</span>
+              那是影片剪輯／檢索式合成，不是生成模型從噪聲產出內容的核心機制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 從靜態噪聲逐步去除噪聲) **最正確**</span>
+              擴散模型的反向過程即從純高斯噪聲開始，逐步預測並移除噪聲以生成內容；影片擴散模型延續此機制並加入時間維度以維持時間一致性，完全對應題幹「隨機初始狀態＋多步驟轉換」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 先產生多張獨立靜態影像再串接) ❌ 錯誤</span>
+              獨立影像再串接難以保證題幹要求的「時間一致性」；影片擴散是在時空維度上聯合去噪。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 用 GAN 從隨機向量一次生成完整影片) ❌ 錯誤</span>
+              GAN 是一次式生成（single pass），不是「多步驟逐漸轉換」；題幹描述明確指向 iterative denoising。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「隨機／噪聲起始＋多步驟逐步轉換」→ 直接聯想擴散模型的反向去噪；看到「時間一致性」→ 排除「先生成獨立靜態圖再串接」；看到「一次生成」→ 排除 iterative／diffusion 以外的單次生成範式（如典型 GAN）；strong 線索 usually 藏在題幹描述裡（本題第一、二句已暗示答案）
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>擴散模型起源</strong></td>
+                  <td>已查證</td>
+                  <td>提出以.forward 逐步加噪、反向逐步去噪的馬可夫鏈學習資料分布</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>DDPM</strong></td>
+                  <td>已查證</td>
+                  <td>以「預測噪聲」訓練高品質影像生成；反向從純高斯噪聲逐步去噪</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>影片擴散</strong></td>
+                  <td>已查證</td>
+                  <td>把去噪生成延伸到時空維度，透過時序模組／注意力維持影片時間一致性</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>去噪直觀說明</strong></td>
+                  <td>已查證</td>
+                  <td>生成從純高斯噪聲開始，每步預測並移除部分噪聲，逐步變清晰</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>擴散模型起源</strong>：提出以.forward 逐步加噪、反向逐步去噪的馬可夫鏈學習資料分布</li>
+              <li><strong>DDPM</strong>：以「預測噪聲」訓練高品質影像生成；反向從純高斯噪聲逐步去噪</li>
+              <li><strong>影片擴散</strong>：把去噪生成延伸到時空維度，透過時序模組／注意力維持影片時間一致性</li>
+              <li><strong>去噪直觀說明</strong>：生成從純高斯噪聲開始，每步預測並移除部分噪聲，逐步變清晰</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「隨機／噪聲起始＋多步驟逐步轉換」→ 直接聯想擴散模型的反向去噪；看到「時間一致性」→ 排除「先生成獨立靜態圖再串接」；看到「一次生成」→ 排除 iterative／diffusion 以外的單次生成範式（如典型 GAN）；strong 線索 usually 藏在題幹描述裡（本題第一、二句已暗示答案）
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹描述「隨機初始狀態→多步驟轉換」
+              <span>與擴散模型反向過程一致</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              擴散模型前向加噪、反向去噪
+              <span>Sohl-Dickstein et al.（2015）；Ho et al.（2020, DDPM）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              反向生成從純高斯噪聲開始，逐步去噪
+              <span>Ultralytics Glossary；DDPM 原論文</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              影片擴散延續此機制並加上時序一致性
+              <span>arXiv:2203.09481；arXiv:2504.16081</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已直接描述擴散反向過程（隨機起始、多步驟、逐漸轉為有意義內容），只要知道擴散模型核心機制即可選 B；錯項排除不明顯但概念門檻不高。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由題幹「隨機初始＋多步驟轉換」的描述辨識擴散模型，並排除拼接、靜態圖串接、GAN 單次生成三種常見誤解；同時帶入「時間一致性」這一影片生成的關鍵要求。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">擴散模型（Diffusion Model）</span>
+            <span class="hash-tag">由高斯噪聲逐步去噪（iterative denoising）</span>
+            <span class="hash-tag">DDPM（Ho et al.</span>
+            <span class="hash-tag">2020）</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>擴散模型起源與加噪／去噪框架</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>DDPM 從高斯噪聲逐步去噪</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>影片擴散與時間一致性</strong><br>
+            一致
           </div>
         </div>
       </article>

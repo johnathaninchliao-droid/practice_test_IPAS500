@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(38) 題目解析與架構圖｜第 38 題</title>
+  <title>初級 115.4-4.第一科.(38) 題目解析與架構圖｜某行銷公司同一對話反覆修改活動企劃，多次更換目標客群/主題/文案限制；舊…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(38) 題目解析與架構圖：第 38 題</h1>
+      <h1>初級 115.4-4.第一科.(38) 題目解析與架構圖：某行銷公司同一對話反覆修改活動企劃，多次更換目標客群/主題/文案限制；舊…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，期間多次更換目標客 群、主題與文案限制。隨著舊版及新版要求持續累積，模型後續產出的企劃開始混 用不同版本的設定，且遵循最新要求的能力下降。上述情形最適合以何種概念說 明？&#x27;]</li>
+              <li>某行銷公司同一對話反覆修改活動企劃，多次更換目標客群/主題/文案限制；舊版+新版要求持續累積；後續產出混用不同版本設定、遵循最新要求能力下降。問何概念。核心：Context Rot；context engineering；過時/衝突資訊干擾；非 knowledge cutoff/model collapse/catastrophic forgetting。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Context Rot</span>
+              <span class="pill">上下文腐化</span>
+              <span class="pill">過時</span>
+              <span class="pill">衝突</span>
+              <span class="pill">累積</span>
+              <span class="pill">版本混用</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，期間多次更換目標客 群、主題與文案限制。隨著舊版及新版要求持續累積，模型後續產出的企劃開始混 用不同版本的設定，且遵循最新要求的能力下降。上述情形最適合以何種概念說 明？&#x27;]
+            <strong>題幹重點：</strong>某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，期間多次更換目標客 群、主題與文案限制。隨著舊版及新版要求持續累積，模型後續產出的企劃開始混 用不同版本的設定，且遵循最新要求的能力下降。上述情形最適合以何種概念說 明？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((C) 上下文腐化 Context Rot，累積的過時或衝突資訊干擾當前任務)</strong> 舊版/新版衝突累積→干擾→最新要求遵循下降；context rot。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              同對話累積過時/衝突+干擾→Context Rot；補救：重置/精簡 context、保留最新版、移除舊版、context engineering；訓練後無新資訊→knowledge cutoff；合成訓練→model collapse；學新忘舊→catastrophic forgetting。三者分層（推論 context vs 訓練 vs 模型參數）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 知識截止 Knowledge Cutoff，模型缺訓練後新資訊) ✗ 錯誤</span>
+              非訓練截止；是同一對話累積過時/衝突 context。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 模型崩潰 Model Collapse，反覆用合成資料訓練) ✗ 錯誤</span>
+              非訓練合成資料；推論時 context 問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 災難性遺忘 Catastrophic Forgetting，學習新任務後失去舊知識) ✗ 錯誤</span>
+              非模型參數遺忘舊知識；是 context 內衝突。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              同對話累積過時/衝突+干擾→Context Rot；補救：重置/精簡 context、保留最新版、移除舊版、context engineering；訓練後無新資訊→knowledge cutoff；合成訓練→model collapse；學新忘舊→catastrophic forgetting。三者分層（推論 context vs 訓練 vs 模型參數）
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Context Rot</strong></td>
+                  <td>已查證</td>
+                  <td>長/雜 context 下性能退化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>context engineering</strong></td>
+                  <td>已查證</td>
+                  <td>控制 context</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與其他概念區分</strong></td>
+                  <td>已查證</td>
+                  <td>邊界</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Context Rot</strong>：長/雜 context 下性能退化</li>
+              <li><strong>context engineering</strong>：控制 context</li>
+              <li><strong>與其他概念區分</strong>：邊界</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            同對話累積過時/衝突+干擾→Context Rot；補救：重置/精簡 context、保留最新版、移除舊版、context engineering；訓練後無新資訊→knowledge cutoff；合成訓練→model collapse；學新忘舊→catastrophic forgetting。三者分層（推論 context vs 訓練 vs 模型參數）
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 同一對話累積舊版+新版要求
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 衝突/過時資訊干擾當前任務
+              <span>Context rot 定義</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 最新要求遵循下降+版本混用
+              <span>context rot 現象</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/D
+              <span>區分 knowledge cutoff/model collapse/catastrophic forgetting</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(38) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(38)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分相近概念；注意「較新概念」以原題為準。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否能區分 context rot（推論時衝突累積）vs knowledge cutoff/model collapse/catastrophic forgetting。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Context Rot</span>
+            <span class="hash-tag">上下文腐化</span>
+            <span class="hash-tag">過時</span>
+            <span class="hash-tag">衝突</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Context Rot（Chroma 2025）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Context rot（Hong et al. 2025，被 RLM 引用）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Model collapse（與區分）</strong><br>
+            已查證
           </div>
         </div>
       </article>

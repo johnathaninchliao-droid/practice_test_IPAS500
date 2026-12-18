@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(11) 題目解析與架構圖｜第 11 題</title>
+  <title>初級 115.4-2.第一科.(11) 題目解析與架構圖｜場景：保險理賠風險模型擬用「性別」預測愛滋病毒感染風險，資料治理委員會異…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(11) 題目解析與架構圖：第 11 題</h1>
+      <h1>初級 115.4-2.第一科.(11) 題目解析與架構圖：場景：保險理賠風險模型擬用「性別」預測愛滋病毒感染風險，資料治理委員會異…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司建立理賠風險預測模型時，資料科學家在特徵選擇階段提出以「性別」作為預測愛滋病毒感染風險的輸入特徵之一。資料治理委員會在審查特徵清單時，對此提出異議。下列哪一項理由最能說明「以性別預測愛滋病毒感染風險」是不適當的原因？&#x27;]</li>
+              <li>場景：保險理賠風險模型擬用「性別」預測愛滋病毒感染風險，資料治理委員會異議；問最不能接受的根本理由。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">敏感特徵（sensitive attribute）</span>
+              <span class="pill">代理特徵（proxy）</span>
+              <span class="pill">歧視性標籤</span>
+              <span class="pill">公平性原則</span>
+              <span class="pill">性別</span>
+              <span class="pill">愛滋病（HIV）汙名</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司建立理賠風險預測模型時，資料科學家在特徵選擇階段提出以「性別」作為預測愛滋病毒感染風險的輸入特徵之一。資料治理委員會在審查特徵清單時，對此提出異議。下列哪一項理由最能說明「以性別預測愛滋病毒感染風險」是不適當的原因？&#x27;]
+            <strong>題幹重點：</strong>某保險公司建立理賠風險預測模型時，資料科學家在特徵選擇階段提出以「性別」作為預測愛滋病毒感染風險的輸入特徵之一。資料治理委員會在審查特徵清單時，對此提出異議。下列哪一項理由最能說明「以性別預測愛滋病毒感染風險」是不適當的原因？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 代理特徵強化歧視標籤、違反公平)</strong> Wikipedia：公平性旨在修正自動決策中的算法偏差，敏感特徵（如性別、種族）會造成不公平；以性別作為 HIV 感染風險代理，會把刻板印象／汙名制度化，直接違反公平性。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「敏感特徵（性別、種族、宗教、年齡等）用於風險／核保／授信決策」，首先聯想公平性與歧視；區分「技術理由（編碼、缺失、效能）」與「治理理由（歧視、公平、法規）」；題目問「不適當原因」通常要後者；「代理特徵（proxy）」即使非直接敏感變數，只要會重建敏感群體差異，同樣有公平疑慮
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 類別變數需編碼) ❌ 技術性理由，非根本</span>
+              編碼複雜度是純工程問題，任何類別變數都需編碼，不構成「不適當」的倫理／治理理由。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 可能有缺失值) ❌ 技術性理由，非根本</span>
+              缺失值可用補值處理，檢查仍未切中「以敏感特徵預測感染風險」的核心問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 統計相關性有限) ❌ 次要／間接</span>
+              即使相關性高，「用敏感特徵做風險標籤」仍不公平；把理由歸為效能，未觸及治理核心。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「敏感特徵（性別、種族、宗教、年齡等）用於風險／核保／授信決策」，首先聯想公平性與歧視；區分「技術理由（編碼、缺失、效能）」與「治理理由（歧視、公平、法規）」；題目問「不適當原因」通常要後者；「代理特徵（proxy）」即使非直接敏感變數，只要會重建敏感群體差異，同樣有公平疑慮
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>公平性與敏感特徵</strong></td>
+                  <td>已查證</td>
+                  <td>公平性旨在修正自動決策偏差，敏感變數導致不公平</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>AI 倫理公平原則</strong></td>
+                  <td>已查證</td>
+                  <td>Fairness 是 AI 倫理核心原則之一</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>我國 AI 治理避免歧視</strong></td>
+                  <td>已查證</td>
+                  <td>條文要求避免偏差、歧視</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>公平性與敏感特徵</strong>：公平性旨在修正自動決策偏差，敏感變數導致不公平</li>
+              <li><strong>AI 倫理公平原則</strong>：Fairness 是 AI 倫理核心原則之一</li>
+              <li><strong>我國 AI 治理避免歧視</strong>：條文要求避免偏差、歧視</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「敏感特徵（性別、種族、宗教、年齡等）用於風險／核保／授信決策」，首先聯想公平性與歧視；區分「技術理由（編碼、缺失、效能）」與「治理理由（歧視、公平、法規）」；題目問「不適當原因」通常要後者；「代理特徵（proxy）」即使非直接敏感變數，只要會重建敏感群體差異，同樣有公平疑慮
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查公平性定義
+              <span>Wikipedia：fairness 修正自動決策偏差，敏感特徵造成不公平</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              定位題幹
+              <span>「性別」是敏感特徵，用於「感染風險」是高風險決策情境</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              評 C
+              <span>代理特徵強化歧視標籤，直接違反公平 → 最根本理由</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排 A／B
+              <span>編碼、缺失為可解決的技術問題，非「不適當」核心</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(11) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(11)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解敏感特徵與公平性；但 A、B、D 明顯是技術／效能理由，相較之下 C 的倫理理由突出，可選出。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識「敏感特徵用於風險決策」的公平性問題，並區分技術性理由與治理性理由。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">敏感特徵（sensitive attribute）</span>
+            <span class="hash-tag">代理特徵（proxy）</span>
+            <span class="hash-tag">歧視性標籤</span>
+            <span class="hash-tag">公平性原則</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>公平性與敏感特徵偏差</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>AI 倫理公平原則</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>我國避免偏差歧視</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-1.第一科.(44) 題目解析與架構圖｜場景：金額型數值特徵高度右偏，少數極大值拉長尾端；目標是降低極端值對模型…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-1.第一科.(44) 題目解析與架構圖：場景：金額型數值特徵高度右偏，少數極大值拉長尾端；目標是降低極端值對模型…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某零售業者建立顧客行為預測模型，資料集中包含「年消費金額」、「平均單筆交易金額」及「會員年資」等數值型特徵。資料分析顯示，部分金額特徵呈現高度偏態分布，少數樣本的數值顯著高於多數觀測值。為降低極端值對模型學習穩定性的影響，下列哪一種特徵工程方法最適合？&#x27;]</li>
+              <li>場景：金額型數值特徵高度右偏，少數極大值拉長尾端；目標是降低極端值對模型學習穩定性的影響，不是做類別編碼或處理類別不平衡。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">高度偏態</span>
+              <span class="pill">右偏</span>
+              <span class="pill">少數極端大值</span>
+              <span class="pill">Log Transformation</span>
+              <span class="pill">壓縮尺度</span>
+              <span class="pill">Binning</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某零售業者建立顧客行為預測模型，資料集中包含「年消費金額」、「平均單筆交易金額」及「會員年資」等數值型特徵。資料分析顯示，部分金額特徵呈現高度偏態分布，少數樣本的數值顯著高於多數觀測值。為降低極端值對模型學習穩定性的影響，下列哪一種特徵工程方法最適合？&#x27;]
+            <strong>題幹重點：</strong>某零售業者建立顧客行為預測模型，資料集中包含「年消費金額」、「平均單筆交易金額」及「會員年資」等數值型特徵。資料分析顯示，部分金額特徵呈現高度偏態分布，少數樣本的數值顯著高於多數觀測值。為降低極端值對模型學習穩定性的影響，下列哪一種特徵工程方法最適合？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              數值特徵「右偏、長尾、少數極大值」→ 優先想到 log／Box-Cox／Yeo-Johnson 等 power transformation；看到 one-hot／resampling 要回頭檢查資料型態與任務
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 對數轉換) **最正確**</span>
+              `log(x)` 屬單調非線性變換，會壓縮大值間距、拉伸小值相對尺度，能降低右偏與極端值主導；是金額／收入等正偏數值特徵的常見預處理。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 區間化) ❌ 錯誤</span>
+              Binning 把連續值切成區間，會丟失區間內精細資訊；可用於離散化，但不是題幹「降低高度偏態極端值影響」的首選。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C One-hot 編碼) ❌ 錯誤</span>
+              One-hot 用於**類別型**特徵（如性別、類別標籤）；金額是連續數值，不適合直接 one-hot。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 隨機重抽樣) ❌ 錯誤</span>
+              Resampling 主要處理**類別不平衡**（少數類樣本不足），而非修正單一數值特徵的偏態分布；且隨機抽樣可能丟失資訊。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              數值特徵「右偏、長尾、少數極大值」→ 優先想到 log／Box-Cox／Yeo-Johnson 等 power transformation；看到 one-hot／resampling 要回頭檢查資料型態與任務
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Log／power transformation</strong></td>
+                  <td>已查證</td>
+                  <td>透過可調參數的冪次變換穩定變異數、使分布更接近對稱，是對數轉換的統計基礎之一</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>正規化與尺度處理</strong></td>
+                  <td>已查證</td>
+                  <td>說明特徵尺度調整可改善訓練；log scaling 是處理長尾數值常見做法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方預處理工具</strong></td>
+                  <td>已查證</td>
+                  <td>提供 LogTransformer／FunctionTransformer 等實作，文件明確說明可套用 log 変換處理偏態資料</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Log／power transformation</strong>：透過可調參數的冪次變換穩定變異數、使分布更接近對稱，是對數轉換的統計基礎之一</li>
+              <li><strong>正規化與尺度處理</strong>：說明特徵尺度調整可改善訓練；log scaling 是處理長尾數值常見做法</li>
+              <li><strong>官方預處理工具</strong>：提供 LogTransformer／FunctionTransformer 等實作，文件明確說明可套用 log 変換處理偏態資料</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            數值特徵「右偏、長尾、少數極大值」→ 優先想到 log／Box-Cox／Yeo-Johnson 等 power transformation；看到 one-hot／resampling 要回頭檢查資料型態與任務
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              先確認題幹是連續數值特徵的右偏，而非類別不平衡
+              <span>題幹：「年消費金額／平均單筆交易金額」「高度偏態」「少數樣本數值顯著高於多數」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 log transformation 的效果
+              <span>Google ML Crash Course normalization：log scaling 可處理長尾；Featu</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查統計基礎
+              <span>Box &amp; Cox（1964）提出 transformation family，目的包含穩定變異數與改善常態性</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B／C／D
+              <span>scikit-learn preprocessing：OneHotEncoder 用於 categorical feat</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(44)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道偏態與極端值應由尺度變換處理；但「金額高度右偏」是很強的線索，三個錯項又分屬明顯不同任務，排除不難。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨「數值特徵偏態處理」與「類別編碼／類別不平衡處理」，並把 log transformation 與壓縮大值尺度的效果連起來。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">高度偏態</span>
+            <span class="hash-tag">右偏</span>
+            <span class="hash-tag">少數極端大值</span>
+            <span class="hash-tag">Log Transformation</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>Log scaling／log transformation 用於長尾與尺度調整</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>變換的統計動機（穩定變異數、改善分布）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>One-hot 用於類別特徵；預處理工具分類</strong><br>
+            一致
           </div>
         </div>
       </article>

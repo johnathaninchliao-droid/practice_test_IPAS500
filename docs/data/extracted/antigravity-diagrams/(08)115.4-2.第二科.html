@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(08) 題目解析與架構圖｜第 08 題</title>
+  <title>初級 115.4-2.第二科.(08) 題目解析與架構圖｜場景：以餐廳訂位為例說明 Webhook 的事件觸發、系統主動回呼邏輯；…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(08) 題目解析與架構圖：第 08 題</h1>
+      <h1>初級 115.4-2.第二科.(08) 題目解析與架構圖：場景：以餐廳訂位為例說明 Webhook 的事件觸發、系統主動回呼邏輯；…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在自動化工作流程中，Webhook 是一種由事件觸發、系統會主動回應的機制，請問下列何者最符合此運作邏輯？&#x27;]</li>
+              <li>場景：以餐廳訂位為例說明 Webhook 的事件觸發、系統主動回呼邏輯；四選項分別類比輪詢、公開看板、事件回呼與定期電子報。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Webhook</span>
+              <span class="pill">事件驅動（event-driven）</span>
+              <span class="pill">主動推送（push）</span>
+              <span class="pill">輪詢（polling）</span>
+              <span class="pill">回呼（callback）</span>
+              <span class="pill">預設條件與目的地</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在自動化工作流程中，Webhook 是一種由事件觸發、系統會主動回應的機制，請問下列何者最符合此運作邏輯？&#x27;]
+            <strong>題幹重點：</strong>在自動化工作流程中，Webhook 是一種由事件觸發、系統會主動回應的機制，請問下列何者最符合此運作邏輯？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 空位釋出即依約定方式通知)</strong> Wikipedia 定義 Webhook 為由事件觸發的 HTTP 回呼；n8n 文件說明 Webhook 接收外部事件並觸發流程，與「條件符合即主動傳送」一致。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「每隔／定期」→ 輪詢或排程；看到「當…發生時，系統主動通知／回呼到指定網址」→ Webhook
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 每 10 分鐘主動重查) ❌ 錯</span>
+              這是輪詢（polling）：由使用者端定時拉取，不是事件發生時由系統主動推送。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 公開看板隨時查看) ❌ 錯</span>
+              屬於拉取式資訊揭露，沒有「事件觸發→主動回呼」的動作。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 定期寄送電子報) ❌ 錯</span>
+              屬排程批次通知，與特定事件即時觸發不同。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「每隔／定期」→ 輪詢或排程；看到「當…發生時，系統主動通知／回呼到指定網址」→ Webhook
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Webhook 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明 Webhook 是由事件觸發、以 HTTP 回呼傳送資訊的機制</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Webhook 節點實作</strong></td>
+                  <td>已查證</td>
+                  <td>說明接收外部事件並觸發自動化流程</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Webhook 定義</strong>：說明 Webhook 是由事件觸發、以 HTTP 回呼傳送資訊的機制</li>
+              <li><strong>Webhook 節點實作</strong>：說明接收外部事件並觸發自動化流程</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「每隔／定期」→ 輪詢或排程；看到「當…發生時，系統主動通知／回呼到指定網址」→ Webhook
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確立定義
+              <span>Webhook＝事件觸發的 HTTP 回呼，系統主動將資訊送到事先約定目的地</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查公開資料
+              <span>Wikipedia《Webhook》與 n8n Webhook 文件皆支持事件驅動、主動回呼</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              逐一映射
+              <span>A 是定時輪詢；B 是被動查看；D 是定期批次；只有 C 是「空位釋出（事件）→ 立即依約定方式通知」</span>
             </div>
           </div>
 
@@ -650,9 +646,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(08) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(08)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>生活化比喻清楚，只要掌握「事件觸發、主動回呼」即可作答，不需技術背景。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區辨事件驅動推送與輪詢／排程／被動查詢三種相似但本質不同的模式，並把抽象定義映射到生活化情境。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Webhook</span>
+            <span class="hash-tag">事件驅動（event-driven）</span>
+            <span class="hash-tag">主動推送（push）</span>
+            <span class="hash-tag">輪詢（polling）</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Webhook 由事件觸發並主動回呼</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Webhook 接收外部事件觸發流程</strong><br>
+            一致
           </div>
         </div>
       </article>

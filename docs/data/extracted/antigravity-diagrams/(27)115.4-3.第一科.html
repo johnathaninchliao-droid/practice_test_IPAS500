@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(27) 題目解析與架構圖｜第 27 題</title>
+  <title>初級 115.4-3.第一科.(27) 題目解析與架構圖｜場景：用歷史氣象（溫度、濕度）與進出人數，預測明日**總用電量 kWh*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(27) 題目解析與架構圖：第 27 題</h1>
+      <h1>初級 115.4-3.第一科.(27) 題目解析與架構圖：場景：用歷史氣象（溫度、濕度）與進出人數，預測明日**總用電量 kWh*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某集團為響應淨零排放政策，計劃引進智慧節能系統，利用歷史氣象觀測資料（如溫度、濕度）與大樓進出人數，來預測總部大樓明日的總用電量（kWh），以利最佳化空調冰水主機的運轉排程。請問下列哪一組「任務類型／演算法／評估指標」的組合最適合此應用需求？&#x27;]</li>
+              <li>場景：用歷史氣象（溫度、濕度）與進出人數，預測明日**總用電量 kWh**，以安排冰水主機排程；輸出是連續數值。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">預測 kWh</span>
+              <span class="pill">連續數值</span>
+              <span class="pill">迴歸</span>
+              <span class="pill">XGBoost Regressor</span>
+              <span class="pill">MAPE；對照關鍵字：分類標籤</span>
+              <span class="pill">F1</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某集團為響應淨零排放政策，計劃引進智慧節能系統，利用歷史氣象觀測資料（如溫度、濕度）與大樓進出人數，來預測總部大樓明日的總用電量（kWh），以利最佳化空調冰水主機的運轉排程。請問下列哪一組「任務類型／演算法／評估指標」的組合最適合此應用需求？&#x27;]
+            <strong>題幹重點：</strong>某集團為響應淨零排放政策，計劃引進智慧節能系統，利用歷史氣象觀測資料（如溫度、濕度）與大樓進出人數，來預測總部大樓明日的總用電量（kWh），以利最佳化空調冰水主機的運轉排程。請問下列哪一組「任務類型／演算法／評估指標」的組合最適合此應用需求？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 迴歸／XGBoost Regressor／MAPE)</strong> kWh 是連續數值，屬迴歸任務；XGBoost 官方文件支援回歸器；MAPE 以百分比表示相對誤差，適合正數且具實際業務意義的用電量預測指標。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先看輸出：連續數值 → 迴歸；離散類別 → 分類；無標籤分組 → 分群；再看演算法是否支援該任務：XGBoost Regressor 對迴歸；Isolation Forest 對異常；K-Means 對分群；最後看指標：MAPE／MAE／MSE 對迴歸；F1／Recall／Accuracy 對分類（Accuracy 亦可見於部分分群脈絡但非本題）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 分類／決策樹／F1-Score) ❌ 不適合</span>
+              題幹不是要判斷類別，而是預測具體用電量；F1 是分類指標，需有類別標籤與-precision/recall，不適用連續 kWh。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 分群／K-Means／Accuracy) ❌ 不適合</span>
+              K-Means 用於無標籤分群；本題有歷史用電量作為監督目標。Accuracy 也不是迴歸評估指標。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 迴歸／Isolation Forest／Recall) ❌ 不適合</span>
+              Isolation Forest 主要用於異常偵測，不是標準迴歸預測器；Recall 是分類指標，無法衡量 kWh 預測誤差。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先看輸出：連續數值 → 迴歸；離散類別 → 分類；無標籤分組 → 分群；再看演算法是否支援該任務：XGBoost Regressor 對迴歸；Isolation Forest 對異常；K-Means 對分群；最後看指標：MAPE／MAE／MSE 對迴歸；F1／Recall／Accuracy 對分類（Accuracy 亦可見於部分分群脈絡但非本題）
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>XGBoost Regressor</strong></td>
+                  <td>已查證</td>
+                  <td>說明 XGBoost 可作為梯度提升迴歸器，處理監督式數值預測</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>MAPE 定義</strong></td>
+                  <td>已查證</td>
+                  <td>界定 MAPE 為平均絕對百分比誤差，用於衡量預測相對誤差</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>迴歸任務</strong></td>
+                  <td>已查證</td>
+                  <td>對照迴歸模型預測連續數值，而非類別</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>分類指標對照</strong></td>
+                  <td>已查證</td>
+                  <td>說明 F1 與 Recall 適用分類，排除 B、D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>XGBoost Regressor</strong>：說明 XGBoost 可作為梯度提升迴歸器，處理監督式數值預測</li>
+              <li><strong>MAPE 定義</strong>：界定 MAPE 為平均絕對百分比誤差，用於衡量預測相對誤差</li>
+              <li><strong>迴歸任務</strong>：對照迴歸模型預測連續數值，而非類別</li>
+              <li><strong>分類指標對照</strong>：說明 F1 與 Recall 適用分類，排除 B、D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先看輸出：連續數值 → 迴歸；離散類別 → 分類；無標籤分組 → 分群；再看演算法是否支援該任務：XGBoost Regressor 對迴歸；Isolation Forest 對異常；K-Means 對分群；最後看指標：MAPE／MAE／MSE 對迴歸；F1／Recall／Accuracy 對分類（Accuracy 亦可見於部分分群脈絡但非本題）
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              判定任務型態
+              <span>目標是明日總用電量 kWh，為連續數值 → 迴歸</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 XGBoost 能力
+              <span>XGBoost 官方文件提供 regression 設定，可用於監督式數值預測</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查 MAPE 定義
+              <span>scikit-learn：mean_absolute_percentage_error 計算平均絕對百分比誤差</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              評估 A
+              <span>用電量為正數，MAPE 能以百分比直觀呈現預測偏差，適合業務報表</span>
             </div>
           </div>
 
@@ -651,8 +668,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(27)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>判斷「kWh 是連續值」不難，但需同時排除三組看似合理卻任務／指標錯配的選項，屬基礎整合題。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「應用場景的輸出型態」正確對應到任務、演算法與評估指標三層，避免只因看到 AI 節能就亂配分類或異常偵測。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">預測 kWh</span>
+            <span class="hash-tag">連續數值</span>
+            <span class="hash-tag">迴歸</span>
+            <span class="hash-tag">XGBoost Regressor</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>XGBoost 支援迴歸任務</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>MAPE 為平均絕對百分比誤差</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>迴歸預測連續數值</strong><br>
+            一致
           </div>
         </div>
       </article>

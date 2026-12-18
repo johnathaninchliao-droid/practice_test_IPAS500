@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(14) 題目解析與架構圖｜第 14 題</title>
+  <title>初級 115.4-2.第二科.(14) 題目解析與架構圖｜場景：軟體公司評估導入 Agentic Coding 工具（如 Clau…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(14) 題目解析與架構圖：第 14 題</h1>
+      <h1>初級 115.4-2.第二科.(14) 題目解析與架構圖：場景：軟體公司評估導入 Agentic Coding 工具（如 Clau…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某軟體開發公司評估導入 Agentic Coding 工具（如 Claude Code），並規劃相應的人工審核機制。請問下列何者最能正確敘述此類工具在開發流程中，所支援的核心操作能力？&#x27;]</li>
+              <li>場景：軟體公司評估導入 Agentic Coding 工具（如 Claude Code），並規劃人工審核；題目問此類工具在開發流程中的核心操作能力。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Agentic Coding</span>
+              <span class="pill">Claude Code</span>
+              <span class="pill">讀寫檔案</span>
+              <span class="pill">終端機指令</span>
+              <span class="pill">測試與建置</span>
+              <span class="pill">版本提交（commit）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某軟體開發公司評估導入 Agentic Coding 工具（如 Claude Code），並規劃相應的人工審核機制。請問下列何者最能正確敘述此類工具在開發流程中，所支援的核心操作能力？&#x27;]
+            <strong>題幹重點：</strong>某軟體開發公司評估導入 Agentic Coding 工具（如 Claude Code），並規劃相應的人工審核機制。請問下列何者最能正確敘述此類工具在開發流程中，所支援的核心操作能力？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 讀寫檔案＋終端機＋commit)</strong> Anthropic Claude Code 官方概述說明其可在開發環境中讀取、編輯檔案、執行指令並處理 git 工作流程，正是多步驟代理能力。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              出現「Agentic／代理式編碼」時，聯想「能讀寫檔案、執行指令、完成多步驟任務」；若選項說「只能建議、不能改檔」，通常是在描述舊一代助手
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 僅提供建議、無法改檔) ❌ 錯</span>
+              這是傳統程式碼補全助手的描述；Claude Code 官方文件明確說明可讀寫檔案、執行指令，屬代理式編碼能力。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 只做設計規劃) ❌ 錯</span>
+              把代理式工具降級為架構顧問；與官方所述直接介入開發流程不符。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 只寫程式、不做測試與版控) ❌ 錯</span>
+              低估工具能力；Claude Code 可執行測試、建置與提交等操作（仍建議人工審核）。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              出現「Agentic／代理式編碼」時，聯想「能讀寫檔案、執行指令、完成多步驟任務」；若選項說「只能建議、不能改檔」，通常是在描述舊一代助手
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Claude Code 核心能力</strong></td>
+                  <td>已查證</td>
+                  <td>說明可讀寫檔案、執行終端機指令、使用 git 等開發工作流程</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>代理式編碼產品</strong></td>
+                  <td>已查證</td>
+                  <td>說明其為可在終端機與開發環境中行動的 AI 編碼代理</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Claude Code 核心能力</strong>：說明可讀寫檔案、執行終端機指令、使用 git 等開發工作流程</li>
+              <li><strong>代理式編碼產品</strong>：說明其為可在終端機與開發環境中行動的 AI 編碼代理</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            出現「Agentic／代理式編碼」時，聯想「能讀寫檔案、執行指令、完成多步驟任務」；若選項說「只能建議、不能改檔」，通常是在描述舊一代助手
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認題目
+              <span>問 Agentic Coding 的核心操作能力</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方文件
+              <span>Claude Code Overview 說明可讀寫檔案、執行指令、處理 git 流程</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照選項
+              <span>B 完整涵蓋讀寫、終端機、測試、提交等多步驟能力</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他
+              <span>A／C／D 都限縮為建議或局部輔助，與代理式能力不符</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(14) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(14)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>選項對比清楚，重點在「代理能實際動手」此一核心差異，無需技術細節或計算。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握 Agentic Coding 相較傳統程式碼助手的關鍵差異——能主動採取多步驟行動（讀寫檔案、跑測試、提交版本），同時提醒人工審核機制仍必要。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Agentic Coding</span>
+            <span class="hash-tag">Claude Code</span>
+            <span class="hash-tag">讀寫檔案</span>
+            <span class="hash-tag">終端機指令</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Claude Code 可讀寫檔案並執行開發指令</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>代理式編碼產品定位</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(37) 題目解析與架構圖｜第 37 題</title>
+  <title>初級 115.4-1.第一科.(37) 題目解析與架構圖｜場景：布料瑕疵檢測需「3 秒內完成判定」且有尖峰延遲；瓶頸在即時處理／推…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(37) 題目解析與架構圖：第 37 題</h1>
+      <h1>初級 115.4-1.第一科.(37) 題目解析與架構圖：場景：布料瑕疵檢測需「3 秒內完成判定」且有尖峰延遲；瓶頸在即時處理／推…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某紡織製造公司導入 AI 系統進行布料瑕疵檢測，每天需處理來自 30 條產線的影像資料，包括高解析度照片、感測器數值、生產參數記錄等多種格式。該公司收集的資料量從每日 2GB 增長至 50GB，且需在布料離開產線前的 3 秒內完成瑕疵判定。近期團隊發現系統在尖峰時段容易出現判定延遲，影響製程節奏。若要優先改善此問題，下列哪一種做法最適合？&#x27;]</li>
+              <li>場景：布料瑕疵檢測需「3 秒內完成判定」且有尖峰延遲；瓶頸在即時處理／推論延遲，不是儲存、格式或品質。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">3 秒內判定</span>
+              <span class="pill">尖峰延遲</span>
+              <span class="pill">即時推論</span>
+              <span class="pill">edge inference</span>
+              <span class="pill">低延遲</span>
+              <span class="pill">計算資源配置</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某紡織製造公司導入 AI 系統進行布料瑕疵檢測，每天需處理來自 30 條產線的影像資料，包括高解析度照片、感測器數值、生產參數記錄等多種格式。該公司收集的資料量從每日 2GB 增長至 50GB，且需在布料離開產線前的 3 秒內完成瑕疵判定。近期團隊發現系統在尖峰時段容易出現判定延遲，影響製程節奏。若要優先改善此問題，下列哪一種做法最適合？&#x27;]
+            <strong>題幹重點：</strong>某紡織製造公司導入 AI 系統進行布料瑕疵檢測，每天需處理來自 30 條產線的影像資料，包括高解析度照片、感測器數值、生產參數記錄等多種格式。該公司收集的資料量從每日 2GB 增長至 50GB，且需在布料離開產線前的 3 秒內完成瑕疵判定。近期團隊發現系統在尖峰時段容易出現判定延遲，影響製程節奏。若要優先改善此問題，下列哪一種做法最適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先抓題幹指定的痛點（此題是「3 秒內／尖峰延遲」），再選能直接消除該瓶頸的做法；看到即時判定＋延遲 → 優先想到即時處理與推論計算資源（edge inference／GPU），而非儲存、格式或清理
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 擴充儲存容量) ❌ 錯誤</span>
+              題幹痛點是「判定延遲」，不是存不下；擴充儲存解決長期累積，不能降低推論延遲
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 強化即時處理與推論計算資源) **最正確**</span>
+              直接對應 3 秒內判定與尖峰延遲；業界做法是在 edge 用 GPU／加速器的 local inference 降低延遲。AWS SageMaker Edge：製造流程毫秒至數秒，需 low-latency 處理影像串流；NetApp/Lenovo TR-4886：near-zero latency 的 continuous data streams
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 調整資料格式標準) ❌ 錯誤</span>
+              整合複雜度不是本題痛點；格式標準化有助資料整合，但無法解決尖峰推論延遲
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 增加資料驗證與清理) ❌ 錯誤</span>
+              提升資料品質是長期正確方向，但題幹明說延遲發生在尖峰時段的判定，屬計算資源瓶頸
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先抓題幹指定的痛點（此題是「3 秒內／尖峰延遲」），再選能直接消除該瓶頸的做法；看到即時判定＋延遲 → 優先想到即時處理與推論計算資源（edge inference／GPU），而非儲存、格式或清理
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>邊緣即時瑕疵偵測</strong></td>
+                  <td>已查證</td>
+                  <td>在近端運算做本地推論，降低延遲並降低儲存／網路成本；實測 Jetson Nano 64 ms（分類）、132 ms（分割）</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>near-zero latency 資料串流</strong></td>
+                  <td>已查證</td>
+                  <td>針對 continuous data streams 在邊緣以 GPU 推論，滿足 near-zero latency</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>AI 視覺檢測的量能規劃</strong></td>
+                  <td>已查證</td>
+                  <td>依同時處理的影像串流數配置 GPU（A2／L4），避免延遲瓶頸</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>邊緣即時瑕疵偵測</strong>：在近端運算做本地推論，降低延遲並降低儲存／網路成本；實測 Jetson Nano 64 ms（分類）、132 ms（分割）</li>
+              <li><strong>near-zero latency 資料串流</strong>：針對 continuous data streams 在邊緣以 GPU 推論，滿足 near-zero latency</li>
+              <li><strong>AI 視覺檢測的量能規劃</strong>：依同時處理的影像串流數配置 GPU（A2／L4），避免延遲瓶頸</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先抓題幹指定的痛點（此題是「3 秒內／尖峰延遲」），再選能直接消除該瓶頸的做法；看到即時判定＋延遲 → 優先想到即時處理與推論計算資源（edge inference／GPU），而非儲存、格式或清理
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              製造瑕疵偵測需在毫秒～數秒內處理影像串流，靠 low-latency 本地推論
+              <span>AWS SageMaker Edge blog (2021)：`camera streams ... need to b</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              near-zero latency 的 continuous data streams 靠邊緣 GPU 推論
+              <span>NetApp/Lenovo TR-4886：`require the processing of continuous</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              GPU／加速器選用直接影響可支援的串流數與延遲
+              <span>Lenovo LP2178：A2 vs L4 差別明顯，advanced model 需更多 GPU 資源</span>
             </div>
           </div>
 
@@ -650,9 +656,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(37) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(37)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已明示問題是「判定延遲」，選能降低延遲的推論資源配置即可；data 量成長與多格式是干擾資訊，屬情境判讀題。</p>
         </div>
       </article>
 
@@ -662,7 +668,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從題幹的「3 秒內、尖峰延遲」鎖定真正瓶頸（即時推論計算資源），不被大量數據（2GB→50GB）與多格式誤導到儲存或整合方案。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">3 秒內判定</span>
+            <span class="hash-tag">尖峰延遲</span>
+            <span class="hash-tag">即時推論</span>
+            <span class="hash-tag">edge inference</span>
           </div>
         </div>
       </article>
@@ -671,8 +680,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>即時瑕疵偵測與低延遲邊緣推論</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>near-zero latency 資料串流架構</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>GPU 配置影響視覺檢測量能</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(45) 題目解析與架構圖｜第 45 題</title>
+  <title>初級 115.4-1.第一科.(45) 題目解析與架構圖｜場景：深層網路訓練停滯，訓練誤差不降、參數更新極小；題幹已指定問題與「梯…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(45) 題目解析與架構圖：第 45 題</h1>
+      <h1>初級 115.4-1.第一科.(45) 題目解析與架構圖：場景：深層網路訓練停滯，訓練誤差不降、參數更新極小；題幹已指定問題與「梯…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某團隊訓練深層神經網路模型時，發現訓練誤差長時間幾乎未下降，模型參數更新幅度極小，呈現學習停滯現象。若研判問題與梯度傳遞效率有關，下列何者最適合的改善策略？&#x27;]</li>
+              <li>場景：深層網路訓練停滯，訓練誤差不降、參數更新極小；題幹已指定問題與「梯度傳遞效率」有關，指向 vanishing gradient。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">梯度消失</span>
+              <span class="pill">gradient vanishing</span>
+              <span class="pill">參數更新幅度極小</span>
+              <span class="pill">訓練停滯</span>
+              <span class="pill">啟動函數</span>
+              <span class="pill">ReLU</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某團隊訓練深層神經網路模型時，發現訓練誤差長時間幾乎未下降，模型參數更新幅度極小，呈現學習停滯現象。若研判問題與梯度傳遞效率有關，下列何者最適合的改善策略？&#x27;]
+            <strong>題幹重點：</strong>某團隊訓練深層神經網路模型時，發現訓練誤差長時間幾乎未下降，模型參數更新幅度極小，呈現學習停滯現象。若研判問題與梯度傳遞效率有關，下列何者最適合的改善策略？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「深層網路＋訓練誤差不降＋參數更新極小＋梯度傳遞」→ 先想 vanishing gradient；在選項中找「啟動函數／ReLU／梯度裁剪／殘差連接／正規化」等直接作用於梯度流的做法
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 延長訓練時間) ❌ 錯誤</span>
+              若梯度已接近 0，再多 epoch 也無法有效更新參數；延長時間只增加成本，不解決梯度傳遞效率。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 增加訓練樣本數量) ❌ 錯誤</span>
+              樣本數不足會影響泛化，但題幹是 training error 也不下降且梯度很小；增加資料無法修復反向傳播中的梯度衰減。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 調整啟動函數) **最正確**</span>
+              sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失；改用 ReLU 等導數不易飽和的啟動函數，可改善梯度流動與訓練穩定性。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 簡化模型結構以降低過度擬合) ❌ 錯誤</span>
+              題幹是**欠擬合／訓練停滯**，不是過度擬合；簡化模型雖可能縮短梯度傳播路徑，但理由寫「降低過度擬合」與情境不符。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「深層網路＋訓練誤差不降＋參數更新極小＋梯度傳遞」→ 先想 vanishing gradient；在選項中找「啟動函數／ReLU／梯度裁剪／殘差連接／正規化」等直接作用於梯度流的做法
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>梯度消失的歷史</strong></td>
+                  <td>已查證</td>
+                  <td>指出深層網路以 sigmoid 等飽和傳播時，梯度連乘後會指數衰減</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>啟動函數與梯度</strong></td>
+                  <td>已查證</td>
+                  <td>說明 ReLU 在正區導數為 1、不易飽和，相較 sigmoid／tanh 較能緩解梯度消失</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Backpropagation 機制</strong></td>
+                  <td>已查證</td>
+                  <td>說明梯度如何由損失往回傳；梯度很小會使參數更新幅度極小</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>梯度消失的歷史</strong>：指出深層網路以 sigmoid 等飽和傳播時，梯度連乘後會指數衰減</li>
+              <li><strong>啟動函數與梯度</strong>：說明 ReLU 在正區導數為 1、不易飽和，相較 sigmoid／tanh 較能緩解梯度消失</li>
+              <li><strong>Backpropagation 機制</strong>：說明梯度如何由損失往回傳；梯度很小會使參數更新幅度極小</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「深層網路＋訓練誤差不降＋參數更新極小＋梯度傳遞」→ 先想 vanishing gradient；在選項中找「啟動函數／ReLU／梯度裁剪／殘差連接／正規化」等直接作用於梯度流的做法
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              由「訓練誤差幾乎未下降＋更新幅度極小」判定梯度接近 0
+              <span>Google backpropagation：梯度決定參數更新；梯度小則更新小</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查梯度消失原因
+              <span>Schalkoff 回顧：Hochreiter 1991 指出深層網路的 vanishing/exploding gra</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查可行的初級改善策略
+              <span>Google activation functions／MXNet：ReLU 較不易飽和，常用來改善深層網路的梯度流動</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A、B、D
+              <span>A 只延長時間、B 只增資料、D 的理由是降低 overfitting，三者都未直接處理梯度傳遞</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(45) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(45)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道梯度消失與啟動函數飽和的關係；但題幹明說「梯度傳遞效率」，且 C 直接對應常見解法，屬定義與應用配對題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「訓練誤差不降、更新幅度極小」反推出梯度消失，並知道啟動函數是初級可操作的改善槓桿，而非誤用「訓練更久／更多資料／防過擬合」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">梯度消失</span>
+            <span class="hash-tag">gradient vanishing</span>
+            <span class="hash-tag">參數更新幅度極小</span>
+            <span class="hash-tag">訓練停滯</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>ReLU 等啟動函數較不易飽和，可改善梯度流動</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>梯度消失的歷史與 deep learning problem</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Backpropagation 中梯度與參數更新的關係</strong><br>
+            一致
           </div>
         </div>
       </article>

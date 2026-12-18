@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(30) 題目解析與架構圖｜第 30 題</title>
+  <title>初級 115.4-1.第二科.(30) 題目解析與架構圖｜場景：垃圾分類查詢系統面臨「種類多、每類訓練範例有限」，工程師選用 Fe…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(30) 題目解析與架構圖：第 30 題</h1>
+      <h1>初級 115.4-1.第二科.(30) 題目解析與架構圖：場景：垃圾分類查詢系統面臨「種類多、每類訓練範例有限」，工程師選用 Fe…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某市政府環保局想建立一個垃圾分類查詢系統，讓民眾輸入物品名稱後自動判斷分類。由於垃圾種類繁多，但每種分類的訓練範例有限，工程師決定採用少樣本學習（Few-shot Learning）技術。下列何者為少樣本學習（Few-shot Learning）的主要特徵？&#x27;]</li>
+              <li>場景：垃圾分類查詢系統面臨「種類多、每類訓練範例有限」，工程師選用 Few-shot Learning，問其主要特徵。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">Few-shot Learning</span>
+              <span class="pill">少量任務示例</span>
+              <span class="pill">in-context learning</span>
+              <span class="pill">快速適應新分類</span>
+              <span class="pill">無梯度更新</span>
+              <span class="pill">zero-shot（零範例）對比</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某市政府環保局想建立一個垃圾分類查詢系統，讓民眾輸入物品名稱後自動判斷分類。由於垃圾種類繁多，但每種分類的訓練範例有限，工程師決定採用少樣本學習（Few-shot Learning）技術。下列何者為少樣本學習（Few-shot Learning）的主要特徵？&#x27;]
+            <strong>題幹重點：</strong>某市政府環保局想建立一個垃圾分類查詢系統，讓民眾輸入物品名稱後自動判斷分類。由於垃圾種類繁多，但每種分類的訓練範例有限，工程師決定採用少樣本學習（Few-shot Learning）技術。下列何者為少樣本學習（Few-shot Learning）的主要特徵？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「少量範例引導新任務」→ Few-shot；看到「完全沒有範例」→ Zero-shot；看到「大量重新標註」→ 與 few-shot 相反；記得 GPT-3 論文：few-shot 無 gradient updates，只靠 prompt 中的 demonstrations
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 需重新蒐集大規模標註資料) ❌ 錯誤</span>
+              與少樣本精神相反；Stanford HAI 定義：few-shot learning 讓模型僅用少量訓練範例就能辨識或執行新任務。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 透過少量任務示例引導模型適應新情境／新分類) **最正確**</span>
+              Brown et al.（2020）：few-shot 在推論時給模型 K 個 demonstration 作為條件，不需更新 weights；IBM few-shot prompting 亦說明模型看到少量標記範例後可分類新文本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 不需任何範例輸入即可完成新任務推論) ❌ 錯誤</span>
+              這是 ** zero-shot**（零樣本）的定義，不是 few-shot。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅適用 NLP，對其他模態效果有限) ❌ 錯誤</span>
+              Few-shot 是通用機器學習框架；Stanford HAI 與 IBM 均未限制於文字；影像等模態亦有少樣本研究與應用。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「少量範例引導新任務」→ Few-shot；看到「完全沒有範例」→ Zero-shot；看到「大量重新標註」→ 與 few-shot 相反；記得 GPT-3 論文：few-shot 無 gradient updates，只靠 prompt 中的 demonstrations
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>LLM 的 few-shot 示範</strong></td>
+                  <td>已查證</td>
+                  <td>在推論時提供 K 個 context＋completion 示範，無 gradient updates，展現快速適應新任務的能力</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>通用定義</strong></td>
+                  <td>已查證</td>
+                  <td>模型僅用少量訓練範例即可辨識或執行新任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>實作說明</strong></td>
+                  <td>已查證</td>
+                  <td>以少量標記範例讓模型對新文本分類，示範從少量範例泛化</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>LLM 的 few-shot 示範</strong>：在推論時提供 K 個 context＋completion 示範，無 gradient updates，展現快速適應新任務的能力</li>
+              <li><strong>通用定義</strong>：模型僅用少量訓練範例即可辨識或執行新任務</li>
+              <li><strong>實作說明</strong>：以少量標記範例讓模型對新文本分類，示範從少量範例泛化</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「少量範例引導新任務」→ Few-shot；看到「完全沒有範例」→ Zero-shot；看到「大量重新標註」→ 與 few-shot 相反；記得 GPT-3 論文：few-shot 無 gradient updates，只靠 prompt 中的 demonstrations
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查代表論文
+              <span>Brown et al.（2020）：few-shot 在推論時以 K 個示範為條件，無 weight updates</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查通用定義
+              <span>Stanford HAI：僅少量訓練範例即可執行新任務；IBM：少量標記範例後分類新文本</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>與少量樣本精神相反</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>無範例是 zero-shot，不是 few-shot</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(30) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(30)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>定義層次題；「少量示例引導新任務」即為答案，錯項分別是 zero-shot 定義與反向／限縮敘述，無需公式或實作。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否掌握 Few-shot 的「少量示例、推論時引導、不需重新訓練」核心，並與 zero-shot 及大規模標註做明確區隔。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">Few-shot Learning</span>
+            <span class="hash-tag">少量任務示例</span>
+            <span class="hash-tag">in-context learning</span>
+            <span class="hash-tag">快速適應新分類</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>Few-shot 示範且無梯度更新</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>少量範例執行新任務</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>few-shot prompting 分類範例</strong><br>
+            一致
           </div>
         </div>
       </article>

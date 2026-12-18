@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-2.第二科.(28) 題目解析與架構圖｜場景：金融機構對外 AI 理財問答機器人，滲透測試發現**自然語言輸入可…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-2.第二科.(28) 題目解析與架構圖：場景：金融機構對外 AI 理財問答機器人，滲透測試發現**自然語言輸入可…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融機構部署一套對外服務的 AI 理財問答機器人。於滲透測試中，安全團隊發現攻擊者可透過精心設計的自然語言輸入，繞過系統限制並誘導 AI 洩漏內部評分規則。為有效降低此類提示詞注入攻擊（Prompt Injection）的整體風險，下列何者為最適當的防護策略？&#x27;]</li>
+              <li>場景：金融機構對外 AI 理財問答機器人，滲透測試發現**自然語言輸入可繞過限制、誘導洩漏內部評分規則**；問的是降低**提示詞注入（Prompt Injection）整體風險**的「最適當防護策略」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Prompt Injection（OWASP LLM01）</span>
+              <span class="pill">多層防禦（defense in depth）</span>
+              <span class="pill">輸入驗證／過濾</span>
+              <span class="pill">輸出行為監控</span>
+              <span class="pill">系統提示保護</span>
+              <span class="pill">最小權限（least privilege）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融機構部署一套對外服務的 AI 理財問答機器人。於滲透測試中，安全團隊發現攻擊者可透過精心設計的自然語言輸入，繞過系統限制並誘導 AI 洩漏內部評分規則。為有效降低此類提示詞注入攻擊（Prompt Injection）的整體風險，下列何者為最適當的防護策略？&#x27;]
+            <strong>題幹重點：</strong>某金融機構部署一套對外服務的 AI 理財問答機器人。於滲透測試中，安全團隊發現攻擊者可透過精心設計的自然語言輸入，繞過系統限制並誘導 AI 洩漏內部評分規則。為有效降低此類提示詞注入攻擊（Prompt Injection）的整體風險，下列何者為最適當的防護策略？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「提示詞注入的整體風險／最適當防護」→ 選多層防禦（輸入＋輸出＋提示＋最小權限）；出現「僅」「放寬」「未搭配其他」「事後定期審查」等字樣，都是單層或逆向的排除訊號；記住 OWASP 的原則：沒有單一防護能完全阻止注入，因此要限制影響（limit impact）而非只擋輸入
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 僅輸入端關鍵字黑名單) ❌ 錯誤</span>
+              「僅」字已暴露單點防禦；OWASP 指出沒有單一 Prevention 是萬無一失，黑名單易被改寫／編碼繞過，且未處理輸出與權限面。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 放寬限制＋人工定期審查) ❌ 錯誤</span>
+              放寬輸入限制反而擴大攻擊面；人工「定期」審查是被動、事後、低覆蓋率，不符即時風險降低。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 嚴格系統提示但未搭配其他防護) ❌ 錯誤</span>
+              僅靠系統提示（instruction hierarchy）仍可能被注入覆寫；OWASP 明確建議搭配輸入、輸出、權限等多層措施。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 多層防禦：驗證＋監控＋提示保護＋最小權限) **最正確**</span>
+              同時覆蓋輸入端、輸出端、指令層與權限層，正是 OWASP LLM01 緩解建議的「限制模型能力、驗證輸出、最小權限、人為把關、持續測試」之整合。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「提示詞注入的整體風險／最適當防護」→ 選多層防禦（輸入＋輸出＋提示＋最小權限）；出現「僅」「放寬」「未搭配其他」「事後定期審查」等字樣，都是單層或逆向的排除訊號；記住 OWASP 的原則：沒有單一防護能完全阻止注入，因此要限制影響（limit impact）而非只擋輸入
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Prompt Injection（LLM01）</strong></td>
+                  <td>已查證</td>
+                  <td>定義注入風險：輸入（含外部內容）操縱模型行為、繞過安全措施</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>多層緩解與最小權限</strong></td>
+                  <td>已查證</td>
+                  <td>沒有任何 Prevention 萬無一失；限制模型能力、驗證輸出、最小權限、人為核准、測試</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>間接注入與外部內容</strong></td>
+                  <td>已查證</td>
+                  <td>惡意指令可藏在網站／檔案等外部內容，模型讀取時被間接操控</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>輸入驗證與異常監控</strong></td>
+                  <td>已查證</td>
+                  <td>監控使用者資料存取、執行最小權限、跨資料型別做驗證與異常行為監測</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Prompt Injection（LLM01）</strong>：定義注入風險：輸入（含外部內容）操縱模型行為、繞過安全措施</li>
+              <li><strong>多層緩解與最小權限</strong>：沒有任何 Prevention 萬無一失；限制模型能力、驗證輸出、最小權限、人為核准、測試</li>
+              <li><strong>間接注入與外部內容</strong>：惡意指令可藏在網站／檔案等外部內容，模型讀取時被間接操控</li>
+              <li><strong>輸入驗證與異常監控</strong>：監控使用者資料存取、執行最小權限、跨資料型別做驗證與異常行為監測</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「提示詞注入的整體風險／最適當防護」→ 選多層防禦（輸入＋輸出＋提示＋最小權限）；出現「僅」「放寬」「未搭配其他」「事後定期審查」等字樣，都是單層或逆向的排除訊號；記住 OWASP 的原則：沒有單一防護能完全阻止注入，因此要限制影響（limit impact）而非只擋輸入
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題目情境屬 prompt injection
+              <span>OWASP LLM01：透過特定輸入操縱模型回應、繞過安全措施</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              單一黑名單不足
+              <span>OWASP 指出沒有單一防護萬無一失；黑名單易被改寫繞過</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              放寬限制＋事後人工審查不合適
+              <span>OWASP 緩解建議強調限制影響、即時驗證輸出與最小權限，非事後被動審查</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              僅系統提示仍不足
+              <span>OWASP 建議搭配輸入／輸出／權限等多項措施，不可只靠 instruction hierarchy</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>試題安全素養題，三個錯項都有「僅」「放寬」「未搭配」等明顯排除訊號；只要知道縱深防禦概念即可選出 D。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「注入風險不能靠單一黑名單或單一系統提示解決」，並能辨識多層防禦（縱深防禦）的四個面向；金融場景加上「洩漏內部規則」強化最小權限的重要性。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Prompt Injection（OWASP LLM01）</span>
+            <span class="hash-tag">多層防禦（defense in depth）</span>
+            <span class="hash-tag">輸入驗證／過濾</span>
+            <span class="hash-tag">輸出行為監控</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Prompt Injection 定義與 OWASP LLM01 歸屬</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>沒有萬無一失的單一防護；縱深與最小權限</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>外部內容造成間接注入</strong><br>
+            一致
           </div>
         </div>
       </article>

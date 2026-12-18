@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(50) 題目解析與架構圖｜第 50 題</title>
+  <title>初級 115.4-3.第二科.(50) 題目解析與架構圖｜場景：AI 摘要漏掉分店日誌中「冷凍庫溫度異常，已緊急處置」這則重大異常…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(50) 題目解析與架構圖：第 50 題</h1>
+      <h1>初級 115.4-3.第二科.(50) 題目解析與架構圖：場景：AI 摘要漏掉分店日誌中「冷凍庫溫度異常，已緊急處置」這則重大異常…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某餐飲連鎖企業導入生成式 AI，自動彙整各分店每日的營運日誌，並生成摘要報告供總部主管閱讀。系統上線後，總部主管發現某分店日誌記載「冷凍庫溫度異常，已緊急處置」，但 AI生成的摘要卻漏掉此重要資訊，導致總部未能及時掌握重大異常。從 AI導入規劃與風險管理的角度來看，專案團隊最可能遺漏了下列何項關鍵工作？&#x27;]</li>
+              <li>場景：AI 摘要漏掉分店日誌中「冷凍庫溫度異常，已緊急處置」這則重大異常，總部未能即時掌握；題目問專案團隊最可能遺漏的關鍵工作。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">重大異常偵測</span>
+              <span class="pill">關鍵字自動偵測</span>
+              <span class="pill">人工複核（Human-in-the-loop）</span>
+              <span class="pill">摘要忠實性與遺漏</span>
+              <span class="pill">風險分級</span>
+              <span class="pill">NIST AI RMF</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某餐飲連鎖企業導入生成式 AI，自動彙整各分店每日的營運日誌，並生成摘要報告供總部主管閱讀。系統上線後，總部主管發現某分店日誌記載「冷凍庫溫度異常，已緊急處置」，但 AI生成的摘要卻漏掉此重要資訊，導致總部未能及時掌握重大異常。從 AI導入規劃與風險管理的角度來看，專案團隊最可能遺漏了下列何項關鍵工作？&#x27;]
+            <strong>題幹重點：</strong>某餐飲連鎖企業導入生成式 AI，自動彙整各分店每日的營運日誌，並生成摘要報告供總部主管閱讀。系統上線後，總部主管發現某分店日誌記載「冷凍庫溫度異常，已緊急處置」，但 AI生成的摘要卻漏掉此重要資訊，導致總部未能及時掌握重大異常。從 AI導入規劃與風險管理的角度來看，專案團隊最可能遺漏了下列何項關鍵工作？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「重大／關鍵資訊被摘要漏掉」→ 異常偵測＋人工複核；看到「測試資料不足／格式未驗證」→ 通用品質改善，針對性較弱；看到「提示未更新／不符需求」→ 需求漂移；看到「多語系／語言差異」→ 先確認題幹是否真的提到
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 未能建立多語系的日誌，導致各分店日誌內容差異過大，影響摘要品質；) ❌ 錯誤（與題幹無關）</span>
+              題幹的日誌是中文，也沒有提到多語系或各分店語言差異；此選項憑空增加問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 未建立足夠多樣化的測試資料集，導致部分日誌格式與內容情境未於開發階段充分驗證；) ⚠️ 有部分道理但針對性不足</span>
+              測試資料多樣化確實能改善摘要品質，也有助於涵蓋不同日誌格式，但它是通用品質改善，無法保證對「低頻但高衝擊」的重大異常即時攔截；題幹的核心痛點是重大異常被漏掉且總部未即時掌握。此處如實記錄其部分合理性，供人工覆核。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 未定期更新 AI使用的提示內容（Prompt），使摘要內容逐漸無法符合主管需求；) ❌ 錯誤（是需求漂移）</span>
+              提示未更新會讓摘要不符主管需求，屬於需求漂移；題幹不是摘要格式或偏好問題，而是關鍵異常被省略。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 未建立重大異常關鍵字的自動偵測與人工複核機制，降低重要資訊遺漏風險) **最正確**</span>
+              D 針對「重大異常」建立關鍵字自動偵測，並搭配人工複核（HITL），直接降低重要資訊遺漏風險；NIST AI RMF 與 IBM HITL 都支持在高風險／低頻高衝擊事件保留人工監督，故 D 最正確。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「重大／關鍵資訊被摘要漏掉」→ 異常偵測＋人工複核；看到「測試資料不足／格式未驗證」→ 通用品質改善，針對性較弱；看到「提示未更新／不符需求」→ 需求漂移；看到「多語系／語言差異」→ 先確認題幹是否真的提到
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>人工迴圈（IBM《What Is Human I</strong></td>
+                  <td>已查證</td>
+                  <td>在關鍵或高風險事件保留人工監督與複核，補足全自動摘要的遺漏風險</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>風險管理與監控（NIST AI RMF，2023</strong></td>
+                  <td>已查證</td>
+                  <td>風險分級、監控與 human oversight 是 AI 導入規劃的核心工作</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：測試資料多樣化與提示更新</strong></td>
+                  <td>已查證</td>
+                  <td>屬通用品質與需求管理，非針對重大異常的即時攔截</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>人工迴圈（IBM《What Is Human In The Loop (HITL)?》，查核 2026-11-26；NIST AI RMF）</strong>：在關鍵或高風險事件保留人工監督與複核，補足全自動摘要的遺漏風險</li>
+              <li><strong>風險管理與監控（NIST AI RMF，2023）</strong>：風險分級、監控與 human oversight 是 AI 導入規劃的核心工作</li>
+              <li><strong>對比：測試資料多樣化與提示更新</strong>：屬通用品質與需求管理，非針對重大異常的即時攔截</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「重大／關鍵資訊被摘要漏掉」→ 異常偵測＋人工複核；看到「測試資料不足／格式未驗證」→ 通用品質改善，針對性較弱；看到「提示未更新／不符需求」→ 需求漂移；看到「多語系／語言差異」→ 先確認題幹是否真的提到
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出痛點：冷凍庫溫度異常被摘要漏掉，總部未即時掌握
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              低頻高衝擊事件需風險分級與人工複核
+              <span>NIST AI RMF；IBM HITL</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              自動偵測重大異常關鍵字可直接降低遺漏風險
+              <span>與題幹痛點對應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 無關；C 是需求漂移；B 是通用改善但針對性不足（已如實記錄）
+              <span>逐項排除</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(50)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>D 直觀合理，但 B 也有部分道理；需抓住「重大異常」與「即時掌握」的針對性，才能穩選風險分級與人工複核。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「低頻但高衝擊的重大異常被摘要漏掉」對應到風險分級、異常偵測與人工複核，而不是只想到通用的測試資料或多語系等旁支改善。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">重大異常偵測</span>
+            <span class="hash-tag">關鍵字自動偵測</span>
+            <span class="hash-tag">人工複核（Human-in-the-loop）</span>
+            <span class="hash-tag">摘要忠實性與遺漏</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>HITL 在高風險決策保留人工監督</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>風險分級與監控是 AI 導入核心</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>測試資料與提示更新的定位</strong><br>
+            一致
           </div>
         </div>
       </article>

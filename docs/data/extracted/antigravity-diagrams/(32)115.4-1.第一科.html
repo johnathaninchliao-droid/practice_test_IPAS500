@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(32) 題目解析與架構圖｜第 32 題</title>
+  <title>初級 115.4-1.第一科.(32) 題目解析與架構圖｜場景：攝影機影像中識別煙霧，且要「找出區域並標示位置和範圍」；關鍵是輸出…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(32) 題目解析與架構圖：第 32 題</h1>
+      <h1>初級 115.4-1.第一科.(32) 題目解析與架構圖：場景：攝影機影像中識別煙霧，且要「找出區域並標示位置和範圍」；關鍵是輸出…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某環保局想建立 AI 系統監測空氣品質，透過分析監測站攝影機拍攝的影像來識別煙霧。系統需要在影像中找出煙霧區域並標示其位置和範圍。這個應用主要屬於電腦視覺的哪個技術領域？&#x27;]</li>
+              <li>場景：攝影機影像中識別煙霧，且要「找出區域並標示位置和範圍」；關鍵是輸出粒度要達到**像素級**，不只是整張判斷或方框。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">影像分割</span>
+              <span class="pill">像素級</span>
+              <span class="pill">語意分割</span>
+              <span class="pill">實例分割</span>
+              <span class="pill">FCN</span>
+              <span class="pill">Mask R-CNN</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某環保局想建立 AI 系統監測空氣品質，透過分析監測站攝影機拍攝的影像來識別煙霧。系統需要在影像中找出煙霧區域並標示其位置和範圍。這個應用主要屬於電腦視覺的哪個技術領域？&#x27;]
+            <strong>題幹重點：</strong>某環保局想建立 AI 系統監測空氣品質，透過分析監測站攝影機拍攝的影像來識別煙霧。系統需要在影像中找出煙霧區域並標示其位置和範圍。這個應用主要屬於電腦視覺的哪個技術領域？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              只問「有沒有」→ 影像分類；要「在哪裡、用框圈起來」→ 物件偵測；要「哪些像素屬於它、精確輪廓／範圍」→ 影像分割；要「是誰」→ 人臉／身份辨識
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 影像分類) ❌ 錯誤</span>
+              只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 物件偵測) ❌ 錯誤（最強干擾項）</span>
+              物件偵測能找出位置，但輸出是**矩形框（bounding box）**；煙霧沒有明確剛體輪廓，題目又要求「精確標示像素區域」，因此不如分割。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 影像分割) **最正確**</span>
+              Long、Shelhamer 與 Darrell（CVPR 2015）以**全卷積網路** end-to-end、pixels-to-pixels 產生與輸入相對應尺寸的密集預測；He 等（Mask R-CNN, 2017）以高品質分割遮罩標出每個實例的像素輪廓。正對應「精確標示煙霧的像素區域」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 人臉辨識) ❌ 錯誤</span>
+              題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              只問「有沒有」→ 影像分類；要「在哪裡、用框圈起來」→ 物件偵測；要「哪些像素屬於它、精確輪廓／範圍」→ 影像分割；要「是誰」→ 人臉／身份辨識
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>像素到像素的分割</strong></td>
+                  <td>已查證</td>
+                  <td>以全卷積網路做 end-to-end、pixels-to-pixels 密集預測，輸出與輸入對應尺寸的分割結果 → 對應 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>像素級實例遮罩</strong></td>
+                  <td>已查證</td>
+                  <td>在偵測框之外並行預測 object mask，產生高品質像素級分割遮罩 → 佐證「精確像素區域」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與偵測的對照</strong></td>
+                  <td>已查證</td>
+                  <td>對照用：方框 versus 像素遮罩，正是 B 與 C 的差別</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>像素到像素的分割</strong>：以全卷積網路做 end-to-end、pixels-to-pixels 密集預測，輸出與輸入對應尺寸的分割結果 → 對應 C</li>
+              <li><strong>像素級實例遮罩</strong>：在偵測框之外並行預測 object mask，產生高品質像素級分割遮罩 → 佐證「精確像素區域」</li>
+              <li><strong>與偵測的對照</strong>：對照用：方框 versus 像素遮罩，正是 B 與 C 的差別</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            只問「有沒有」→ 影像分類；要「在哪裡、用框圈起來」→ 物件偵測；要「哪些像素屬於它、精確輪廓／範圍」→ 影像分割；要「是誰」→ 人臉／身份辨識
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              提取需求
+              <span>「找出煙霧區域並標示位置和範圍」＋「精確標示像素區域」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查分割定義
+              <span>Long et al. CVPR 2015：pixels-to-pixels、對應尺寸輸出</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查第二來源
+              <span>He et al. 2017：Mask R-CNN 同時偵測物件並產生高品質 segmentation mask</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／D
+              <span>A 只有類別；B 是 bounding box；D 與任務無關</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(32) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(32)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接寫「精確標示像素區域」，只要知道分割與偵測的輸出差異即可選出，屬任務辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握電腦視覺任務的「輸出粒度」階梯：類別標籤 → 矩形框 → 像素遮罩 → 身份；尤其用 B 檢驗是否把「定位」等同「分割」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">影像分割</span>
+            <span class="hash-tag">像素級</span>
+            <span class="hash-tag">語意分割</span>
+            <span class="hash-tag">實例分割</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>FCN 做像素到像素分割、2015</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Mask R-CNN 產生像素級遮罩、2017/2018</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>與 bounding box 的對照</strong><br>
+            一致
           </div>
         </div>
       </article>

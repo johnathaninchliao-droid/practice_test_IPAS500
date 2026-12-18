@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第二科.(31) 題目解析與架構圖｜第 31 題</title>
+  <title>初級 115.4-4.第二科.(31) 題目解析與架構圖｜生成式 AI API 依 token 計費；輸入 token 占大部分，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第二科.(31) 題目解析與架構圖：第 31 題</h1>
+      <h1>初級 115.4-4.第二科.(31) 題目解析與架構圖：生成式 AI API 依 token 計費；輸入 token 占大部分，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業透過生成式 AI API建立客服系統，供應商依輸入與輸出的 Token用量計費。 使用紀錄顯示，輸入 Token占整體用量的大部分，主要是系統在每次請求中附上完 整對話紀錄及多段參考文件，其中部分內容與當次問題無關。若企業希望降低 Token 用量，同時盡可能保留回答所需的對話脈絡與資料依據，下列哪一項調整最為適 當？&#x27;, &#x27;- (A) 保留完整對話與全部參考文件，僅調低模型產生內容時的隨機性；&#x27;, &#x27;- (B) 移除對話紀錄與參考文件，僅依模型既有知識產生簡短回答；&#x27;, &#x27;- (C) 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度；&#x27;, &#x27;- (D) 保留完整對話與全部參考文件，僅大幅限制模型產生的回覆長度&#x27;]</li>
+              <li>生成式 AI API 依 token 計費；輸入 token 占大部分，因每次附完整對話+多段無關參考。要降 token、保留對話脈絡+資料依據。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第二科</span>
+              <span class="pill">Token 計費</span>
+              <span class="pill">摘要對話</span>
+              <span class="pill">只帶相關</span>
+              <span class="pill">回覆長度</span>
+              <span class="pill">降成本</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業透過生成式 AI API建立客服系統，供應商依輸入與輸出的 Token用量計費。 使用紀錄顯示，輸入 Token占整體用量的大部分，主要是系統在每次請求中附上完 整對話紀錄及多段參考文件，其中部分內容與當次問題無關。若企業希望降低 Token 用量，同時盡可能保留回答所需的對話脈絡與資料依據，下列哪一項調整最為適 當？&#x27;, &#x27;- (A) 保留完整對話與全部參考文件，僅調低模型產生內容時的隨機性；&#x27;, &#x27;- (B) 移除對話紀錄與參考文件，僅依模型既有知識產生簡短回答；&#x27;, &#x27;- (C) 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度；&#x27;, &#x27;- (D) 保留完整對話與全部參考文件，僅大幅限制模型產生的回覆長度&#x27;]
+            <strong>題幹重點：</strong>某企業透過生成式 AI API建立客服系統，供應商依輸入與輸出的 Token用量計費。 使用紀錄顯示，輸入 Token占整體用量的大部分，主要是系統在每次請求中附上完 整對話紀錄及多段參考文件，其中部分內容與當次問題無關。若企業希望降低 Token 用量，同時盡可能保留回答所需的對話脈絡與資料依據，下列哪一項調整最為適 當？ - (A) 保留完整對話與全部參考文件，僅調低模型產生內容時的隨機性； - (B) 移除對話紀錄與參考文件，僅依模型既有知識產生簡短回答； - (C) 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度； - (D) 保留完整對話與全部參考文件，僅大幅限制模型產生的回覆長度
           </div>
         </div>
       </article>
@@ -489,29 +493,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              降 token=摘要+過濾+長度，不犧牲脈絡/依據
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A)) 錯誤</span>
+              保留全部+只降隨機不減 token。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B)) 錯誤</span>
+              移除全部丟脈絡/依據。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C)) 正確</span>
+              摘要早期對話+只帶相關參考+合理回覆長度。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">((D)) 錯誤</span>
+              保留全部只限回覆不減輸入。
             </div>
           </section>
         </div>
@@ -530,9 +538,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              降 token=摘要+過濾+長度，不犧牲脈絡/依據
             </div>
           </div>
 
@@ -548,24 +556,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Token pricing/input-outp</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：input/output token 計費；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Remove/summarize context</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：輸入過大縮短/摘要/分塊；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +580,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Token pricing/input-output</strong>：設計目的/依據：input/output token 計費；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
+              <li><strong>Remove/summarize context</strong>：設計目的/依據：輸入過大縮短/摘要/分塊；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            降 token=摘要+過濾+長度，不犧牲脈絡/依據
           </div>
         </div>
       </article>
@@ -611,8 +610,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第二科</span>
+              輸入占多
+              <span>原始題幹</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +619,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              摘要+過濾+長度
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +640,9 @@
         <header class="foot-head">初級 115.4-4.第二科.(31) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第二科.(31)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級】，清楚</p>
+          <p><strong>評估理由：</strong>範圍評估：115.4-4.第二科 50 題中之第 31 題；本題為應用/推理題非單純記憶，評定如上（非人工核准）。</p>
         </div>
       </article>
 
@@ -662,7 +652,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗 token 成本優化。關鍵字：token、摘要、過濾、回覆長度。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第二科</span>
+            <span class="hash-tag">Token 計費</span>
+            <span class="hash-tag">摘要對話</span>
+            <span class="hash-tag">只帶相關</span>
+            <span class="hash-tag">回覆長度</span>
           </div>
         </div>
       </article>
@@ -671,8 +664,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第二科
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
           </div>
         </div>
       </article>

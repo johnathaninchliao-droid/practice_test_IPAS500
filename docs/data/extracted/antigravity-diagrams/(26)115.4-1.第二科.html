@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(26) 題目解析與架構圖｜第 26 題</title>
+  <title>初級 115.4-1.第二科.(26) 題目解析與架構圖｜場景：支付平台已累積大量歷史交易紀錄與已知洗錢案例，希望 AI 自動產生…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(26) 題目解析與架構圖：第 26 題</h1>
+      <h1>初級 115.4-1.第二科.(26) 題目解析與架構圖：場景：支付平台已累積大量歷史交易紀錄與已知洗錢案例，希望 AI 自動產生…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某支付平台為了強化洗錢行為檢測，計劃導入生成式 AI 技術來輔助分析可疑交易模式。該平台擁有大量歷史交易記錄和已知洗錢案例資料，希望 AI 能自動生成可疑交易的特徵描述報告。下列哪一種生成式 AI 技術最適合此需求？&#x27;]</li>
+              <li>場景：支付平台已累積大量歷史交易紀錄與已知洗錢案例，希望 AI 自動產生「可疑交易特徵描述報告」，需選擇最適合的技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">大量歷史案例</span>
+              <span class="pill">洗錢檢測</span>
+              <span class="pill">特徵描述報告</span>
+              <span class="pill">RAG（檢索增強生成）</span>
+              <span class="pill">非參數記憶</span>
+              <span class="pill">向量索引</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某支付平台為了強化洗錢行為檢測，計劃導入生成式 AI 技術來輔助分析可疑交易模式。該平台擁有大量歷史交易記錄和已知洗錢案例資料，希望 AI 能自動生成可疑交易的特徵描述報告。下列哪一種生成式 AI 技術最適合此需求？&#x27;]
+            <strong>題幹重點：</strong>某支付平台為了強化洗錢行為檢測，計劃導入生成式 AI 技術來輔助分析可疑交易模式。該平台擁有大量歷史交易記錄和已知洗錢案例資料，希望 AI 能自動生成可疑交易的特徵描述報告。下列哪一種生成式 AI 技術最適合此需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「有大量內部文件／案例，要生成有依據的報告」→ 首選 RAG；看到「圖像生成／圖像識別」→ 與文字報告需求無關時排除；看到「直接用基礎模型」而題目強調私有資料 → 排除（幻覺風險）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A Midjourney 生成交易流程圖像) ❌ 錯誤</span>
+              Midjourney 是圖像生成工具；題目要的是文字特徵描述報告，且需依據歷史案例，圖像生成無法勝任。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Few-shot Learning 訓練圖像識別模型) ❌ 錯誤</span>
+              Few-shot 是用少量示例引導模型適應新任務，且此處為圖像識別，與「大量案例的文字報告生成」需求不符。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C RAG 結合歷史案例資料庫) **最正確**</span>
+              RAG（Lewis et al., 2020）結合參數記憶與非參數記憶（密集向量索引），可從外部案例檢索證據再生成回答；正好對應「大量歷史交易＋已知案例→特徵描述報告」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 直接用 ChatGPT 基礎模型分析) ❌ 錯誤</span>
+              基礎模型不含該平台的私有歷史案例，容易生成空泛或幻覺內容；缺乏可追溯依據。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「有大量內部文件／案例，要生成有依據的報告」→ 首選 RAG；看到「圖像生成／圖像識別」→ 與文字報告需求無關時排除；看到「直接用基礎模型」而題目強調私有資料 → 排除（幻覺風險）
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 原始定義</strong></td>
+                  <td>已查證</td>
+                  <td>結合預訓練參數記憶與非參數記憶（Wikipedia 密集向量索引），以神經檢索器取證據再生成，適用知識密集型任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>非參數記憶可熱更新</strong></td>
+                  <td>已查證</td>
+                  <td>外部索引可在測試時更新知識，對應本題「歷史案例資料庫」可持續補充</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>代表會議收錄</strong></td>
+                  <td>已查證</td>
+                  <td>確認論文年份與正式出版來源</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 原始定義</strong>：結合預訓練參數記憶與非參數記憶（Wikipedia 密集向量索引），以神經檢索器取證據再生成，適用知識密集型任務</li>
+              <li><strong>非參數記憶可熱更新</strong>：外部索引可在測試時更新知識，對應本題「歷史案例資料庫」可持續補充</li>
+              <li><strong>代表會議收錄</strong>：確認論文年份與正式出版來源</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「有大量內部文件／案例，要生成有依據的報告」→ 首選 RAG；看到「圖像生成／圖像識別」→ 與文字報告需求無關時排除；看到「直接用基礎模型」而題目強調私有資料 → 排除（幻覺風險）
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查 RAG 原始論文定義
+              <span>Lewis et al.（2020）：結合參數與非參數記憶，以向量索引檢索後生成</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹需求
+              <span>「大量歷史交易＋已知洗錢案例」＝非參數記憶；「特徵描述報告」＝生成</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A／B
+              <span>Midjourney 為圖像生成；Few-shot 為少量示例且此處為圖像識別</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 D
+              <span>基礎模型缺乏私有案例，易幻覺</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(26) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(26)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>RAG「先檢索再生成」是初級核心觀念；題幹的「大量歷史案例」是明顯提示，錯項分屬圖像與少量示例，容易排除。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「已有大量私有案例＋要生成有依據的報告」反推出 RAG，而不是被圖像生成或少量示例等相鄰技術干擾。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">大量歷史案例</span>
+            <span class="hash-tag">洗錢檢測</span>
+            <span class="hash-tag">特徵描述報告</span>
+            <span class="hash-tag">RAG（檢索增強生成）</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>RAG 結合參數與非參數記憶</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>NeurIPS 2020 正式收錄</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>索引熱替換（案例可更新）</strong><br>
+            一致
           </div>
         </div>
       </article>

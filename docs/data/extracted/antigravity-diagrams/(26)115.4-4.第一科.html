@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(26) 題目解析與架構圖｜第 26 題</title>
+  <title>初級 115.4-4.第一科.(26) 題目解析與架構圖｜某銀行歷史授信訓練，目標依申請人財務特徵判斷貸款「核准」或「拒絕」（二元…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(26) 題目解析與架構圖：第 26 題</h1>
+      <h1>初級 115.4-4.第一科.(26) 題目解析與架構圖：某銀行歷史授信訓練，目標依申請人財務特徵判斷貸款「核准」或「拒絕」（二元…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行運用歷史授信資料訓練模型，目標是依申請人的財務特徵，判斷貸款申請結 果為「核准」或「拒絕」。依各演算法通常適用的預測任務，下列何者最不適合用於 此模型？&#x27;]</li>
+              <li>某銀行歷史授信訓練，目標依申請人財務特徵判斷貸款「核准」或「拒絕」（二元分類）。問依各演算法通常適用預測任務，何者「最不適合」。核心：線性迴歸預測連續數值，非為二元分類設計；其餘三者適合分類。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Linear Regression</span>
+              <span class="pill">Logistic Regression</span>
+              <span class="pill">Decision Tree</span>
+              <span class="pill">Random Forest</span>
+              <span class="pill">二元分類</span>
+              <span class="pill">核准/拒絕</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行運用歷史授信資料訓練模型，目標是依申請人的財務特徵，判斷貸款申請結 果為「核准」或「拒絕」。依各演算法通常適用的預測任務，下列何者最不適合用於 此模型？&#x27;]
+            <strong>題幹重點：</strong>某銀行運用歷史授信資料訓練模型，目標是依申請人的財務特徵，判斷貸款申請結 果為「核准」或「拒絕」。依各演算法通常適用的預測任務，下列何者最不適合用於 此模型？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((A) 線性迴歸 Linear Regression)</strong> 預測連續數值；本題二元分類。scikit-learn 明言 classification 用 Logistic Regression，linear regression 用於 regression。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              二元分類→Logistic/DecisionTree/RandomForest/…；不要用線性迴歸直接做分類；「迴歸」名稱≠迴歸任務（Logistic Regression 是分類）；「最不適合」題選與任務錯配者
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 羅吉斯迴歸 Logistic Regression) ✗ 適合</span>
+              雖名 regression，實為分類；輸出機率+門檻二元分類。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 決策樹 Decision Tree) ✗ 適合</span>
+              支援分類與迴歸；二元分類常用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 隨機森林 Random Forest) ✗ 適合</span>
+              集成；分類常用。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              二元分類→Logistic/DecisionTree/RandomForest/…；不要用線性迴歸直接做分類；「迴歸」名稱≠迴歸任務（Logistic Regression 是分類）；「最不適合」題選與任務錯配者
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Linear Regression</strong></td>
+                  <td>已查證</td>
+                  <td>連續目標</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Logistic Regression</strong></td>
+                  <td>已查證</td>
+                  <td>二元/多類分類</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Decision Tree / Random F</strong></td>
+                  <td>已查證</td>
+                  <td>分類+迴歸</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Linear Regression</strong>：連續目標</li>
+              <li><strong>Logistic Regression</strong>：二元/多類分類</li>
+              <li><strong>Decision Tree / Random Forest</strong>：分類+迴歸</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            二元分類→Logistic/DecisionTree/RandomForest/…；不要用線性迴歸直接做分類；「迴歸」名稱≠迴歸任務（Logistic Regression 是分類）；「最不適合」題選與任務錯配者
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 任務=二元分類
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. Linear Regression=連續→不適合
+              <span>scikit-learn classification→logistic</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. B 羅吉斯/C 樹/D 森林 適合分類
+              <span>scikit-learn</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 B/C/D（它們適合，非「最不適合」）
+              <span>—</span>
             </div>
           </div>
 
@@ -652,7 +663,7 @@
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(26)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念辨析；注意「最不適合」與名稱陷阱。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否知道線性迴歸不適合二元分類，且「迴歸」名稱不等於迴歸任務。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Linear Regression</span>
+            <span class="hash-tag">Logistic Regression</span>
+            <span class="hash-tag">Decision Tree</span>
+            <span class="hash-tag">Random Forest</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>scikit-learn Linear Regression + classification→Logistic</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Logistic regression（分類）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Decision tree classification</strong><br>
+            已查證
           </div>
         </div>
       </article>

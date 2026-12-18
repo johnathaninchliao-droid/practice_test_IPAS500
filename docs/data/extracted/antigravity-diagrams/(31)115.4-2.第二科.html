@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(31) 題目解析與架構圖｜第 31 題</title>
+  <title>初級 115.4-2.第二科.(31) 題目解析與架構圖｜場景：食品瑕疵檢測系統有兩個需求——**(1) 生成大量模擬瑕疵影像擴充…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(31) 題目解析與架構圖：第 31 題</h1>
+      <h1>初級 115.4-2.第二科.(31) 題目解析與架構圖：場景：食品瑕疵檢測系統有兩個需求——**(1) 生成大量模擬瑕疵影像擴充…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某食品製造公司想建立產品瑕疵檢測系統，需要生成大量模擬瑕疵影像來擴充訓練資料集，並同時撰寫檢測流程的技術文件。在不自行開發模型的情況下，下列哪種生成式 AI 工具組合最適合？&#x27;]</li>
+              <li>場景：食品瑕疵檢測系統有兩個需求——**(1) 生成大量模擬瑕疵影像擴充訓練集**、**(2) 撰寫檢測流程技術文件**，且**不自行開發模型**；要選工具組合。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">工具專長分工</span>
+              <span class="pill">Midjourney（影像生成）</span>
+              <span class="pill">ChatGPT（文字撰寫）</span>
+              <span class="pill">DALL·E（影像生成</span>
+              <span class="pill">非文件）</span>
+              <span class="pill">Claude（文字為主）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某食品製造公司想建立產品瑕疵檢測系統，需要生成大量模擬瑕疵影像來擴充訓練資料集，並同時撰寫檢測流程的技術文件。在不自行開發模型的情況下，下列哪種生成式 AI 工具組合最適合？&#x27;]
+            <strong>題幹重點：</strong>某食品製造公司想建立產品瑕疵檢測系統，需要生成大量模擬瑕疵影像來擴充訓練資料集，並同時撰寫檢測流程的技術文件。在不自行開發模型的情況下，下列哪種生成式 AI 工具組合最適合？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先拆解需求：本題有「影像生成」與「文字撰寫」兩類任務 → 應選兩個專長互補的工具；記住工具定位：Midjourney／DALL·E／Stable Diffusion → 影像；ChatGPT／Claude → 文字；Perplexity → 搜尋研究；出現「全部使用同一工具」或「專長對調」的選項，通常可優先排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A Midjourney 生圖＋ChatGPT 寫文件) **最正確**</span>
+              Midjourney 是文本轉影像生成工具，適合大量產生模擬瑕疵影像；ChatGPT 是通用文字助手，適合撰寫技術文件。兩者各司其職，符合「不自行開發模型」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Claude 生圖＋DALL·E 寫文件) ❌ 錯誤</span>
+              工具專長對調：Claude 主要為文字對話／寫作助手，DALL·E 是影像生成模型，不適合撰寫技術文件。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 全部用 Perplexity) ❌ 錯誤</span>
+              Perplexity 以搜尋與研究問答為核心，不是影像生成工具，也非技術文件撰寫的最佳選擇。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 全部用 Stable Diffusion) ❌ 錯誤</span>
+              Stable Diffusion 專長是影像生成，並非長篇技術文件撰寫工具；「全部用同一工具」忽略需求差異。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先拆解需求：本題有「影像生成」與「文字撰寫」兩類任務 → 應選兩個專長互補的工具；記住工具定位：Midjourney／DALL·E／Stable Diffusion → 影像；ChatGPT／Claude → 文字；Perplexity → 搜尋研究；出現「全部使用同一工具」或「專長對調」的選項，通常可優先排除
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Midjourney 影像生成</strong></td>
+                  <td>已查證</td>
+                  <td>Midjourney 以 `/imagine` 等指令做影像生成，定位專注於影像，不提供寫作助理功能</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>ChatGPT 文字撰寫</strong></td>
+                  <td>已查證</td>
+                  <td>通用對話式文字助手，可起草、改寫與結構化撰寫技術文件</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>DALL·E 影像生成</strong></td>
+                  <td>已查證</td>
+                  <td>由文字提示生成影像，非文件撰寫工具</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Perplexity 搜尋研究</strong></td>
+                  <td>已查證</td>
+                  <td>以網頁搜尋、引用來源與研究問答為核心</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Midjourney 影像生成</strong>：Midjourney 以 `/imagine` 等指令做影像生成，定位專注於影像，不提供寫作助理功能</li>
+              <li><strong>ChatGPT 文字撰寫</strong>：通用對話式文字助手，可起草、改寫與結構化撰寫技術文件</li>
+              <li><strong>DALL·E 影像生成</strong>：由文字提示生成影像，非文件撰寫工具</li>
+              <li><strong>Perplexity 搜尋研究</strong>：以網頁搜尋、引用來源與研究問答為核心</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先拆解需求：本題有「影像生成」與「文字撰寫」兩類任務 → 應選兩個專長互補的工具；記住工具定位：Midjourney／DALL·E／Stable Diffusion → 影像；ChatGPT／Claude → 文字；Perplexity → 搜尋研究；出現「全部使用同一工具」或「專長對調」的選項，通常可優先排除
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              需求一：大量模擬瑕疵影像 → 需影像生成工具
+              <span>Midjourney／DALL·E／Stable Diffusion 皆為影像生成工具</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              需求二：技術文件 → 需文字撰寫工具
+              <span>ChatGPT／Claude 為文字助手</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              Midjourney 專注影像、無寫作助理功能
+              <span>工具比較說明（Somi AI，2026）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              ChatGPT 擅長文字起草與改寫
+              <span>OpenAI ChatGPT 官方介紹</span>
             </div>
           </div>
 
@@ -652,7 +673,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(31)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>屬常見工具辨識題，只要知道 Midjourney 生圖、ChatGPT 寫字即可作答；錯項的專長對調也相當明顯。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否認識常見生成式 AI 工具的核心定位與專長差異，能在「影像生成＋文件撰寫」雙需求下做出正確的工具組合，並排除專長對調、工具誤用與單一工具萬用三種誤選。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">工具專長分工</span>
+            <span class="hash-tag">Midjourney（影像生成）</span>
+            <span class="hash-tag">ChatGPT（文字撰寫）</span>
+            <span class="hash-tag">DALL·E（影像生成</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Midjourney 專注影像生成、無寫作助理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>ChatGPT 文字撰寫能力</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>DALL·E 為影像生成工具</strong><br>
+            一致
           </div>
         </div>
       </article>

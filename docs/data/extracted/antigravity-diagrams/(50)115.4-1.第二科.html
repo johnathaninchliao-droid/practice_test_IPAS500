@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(50) 題目解析與架構圖｜高風險招聘 AI 偏見審查（Human-in-the-Loop）</title>
+  <title>初級 115.4-1.第二科.(50) 題目解析與架構圖｜場景：生成式 AI 用於面試問題與候選人評估建議，可能對性別或年齡產生分…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(50) 題目解析與架構圖：招聘 AI 性別／年齡偏差風險控制：生成後人工審查與修正</h1>
+      <h1>初級 115.4-1.第二科.(50) 題目解析與架構圖：場景：生成式 AI 用於面試問題與候選人評估建議，可能對性別或年齡產生分…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（招聘面試問題與候選人評估建議系統）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>高風險場景：</strong>某招聘公司使用生成式 AI 產出<mark class="kw-mark">面試問題</mark>與<mark class="kw-mark">候選人評估建議</mark>（直接影響錄取與就業權益）。</li>
-              <li><strong>潛在風險：</strong>團隊發現模型可能受歷史資料影響，對<mark class="kw-mark-red">性別或年齡產生資料分布偏差</mark>。</li>
-              <li><strong>策略選擇：</strong>下列哪一種策略「<mark class="kw-mark-blue">最能有效降低生成偏差輸出的風險</mark>」？</li>
+              <li>場景：生成式 AI 用於面試問題與候選人評估建議，可能對性別或年齡產生分布偏差；要選出**最能有效降低生成偏差輸出風險**的策略。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Human-in-the-Loop</span>
-              <span class="pill">人工審查修正</span>
-              <span class="pill">招聘公平性</span>
-              <span class="pill">性別年齡偏差</span>
-              <span class="pill">EU AI Act 高風險</span>
+              <span class="pill">生成偏差（generation bias）</span>
+              <span class="pill">性別／年齡分布偏差</span>
+              <span class="pill">生成後人工審查（post-generation human review）</span>
+              <span class="pill">human in the loop</span>
+              <span class="pill">覆寫與修正</span>
+              <span class="pill">偏差稽核</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>高風險決策最後防線命題：</strong>當資料分布偏差已可能存在於模型輸出端時，不處理偏差的加量或調高隨機性都無效——在影響人權的招聘場景，必須導入<strong>生成後人工審查與修正（Human Oversight）</strong>！
+            <strong>題幹重點：</strong>某招聘公司使用生成式 AI 生成面試問題與候選人評估建議。團隊發現模型可能對性別或年齡產生的資料分布偏差。下列哪一種策略最能有效降低生成偏差輸出的風險？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) 在生成後對模型輸出進行人工審查，並依偏差情況修正結果</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>落實 <mark class="kw-mark">Human-in-the-Loop（HITL）人工監督與後處理把關</mark>——在面試題目與評估建議正式採用前，由經公平性訓練的人員審查是否隱含性別／年齡歧視字眼或偏頗評分，並即時修正攔截。</li>
-              <li><strong>網路比對優勢：</strong>EU AI Act（Regulation (EU) 2024/1689）將「就業與招募（Annex III Point 4）」明列為<strong>高風險 AI 系統</strong>，法定要求必須具備有效的人類監督（Human Oversight, Articles 14/26）與修正機制。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「<strong>高風險人事招聘／評估建議＋存在性別年齡資料偏差</strong>」且選項未提供清理訓練資料選項時 → 鎖定「<strong>生成後人工審查並修正結果（Human-in-the-Loop）</strong>」！
+              看到「生成偏差輸出風險」→ 找輸出端的人工審查／覆寫／修正或資料端平衡措施；兩者相比，題選項中只有 C 是直接且可執行的輸出控制；「增加資料量」要同時問：有沒有清理與平衡？沒有就是無效；「限制操作權限」只處理存取，不處理內容偏差
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 調整模型架構與參數，使生成更靈活與多樣化：</span>
-              提高生成多樣性（如拉高 Temperature）只會增加隨機變化，完全<mark class="kw-mark-red">無法消除訓練分布帶來的系統性性別／年齡偏見</mark>，甚至可能產出更不穩定語句。
+              <span class="opt-tag">(A 調整架構與參數使生成更靈活多樣化) ❌ 錯誤</span>
+              增加多樣性不等於降低偏差；偏差來自分布與刻板連結，更靈活的生成甚至可能放大偏差。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 大幅增加訓練資料量，但不清理或平衡資料中的性別與年齡分布：</span>
-              典型的 Garbage In, Garbage Out！不清理平衡偏差直接放大資料量，只會<mark class="kw-mark-red">複製甚至固化既有的歧視分布</mark>。
+              <span class="opt-tag">(B 大幅增加資料量但不清理或平衡分布) ❌ 錯誤</span>
+              直接沿用不平衡資料只會「放大」既有偏差；Future of Privacy Forum（2023）指出應檢視資料集的代表性缺口與代理變數。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 僅允許高階主管操作系統，透過人員篩選控制生成結果：</span>
-              限制操作者職級並不能消除 AI 生成內容本身的偏差；且高階主管忙於業務未必受過<mark class="kw-mark-red">系統化反歧視審查規範訓練</mark>，無法取代專業偏差審查機制。
+              <span class="opt-tag">(C 生成後人工審查並依偏差修正輸出) **最正確**</span>
+              招聘場景要求有意義的人為監督；加州律師公會（2026）明確建議「Include manual review for candidates screened out or flagged by automated systems」；FPF（2023）要求 human in the loop 且由人對結果負責；NIST AI RMF 亦要求量測並記錄人為監督程度。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅允許高階主管操作，靠人員篩選控制) ❌ 錯誤</span>
+              限制操作者身份不會改變模型輸出內容的偏差，也未審查／修正具體生成結果。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（招聘偏見應對策略之有效性分析）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【高風險 HR AI 之人類監督（Human Oversight）原理】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>為何選後端人工審查修正（C）？</strong><br>本題選項未包含「重清理平衡訓練集」（選項 B 反而明確寫出『不清理或不平衡』），故四選項中唯有 (C) 針對生成輸出執行實質的<strong>偏差檢核與人工修正介入</strong>，符合 EU AI Act 第 14 條要求人類得審查與推翻 AI 建議。
+              看到「生成偏差輸出風險」→ 找輸出端的人工審查／覆寫／修正或資料端平衡措施；兩者相比，題選項中只有 C 是直接且可執行的輸出控制；「增加資料量」要同時問：有沒有清理與平衡？沒有就是無效；「限制操作權限」只處理存取，不處理內容偏差
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>增加多樣性與靈活度</td>
-                  <td>隨機性不等於公平性，無法修正系統偏差</td>
+                  <td><strong>招聘 AI 的人工審查</strong></td>
+                  <td>已查證</td>
+                  <td>AI 應輔助而非取代 human judgment；對被篩掉或標記的候選人納入人工審查，並定期稽核偏差</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>不清理僅大量加資料</td>
-                  <td>保留且可能放大既有性別／年齡偏差</td>
+                  <td><strong>Human in the loop 最佳實務</strong></td>
+                  <td>已查證</td>
+                  <td>AI 工具應在有意義的人為監督下使用，由人對結果負責並可覆寫自動決策</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>生成後人工審查與修正</strong></td>
-                  <td><strong>實質攔截並矯正歧視性輸出，符合高風險監理</strong></td>
+                  <td><strong>人為監督的量測</strong></td>
+                  <td>已查證</td>
+                  <td>記錄人為監督程度、保留 audit logs 供檢視錯誤與偏見來源，並評估偏差</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>僅限高階主管操作</td>
-                  <td>人員職級不保證能偵測並修正模型偏差</td>
+                  <td><strong>政府招聘指引</strong></td>
+                  <td>已查證</td>
+                  <td>人為覆寫須有獨立判斷依據，不能僅把 AI 輸出當作形式核准；避免「橡皮圖章」式審查</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（招聘 AI 公平性審查與治理落地實踐）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>雙層防線設計：</strong>上游應建立盲測／去識別化提示（移除姓名、性別、年齡線索），下游則強制經過「生成後人工審查清單」把關。</li>
-              <li><strong>標準化審查檢核表：</strong>針對面試問題檢查是否帶有年齡歧視（如暗示體力、婚育）或性別刻板印象，並留存修正紀錄。</li>
-              <li><strong>定期公平性稽核：</strong>彙整人工審查駁回或修改比例，長期回饋用於改進提示詞與訓練資料平衡。</li>
+              <li><strong>招聘 AI 的人工審查</strong>：AI 應輔助而非取代 human judgment；對被篩掉或標記的候選人納入人工審查，並定期稽核偏差</li>
+              <li><strong>Human in the loop 最佳實務</strong>：AI 工具應在有意義的人為監督下使用，由人對結果負責並可覆寫自動決策</li>
+              <li><strong>人為監督的量測</strong>：記錄人為監督程度、保留 audit logs 供檢視錯誤與偏見來源，並評估偏差</li>
+              <li><strong>政府招聘指引</strong>：人為覆寫須有獨立判斷依據，不能僅把 AI 輸出當作形式核准；避免「橡皮圖章」式審查</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「生成偏差輸出風險」→ 找輸出端的人工審查／覆寫／修正或資料端平衡措施；兩者相比，題選項中只有 C 是直接且可執行的輸出控制；「增加資料量」要同時問：有沒有清理與平衡？沒有就是無效；「限制操作權限」只處理存取，不處理內容偏差
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（招聘 AI 偏差防範 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 辨識高風險就業場景與偏差維度
-              <span>標定性別、年齡等受保護公平性屬性</span>
+              招聘 AI 需人工審查被標記／篩掉的候選人
+              <span>State Bar of California（2026）：Ensure human oversight；include</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 生成面試題目與候選人評估建議
-              <span>AI 產出初步輔助草稿（不直接生效）</span>
+              人工審查須有意義且可覆寫
+              <span>FPF（2023）：human in the loop used to augment, not replace, hu</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 執行生成後人工審查（選項 C）
-              <span>依反偏見準則檢視語句與評分依據</span>
+              偏差輸出需被量測與記錄
+              <span>NIST AI RMF Measure 2.11、Playbook Measure 1.1：評估偏差並記錄人為監督程度</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,73 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 修正或撤銷具偏差之生成結果
-              <span>確保最終面試與評估合規公平</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 紀錄修正統計並回饋調整系統
-              <span>優化 Prompt 規範並檢討資料平衡</span>
+              「不清理的分布」增加資料只會放大偏差
+              <span>FPF（2023）：檢視資料集代表性缺口與代理變數；PNAS Nexus（2025）實證偏差存在</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 審查修正紀錄統計回饋至 Step 2/Step 1 強化偏見防護與資料治理">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">修正統計／持續去偏見</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(50)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗負責任 AI（Responsible AI）與高風險人事應用的基本治理原則——懂得識別「未清理資料加量無效」並選擇「生成後人工審查修正（Human-in-the-Loop）」，屬初級倫理必備觀念。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>選項 C 的「生成後人工審查並修正」直觀對應「降低偏差輸出」；其餘選項的關鍵詞（多樣化、增加資料量、限制權限）與偏差矯正的關聯較弱，屬基本風險意識題。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生對生成式 AI 偏差控制實務的理解：在無法保證模型零偏差前，針對招聘等高風險場域必須保留「生成後人工審查與修正」作為實質安全閘門。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識「降低輸出偏差」與「增加彈性／增加資料量／限制權限」不同；招聘是高風險決策場景，人工審查是最直接且被多份公開指引建議的控制。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#HumanInTheLoop</span>
-            <span class="hash-tag">#人工審查修正</span>
-            <span class="hash-tag">#招聘AI偏差</span>
-            <span class="hash-tag">#負責任AI</span>
-            <span class="hash-tag">#EU_AI_Act</span>
-            <span class="hash-tag">#初級第二科(50)</span>
+            <span class="hash-tag">生成偏差（generation bias）</span>
+            <span class="hash-tag">性別／年齡分布偏差</span>
+            <span class="hash-tag">生成後人工審查（post-generation human review）</span>
+            <span class="hash-tag">human in the loop</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 歐盟人工智慧法：EU AI Act (Regulation (EU) 2024/1689, 2024)</strong><br>
-            Annex III Point 4 & Articles 14/26 — <strong>設計目的：</strong>明確將就業與招募 AI 列為高風險系統，強制要求有效之人類監督（Human Oversight），確保人工審查者能理解、修正或推翻 AI 輸出建議。<br><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">EU AI Act 官方公報 ↗</a>（查核：2026-11-26）
+            <strong>招聘 AI 人工審查與偏差稽核建議</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. NIST AI RMF Manage & Fairness：NIST AI 100-1 (2023)</strong><br>
-            NIST AI 風險管理框架 — <strong>設計目的：</strong>倡議在高風險決策流程導入 Human-in-the-Loop 審查與異常修正機制，降低資料分布偏差對個人權益的損害。<br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov/itl/ai-rmf ↗</a>（查核：2026-11-26）
+            <strong>Human in the loop 最佳實務</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>人為監督量測與偏差評估</strong><br>
+            一致
           </div>
         </div>
       </article>

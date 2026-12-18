@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(39) 題目解析與架構圖｜資料層面隱私保護（最小化與去識別化）</title>
+  <title>初級 115.4-1.第二科.(39) 題目解析與架構圖｜場景：AI 客服要引用**歷史交易資料**，法遵指出個資處理不當會引發合…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(39) 題目解析與架構圖：客服引用交易資料之隱私防護：資料最小化與去識別化</h1>
+      <h1>初級 115.4-1.第二科.(39) 題目解析與架構圖：場景：AI 客服要引用**歷史交易資料**，法遵指出個資處理不當會引發合…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（法遵要求從「資料層面」降低個資暴露）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>業務場景：</strong>企業導入生成式 AI 客服系統，需處理顧客查詢並<mark class="kw-mark">引用歷史交易資料</mark>。</li>
-              <li><strong>法遵警示：</strong>不當處理顧客個人資料（PII）將引發嚴重的<mark class="kw-mark-red">合規與法律責任</mark>。</li>
-              <li><strong>題幹指定切入點：</strong>專案初期希望從「<mark class="kw-mark-blue">資料層面</mark>」源頭降低敏感資訊暴露風險。</li>
+              <li>場景：AI 客服要引用**歷史交易資料**，法遵指出個資處理不當會引發合規與法律責任；題目限定「**專案初期**」「**從資料層面**」降低敏感資訊暴露風險。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">資料最小化</span>
-              <span class="pill">去識別化</span>
-              <span class="pill">PII 個資保護</span>
-              <span class="pill">資料層面防護</span>
-              <span class="pill">法遵風險</span>
+              <span class="pill">資料最小化（data minimisation）</span>
+              <span class="pill">去識別化／假名化（de-identification／pseudonymization）</span>
+              <span class="pill">必要欄位</span>
+              <span class="pill">敏感性個資（PII）</span>
+              <span class="pill">輸出遮罩</span>
+              <span class="pill">角色權限</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>防護層級定位命題：</strong>資安防線有「資料層、存取權限層、儲存加密層、輸出審查層」——題幹明確指定從<strong>資料層面</strong>下手，意即「別把多餘與可識別的個資餵進模型」！
+            <strong>題幹重點：</strong>某企業規劃導入生成式 AI 客服系統，需處理顧客查詢並引用歷史交易資料。法遵部門在風險評估中指出，系統若不當處理顧客個人資料，可能引發合規與法律責任。若專案初期希望從資料層面降低敏感資訊暴露風險，下列敘述何者最為合理？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 僅提供必要資料或數據欄位與去識別化策略，減少模型接觸可識別個資</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>落實 GDPR 與 NIST 倡議的 <mark class="kw-mark">資料最小化（Data Minimization）</mark>與<mark class="kw-mark">去識別化（De-identification）</mark>，在資料進入模型管線前即移除或替換姓名、身分證字號、卡號等直接／準識別欄位。</li>
-              <li><strong>網路比對優勢：</strong>從源頭減少模型接觸敏感資料，既可防止 Prompt 洩漏與記憶外溢，又符合「隱私預設設計（Privacy by Design）」原則。</li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹強調「專案初期從<strong>資料層面</strong>降低個資／敏感資訊暴露風險」→ 鎖定「<strong>僅提供必要欄位（最小化）＋去識別化</strong>」！
+              題目出現「從資料層面降低暴露」→ 優先找最小化／去識別化；出現「輸出審查／遮罩」→ 是輸出端，不是資料端；出現「角色權限／存取控管」→ 是授權，不是資料最小化；出現「加密儲存」→ 是儲存防護，仍在運算時接觸完整資料
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 強化模型輸出審查與遮罩機制，以過濾可能出現的敏感資訊：</span>
-              屬於<mark class="kw-mark-red">輸出層（Output Guardrails）</mark>的補救過濾，模型本身仍已接觸並處理原始敏感個資，無法從資料源頭降低暴露風險。
+              <span class="opt-tag">(A 強化輸出審查與遮罩) ❌ 層次不符</span>
+              這是**輸出端**的補救控制，敏感資訊仍已進入模型與提示脈絡；題目要求的是「資料層面」的源頭降低，非事後過濾。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 設定 AI 回覆範圍與角色權限，限制其存取特定類型資料：</span>
-              屬於<mark class="kw-mark-red">存取控制層（Access Control）</mark>與行為邊界管理，而非針對資料內容本身的最小化與去識別處理。
+              <span class="opt-tag">(B 設定回覆範圍與角色權限) ❌ 層次不符</span>
+              屬於**存取／授權控制**，可限制「誰能問什麼」，但沒有減少模型實際接觸到的可識別欄位；仍非資料層面最小化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 將資料集中於加密儲存環境，並加強系統存取控管：</span>
-              屬於<mark class="kw-mark-red">基礎設施／靜態儲存層安全</mark>；當資料解密送入模型推論時，模型仍直接暴露於完整個資之中。
+              <span class="opt-tag">(C 加密儲存＋存取控管) ❌ 未切中題意</span>
+              是重要的安全措施，但加密保護的是「儲存與傳輸」，模型在運算時仍需解密並接觸完整個資，沒有降低模型曝光量。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅提供必要欄位＋去識別化策略) **最正確**</span>
+              直接對應資料層面的源頭處置：GDPR Art. 5(1)(c) 要求資料「充分、相關且**限於目的所必要**」；去識別化／假名化則降低資料與特定個人的連結性（NIST CSRC、愛爾蘭 DPC）。兩者都讓模型接觸到的可識別個資變少。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（縱深防禦四層次與資料源頭治理比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Privacy by Design：四層級防護對照】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. 資料層（Data Layer，本題核心）：</strong>欄位裁剪（最小化）＋遮罩／代號化（去識別化）。<br><strong>2. 儲存層：</strong>靜態加密（C）。<br><strong>3. 存取層：</strong>RBAC 權限控管（B）。<br><strong>4. 輸出層：</strong>DLP 輸出審查過濾（A）。
+              題目出現「從資料層面降低暴露」→ 優先找最小化／去識別化；出現「輸出審查／遮罩」→ 是輸出端，不是資料端；出現「角色權限／存取控管」→ 是授權，不是資料最小化；出現「加密儲存」→ 是儲存防護，仍在運算時接觸完整資料
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>輸出層過濾</td>
-                  <td>事後遮罩，模型端仍已接觸原始個資</td>
+                  <td><strong>資料最小化</strong></td>
+                  <td>已查證</td>
+                  <td>個人資料須「adequate, relevant and limited to what is necessary」，從源頭限制收集與處理範圍</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>存取權限層</td>
-                  <td>控制誰能查，未處理送入欄位敏感度</td>
+                  <td><strong>去識別化／假名化</strong></td>
+                  <td>已查證</td>
+                  <td>以假名取代直接識別資訊、降低資料與個人的連結性，降低敏感性個資暴露風險</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>儲存與系統層</td>
-                  <td>保護靜態資料庫，未處理推論時資料暴露</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td><strong>資料源頭層（正解）</strong></td>
-                  <td><strong>最小必要欄位＋去識別化，源頭減量最徹底</strong></td>
+                  <td><strong>個資保護實務</strong></td>
+                  <td>已查證</td>
+                  <td>提供識別、保護與降低 PII 暴露的操作指引，支援「僅提供必要欄位」的做法</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（客服交易資料去識別化實作流程）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>必要欄位白名單：</strong>檢視客服問答所需（如訂單狀態、商品品項、金額區間），剔除出生年月日、完整地址與卡號。</li>
-              <li><strong>動態去識別化管線：</strong>送入 LLM 前以匿名代號（Tokenization / Pseudonymization，如 <code>[USER_01]</code>）替換真實身分。</li>
-              <li><strong>安全還原顯示：</strong>僅在前端應用程式驗證使用者登入後，於顯示層依需要回填必要資訊，模型全程零接觸真實 PII。</li>
+              <li><strong>資料最小化</strong>：個人資料須「adequate, relevant and limited to what is necessary」，從源頭限制收集與處理範圍</li>
+              <li><strong>去識別化／假名化</strong>：以假名取代直接識別資訊、降低資料與個人的連結性，降低敏感性個資暴露風險</li>
+              <li><strong>個資保護實務</strong>：提供識別、保護與降低 PII 暴露的操作指引，支援「僅提供必要欄位」的做法</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            題目出現「從資料層面降低暴露」→ 優先找最小化／去識別化；出現「輸出審查／遮罩」→ 是輸出端，不是資料端；出現「角色權限／存取控管」→ 是授權，不是資料最小化；出現「加密儲存」→ 是儲存防護，仍在運算時接觸完整資料
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（資料層面隱私防護 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點交易資料中的 PII 敏感欄位
-              <span>區分直接識別碼與準識別碼</span>
+              題目限定「資料層面」「初期」→ 找源頭最小化措施
+              <span>GDPR Art. 5(1)(c)：limited to what is necessary（data minimisa</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 執行欄位最小化裁剪
-              <span>僅保留回答客服查詢必要之欄位</span>
+              「去識別化」可降低可識別性
+              <span>NIST CSRC Glossary：Pseudonymization；愛爾蘭 DPC：anonymisation／ps</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 實施去識別化與假名替換
-              <span>將真實個資替換為不可逆或受控代號</span>
+              A 是輸出端、B 是授權端、C 是儲存端 → 都不等於資料源頭最小化
+              <span>與上述來源對照三種措施的定位</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 送入 AI 模型進行檢索與回覆生成
-              <span>模型僅在去識別資料上進行推論</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 定期稽核再識別風險與外洩日誌
-              <span>驗證 k-匿名性與輸出殘留風險</span>
+              D 同時做到「必要欄位」＋「去識別化」→ 最貼近題意
+              <span>交叉比對</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 再識別風險稽核回饋修訂 Step 2 欄位白名單與 Step 3 去識別化規則">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">稽核回饋／強化去識別化</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(39) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(39)</p>
           <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗企業導入 AI 時最基礎的「資料治理與隱私保護（資料最小化、去識別化）」觀念，並考驗層級區辨力（資料層 vs 輸出層 vs 儲存層），屬初級必備素養。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>四個選項都是正確的資安觀念，必須靠「資料層面」與「專案初期」兩個限定語做層次判斷，比單純背定義多一步辨析；但不涉及法規條號推導或計算。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對「法遵要求從資料層面降低個資風險」時，能否辨識「只給必要欄位＋去識別化」為源頭防護，而不與輸出遮罩或儲存加密混淆。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨四種常見個資防護措施所在的層次（輸出端、授權端、儲存端、資料源頭），並扣住題目「專案初期、資料層面」的限定；三個錯項本身都是合理措施，但都不是本題問的層次。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#資料最小化</span>
-            <span class="hash-tag">#去識別化</span>
-            <span class="hash-tag">#PII保護</span>
-            <span class="hash-tag">#PrivacyByDesign</span>
-            <span class="hash-tag">#初級第二科(39)</span>
+            <span class="hash-tag">資料最小化（data minimisation）</span>
+            <span class="hash-tag">去識別化／假名化（de-identification／pseudonymization）</span>
+            <span class="hash-tag">必要欄位</span>
+            <span class="hash-tag">敏感性個資（PII）</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 美國國家標準暨技術研究院：NIST SP 800-122 (2010)</strong><br>
-            《Guide to Protecting the Confidentiality of Personally Identifiable Information (PII)》— <strong>設計目的：</strong>明確提出將 PII 蒐集與使用限制於最小必要範圍，並採用去識別化降低暴露風險。<br>依據：NIST SP 800-122 官方標準（查核：2026-11-26）
+            <strong>資料最小化：限於目的所必要</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. k-匿名性去識別化理論：Latanya Sweeney (2002)</strong><br>
-            論文《k-anonymity: A Model for Protecting Privacy》(IJUFKS 2002) — <strong>設計目的：</strong>透過泛化與抑制處理準識別欄位，防止去識別資料透過外部連結攻擊遭還原。<br>依據：Sweeney 2002 原著（查核：2026-11-26）
+            <strong>假名化／去識別化降低可識別性</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>PII 保護與暴露降低指引</strong><br>
+            一致
           </div>
         </div>
       </article>

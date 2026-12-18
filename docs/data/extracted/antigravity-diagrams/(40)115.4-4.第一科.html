@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(40) 題目解析與架構圖｜第 40 題</title>
+  <title>初級 115.4-4.第一科.(40) 題目解析與架構圖｜某設計公司建 AI 影像生成：先將既有產品影像轉為較精簡特徵表示（lat…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(40) 題目解析與架構圖：第 40 題</h1>
+      <h1>初級 115.4-4.第一科.(40) 題目解析與架構圖：某設計公司建 AI 影像生成：先將既有產品影像轉為較精簡特徵表示（lat…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某設計公司希望建置 AI影像生成系統，先將既有產品影像轉換為較精簡的特徵表 示，學習這些特徵的機率分布，再從中取樣，以生成新的產品設計。下列何種 AI模 型最符合此需求？&#x27;]</li>
+              <li>某設計公司建 AI 影像生成：先將既有產品影像轉為較精簡特徵表示（latent），學習這些特徵的機率分布，再從中取樣生成新產品設計。問何模型最符合。核心：Variational Autoencoder (VAE)；編碼器→潛在分布→取樣→解碼器；概率生成；非 CNN/GAN/Diffusion。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">VAE</span>
+              <span class="pill">Variational Autoencoder</span>
+              <span class="pill">變分自動編碼器</span>
+              <span class="pill">latent</span>
+              <span class="pill">潛在表示</span>
+              <span class="pill">機率分布</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某設計公司希望建置 AI影像生成系統，先將既有產品影像轉換為較精簡的特徵表 示，學習這些特徵的機率分布，再從中取樣，以生成新的產品設計。下列何種 AI模 型最符合此需求？&#x27;]
+            <strong>題幹重點：</strong>某設計公司希望建置 AI影像生成系統，先將既有產品影像轉換為較精簡的特徵表 示，學習這些特徵的機率分布，再從中取樣，以生成新的產品設計。下列何種 AI模 型最符合此需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((D) 變分自動編碼器 VAE)</strong> 編碼為潛在分布、學習機率、取樣、解碼生成。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              精簡特徵+學習機率分布+取樣生成→VAE；特徵擷取→CNN；對抗生成→GAN；反覆去噪→Diffusion；latent 機率分布是 VAE 特徵
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 卷積神經網路 CNN) ✗ 錯誤</span>
+              CNN 特徵擷取，非學習潛在機率分布+取樣生成。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 生成對抗網路 GAN) ✗ 錯誤</span>
+              GAN 對抗生成；非「學習特徵機率分布再取樣」描述。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 擴散模型 Diffusion Model) ✗ 錯誤</span>
+              Diffusion 反覆去噪；非「精簡特徵分布+取樣」。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              精簡特徵+學習機率分布+取樣生成→VAE；特徵擷取→CNN；對抗生成→GAN；反覆去噪→Diffusion；latent 機率分布是 VAE 特徵
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Variational autoencoder</strong></td>
+                  <td>已查證</td>
+                  <td>潛在機率分布取樣生成</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Autoencoder</strong></td>
+                  <td>已查證</td>
+                  <td>精簡特徵表示</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與 GAN/Diffusion/CNN 區分</strong></td>
+                  <td>已查證</td>
+                  <td>邊界</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Variational autoencoder</strong>：潛在機率分布取樣生成</li>
+              <li><strong>Autoencoder</strong>：精簡特徵表示</li>
+              <li><strong>與 GAN/Diffusion/CNN 區分</strong>：邊界</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            精簡特徵+學習機率分布+取樣生成→VAE；特徵擷取→CNN；對抗生成→GAN；反覆去噪→Diffusion；latent 機率分布是 VAE 特徵
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 精簡特徵表示
+              <span>autoencoder</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 學習機率分布+取樣
+              <span>VAE 變分推斷</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 生成新設計
+              <span>VAE 解碼器</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/C
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(40) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(40)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分生成模型。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否能識別 VAE「精簡特徵+學習機率分布+取樣生成」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">VAE</span>
+            <span class="hash-tag">Variational Autoencoder</span>
+            <span class="hash-tag">變分自動編碼器</span>
+            <span class="hash-tag">latent</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>VAE（Kingma &amp; Welling 2013）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Variational autoencoder</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Autoencoder</strong><br>
+            已查證
           </div>
         </div>
       </article>

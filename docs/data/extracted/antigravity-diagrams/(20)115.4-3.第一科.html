@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(20) 題目解析與架構圖｜第 20 題</title>
+  <title>初級 115.4-3.第一科.(20) 題目解析與架構圖｜場景：有會員特徵但沒有預設客戶標籤，想讓 AI 自動把相似會員分成幾群以…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(20) 題目解析與架構圖：第 20 題</h1>
+      <h1>初級 115.4-3.第一科.(20) 題目解析與架構圖：場景：有會員特徵但沒有預設客戶標籤，想讓 AI 自動把相似會員分成幾群以…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台計劃針對既有會員進行精準行銷。行銷團隊收集了所有會員的平均消費金額、每月購物頻率及瀏覽商品類別次數等特徵資料，但並未預先設定客戶類型標籤。希望透過 AI 自動將特徵相似的會員分成數個群體，作為後續規劃客製化促銷方案的依據。下列哪一種機器學習方法最適合此需求？&#x27;]</li>
+              <li>場景：有會員特徵但沒有預設客戶標籤，想讓 AI 自動把相似會員分成幾群以規畫促銷。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">無標籤</span>
+              <span class="pill">依特徵相似性自動分群</span>
+              <span class="pill">叢集分析（Clustering）</span>
+              <span class="pill">非監督式學習；對照：監督式分類</span>
+              <span class="pill">迴歸預測</span>
+              <span class="pill">強化學習回饋</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台計劃針對既有會員進行精準行銷。行銷團隊收集了所有會員的平均消費金額、每月購物頻率及瀏覽商品類別次數等特徵資料，但並未預先設定客戶類型標籤。希望透過 AI 自動將特徵相似的會員分成數個群體，作為後續規劃客製化促銷方案的依據。下列哪一種機器學習方法最適合此需求？&#x27;]
+            <strong>題幹重點：</strong>某電商平台計劃針對既有會員進行精準行銷。行銷團隊收集了所有會員的平均消費金額、每月購物頻率及瀏覽商品類別次數等特徵資料，但並未預先設定客戶類型標籤。希望透過 AI 自動將特徵相似的會員分成數個群體，作為後續規劃客製化促銷方案的依據。下列哪一種機器學習方法最適合此需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> 無標籤且依特徵相似性自動分組，正是叢集分析（Clustering）的任務。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「未預先設定標籤／自動分成數群」→ 叢集分析；看到「已有標註類別」→ 監督式分類；看到「預測連續數值」→ 迴歸；看到「即時回饋調整策略、獎勵」→ 強化學習
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              監督式分類需要事先標註的客戶類型，題幹明確說「並未預先設定客戶類型標籤」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              迴歸預測的是連續數值（如下月消費金額），不是把相似會員分成群體。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              強化學習需要環境即時回饋與獎勵訊號來調整策略，題幹著重的是靜態特徵相似性分群。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「未預先設定標籤／自動分成數群」→ 叢集分析；看到「已有標註類別」→ 監督式分類；看到「預測連續數值」→ 迴歸；看到「即時回饋調整策略、獎勵」→ 強化學習
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>分群任務定義</strong></td>
+                  <td>已查證</td>
+                  <td>將相似物件自動分組，不需預先給定類別標籤</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>分群演算法實作</strong></td>
+                  <td>已查證</td>
+                  <td>提供 KMeans 等無標籤分群方法</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>分群任務定義</strong>：將相似物件自動分組，不需預先給定類別標籤</li>
+              <li><strong>分群演算法實作</strong>：提供 KMeans 等無標籤分群方法</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「未預先設定標籤／自動分成數群」→ 叢集分析；看到「已有標註類別」→ 監督式分類；看到「預測連續數值」→ 迴歸；看到「即時回饋調整策略、獎勵」→ 強化學習
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查分群定義
+              <span>Wikipedia：cluster analysis 將相似觀測自動分組，不需預先標註</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>有消費金額、頻率、瀏覽次數等特徵，但沒有客戶類型標籤</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A/B/D
+              <span>分類要有標籤；迴歸預測數值；強化學習要回饋</span>
             </div>
           </div>
 
@@ -650,9 +646,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(20) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(20)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「未設定標籤＋自動分成數群」直接指向 Clustering，屬基礎方法辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否用「有無標籤」這個單一判準，在分類、迴歸、分群、強化學習之間快速正確選擇。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">無標籤</span>
+            <span class="hash-tag">依特徵相似性自動分群</span>
+            <span class="hash-tag">叢集分析（Clustering）</span>
+            <span class="hash-tag">非監督式學習；對照：監督式分類</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>分群為無標籤相似性分組</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn 分群文件</strong><br>
+            一致
           </div>
         </div>
       </article>

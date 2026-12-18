@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(18) 題目解析與架構圖｜第 18 題</title>
+  <title>初級 115.4-3.第一科.(18) 題目解析與架構圖｜場景：健康資料查詢平台在統計輸出加入隨機雜訊，使增刪單一病患不明顯改變結…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(18) 題目解析與架構圖：第 18 題</h1>
+      <h1>初級 115.4-3.第一科.(18) 題目解析與架構圖：場景：健康資料查詢平台在統計輸出加入隨機雜訊，使增刪單一病患不明顯改變結…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？&#x27;]</li>
+              <li>場景：健康資料查詢平台在統計輸出加入隨機雜訊，使增刪單一病患不明顯改變結果，要辨識隱私技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">統計查詢加隨機雜訊</span>
+              <span class="pill">增刪一人不改變輸出</span>
+              <span class="pill">ε-差分隱私</span>
+              <span class="pill">防止推論個人存在；對照：k-匿名化</span>
+              <span class="pill">假名化</span>
+              <span class="pill">資料遮罩</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？&#x27;]
+            <strong>題幹重點：</strong>某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的定義。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「查詢結果加入隨機雜訊、相鄰資料集難以區分」→ 差分隱私；看到「準識別碼分組、至少 k 人相同」→ k-匿名化；看到「替換成假名、遮罩部分欄位」→ 假名化／資料遮罩；差分隱私保護的是「個人是否參與資料庫」的推論，並非僅遮欄位
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「查詢結果加入隨機雜訊、相鄰資料集難以區分」→ 差分隱私；看到「準識別碼分組、至少 k 人相同」→ k-匿名化；看到「替換成假名、遮罩部分欄位」→ 假名化／資料遮罩；差分隱私保護的是「個人是否參與資料庫」的推論，並非僅遮欄位
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>ε-差分隱私正式定義</strong></td>
+                  <td>已查證</td>
+                  <td>以雜訊校準使增刪單一紀錄不明顯改變查詢輸出</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>技術條目佐證</strong></td>
+                  <td>已查證</td>
+                  <td>說明加入校準雜訊以保護個別資料主體</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>ε-差分隱私正式定義</strong>：以雜訊校準使增刪單一紀錄不明顯改變查詢輸出</li>
+              <li><strong>技術條目佐證</strong>：說明加入校準雜訊以保護個別資料主體</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「查詢結果加入隨機雜訊、相鄰資料集難以區分」→ 差分隱私；看到「準識別碼分組、至少 k 人相同」→ k-匿名化；看到「替換成假名、遮罩部分欄位」→ 假名化／資料遮罩；差分隱私保護的是「個人是否參與資料庫」的推論，並非僅遮欄位
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查差分隱私定義
+              <span>Wikipedia／Dwork et al.（2006）：加入校準雜訊，使只差一人的兩資料集輸出分佈接近</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>統計結果加隨機雜訊，增刪單一病患不明顯改變結果 → 差分隱私</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>k-匿名化處理準識別碼，不是輸出加噪</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C、D
+              <span>假名化與遮罩處理欄位識別碼，不提供統計保證</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(18) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(18)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>差分隱私與 k-匿名化都是隱私技術，需靠「加噪於統計輸出」這個線索區分。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「輸出端加噪」與「相鄰資料集不可區分」辨識差分隱私，而非把所有隱私技術混為一談。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">統計查詢加隨機雜訊</span>
+            <span class="hash-tag">增刪一人不改變輸出</span>
+            <span class="hash-tag">ε-差分隱私</span>
+            <span class="hash-tag">防止推論個人存在；對照：k-匿名化</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>Dwork et al. 2006 正式提出差分隱私</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>差分隱私以隨機雜訊保護個人</strong><br>
+            一致
           </div>
         </div>
       </article>

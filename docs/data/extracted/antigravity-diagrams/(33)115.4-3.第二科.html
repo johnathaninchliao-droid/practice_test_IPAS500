@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(33) 題目解析與架構圖｜第 33 題</title>
+  <title>初級 115.4-3.第二科.(33) 題目解析與架構圖｜場景：數百頁會議紀錄要摘要：作法是「**先分章節摘要→再逐步整合成完整摘…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(33) 題目解析與架構圖：第 33 題</h1>
+      <h1>初級 115.4-3.第二科.(33) 題目解析與架構圖：場景：數百頁會議紀錄要摘要：作法是「**先分章節摘要→再逐步整合成完整摘…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某單位需要整理數百頁會議紀錄，希望生成式 AI能先整理各章節重點，再逐步整合為完整摘要，以兼顧整體內容的前後脈絡與成本考量。下列何者為此作法的主要優點？&#x27;]</li>
+              <li>場景：數百頁會議紀錄要摘要：作法是「**先分章節摘要→再逐步整合成完整摘要**」，兼顧前後脈絡與成本；題目問此法的主要優點。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">MapReduce／Refine 階層式摘要</span>
+              <span class="pill">長文件</span>
+              <span class="pill">chunk</span>
+              <span class="pill">context window</span>
+              <span class="pill">脈絡一致性</span>
+              <span class="pill">成本</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某單位需要整理數百頁會議紀錄，希望生成式 AI能先整理各章節重點，再逐步整合為完整摘要，以兼顧整體內容的前後脈絡與成本考量。下列何者為此作法的主要優點？&#x27;]
+            <strong>題幹重點：</strong>某單位需要整理數百頁會議紀錄，希望生成式 AI能先整理各章節重點，再逐步整合為完整摘要，以兼顧整體內容的前後脈絡與成本考量。下列何者為此作法的主要優點？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「先分章節／分塊摘要再整合」→ 想 MapReduce／Refine 階層式摘要；看到「完整保留所有細節」「不再整合」→ 通常是絕對化干擾項；看到「一次輸入全部最省」→ 要注意 context window 與 Token 成本；題目問「主要優點」時，優點要對應題幹的「前後脈絡＋成本」兩件事
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性；) **最正確**</span>
+              先分塊摘要再逐步整合，正是 LangChain 的 map_reduce／refine 模式：map_reduce 先平行摘要各 chunk 再 reduce 成最終摘要；refine 則按順序把新章節與既有摘要合併，能保留敘事順序與跨章節脈絡。A 精確說出「逐步整合以維持脈絡與重點一致性」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節；) ❌ 錯誤</span>
+              摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避免的做法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡 ；) ❌ 錯誤</span>
+              只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」矛盾。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 一次將整份文件完整輸入模型進行摘要，通常比逐步整合摘要更能降低運算成本) ❌ 錯誤</span>
+              一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定較低；LangChain 文件指出 stuff 最便宜但僅在文本放得下時適用，map_reduce／refine 才是超過 context window 的方案。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「先分章節／分塊摘要再整合」→ 想 MapReduce／Refine 階層式摘要；看到「完整保留所有細節」「不再整合」→ 通常是絕對化干擾項；看到「一次輸入全部最省」→ 要注意 context window 與 Token 成本；題目問「主要優點」時，優點要對應題幹的「前後脈絡＋成本」兩件事
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>MapReduce／Refine 摘要（Lang</strong></td>
+                  <td>已查證</td>
+                  <td>map 階段逐塊摘要、reduce 階段合併；refine 按順序更新摘要以保留敘事順序，可處理超過 context window 的長文件</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>成本與延遲取捨</strong></td>
+                  <td>已查證</td>
+                  <td>stuff 最便宜但受限於 context window；map_reduce 可平行、成本可預估；refine 秩序性佳但延遲較高</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Stuff 的限制</strong></td>
+                  <td>已查證</td>
+                  <td>一次把全部文件放進單一 prompt，只適用於文本能放進 context window 的情況</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>MapReduce／Refine 摘要（LangChain）</strong>：map 階段逐塊摘要、reduce 階段合併；refine 按順序更新摘要以保留敘事順序，可處理超過 context window 的長文件</li>
+              <li><strong>成本與延遲取捨</strong>：stuff 最便宜但受限於 context window；map_reduce 可平行、成本可預估；refine 秩序性佳但延遲較高</li>
+              <li><strong>Stuff 的限制</strong>：一次把全部文件放進單一 prompt，只適用於文本能放進 context window 的情況</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「先分章節／分塊摘要再整合」→ 想 MapReduce／Refine 階層式摘要；看到「完整保留所有細節」「不再整合」→ 通常是絕對化干擾項；看到「一次輸入全部最省」→ 要注意 context window 與 Token 成本；題目問「主要優點」時，優點要對應題幹的「前後脈絡＋成本」兩件事
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              拆解題幹：數百頁→先分章節摘要→再逐步整合→兼顧脈絡與成本
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              LangChain map_reduce：逐 chunk 摘要後 reduce；refine：按順序合併並保留敘事順序
+              <span>LangChain 官方參考與技術整理</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              此法可處理超過 context window 的長文件，且成本可預估
+              <span>f22labs 120 頁 PoC；learnwithparam 比較</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 所述「逐步整合以維持脈絡與重點一致性」與上述一致
+              <span>交叉比對</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(33)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>「先摘要再整合」的直觀優點不難，但 D 的成本判斷需要知道 context window 與 stuff 模式的限制，略高於純定義題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解長文件摘要的實務做法與取捨：題幹已明示「先各章節、再整合、兼顧脈絡與成本」，選項則把「完整保留細節」「不整合」「一次輸入最省」三種常見誤解放進來。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">MapReduce／Refine 階層式摘要</span>
+            <span class="hash-tag">長文件</span>
+            <span class="hash-tag">chunk</span>
+            <span class="hash-tag">context window</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>MapReduce 先逐塊摘要再合併；Refine 按順序更新摘要</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>長文件下 stuff 受限、map_reduce／refine 的成本與延遲取捨</strong><br>
+            一致
           </div>
         </div>
       </article>

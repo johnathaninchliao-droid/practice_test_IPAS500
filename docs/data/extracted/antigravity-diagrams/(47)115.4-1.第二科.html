@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(47) 題目解析與架構圖｜產線試行測試（Pilot）優先驗證指標</title>
+  <title>初級 115.4-1.第二科.(47) 題目解析與架構圖｜場景：產線異常紀錄分析會自動產出「問題摘要＋建議處置」，在**試行測試階…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(47) 題目解析與架構圖：產線異常分析 AI 試行測試：優先驗證工程判斷一致性與正確性</h1>
+      <h1>初級 115.4-1.第二科.(47) 題目解析與架構圖：場景：產線異常紀錄分析會自動產出「問題摘要＋建議處置」，在**試行測試階…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（製造業產線異常分析試行測試階段）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>應用場景：</strong>某製造企業規劃導入生成式 AI 協助<mark class="kw-mark">產線異常紀錄分析</mark>，依設備回報與維修紀錄產出問題摘要與<mark class="kw-mark">建議處置說明</mark>。</li>
-              <li><strong>目前階段：</strong>正在進行<mark class="kw-mark-blue">試行測試（Pilot Testing）</mark>。</li>
-              <li><strong>首要目標：</strong>為「<mark class="kw-mark-red">降低營運與決策風險</mark>」，下列何者最應優先驗證？</li>
+              <li>場景：產線異常紀錄分析會自動產出「問題摘要＋建議處置」，在**試行測試階段**要降低「營運與決策風險」；四個選項都是可驗證項目，但要挑選與風險最直接相關者。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">試行測試 Pilot</span>
-              <span class="pill">決策風險</span>
-              <span class="pill">工程判斷一致性</span>
-              <span class="pill">產線異常分析</span>
-              <span class="pill">正確性優先</span>
+              <span class="pill">試行測試階段</span>
+              <span class="pill">營運與決策風險</span>
+              <span class="pill">AI生成建議</span>
+              <span class="pill">工程判斷</span>
+              <span class="pill">一致性與正確性</span>
+              <span class="pill">領域專家回饋</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>高風險決策驗證命題：</strong>AI 生成的是直接影響產線停機、設備維修與工安的「<strong>處置建議</strong>」——速度再快、介面再美，只要建議與專業工程判斷相左，就會釀成重大營運事故！
+            <strong>題幹重點：</strong>某製造企業規劃導入生成式 AI 協助產線異常紀錄分析，系統將根據設備回報與維修紀錄自動產出問題摘要與建議處置說明。在試行測試階段，為降低營運與決策風險，下列何者最應優先驗證？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) AI 生成建議與實際工程判斷的一致性與正確性</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>在試行階段由資深產線工程師比對 AI 產出的問題摘要與處置建議，驗證其是否符合實際物理機理、安全 SOP 與正確維修方向，從源頭把關<mark class="kw-mark">決策品質與有效性（Validity & Reliability）</mark>。</li>
-              <li><strong>網路比對優勢：</strong>NIST AI RMF Measure 職能將「Validity & Reliability（正確與一致性）」列為可信賴 AI 首要技術驗證基準，優先於速度或介面優化。</li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「試行階段＋協助關鍵決策／產線處置＋<strong>降低營運與決策風險</strong>」→ 最優先必驗「<strong>AI 建議與實際專業／工程判斷的一致性與正確性</strong>」！
+              看到「降低營運／決策風險」→ 優先驗證輸出內容是否可信（與專家判斷一致）；其次問：有沒有明確提到速度、格式、UI 的痛點？沒有就不要把它們排第一；試行階段的核心問題是「這套建議能不能被工程師放心採用」，不是「好不好看、快不快」
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 系統在高資料量輸入下的處理速度與延遲表現：</span>
-              屬於<mark class="kw-mark-red">非功能性壓力／效能測試</mark>；若模型給出錯誤維修建議，跑得越快反而越快誤導產線人員。
+              <span class="opt-tag">(A AI 生成建議與實際工程判斷的一致性與正確性) **最正確**</span>
+              建議處置會直接影響產線操作與決策；NIST AI RMF Measure 4.2 要求以「domain experts」回饋驗證系統是否如預期一致運作，Measure 2.9 要求在部署情境中解讀並驗證模型輸出。這是降低決策風險最直接的驗證。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 模型對不同設備品牌資料格式的轉換能力：</span>
-              屬於前端 <mark class="kw-mark-red">ETL 資料相容與格式解析工程</mark>議題，非直接對應降低「建議誤判所帶來的決策風險」。
+              <span class="opt-tag">(B 高資料量下的處理速度與延遲) ❌ 錯誤</span>
+              屬效能指標，題目未說有延遲瓶頸；相較於「建議是否正確」，速度是次要風險。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 異常分析報告的視覺化呈現與介面易讀性：</span>
-              屬於 <mark class="kw-mark-red">UI/UX 使用者體驗優化</mark>層面；介面美觀但內容錯誤仍會造成嚴重誤判。
+              <span class="opt-tag">(C 不同設備品牌資料格式轉換能力) ❌ 錯誤</span>
+              屬整合／格式相容性議題；若格式錯應在資料管線驗證，但在「降低營運與決策風險」目標下，仍不如建議內容正確性優先。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 視覺化呈現與介面易讀性) ❌ 錯誤</span>
+              屬使用者體驗，與決策風險關聯最弱。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（試行驗證優先級（正確性 → 效能 → 擴充 → 介面））</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【工業 AI 驗證金字塔：Effectiveness Before Efficiency】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. 決策正確性與一致性（A）：</strong>決定系統「能不能用、安不安全」（試行最優先）。<br><strong>2. 格式擴充與串接（C）：</strong>擴展多品牌機台覆蓋率。<br><strong>3. 吞吐與延遲（B）及介面（D）：</strong>確保規模化體驗。
+              看到「降低營運／決策風險」→ 優先驗證輸出內容是否可信（與專家判斷一致）；其次問：有沒有明確提到速度、格式、UI 的痛點？沒有就不要把它們排第一；試行階段的核心問題是「這套建議能不能被工程師放心採用」，不是「好不好看、快不快」
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td><strong>核心正確性與一致性</strong></td>
-                  <td><strong>直接決定營運決策風險高低，試行必先驗</strong></td>
+                  <td><strong>部署前測試與領域專家驗證</strong></td>
+                  <td>已查證</td>
+                  <td>在類似部署條件下量測並以 domain experts 回饋驗證系統是否如預期運作 → 對應本題 A</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>系統吞吐與延遲</td>
-                  <td>屬效能壓測，次於決策對錯驗證</td>
+                  <td><strong>輸出在情境中被解讀與驗證</strong></td>
+                  <td>已查證</td>
+                  <td>AI 系統輸出須在部署情境中解讀以支援負責任使用與治理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>多品牌格式轉換</td>
-                  <td>屬資料前處理相容性，非決策風險核心</td>
+                  <td><strong>生成式 AI 部署前 TEVV</strong></td>
+                  <td>已查證</td>
+                  <td>以 TEVV 量測效能、能力、限制與風險；指出小品測試不足以保證有效性 → 支撐「先驗證建議正確性」</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>報表視覺化易讀性</td>
-                  <td>屬介面體驗，無法保證建議內容正確</td>
+                  <td><strong>人為監督的量測</strong></td>
+                  <td>已查證</td>
+                  <td>記錄 AI 輸出的人為監督程度、留存 audit logs 供檢視錯誤與偏見來源</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（產線 AI 試行（Shadow / HITL）落地作法）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>影子模式比對（Shadow Mode）：</strong>讓 AI 同步讀取歷史與即時異常紀錄產生建議，但不直接下達執行指令，由資深工程師雙盲評分一致性。</li>
-              <li><strong>分級風險驗證：</strong>特別檢驗高危設備或停機決策建議的錯誤率（False / Dangerous Recommendation Rate）。</li>
-              <li><strong>人機確認簽核：</strong>確認一致性達驗收門檻後，正式上線初期仍維持工程師核准執行機制。</li>
+              <li><strong>部署前測試與領域專家驗證</strong>：在類似部署條件下量測並以 domain experts 回饋驗證系統是否如預期運作 → 對應本題 A</li>
+              <li><strong>輸出在情境中被解讀與驗證</strong>：AI 系統輸出須在部署情境中解讀以支援負責任使用與治理</li>
+              <li><strong>生成式 AI 部署前 TEVV</strong>：以 TEVV 量測效能、能力、限制與風險；指出小品測試不足以保證有效性 → 支撐「先驗證建議正確性」</li>
+              <li><strong>人為監督的量測</strong>：記錄 AI 輸出的人為監督程度、留存 audit logs 供檢視錯誤與偏見來源</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「降低營運／決策風險」→ 優先驗證輸出內容是否可信（與專家判斷一致）；其次問：有沒有明確提到速度、格式、UI 的痛點？沒有就不要把它們排第一；試行階段的核心問題是「這套建議能不能被工程師放心採用」，不是「好不好看、快不快」
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（產線 AI 試行驗證 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 彙整歷史異常紀錄與工程師標準處置
-              <span>建立實地測試黃金基準集（Golden Set）</span>
+              試行階段應先做部署前測試（TEVV）
+              <span>NIST AI RMF（2023）：systems should be tested before deployment</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 執行影子模式產出 AI 摘要與建議
-              <span>同步紀錄不直接干預現場作業</span>
+              驗證須有領域專家參與並確認「如預期般一致」
+              <span>NIST AI RMF Measure 4.2：results informed by domain experts t</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 比對 AI 建議與工程判斷一致性
-              <span>優先審查錯誤建議與安全風險（選項 A）</span>
+              生成式 AI 的輸出須在情境中解讀
+              <span>NIST AI RMF Measure 2.9；NIST AI 600-1（2024）A.1.4 pre-deploym</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 修正知識庫與提示詞並覆測
-              <span>直到核心正確率通過安全門檻</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 進入效能、格式擴展與介面優化
-              <span>逐步推進選項 (B)(C)(D) 與上線部署</span>
+              B/C/D 雖有價值，但未對應題目「決策風險」
+              <span>題目條件＋上述框架的風險排序邏輯</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 3 工程師覆核發現的誤判案例回饋至 Step 4 補強設備知識庫並回 Step 2 重測">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">誤判回饋／修正知識庫</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(47)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗企業導入 AI 試行階段的風險意識——分辨「業務決策正確性（核心風險）」與「系統效能／格式／UI（次要指標）」，屬生成式 AI 規劃初級核心題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>題目已把目標寫成「降低營運與決策風險」，據此選「建議與工程判斷的一致性」即可；不需技術計算，只需風險意識。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對產線輔助決策系統時，能以「降低營運與決策風險」為錨點，把專家判斷一致性與正確性置於效能與外觀之上。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把抽象目標「降低營運與決策風險」轉成具體的驗證優先序；三個錯項都是真實存在的系統指標，但與風險類型不相符，屬常見的「指標混淆」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#試行測試</span>
-            <span class="hash-tag">#工程判斷一致性</span>
-            <span class="hash-tag">#營運決策風險</span>
-            <span class="hash-tag">#產線異常分析</span>
-            <span class="hash-tag">#初級第二科(47)</span>
+            <span class="hash-tag">試行測試階段</span>
+            <span class="hash-tag">營運與決策風險</span>
+            <span class="hash-tag">AI生成建議</span>
+            <span class="hash-tag">工程判斷</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. AI 系統有效性與可靠性優先原則：NIST AI RMF (AI 100-1, 2023)</strong><br>
-            NIST Trustworthy AI 特徵定義 — <strong>設計目的：</strong>強調系統必須先達成「Valid and Reliable（準確與一致）」，方能控管高風險場域之營運決策失誤。<br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov/itl/ai-rmf ↗</a>（查核：2026-11-26）
+            <strong>部署前與營運中測試、Measure 功能</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 工業 AI 人在迴路（Human-in-the-Loop）驗證實踐：</strong><br>
-            製造業試行階段通常透過專家基準比對與影子測試，先驗證工程處置一致性再擴展效能與跨設備整合。<br>依據：製造業 AI 導入風險評估原則（查核：2026-11-26）
+            <strong>領域專家驗證一致性、輸出情境解讀</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>生成式 AI 部署前 TEVV</strong><br>
+            一致
           </div>
         </div>
       </article>

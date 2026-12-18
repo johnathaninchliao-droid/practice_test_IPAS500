@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(04) 題目解析與架構圖｜第 04 題</title>
+  <title>初級 115.4-2.第二科.(04) 題目解析與架構圖｜場景：題目以 API 串接生成式 AI 服務的計費情境為背景，要求選出對…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(04) 題目解析與架構圖：第 04 題</h1>
+      <h1>初級 115.4-2.第二科.(04) 題目解析與架構圖：場景：題目以 API 串接生成式 AI 服務的計費情境為背景，要求選出對…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在使用 API 串接生成式 AI 服務時，Token 會影響模型的計費。請問下列何者最正確敘述 Token 在 LLM 應用中的意義？&#x27;]</li>
+              <li>場景：題目以 API 串接生成式 AI 服務的計費情境為背景，要求選出對 Token 在 LLM 應用中「最正確」的意義描述；單據／文件長度與模型上下文限制都與 Token 相關。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Token（詞元）</span>
+              <span class="pill">分詞（tokenization）</span>
+              <span class="pill">子詞</span>
+              <span class="pill">計費（input／output token）</span>
+              <span class="pill">上下文長度上限</span>
+              <span class="pill">嵌入向量（embedding）與 Token 的區別</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在使用 API 串接生成式 AI 服務時，Token 會影響模型的計費。請問下列何者最正確敘述 Token 在 LLM 應用中的意義？&#x27;]
+            <strong>題幹重點：</strong>在使用 API 串接生成式 AI 服務時，Token 會影響模型的計費。請問下列何者最正確敘述 Token 在 LLM 應用中的意義？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C Token 影響長度與計費，上下文受最大 Token 限制)</strong> OpenAI 定價文件以 input／output token 計費；官方文件亦說明上下文窗口以 token 計算且有上限，完整呼應題幹。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹出現「計費／成本／上下文長度／最大 Token」時，選同時涵蓋長度與費用的選項；單純的定義句要再看是否為「最正確」
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A Token 是切分後的基本單位) ✅ 本身陳述正確，但非最貼題幹之解</span>
+              分詞確實把文字切成詞或子詞，文件長度與 token 數有關；然而題幹聚焦「計費與上下文」，C 更直接回應提問。建議人工覆核此設計歧義。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Token 是語意向量單位) ❌ 錯</span>
+              把整段文字表示為向量的是 embedding（嵌入向量），不是 Token；此選項混淆兩種不同概念。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 僅影響速度、不影響成本) ❌ 錯</span>
+              主流 API 皆按 token 計費，D 與公開定價事實直接矛盾。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹出現「計費／成本／上下文長度／最大 Token」時，選同時涵蓋長度與費用的選項；單純的定義句要再看是否為「最正確」
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>分詞（tokenization）</strong></td>
+                  <td>已查證</td>
+                  <td>說明把文字切分為較小單位做為模型處理基礎</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Token 計費</strong></td>
+                  <td>已查證</td>
+                  <td>以 input token 與 output token 做為計費單位，說明成本與 token 數量直接相關</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>文字生成與上下文</strong></td>
+                  <td>已查證</td>
+                  <td>說明輸入訊息與模型上下文窗口以 token 計算</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>分詞（tokenization）</strong>：說明把文字切分為較小單位做為模型處理基礎</li>
+              <li><strong>Token 計費</strong>：以 input token 與 output token 做為計費單位，說明成本與 token 數量直接相關</li>
+              <li><strong>文字生成與上下文</strong>：說明輸入訊息與模型上下文窗口以 token 計算</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹出現「計費／成本／上下文長度／最大 Token」時，選同時涵蓋長度與費用的選項；單純的定義句要再看是否為「最正確」
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認題幹焦點
+              <span>「Token 會影響模型的計費」＋問「最正確敘述 Token 的意義」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查公開定價
+              <span>OpenAI Pricing：以 input／output token 計費，直接支持 C 的前半句</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查上下文限制
+              <span>OpenAI 官方文件說明上下文窗口以 token 計算且有上限，支持 C 的後半句</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B、D
+              <span>B 是 embedding 的定義；D 與按量計費事實不符</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(04) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(04)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>基本定義不難，但 (A) 與 (C) 皆為正確陳述，必須依題幹「計費」焦點判斷最優解，對初級考生略有辨析難度。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把 Token 同時理解為「計費單位」與「上下文長度單位」，並能辨識 Token 與 embedding 的差異；也測試在兩個都算正確的敘述中，能否依題幹焦點選出「最正確」者。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Token（詞元）</span>
+            <span class="hash-tag">分詞（tokenization）</span>
+            <span class="hash-tag">子詞</span>
+            <span class="hash-tag">計費（input／output token）</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Token 計費以 input／output token 計算</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>文字切分為 token 的定義</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>上下文與訊息以 token 計算</strong><br>
+            一致
           </div>
         </div>
       </article>

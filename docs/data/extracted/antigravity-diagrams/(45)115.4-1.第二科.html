@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(45) 題目解析與架構圖｜思維鏈（Chain of Thought, CoT）提示設計</title>
+  <title>初級 115.4-1.第二科.(45) 題目解析與架構圖｜場景：企業要寫專案建議與分析報告，希望用 CoT 提示提升「邏輯性」與「…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(45) 題目解析與架構圖：提升推理邏輯與透明度：思維鏈（CoT）標準提示語句</h1>
+      <h1>初級 115.4-1.第二科.(45) 題目解析與架構圖：場景：企業要寫專案建議與分析報告，希望用 CoT 提示提升「邏輯性」與「…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（企業專案建議與分析報告撰寫助理）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>應用場景：</strong>某企業導入生成式 AI 助理，協助內部人員撰寫<mark class="kw-mark">專案建議與分析報告</mark>。</li>
-              <li><strong>技術目標：</strong>團隊希望透過「<mark class="kw-mark-blue">思維鏈（Chain of Thought, CoT）</mark>」提示設計，提升模型輸出的<mark class="kw-mark">邏輯性與推理透明度</mark>。</li>
-              <li><strong>考題任務：</strong>選出四個實際 Prompt 指令中，最符合 CoT 精神的寫法。</li>
+              <li>場景：企業要寫專案建議與分析報告，希望用 CoT 提示提升「邏輯性」與「推理透明度」；四個選項都是常見提示寫法，但要選出真正要求模型**產出中間推理步驟**的那一句。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Chain of Thought</span>
-              <span class="pill">推理透明度</span>
+              <span class="pill">思維鏈（Chain of Thought</span>
+              <span class="pill">CoT）</span>
+              <span class="pill">中間推理步驟</span>
               <span class="pill">逐步說明</span>
               <span class="pill">判斷依據</span>
-              <span class="pill">Zero-shot CoT</span>
+              <span class="pill">最後給結論</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>提示詞指令辨識命題：</strong>CoT 的靈魂在於「<strong>在給出最終結論前，顯式展開中間推理步驟與判斷依據</strong>」——既讓模型邊思考邊校對邏輯，也讓人工審閱者看得見理由！
+            <strong>題幹重點：</strong>某企業導入生成式 AI 助理，協助內部人員撰寫專案建議與分析報告。團隊希望透過思維鏈（Chain of Thought, CoT）提示設計提升模型輸出的邏輯性與推理透明度，下列何者最符合該提示策略？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 D 項 vs 錯置選項 A/B/C）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(D) 「請逐步說明你的判斷依據與推理過程，最後再給出結論。」</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>明確指示模型先生成<mark class="kw-mark">逐步判斷依據與中間推理鏈</mark>，再彙整得出最終結論；這在自迴歸模型中等同展開運算草稿紙（Scratchpad），同時提升推理準確度與可解釋性。</li>
-              <li><strong>網路比對優勢：</strong>Wei et al. (2022) 提出 CoT 範式，正強調「Intermediate reasoning steps before the final answer」，與 (D) 的指令完全吻合。</li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              辨識 <strong>Chain of Thought（CoT）</strong>提示語 → 必含「<strong>逐步說明推理過程／判斷依據，最後再給結論</strong>」；「不顯示過程」是反 CoT，「給兩份範例依格式產出」是 Few-shot！
+              看到 CoT 先問：提示是否要求模型寫出「依據／為什麼／推理過程」並在最後給結論？ 是 → CoT；只規定輸出格式或固定流程 → 結構化提示，不是 CoT；要求「直接給答案、不顯示過程」→ standard prompting；有範例但只仿格式 → few-shot 格式模仿；要成為 CoT，範例本身須含推理步驟
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 「請直接給出最終建議，不需顯示分析過程。」：</span>
-              這正是 <mark class="kw-mark-red">反 CoT（Direct Answer Prompting）</mark>，強迫模型跳過中間推理步驟直接給答案，邏輯最容易出錯且完全不透明。
+              <span class="opt-tag">(A 直接給最終建議、不顯示分析過程) ❌ 錯誤</span>
+              這正是 Wei 等人（2022）所定義的 **standard prompting**（直接要答案），與 CoT「a series of intermediate reasoning steps」相反，也無法提升推理透明度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 「以下提供兩份分析報告範例，請依相同格式產出新報告。」：</span>
-              這是標準的 <mark class="kw-mark-red">Few-shot Prompting（少樣本格式示範）</mark>，範例中未要求展開邏輯推理鏈。
+              <span class="opt-tag">(B 提供兩份範例、依相同格式產出) ❌ 錯誤</span>
+              屬於 few-shot／格式模仿提示。CoT 的少數範例必須**內含推理鏈**（chain-of-thought demonstrative exemplars）才有效；此處只要求相同格式，未要求推理過程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 「請將任務拆為三個步驟：資料整理 → 重點摘要 → 建議產出。」：</span>
-              屬於<mark class="kw-mark-red">工作流程步驟拆解（Task Decomposition / Workflow）</mark>，規範的是輸出章節段落順序，而非要求顯露「判斷依據與推理邏輯鏈」。
+              <span class="opt-tag">(C 拆成三個固定步驟（資料整理→摘要→建議）) ❌ 錯誤（易混淆）</span>
+              這是**工作流程／輸出結構拆分**，不是要求模型說明「判斷依據與推理過程」。CoT 確實會把問題拆解成中介步驟，但這裡是制式產出流程，不會自然揭露推理依據；透明度不足。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 逐步說明判斷依據與推理過程，最後給結論) **最正確**</span>
+              完全對應 Wei 等人（2022）：CoT 是「a coherent series of intermediate reasoning steps that lead to the final answer」；Google Research（2022）亦說明 CoT 讓模型把多步驟問題拆為個別解題步驟，再導出最終答案。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（四種常見提示指令語意對比）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【CoT 推理透明化與自迴歸計算機制】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              在 Decoder-only Transformer 中，每個輸出 Token 僅經固定層數計算；要求模型先輸出「<strong>判斷依據與推理步驟</strong>」（選項 D），等於將前面產出的推理步驟寫回上下文供後續推導結論使用，顯著增強複雜分析邏輯性。
+              看到 CoT 先問：提示是否要求模型寫出「依據／為什麼／推理過程」並在最後給結論？ 是 → CoT；只規定輸出格式或固定流程 → 結構化提示，不是 CoT；要求「直接給答案、不顯示過程」→ standard prompting；有範例但只仿格式 → few-shot 格式模仿；要成為 CoT，範例本身須含推理步驟
             </div>
           </div>
 
@@ -571,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>Direct Prompt（直接給答案）</td>
-                  <td>跳過思考步驟，毫無推理透明度</td>
+                  <td><strong>思維鏈提示的定義</strong></td>
+                  <td>已查證</td>
+                  <td>讓模型產生「一系列中間推理步驟」再給最終答案，提升複雜推理任務表現 → 對應本題 D</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>Few-shot 格式模仿</td>
-                  <td>聚焦輸出版型一致，非邏輯推理鏈</td>
+                  <td><strong>與 standard prompting 的對比</strong></td>
+                  <td>已查證</td>
+                  <td>standard prompting 直接要答案；CoT 誘導模型分解問題；約 100B 參數以上才出現效益 → 對應本題 A 錯置</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>任務管線分段</td>
-                  <td>拆解交付章節步驟，未要求說明推論依據</td>
+                  <td><strong>推理鏈示範範例</strong></td>
+                  <td>已查證</td>
+                  <td>few-shot 範例須包含 step-by-step 推理過程， annotators 僅被要求寫出導致最終答案的推理步驟 → 對應本題 B 錯置</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td><strong>CoT 思維鏈（正解）</strong></td>
-                  <td><strong>先展開判斷依據與推理過程，再下結論</strong></td>
+                  <td><strong>學術出版記錄</strong></td>
+                  <td>已查證</td>
+                  <td>代表出版年份與可追溯書目資訊</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +582,49 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業報告助理 CoT 落地規範）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>結構化推理欄位：</strong>要求模型將回覆分為「1. 事實依據盤點 → 2. 風險與替代方案推論 → 3. 最終決策建議」，兼顧易讀與可稽核性。</li>
-              <li><strong>結合事實來源引用：</strong>在企業報告中要求每項推理依據必須標註來自哪份內部數據，防止流暢但空洞的推理幻覺（Unfaithful CoT）。</li>
-              <li><strong>人機協作審查：</strong>主管批閱建議時可直接檢視 AI 的推理鏈，快速揪出前提錯誤並修正。</li>
+              <li><strong>思維鏈提示的定義</strong>：讓模型產生「一系列中間推理步驟」再給最終答案，提升複雜推理任務表現 → 對應本題 D</li>
+              <li><strong>與 standard prompting 的對比</strong>：standard prompting 直接要答案；CoT 誘導模型分解問題；約 100B 參數以上才出現效益 → 對應本題 A 錯置</li>
+              <li><strong>推理鏈示範範例</strong>：few-shot 範例須包含 step-by-step 推理過程， annotators 僅被要求寫出導致最終答案的推理步驟 → 對應本題 B 錯置</li>
+              <li><strong>學術出版記錄</strong>：代表出版年份與可追溯書目資訊</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到 CoT 先問：提示是否要求模型寫出「依據／為什麼／推理過程」並在最後給結論？ 是 → CoT；只規定輸出格式或固定流程 → 結構化提示，不是 CoT；要求「直接給答案、不顯示過程」→ standard prompting；有範例但只仿格式 → few-shot 格式模仿；要成為 CoT，範例本身須含推理步驟
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（CoT 提示設計落地 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 界定需透明推論的決策問題
-              <span>確認專案建議書與風險分析需求</span>
+              CoT 的核心定義是產生中間推理步驟再導出答案
+              <span>Wei et al., NeurIPS 2022：a chain of thought — a series of in</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 嵌入 CoT 引導語句（選項 D）
-              <span>要求先逐步列出判斷依據與推理過程</span>
+              題目要求「推理透明度」→ 提示須要求顯露判斷依據
+              <span>Wei et al. 第 2 節：goal is to endow LM with ability to generat</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +641,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 注入內部背景事實與數據
-              <span>確保每步推論都有可靠前提支撐</span>
+              A 是 standard prompting，與 CoT 對比
+              <span>Google Research Blog（2022-05）：whereas standard prompting ask</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +650,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 模型輸出推理鏈與最終結論
-              <span>先思考後收斂，提升邏輯一致性</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 人工審核推理鏈條並微調提示
-              <span>修正邏輯跳躍或補齊檢核維度</span>
+              B 的 few-shot 必須含推理示範才屬 CoT
+              <span>Wei et al.：CoT is realized by providing chain-of-thought dem</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 人工審核推理鏈漏洞回饋至 Step 2 強化 CoT 提示引導框架">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">邏輯審校／強化 CoT 引導</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(45) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(45)</p>
           <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題直接測驗提示工程最經典概念「思維鏈（Chain of Thought）」的實際 Prompt 辨識，是初級生成式 AI 認證最核心基礎題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>掌握「CoT＝逐步說明依據再給結論」即可選出 D；C 雖具迷惑性，但題目「推理透明度」一詞已指向要揭露推理依據，不需了解模型規模或實驗數據。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能從實際指令句型中，精準區分 CoT（要求逐步推理再下結論）、Direct Prompt、Few-shot 格式示範與純作業流程拆解。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨「要求模型顯示推理」與「要求模型照格式產出」；這三種錯項都是實務上常被誤稱為 CoT 的提示寫法，屬高頻混淆點。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#ChainOfThought</span>
-            <span class="hash-tag">#CoT思維鏈</span>
-            <span class="hash-tag">#推理透明度</span>
-            <span class="hash-tag">#提示工程</span>
-            <span class="hash-tag">#初級第二科(45)</span>
+            <span class="hash-tag">思維鏈（Chain of Thought</span>
+            <span class="hash-tag">CoT）</span>
+            <span class="hash-tag">中間推理步驟</span>
+            <span class="hash-tag">逐步說明</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Chain-of-Thought Prompting：Jason Wei et al. (2022, Google Research)</strong><br>
-            論文《Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》(NeurIPS 2022) — <strong>設計目的：</strong>引導大型語言模型產生一系列自然語言中間推理步驟，顯著提升算術、常識與多步驟邏輯推理能力。<br><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener">arXiv:2201.11903 ↗</a>（查核：2026-11-26）
+            <strong>CoT 代表論文、作者與 2022 年份</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Few-Shot 範式對比：Tom B. Brown et al. (2020, OpenAI)</strong><br>
-            論文《Language Models are Few-Shot Learners》— <strong>設計目的：</strong>建立提供少數示範範例讓模型模仿格式與任務模式的基礎（對應選項 B 與 CoT 之差異）。<br><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv:2005.14165 ↗</a>（查核：2026-11-26）
+            <strong>中間推理步驟定義與 standard prompting 對比</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>CoT 示範範例需含推理過程</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(32) 題目解析與架構圖｜第 32 題</title>
+  <title>初級 115.4-3.第二科.(32) 題目解析與架構圖｜場景：同是公司規章檢索：第一套只做字面比對（「請假」），第二套能找到字面…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(32) 題目解析與架構圖：第 32 題</h1>
+      <h1>初級 115.4-3.第二科.(32) 題目解析與架構圖：場景：同是公司規章檢索：第一套只做字面比對（「請假」），第二套能找到字面…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某公司建置了兩套公司規章檢索系統。當員工查詢「請假」相關規定時，第一套系統只能找到文件內容中包含「請假」二字的規章；而第二套系統則能找出標題為「休假申請規定」等字面不同、但語意相近的文件。若第二套系統是採用檢索增強生成（RAG）架構，其最可能採用下列哪一項技術來提升搜尋效果？&#x27;]</li>
+              <li>場景：同是公司規章檢索：第一套只做字面比對（「請假」），第二套能找到字面不同但語意相近的「休假申請規定」；題目問 RAG 中達成此效果的技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">向量資料庫</span>
+              <span class="pill">嵌入向量（embedding）</span>
+              <span class="pill">語意相似度</span>
+              <span class="pill">ANN</span>
+              <span class="pill">RAG retrieval</span>
+              <span class="pill">全文檢索</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某公司建置了兩套公司規章檢索系統。當員工查詢「請假」相關規定時，第一套系統只能找到文件內容中包含「請假」二字的規章；而第二套系統則能找出標題為「休假申請規定」等字面不同、但語意相近的文件。若第二套系統是採用檢索增強生成（RAG）架構，其最可能採用下列哪一項技術來提升搜尋效果？&#x27;]
+            <strong>題幹重點：</strong>某公司建置了兩套公司規章檢索系統。當員工查詢「請假」相關規定時，第一套系統只能找到文件內容中包含「請假」二字的規章；而第二套系統則能找出標題為「休假申請規定」等字面不同、但語意相近的文件。若第二套系統是採用檢索增強生成（RAG）架構，其最可能採用下列哪一項技術來提升搜尋效果？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「字面不同但語意相近／同義詞／概念搜尋」→ 想向量資料庫＋embedding；看到「只比對關鍵字／依詞頻排序」→ 全文檢索，不是語意搜尋；看到 RAG 的 retrieval 階段→ 想「嵌入→向量搜尋→取得 context」；若題目同時強調精確關鍵字與語意，答案可能是 hybrid search，但本題只問語意相近，故選 C
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 使用關聯式資料庫（如 MySQL）進行關鍵字比對；) ❌ 錯誤</span>
+              關聯式資料庫的精確比對與 SQL 查詢擅長結構化資料，無法處理「字面不同、語意相近」的相似度搜尋。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 使用全文檢索功能（Full-text Search），僅依文字出現頻率及關鍵字匹配程度排序搜尋結果；) ❌ 錯誤</span>
+              全文檢索依關鍵字與詞頻（如 BM25／TF-IDF）排序，「休假申請規定」不含「請假」二字時就找不到，正是第一套系統的行為。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 使用向量資料庫（Vector Database）進行語意相似度搜尋；) **最正確**</span>
+              向量資料庫把文件 chunk 轉成 embedding 並建立索引，查詢時也轉成向量，以餘弦相似度等方式找語意最接近的內容；IBM 文件即以 car／vehicle 為例說明「字不同但意思相同」。Pinecone 文件亦指出 RAG 以向量資料庫做語意檢索，而非只比對關鍵字。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 使用大型語言模型（LLM），自動重新撰寫所有知識文件) ❌ 錯誤</span>
+              用 LLM 重寫所有文件既昂貴又不能保證解決字面差異，且不是 RAG 檢索階段的標準做法；混合搜尋才會同時用向量與關鍵字。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「字面不同但語意相近／同義詞／概念搜尋」→ 想向量資料庫＋embedding；看到「只比對關鍵字／依詞頻排序」→ 全文檢索，不是語意搜尋；看到 RAG 的 retrieval 階段→ 想「嵌入→向量搜尋→取得 context」；若題目同時強調精確關鍵字與語意，答案可能是 hybrid search，但本題只問語意相近，故選 C
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>向量資料庫（2023 起）</strong></td>
+                  <td>已查證</td>
+                  <td>索引並儲存 embedding，以相似度而非精確比對找資料；car／vehicle 字不同但語意相近即為典型例子</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 中的語意檢索</strong></td>
+                  <td>已查證</td>
+                  <td>把文件 chunk 嵌入並存入向量資料庫，查詢時做 semantic search 取得相關 context 給 LLM</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：全文檢索</strong></td>
+                  <td>已查證</td>
+                  <td>關鍵字比對無法處理同義與語意相近，需靠向量或混合搜尋</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>向量資料庫（2023 起）</strong>：索引並儲存 embedding，以相似度而非精確比對找資料；car／vehicle 字不同但語意相近即為典型例子</li>
+              <li><strong>RAG 中的語意檢索</strong>：把文件 chunk 嵌入並存入向量資料庫，查詢時做 semantic search 取得相關 context 給 LLM</li>
+              <li><strong>對比：全文檢索</strong>：關鍵字比對無法處理同義與語意相近，需靠向量或混合搜尋</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「字面不同但語意相近／同義詞／概念搜尋」→ 想向量資料庫＋embedding；看到「只比對關鍵字／依詞頻排序」→ 全文檢索，不是語意搜尋；看到 RAG 的 retrieval 階段→ 想「嵌入→向量搜尋→取得 context」；若題目同時強調精確關鍵字與語意，答案可能是 hybrid search，但本題只問語意相近，故選 C
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出差異關鍵：第二套能找到「字面不同、語意相近」的文件
+              <span>題幹「休假申請規定」對比「請假」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              向量資料庫以 embedding 與相似度（如 cosine）檢索，而非精確字串比對
+              <span>Pinecone 2023；IBM vector database 條目</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              IBM 明確舉 car／vehicle 字不同但意思相同，需向量表示捕捉共同語意
+              <span>IBM《What Is a Vector Database?》</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              RAG 流程：文件切分→嵌入→存入向量資料庫→查詢向量搜尋→交給 LLM
+              <span>Pinecone RAG learn</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(32) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(32)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「字面不同但語意相近」是向量搜尋的教科書線索，三個錯項也都有明確的「關鍵字／頻率／重寫文件」標記，判斷直接。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 RAG 檢索階段的核心技術，並能區分「關鍵字比對」與「語意相似度搜尋」；題目用「請假與休假申請規定」這種中文同義情境，讓抽象差異變具體。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">向量資料庫</span>
+            <span class="hash-tag">嵌入向量（embedding）</span>
+            <span class="hash-tag">語意相似度</span>
+            <span class="hash-tag">ANN</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>向量資料庫以語意相似度檢索，不同於精確比對</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 使用向量資料庫做 semantic search</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>關鍵字／全文檢索的限制與 hybrid search</strong><br>
+            一致
           </div>
         </div>
       </article>

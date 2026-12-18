@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(27) 題目解析與架構圖｜第 27 題</title>
+  <title>初級 115.4-3.第二科.(27) 題目解析與架構圖｜場景：產險估損系統有兩個不同需求：**生成車損影像以擴充訓練資料**，以…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(27) 題目解析與架構圖：第 27 題</h1>
+      <h1>初級 115.4-3.第二科.(27) 題目解析與架構圖：場景：產險估損系統有兩個不同需求：**生成車損影像以擴充訓練資料**，以…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某產險公司開發智慧車險估損系統，需利用 AI 產生特定車損照片，以擴充模型的訓練資料；此外，系統須依據每位客戶專屬的保單條款，自動產生具備條款依據的理賠評估書，並盡可能避免產生數字或法規引用錯誤。下列哪一種技術架構最適合？&#x27;]</li>
+              <li>場景：產險估損系統有兩個不同需求：**生成車損影像以擴充訓練資料**，以及**依每位客戶專屬保單條款產出有理據、避免數字／法規引用錯誤的理賠評估書**；題目問最適合的組合架構。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">影像生成（diffusion／GAN）</span>
+              <span class="pill">資料擴充</span>
+              <span class="pill">RAG</span>
+              <span class="pill">客戶專屬保單</span>
+              <span class="pill">條款依據</span>
+              <span class="pill">引用錯誤</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某產險公司開發智慧車險估損系統，需利用 AI 產生特定車損照片，以擴充模型的訓練資料；此外，系統須依據每位客戶專屬的保單條款，自動產生具備條款依據的理賠評估書，並盡可能避免產生數字或法規引用錯誤。下列哪一種技術架構最適合？&#x27;]
+            <strong>題幹重點：</strong>某產險公司開發智慧車險估損系統，需利用 AI 產生特定車損照片，以擴充模型的訓練資料；此外，系統須依據每位客戶專屬的保單條款，自動產生具備條款依據的理賠評估書，並盡可能避免產生數字或法規引用錯誤。下列哪一種技術架構最適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「產生影像／擴充訓練資料」→ 找專屬影像生成模型（擴散模型、GAN 等）；看到「依據專屬文件、要引用依據、避免引用錯誤」→ 找 RAG，而不是微調；看到「不讀取內部文件」「只用公開資料」→ 通常與個案化需求矛盾；微調與 RAG 同時出現時，問自己：知識是否常變？是否要逐案引用？要，就選 RAG
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 使用專屬影像生成 AI 建立車損照片；將客戶保單內容用於模型微調（Fine-tuning），再由微調後模型產生理賠評估書；) ⚠️ 部分可行但不是最佳</span>
+              影像生成部分正確，但把「每位客戶專屬條款」做進微調，等於把會變動的個人條款固化進權重；微調無法保證逐案引用正確，也難以因應條款更新，較不符合「具備條款依據、避免引用錯誤」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 使用具備多模態能力的大型語言模型，同時產生車損照片及理賠評估書，不另外讀取客戶保單內容；) ❌ 錯誤</span>
+              多模態大型語言模型主要擅長理解與生成文字／處理影像輸入，並非專門的高品質車損影像生成工具；更重要的是「不另外讀取客戶保單內容」直接放棄了專屬條款依據。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 使用專屬影像生成AI 建立車損照片；搭配檢索增強生成（RAG）讀取客戶保單內容，再由大型語言模型產生理賠評估書；) **最正確**</span>
+              影像生成模型（如擴散模型）負責產生車損照片做資料擴充；RAG 先從客戶保單與法規文件檢索相關條款，再由 LLM 依檢索內容生成評估書並附依據。Lewis 等人（2020）的 RAG 正是以參數化記憶搭配非參數化外部索引，讓生成有外部依據，最符合本題兩項需求。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 使用 AI搜尋工具查詢公開車險條款及相關法規；再交由大型語言模型依據一般性規範產生標準化理賠說明文件) ❌ 錯誤</span>
+              只用公開條款與一般性規範，會忽略「每位客戶專屬保單」這個核心條件，無法產出個案化的理賠評估書。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「產生影像／擴充訓練資料」→ 找專屬影像生成模型（擴散模型、GAN 等）；看到「依據專屬文件、要引用依據、避免引用錯誤」→ 找 RAG，而不是微調；看到「不讀取內部文件」「只用公開資料」→ 通常與個案化需求矛盾；微調與 RAG 同時出現時，問自己：知識是否常變？是否要逐案引用？要，就選 RAG
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>影像生成與資料擴充</strong></td>
+                  <td>已查證</td>
+                  <td>以生成模型合成罕見車損情境，擴充訓練資料、緩解資料不足</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG（2020）</strong></td>
+                  <td>已查證</td>
+                  <td>結合參數化 seq2seq 記憶與非參數化密集向量索引，生成前先檢索，讓輸出有外部依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 實作（向量檢索→生成）</strong></td>
+                  <td>已查證</td>
+                  <td>嵌入文件 chunk、語意檢索、把檢索上下文交給 LLM 生成，降低幻覺並保持資料新鮮</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>影像生成與資料擴充</strong>：以生成模型合成罕見車損情境，擴充訓練資料、緩解資料不足</li>
+              <li><strong>RAG（2020）</strong>：結合參數化 seq2seq 記憶與非參數化密集向量索引，生成前先檢索，讓輸出有外部依據</li>
+              <li><strong>RAG 實作（向量檢索→生成）</strong>：嵌入文件 chunk、語意檢索、把檢索上下文交給 LLM 生成，降低幻覺並保持資料新鮮</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「產生影像／擴充訓練資料」→ 找專屬影像生成模型（擴散模型、GAN 等）；看到「依據專屬文件、要引用依據、避免引用錯誤」→ 找 RAG，而不是微調；看到「不讀取內部文件」「只用公開資料」→ 通常與個案化需求矛盾；微調與 RAG 同時出現時，問自己：知識是否常變？是否要逐案引用？要，就選 RAG
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              拆解題目需求：一是合成車損照片，二是依客戶專屬保單生成有理據的評估書
+              <span>題幹「產生特定車損照片，以擴充模型的訓練資料」「依據每位客戶專屬的保單條款」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              合成影像應使用專門的影像生成模型
+              <span>Wikipedia Diffusion model／GAN：生成與原資料分佈相似的新資料，常用於資料擴充</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              專屬條款會因客戶而異且需精確引用，適合 RAG 而非微調
+              <span>Lewis 等人 2020：非參數化記憶（密集向量索引）可在生成前檢索；微調把知識固化於權重，不便逐案更新與引用</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              RAG 流程：保單文件切分嵌入→檢索相關條款→LLM 依檢索內容生成並附依據
+              <span>Pinecone RAG 官方學習頁：ingestion／retrieval／augmentation／generati</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(27) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(27)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>RAG 與影像生成都是常見考點，但本題要求同時判斷兩個子系統，並比較微調與 RAG 的適用情境，比單純定義題多一層取捨。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「生成式影像」與「檢索增強文字生成」兩個不同技術用在對的位置，並辨別微調與 RAG 在「專屬、常變、需引用」情境下的差異；干擾項分別誤用多模態模型、誤用微調、忽略專屬條款。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">影像生成（diffusion／GAN）</span>
+            <span class="hash-tag">資料擴充</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">客戶專屬保單</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>擴散模型可生成與原資料分佈相似的新影像</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 由 Lewis 等人於 2020 年提出，結合 seq2seq 與密集向量索引</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 實作流程與降低幻覺、保持資料新鮮</strong><br>
+            一致
           </div>
         </div>
       </article>

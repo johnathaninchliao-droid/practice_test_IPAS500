@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-1.第一科.(35) 題目解析與架構圖｜場景：市政府要釋出「用電紀錄＋部分人口統計欄位」給學術研究，同時要避免識…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-1.第一科.(35) 題目解析與架構圖：場景：市政府要釋出「用電紀錄＋部分人口統計欄位」給學術研究，同時要避免識…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某市政府規劃釋出市民用電資料供學術研究使用，資料內容包含用電紀錄與部分人口統計欄位。考量資料可能涉及可識別個人之資訊，且須符合個人資料保護相關規範，下列哪一種資料處理方式最為適當？&#x27;]</li>
+              <li>場景：市政府要釋出「用電紀錄＋部分人口統計欄位」給學術研究，同時要避免識別特定個人並符合個資規範；關鍵是把**直接識別資訊移除**、對**具間接識別風險的欄位做轉換**，而不是只靠合約或加密。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">去識別化</span>
+              <span class="pill">匿名化</span>
+              <span class="pill">直接識別資訊</span>
+              <span class="pill">間接識別</span>
+              <span class="pill">無從直接或間接識別特定個人</span>
+              <span class="pill">風險導向欄位轉換</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某市政府規劃釋出市民用電資料供學術研究使用，資料內容包含用電紀錄與部分人口統計欄位。考量資料可能涉及可識別個人之資訊，且須符合個人資料保護相關規範，下列哪一種資料處理方式最為適當？&#x27;]
+            <strong>題幹重點：</strong>某市政府規劃釋出市民用電資料供學術研究使用，資料內容包含用電紀錄與部分人口統計欄位。考量資料可能涉及可識別個人之資訊，且須符合個人資料保護相關規範，下列哪一種資料處理方式最為適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「直接識別資訊有沒有移除？」沒有就先排除；再問「剩下欄位能否直接或間接連結回特定個人？」能，就要做轉換／泛化，而不是只簽合約或加密；判斷標準牢記國發會用語：無從直接或間接識別特定個人；不要為了安全把有用欄位全刪；去識別化的目的是在「可用」與「可識別」之間取得平衡
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 提供完整資料集＋合約約定用途與保密) ❌ 錯誤</span>
+              合約是**使用控制**，不會改變資料本身仍可識別個人的性質。國發會函釋明確指出，是否仍有個資法適用，應視去識別化後「是否已達無從直接或間接識別特定個人」而定，不是看有沒有簽約。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 僅保留用電數值、移除所有其他欄位) ❌ 錯誤（最強干擾項）</span>
+              看似安全，但有兩個問題：一是用電時序資料本身仍可能形成「用電指紋」而間接識別（例如與其他公開資料連結）；二是題目目的是「供學術研究」，人口統計欄位正是研究所需，全數移除過度犧牲資料可用性。正確做法是風險導向的轉換，而非一律刪光。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 對具識別風險欄位轉換＋移除直接識別資訊) **最正確**</span>
+              正好對應去識別化的核心：NIST 定義為「移除一組識別資料與資料主體之間關聯的任何過程」；國發會函釋亦以「無從直接或間接識別特定個人」作為判斷標準。先移除直接識別項，再對間接風險欄位做轉換（泛化、彙總、擾動等），兼顧隱私與研究可用性。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅加密後提供，確保傳輸安全) ❌ 錯誤</span>
+              加密保護的是**傳輸／儲存機密性**；資料一旦解密供研究分析，仍是可識別的原始資料。加密是安全措施，不是去識別化，也不改變識別風險。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「直接識別資訊有沒有移除？」沒有就先排除；再問「剩下欄位能否直接或間接連結回特定個人？」能，就要做轉換／泛化，而不是只簽合約或加密；判斷標準牢記國發會用語：無從直接或間接識別特定個人；不要為了安全把有用欄位全刪；去識別化的目的是在「可用」與「可識別」之間取得平衡
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>我國判斷標準</strong></td>
+                  <td>已查證</td>
+                  <td>指出去識別化後是否仍有個資法適用，取決於是否「無從直接或間接識別特定個人」；並提醒政府資料開放涉及個資者應經匿名化後提供 → 對應 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>技術定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義為移除識別資料與資料主體之間關聯的任何過程，強調「關聯切斷」而非單純加密 → 排除 D</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>國家標準與政策</strong></td>
+                  <td>已查證</td>
+                  <td>為開放資料與大數據建立去識別化驗證依據，回應隱私顧慮 → 佐證 C 的風險導向處理</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>法規依據</strong></td>
+                  <td>已查證</td>
+                  <td>作為規範背景；實際是否符合仍須個案判斷，函釋亦載明爭議以司法判決為準</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>我國判斷標準</strong>：指出去識別化後是否仍有個資法適用，取決於是否「無從直接或間接識別特定個人」；並提醒政府資料開放涉及個資者應經匿名化後提供 → 對應 C</li>
+              <li><strong>技術定義</strong>：定義為移除識別資料與資料主體之間關聯的任何過程，強調「關聯切斷」而非單純加密 → 排除 D</li>
+              <li><strong>國家標準與政策</strong>：為開放資料與大數據建立去識別化驗證依據，回應隱私顧慮 → 佐證 C 的風險導向處理</li>
+              <li><strong>法規依據</strong>：作為規範背景；實際是否符合仍須個案判斷，函釋亦載明爭議以司法判決為準</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「直接識別資訊有沒有移除？」沒有就先排除；再問「剩下欄位能否直接或間接連結回特定個人？」能，就要做轉換／泛化，而不是只簽合約或加密；判斷標準牢記國發會用語：無從直接或間接識別特定個人；不要為了安全把有用欄位全刪；去識別化的目的是在「可用」與「可識別」之間取得平衡
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              確認題幹需求
+              <span>釋出用電＋人口統計欄位供研究，須符合個資規範且避免識別個人</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查我國判斷標準
+              <span>國發會 1080081030 號函釋：以「無從直接或間接識別特定個人」為準；政府資料開放涉個資應匿名化後提供</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查國際定義
+              <span>NIST Glossary：de-identification 是移除識別資料與資料主體關聯的過程</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              查政策工具
+              <span>行政院 105-03-17 新聞稿：CNS 29100／29191 去識別化驗證標準規範</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(35) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(35)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解「直接識別資訊」與「間接識別風險」的差別，並排除看似合理的合約、加密與全刪欄位三種做法；屬法規與資料治理的辨析題，不需記憶特定條號。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨「合約控管、加密、去識別化、過度刪欄位」四種不同做法，並抓住我國官方的判斷標準——是否無從直接或間接識別特定個人。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">去識別化</span>
+            <span class="hash-tag">匿名化</span>
+            <span class="hash-tag">直接識別資訊</span>
+            <span class="hash-tag">間接識別</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>去識別化後是否仍為個資，以「無從直接或間接識別特定個人」為準</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>de-identification 為移除識別資料與資料主體關聯的過程</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>政府建立 CNS 29100／CNS 29191 去識別化驗證標準</strong><br>
+            一致
           </div>
         </div>
       </article>

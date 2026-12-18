@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(31) 題目解析與架構圖｜第 31 題</title>
+  <title>初級 115.4-2.第一科.(31) 題目解析與架構圖｜場景：想用 PDP 做兩件事——看溫度對良品率的**整體**影響（可），…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(31) 題目解析與架構圖：第 31 題</h1>
+      <h1>初級 115.4-2.第一科.(31) 題目解析與架構圖：場景：想用 PDP 做兩件事——看溫度對良品率的**整體**影響（可），…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造業 AI 品質預測模型採用部分依賴圖（Partial Dependence Plots, PDP）分析特徵影響效果。資料科學家希望了解「溫度特徵」對良品率的整體影響趨勢，但主管進一步詢問，是否能用 PDP 判斷某一筆瑕疵產品批次資料中，溫度是否為主要原因。下列何者最能說明 PDP 在此情境中的限制？&#x27;]</li>
+              <li>場景：想用 PDP 做兩件事——看溫度對良品率的**整體**影響（可），以及判定**某一瑕疵批次**的原因（不可）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">PDP</span>
+              <span class="pill">partial dependence</span>
+              <span class="pill">global／aggregate 平均效果</span>
+              <span class="pill">ICE（單實例）</span>
+              <span class="pill">local explanation</span>
+              <span class="pill">特徵相關時的誤導</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造業 AI 品質預測模型採用部分依賴圖（Partial Dependence Plots, PDP）分析特徵影響效果。資料科學家希望了解「溫度特徵」對良品率的整體影響趨勢，但主管進一步詢問，是否能用 PDP 判斷某一筆瑕疵產品批次資料中，溫度是否為主要原因。下列何者最能說明 PDP 在此情境中的限制？&#x27;]
+            <strong>題幹重點：</strong>某製造業 AI 品質預測模型採用部分依賴圖（Partial Dependence Plots, PDP）分析特徵影響效果。資料科學家希望了解「溫度特徵」對良品率的整體影響趨勢，但主管進一步詢問，是否能用 PDP 判斷某一筆瑕疵產品批次資料中，溫度是否為主要原因。下列何者最能說明 PDP 在此情境中的限制？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 PDP → 立刻貼上「global／average」標籤；問「這筆為什麼」時改找 ICE、LIME、SHAP
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 無法顯示準確率) ❌ 錯誤</span>
+              這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本情境的限制重點。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 無法提供任何特徵影響資訊) ❌ 錯誤</span>
+              說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar 的文件／專書都以 PDP 呈現特徵影響趨勢。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 僅能單一特徵、無法多特徵) ❌ 錯誤</span>
+              PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅整體趨勢，無法判斷單一批次) **最正確**</span>
+              PDP 是對所有樣本取平均後的 global 曲線；若要個別實例要看 ICE，若要歸因要看 LIME／SHAP。Molnar 專書明確指出 PDP 不適合要看單一實例的情境。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 PDP → 立刻貼上「global／average」標籤；問「這筆為什麼」時改找 ICE、LIME、SHAP
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>PDP 官方定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義 PDP 為對其他特徵邊際化後的 average effect，並提供 `PartialDependenceDisplay`；文件另提醒特徵相關時可能誤導</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>PDP vs ICE</strong></td>
+                  <td>已查證</td>
+                  <td>明確指出 PDP 是 global average，無法回答單一實例的預測；ICE 才逐實例呈現</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>PDP 官方定義</strong>：定義 PDP 為對其他特徵邊際化後的 average effect，並提供 `PartialDependenceDisplay`；文件另提醒特徵相關時可能誤導</li>
+              <li><strong>PDP vs ICE</strong>：明確指出 PDP 是 global average，無法回答單一實例的預測；ICE 才逐實例呈現</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 PDP → 立刻貼上「global／average」標籤；問「這筆為什麼」時改找 ICE、LIME、SHAP
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先查 PDP 數學意義
+              <span>scikit-learn：PDP 顯示特徵對模型預測的 marginal effect，是對其他特徵平均後的結果</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查其限制
+              <span>Molnar：PDP 是 global 方法；單一實例的曲線要看 ICE；特徵相關時平均可能誤導</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>主管問「某一筆瑕疵批次，溫度是否為主要原因」＝local attribution，PDP 做不到</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／C
+              <span>A 答非所問、B 反向、C 低估（二維 PDP 可行）</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(31) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(31)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題目已把「整體」與「某一筆」對比寫得很清楚，但需知道 PDP 的 global 本質與 ICE／LIME 的替代關係。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道 XAI 方法各自「全局 vs 局部」的定位，避免拿平均曲線去回答個案歸因。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">PDP</span>
+            <span class="hash-tag">partial dependence</span>
+            <span class="hash-tag">global／aggregate 平均效果</span>
+            <span class="hash-tag">ICE（單實例）</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>PDP 為平均／邊際效果，官方文件</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>PDP 是 global、ICE 才是逐實例</strong><br>
+            一致
           </div>
         </div>
       </article>

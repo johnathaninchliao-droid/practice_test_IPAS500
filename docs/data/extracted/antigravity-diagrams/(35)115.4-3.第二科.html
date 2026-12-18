@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-3.第二科.(35) 題目解析與架構圖｜場景：商品分類模型上線數月後準確率下降；**分類標準沒變**，但上傳圖片…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-3.第二科.(35) 題目解析與架構圖：場景：商品分類模型上線數月後準確率下降；**分類標準沒變**，但上傳圖片…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台建置商品自動分類 AI模型，正式上線初期分類成效良好。數個月後，平台舉辦大型購物節，大量新款潮流服飾與特殊節慶包裝商品上架，使模型分類準確率明顯下降。經維運團隊分析，確認商品分類標準並未改變，但使用者上傳商品圖片的特徵分佈已與模型訓練時的資料集存在顯著差異。請問此現象最適合稱為下列何者？&#x27;]</li>
+              <li>場景：商品分類模型上線數月後準確率下降；**分類標準沒變**，但上傳圖片的**特徵分佈**與訓練資料不同；題目問此現象名稱。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">資料漂移（Data Drift）</span>
+              <span class="pill">概念漂移（Concept Drift）</span>
+              <span class="pill">P(X) 對 P(Y|X)</span>
+              <span class="pill">特徵分佈變化</span>
+              <span class="pill">模型監測</span>
+              <span class="pill">過擬合</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台建置商品自動分類 AI模型，正式上線初期分類成效良好。數個月後，平台舉辦大型購物節，大量新款潮流服飾與特殊節慶包裝商品上架，使模型分類準確率明顯下降。經維運團隊分析，確認商品分類標準並未改變，但使用者上傳商品圖片的特徵分佈已與模型訓練時的資料集存在顯著差異。請問此現象最適合稱為下列何者？&#x27;]
+            <strong>題幹重點：</strong>某電商平台建置商品自動分類 AI模型，正式上線初期分類成效良好。數個月後，平台舉辦大型購物節，大量新款潮流服飾與特殊節慶包裝商品上架，使模型分類準確率明顯下降。經維運團隊分析，確認商品分類標準並未改變，但使用者上傳商品圖片的特徵分佈已與模型訓練時的資料集存在顯著差異。請問此現象最適合稱為下列何者？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「標準／規則沒變，但輸入資料長得不一樣」→ Data Drift；看到「同樣輸入現在該判不同結果／規則本身變了」→ Concept Drift；看到「訓練時就記住雜訊、新資料泛化差」→ Overfitting；看到「特定族群被不公平對待」→ Data Bias
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 概念漂移（Concept Drift）；) ❌ 錯誤</span>
+              概念漂移指的是輸入與正確輸出之間的關係改變（P(Y | X) 改變）；題幹明確說「分類標準並未改變」，所以不是概念漂移。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 過擬合（Overfitting）；) ❌ 錯誤</span>
+              過擬合是模型在訓練資料上表現好但泛化到新資料差，屬於訓練階段的問題；本題是上線後輸入分佈隨時間改變，並非過擬合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 資料漂移（Data Drift）；) **最正確**</span>
+              資料漂移指模型上線後，輸入資料的統計特性／分佈偏離訓練時的 baseline，而輸入與輸出的對應關係仍舊有效。題幹「分類標準未變、圖片特徵分佈顯著差異」正是 Data Drift 的定義。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 資料偏誤（Data Bias）) ❌ 錯誤</span>
+              資料偏誤指資料集中特定群體或特徵被系統性過度／不足代表，會造成不公平；題目沒有提到偏見或群體不公平。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「標準／規則沒變，但輸入資料長得不一樣」→ Data Drift；看到「同樣輸入現在該判不同結果／規則本身變了」→ Concept Drift；看到「訓練時就記住雜訊、新資料泛化差」→ Overfitting；看到「特定族群被不公平對待」→ Data Bias
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>資料漂移與概念漂移</strong></td>
+                  <td>已查證</td>
+                  <td>Data drift＝輸入分佈 P(X) 改變、關係可能仍有效；Concept drift＝P(Y | X) 改變，即使輸入看起來一樣，正確答案也不同</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方監測做法</strong></td>
+                  <td>已查證</td>
+                  <td>以訓練集做基線監測特徵分佈偏移</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 B／D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>資料漂移與概念漂移</strong>：Data drift＝輸入分佈 P(X) 改變、關係可能仍有效；Concept drift＝P(Y | X) 改變，即使輸入看起來一樣，正確答案也不同</li>
+              <li><strong>官方監測做法</strong>：以訓練集做基線監測特徵分佈偏移</li>
+              <li><strong>對比</strong>：用來排除 B／D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「標準／規則沒變，但輸入資料長得不一樣」→ Data Drift；看到「同樣輸入現在該判不同結果／規則本身變了」→ Concept Drift；看到「訓練時就記住雜訊、新資料泛化差」→ Overfitting；看到「特定族群被不公平對待」→ Data Bias
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出關鍵證據：「分類標準並未改變」
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              找出第二證據：「圖片特徵分佈與訓練資料集顯著差異」
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              Data Drift＝輸入分佈 P(X) 改變，輸出關係仍有效
+              <span>Evidently AI；HoneyHive；groundcover</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              Concept Drift＝P(Y
+              <span>X) 改變，即使輸入分佈相同也可能答案不同 | 同上</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(35) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(35)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>定義本身屬初級，但 Data Drift 與 Concept Drift 高度相似，必須抓住「標準是否改變」這個判準，比單純記憶名詞多一層判斷。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否精準區分 Data Drift 與 Concept Drift——這是 Model Monitoring 最常見的混淆點；題幹刻意加上「分類標準並未改變」這句話，就是把答案鎖在資料漂移。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">資料漂移（Data Drift）</span>
+            <span class="hash-tag">概念漂移（Concept Drift）</span>
+            <span class="hash-tag">P(X) 對 P(Y|X)</span>
+            <span class="hash-tag">特徵分佈變化</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Data drift 與 concept drift 的定義差異</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Vertex AI 以訓練 baseline 偵測資料漂移</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>過擬合與資料偏誤的定義</strong><br>
+            一致
           </div>
         </div>
       </article>

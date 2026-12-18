@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(33) 題目解析與架構圖｜第 33 題</title>
+  <title>初級 115.4-1.第一科.(33) 題目解析與架構圖｜場景：公車到站時間預測需要歷史班次、即時路況、天氣等**隨時間展開的資訊…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(33) 題目解析與架構圖：第 33 題</h1>
+      <h1>初級 115.4-1.第一科.(33) 題目解析與架構圖：場景：公車到站時間預測需要歷史班次、即時路況、天氣等**隨時間展開的資訊…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某公車系統想預測各站點的到站時間，需要考慮歷史班次資料、即時路況、天氣等因素。由於路況變化複雜，傳統循環神經網路（Recurrent Neural Network, RNN）在建模時可能難以保留較早期的重要資訊。下列哪種架構最能解決這個問題？&#x27;]</li>
+              <li>場景：公車到站時間預測需要歷史班次、即時路況、天氣等**隨時間展開的資訊**；瓶頸是傳統 RNN 難以保留較早期的重要資訊（長期依賴）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">RNN</span>
+              <span class="pill">長期依賴</span>
+              <span class="pill">梯度消失</span>
+              <span class="pill">LSTM</span>
+              <span class="pill">cell state</span>
+              <span class="pill">遺忘／輸入／輸出閘</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某公車系統想預測各站點的到站時間，需要考慮歷史班次資料、即時路況、天氣等因素。由於路況變化複雜，傳統循環神經網路（Recurrent Neural Network, RNN）在建模時可能難以保留較早期的重要資訊。下列哪種架構最能解決這個問題？&#x27;]
+            <strong>題幹重點：</strong>某公車系統想預測各站點的到站時間，需要考慮歷史班次資料、即時路況、天氣等因素。由於路況變化複雜，傳統循環神經網路（Recurrent Neural Network, RNN）在建模時可能難以保留較早期的重要資訊。下列哪種架構最能解決這個問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「序列、時間、前後文、早期資訊難保留」→ LSTM／GRU 類；本題選項中只有 LSTM；看到「局部特徵、影像卷積」→ CNN；看到「壓縮再重建」→ Autoencoder／VAE；看到「只是加深層數」→ FCNN，不等於長期記憶解法
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A CNN 捕捉局部特徵) ❌ 錯誤</span>
+              卷積擅長影像的**空間局部性**與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B Autoencoder 先壓縮再重建) ❌ 錯誤</span>
+              自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期記憶問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C FCNN 增加隱藏層數量) ❌ 錯誤</span>
+              全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D LSTM 改善 RNN 長期記憶) **最正確**</span>
+              Olah（2015）說明 LSTM 是「特殊的一種 RNN，能學習長期依賴」，由 Hochreiter 與 Schmidhuber（1997）提出，以 cell state 與遺忘／輸入／輸出閘讓資訊長期流動；PyTorch 官方教程亦以 LSTM 作為序列模型中處理長期依賴的代表。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「序列、時間、前後文、早期資訊難保留」→ LSTM／GRU 類；本題選項中只有 LSTM；看到「局部特徵、影像卷積」→ CNN；看到「壓縮再重建」→ Autoencoder／VAE；看到「只是加深層數」→ FCNN，不等於長期記憶解法
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>LSTM 原始論文</strong></td>
+                  <td>已查證</td>
+                  <td>提出以記憶單元與閘控機制克服 RNN 長期依賴訓練困難 → 對應 D</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>長期依賴問題的說明</strong></td>
+                  <td>已查證</td>
+                  <td>明確指出 RNN 在間隔變大時無法學會連結資訊，而 LSTM「explicitly designed to avoid the long-term depend</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方框架文件</strong></td>
+                  <td>已查證</td>
+                  <td>說明序列模型維持狀態，RNN 與 LSTM 是自然選擇</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>LSTM 原始論文</strong>：提出以記憶單元與閘控機制克服 RNN 長期依賴訓練困難 → 對應 D</li>
+              <li><strong>長期依賴問題的說明</strong>：明確指出 RNN 在間隔變大時無法學會連結資訊，而 LSTM「explicitly designed to avoid the long-term dependency problem」，並說明 cell state 與三道閘</li>
+              <li><strong>官方框架文件</strong>：說明序列模型維持狀態，RNN 與 LSTM 是自然選擇</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「序列、時間、前後文、早期資訊難保留」→ LSTM／GRU 類；本題選項中只有 LSTM；看到「局部特徵、影像卷積」→ CNN；看到「壓縮再重建」→ Autoencoder／VAE；看到「只是加深層數」→ FCNN，不等於長期記憶解法
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              判斷資料型態
+              <span>歷史班次／路況／天氣隨時間展開 → 序列模型（PyTorch 教程：序列模型在時間上有依賴）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              判斷瓶頸
+              <span>題幹「難以保留較早期的重要資訊」即 long-term dependency（Olah 2015）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查解法
+              <span>LSTM 由 Hochreiter &amp; Schmidhuber 1997 提出，專為避免長期依賴問題設計，靠 cell</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／C
+              <span>CNN 局部空間特徵；AE 壓縮重建；FCNN 加深不解決時間記憶</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(33) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(33)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需把「路況複雜、早期資訊保留」翻譯成長期依賴問題，再對應 LSTM；比單純背全名多一層情境映射，但仍不需公式推導。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「時間序列＋早期資訊流失」反推出 RNN 的長期依賴瓶頸，並選出為此設計的 LSTM，而不是被 CNN／AE／FCNN 的關鍵字吸引。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">RNN</span>
+            <span class="hash-tag">長期依賴</span>
+            <span class="hash-tag">梯度消失</span>
+            <span class="hash-tag">LSTM</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>LSTM 為特殊 RNN、能學長期依賴、1997 提出</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>序列模型與 LSTM 的官方說明</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RNN 長期依賴的由來</strong><br>
+            一致
           </div>
         </div>
       </article>

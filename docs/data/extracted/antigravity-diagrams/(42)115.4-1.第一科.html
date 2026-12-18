@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(42) 題目解析與架構圖｜第 42 題</title>
+  <title>初級 115.4-1.第一科.(42) 題目解析與架構圖｜場景：RAG 法遵知識庫需要頻繁更新法規、制度、函釋；痛點是「完整重建索…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(42) 題目解析與架構圖：第 42 題</h1>
+      <h1>初級 115.4-1.第一科.(42) 題目解析與架構圖：場景：RAG 法遵知識庫需要頻繁更新法規、制度、函釋；痛點是「完整重建索…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？&#x27;]</li>
+              <li>場景：RAG 法遵知識庫需要頻繁更新法規、制度、函釋；痛點是「完整重建索引 → 停機」與「索引未更新 → 引用舊版」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">RAG</span>
+              <span class="pill">檢索增強生成</span>
+              <span class="pill">法遵知識庫</span>
+              <span class="pill">完整重建索引</span>
+              <span class="pill">停機</span>
+              <span class="pill">舊版引用</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？&#x27;]
+            <strong>題幹重點：</strong>某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              RAG 題目出現「文件更新、索引重建、舊版引用、知識新鮮度」時，答案通常落在索引更新策略（增量索引／重新索引排程／版本治理），而不是加資源或調生成限制
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 提升推論資源配置) ❌ 錯誤</span>
+              增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」；題幹痛點在知識更新，不在生成吞吐量。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 調整輸出限制機制) ❌ 錯誤</span>
+              限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限制生成也無法把內容更新到最新版本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 固定法規問答對照表) ❌ 錯誤</span>
+              規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能讓異動文件即時反映於檢索結果。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 支援增量更新的索引管理) **最正確**</span>
+              增量索引只將新增／異動文件寫入既有索引，不需每次全量重建；可縮短更新時間、降低停機，並讓檢索結果反映最新版本，正好對應題幹兩個痛點。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              RAG 題目出現「文件更新、索引重建、舊版引用、知識新鮮度」時，答案通常落在索引更新策略（增量索引／重新索引排程／版本治理），而不是加資源或調生成限制
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 與非參數記憶</strong></td>
+                  <td>已查證</td>
+                  <td>以 dense vector index 作為可檢索的非參數記憶，讓生成模型能存取外部知識；論文亦指出更新世界知識與提供 provenance 是開放問題</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>增量索引</strong></td>
+                  <td>已查證</td>
+                  <td>明確說明「keep an index up-to-date as new data arrives, without a full rebuild」；新資料進來</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>檢索新鮮度與延遲權衡</strong></td>
+                  <td>已查證</td>
+                  <td>重建期間可合併既有索引與新資料的 flat search，並以背景任務更新索引，印證「兼顧查詢效率與更新彈性」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 與非參數記憶</strong>：以 dense vector index 作為可檢索的非參數記憶，讓生成模型能存取外部知識；論文亦指出更新世界知識與提供 provenance 是開放問題</li>
+              <li><strong>增量索引</strong>：明確說明「keep an index up-to-date as new data arrives, without a full rebuild」；新資料進來時把新列加入既有索引，而非丟棄重建</li>
+              <li><strong>檢索新鮮度與延遲權衡</strong>：重建期間可合併既有索引與新資料的 flat search，並以背景任務更新索引，印證「兼顧查詢效率與更新彈性」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            RAG 題目出現「文件更新、索引重建、舊版引用、知識新鮮度」時，答案通常落在索引更新策略（增量索引／重新索引排程／版本治理），而不是加資源或調生成限制
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              RAG 的知識來源是外部可檢索索引，不是只靠模型參數
+              <span>NeurIPS 2020 RAG 論文：non-parametric memory 是 dense vector ind</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              「完整重建索引 → 停機」與「舊版引用」都屬於索引新鮮度問題
+              <span>LanceDB 增量索引文件：傳統 reindexing 在新資料加入後更新索引；完整重建會影響延遲，增量方式可避免 f</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              增量更新能只處理異動文件並維持查詢
+              <span>LanceDB：可將新增資料加入既有 vector／FTS 索引；背景自動更新並以 flat search 補足未索引資</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A、B、C 分別只處理流量、生成限制、固定問答，都未修索引
+              <span>上述來源與題幹交叉比對</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(42) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(42)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解 RAG 的檢索索引與生成端是不同環節；但題幹已直接描述「完整重建造成停機、引用舊版」，線索明確，選出增量索引不難。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把 RAG 系統的故障歸因到索引更新流程，並區分生成端調整、推論資源、規則化問答與檢索端索引治理。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">檢索增強生成</span>
+            <span class="hash-tag">法遵知識庫</span>
+            <span class="hash-tag">完整重建索引</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>RAG 以 dense vector index 作為外部記憶，更新知識是開放問題</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>增量索引可在新資料到達時更新索引，不必完整重建</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>索引更新期間仍可檢索全部資料，並有背景更新機制</strong><br>
+            一致
           </div>
         </div>
       </article>

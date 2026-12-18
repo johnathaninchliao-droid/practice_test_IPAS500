@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第二科.(07) 題目解析與架構圖｜第 07 題</title>
+  <title>初級 114.4-4.第二科.(07) 題目解析與架構圖｜AI 自動查詢 GitHub 程式碼庫並生成摘要，透過 MCP；AI 先…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第二科.(07) 題目解析與架構圖：第 07 題</h1>
+      <h1>初級 114.4-4.第二科.(07) 題目解析與架構圖：AI 自動查詢 GitHub 程式碼庫並生成摘要，透過 MCP；AI 先…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某團隊希望讓 AI 自動查詢 GitHub 上的程式碼庫，並生成摘要給使用者參考。開發者決定透過Model Context Protocol（MCP）來實現，AI 需先發出請求，再經由 MCP 架構逐步完成查詢與回傳。在此情境下， MCP 運作流程的正確順序為何？&#x27;]</li>
+              <li>AI 自動查詢 GitHub 程式碼庫並生成摘要，透過 MCP；AI 先發出請求再逐步查詢回傳，問 MCP 運作正確順序。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第二科</span>
+              <span class="pill">Model Context Protocol MCP</span>
+              <span class="pill">AI Host</span>
+              <span class="pill">MCP Client</span>
+              <span class="pill">MCP Server</span>
+              <span class="pill">資料查詢</span>
+              <span class="pill">結果回傳</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某團隊希望讓 AI 自動查詢 GitHub 上的程式碼庫，並生成摘要給使用者參考。開發者決定透過Model Context Protocol（MCP）來實現，AI 需先發出請求，再經由 MCP 架構逐步完成查詢與回傳。在此情境下， MCP 運作流程的正確順序為何？&#x27;]
+            <strong>題幹重點：</strong>某團隊希望讓 AI 自動查詢 GitHub 上的程式碼庫，並生成摘要給使用者參考。開發者決定透過Model Context Protocol（MCP）來實現，AI 需先發出請求，再經由 MCP 架構逐步完成查詢與回傳。在此情境下， MCP 運作流程的正確順序為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> AI Host → MCP Client → MCP Server → 資料查詢 → 結果回傳 AI Host。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              MCP：AI Host 建立並持有 MCP Client；Client 連到 Server；Server 提供資料；結果回傳 Host
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯誤</span>
+              起點錯：不是 MCP Server 開頭；Host→Client→Server。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯誤</span>
+              順序錯：MCP Client 不直接接 Host 之前；應 AI Host→MCP Client→MCP Server。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯誤</span>
+              順序錯：不是 Host→Server→Client；應 Host→Client→Server。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              MCP：AI Host 建立並持有 MCP Client；Client 連到 Server；Server 提供資料；結果回傳 Host
             </div>
           </div>
 
@@ -548,24 +553,9 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Model Context Protocol (</strong></td>
+                  <td>已查證</td>
+                  <td>AI 應用與外部系統的標準化連接 | https://modelcontextprotocol.io</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +572,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Model Context Protocol (MCP)</strong>：AI 應用與外部系統的標準化連接 | https://modelcontextprotocol.io</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            MCP：AI Host 建立並持有 MCP Client；Client 連到 Server；Server 提供資料；結果回傳 Host
           </div>
         </div>
       </article>
@@ -611,8 +601,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第二科</span>
+              AI Host 管理 MCP Client
+              <span></span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +610,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              MCP Client 連 MCP Server 取資料
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +631,9 @@
         <header class="foot-head">初級 114.4-4.第二科.(07) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第二科.(07)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需記憶三角色順序，易混 Client/Server</p>
+          <p><strong>評估理由：</strong>評定：【初級偏中級】，需記憶三角色順序，易混 Client/Server。</p>
         </div>
       </article>
 
@@ -662,7 +643,10 @@
           <p><strong>題目設計目的／動機：</strong>考 MCP 架構參與者與訊息流正確順序；關鍵字 MCP、AI Host、MCP Client、MCP Server、JSON-RPC。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第二科</span>
+            <span class="hash-tag">Model Context Protocol MCP</span>
+            <span class="hash-tag">AI Host</span>
+            <span class="hash-tag">MCP Client</span>
+            <span class="hash-tag">MCP Server</span>
           </div>
         </div>
       </article>
@@ -671,8 +655,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第二科
+            <strong>Model Context Protocol 官方文件 Architecture overview（MCP Host / MCP Client / MCP Server 角色與連線）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Model Context Protocol Specification（官方協定規格）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>What is the Model Context Protocol?（官方網站）</strong><br>
+            已查證
           </div>
         </div>
       </article>

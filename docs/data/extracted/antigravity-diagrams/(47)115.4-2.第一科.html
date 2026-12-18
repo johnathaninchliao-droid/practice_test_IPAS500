@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 115.4-2.第一科.(47) 題目解析與架構圖｜場景：生成文字長期集中在少數相似形式，是多樣性塌縮，不是收斂速度或梯度問…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 115.4-2.第一科.(47) 題目解析與架構圖：場景：生成文字長期集中在少數相似形式，是多樣性塌縮，不是收斂速度或梯度問…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某大型語言模型（LLM）在訓練過程中，研究人員發現模型在生成文本時，長期集中產生少數幾種相似的回應形式，缺乏多樣性。下列何者最能說明此現象及其可能原因？&#x27;]</li>
+              <li>場景：生成文字長期集中在少數相似形式，是多樣性塌縮，不是收斂速度或梯度問題。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">mode collapse</span>
+              <span class="pill">under-diverse</span>
+              <span class="pill">repetitive outputs</span>
+              <span class="pill">LLM diversity</span>
+              <span class="pill">GAN common problems</span>
+              <span class="pill">生成多樣性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某大型語言模型（LLM）在訓練過程中，研究人員發現模型在生成文本時，長期集中產生少數幾種相似的回應形式，缺乏多樣性。下列何者最能說明此現象及其可能原因？&#x27;]
+            <strong>題幹重點：</strong>某大型語言模型（LLM）在訓練過程中，研究人員發現模型在生成文本時，長期集中產生少數幾種相似的回應形式，缺乏多樣性。下列何者最能說明此現象及其可能原因？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到少數幾種相似回應、缺乏多樣性，直接想 mode collapse；不要因它源自 GAN 就排除在 LLM 之外
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 過度擬合) ❌ 錯誤</span>
+              過擬合是記住訓練資料、泛化變差；題目描述的是生成分布集中於少數模式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 模式崩潰) **最正確**</span>
+              2026 LLM 研究直接把重複或彼此相似的回應稱為 mode collapse；Google 官方 GAN 文件也定義模態崩潰為輸出多樣性不足。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 梯度消失) ❌ 錯誤</span>
+              梯度消失是訓練訊號問題，不是輸出多樣性現象的名稱。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 收斂速度) ❌ 錯誤</span>
+              收斂速度是訓練快慢指標，不是生成內容集中在少數形式的現象。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到少數幾種相似回應、缺乏多樣性，直接想 mode collapse；不要因它源自 GAN 就排除在 LLM 之外
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>LLM 模式崩潰</strong></td>
+                  <td>已查證</td>
+                  <td>摘要明確將 LLM 重複或相似、under-diverse 輸出稱為 mode collapse；沒有單一 inventor，以代表研究呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>多樣性研究</strong></td>
+                  <td>已查證</td>
+                  <td>以 promoted sampling diversity 為目標，佐證多樣性不足是已定義問題</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>名詞來源</strong></td>
+                  <td>已查證</td>
+                  <td>官方文件定義 mode collapse 為生成器只產生少數模式、缺乏多樣輸出</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>LLM 模式崩潰</strong>：摘要明確將 LLM 重複或相似、under-diverse 輸出稱為 mode collapse；沒有單一 inventor，以代表研究呈現</li>
+              <li><strong>多樣性研究</strong>：以 promoted sampling diversity 為目標，佐證多樣性不足是已定義問題</li>
+              <li><strong>名詞來源</strong>：官方文件定義 mode collapse 為生成器只產生少數模式、缺乏多樣輸出</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到少數幾種相似回應、缺乏多樣性，直接想 mode collapse；不要因它源自 GAN 就排除在 LLM 之外
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 LLM 研究
+              <span>2026 論文摘要直接把 under-diverse、重複或相似的 LLM 輸出稱作 mode collapse。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查名詞來源
+              <span>Google GAN 文件說明 mode collapse 是輸出只集中在少數模式。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題目
+              <span>少數相似回應形式、缺乏多樣性，正是 mode collapse。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除他項
+              <span>過擬合、梯度消失、收斂速度都不是此現象的名稱。</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(47)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>模式崩潰常與 GAN 連在一起，需知道 LLM 文獻也沿用此詞。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把生成結果低多樣性正確命名為模式崩潰，並區隔過擬合與梯度問題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">mode collapse</span>
+            <span class="hash-tag">under-diverse</span>
+            <span class="hash-tag">repetitive outputs</span>
+            <span class="hash-tag">LLM diversity</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>LLM 輸出 under-diverse 稱 mode collapse</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>提升 LLM 取樣多樣性</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>mode collapse 基本定義</strong><br>
+            一致
           </div>
         </div>
       </article>

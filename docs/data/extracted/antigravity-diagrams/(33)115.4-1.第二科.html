@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(33) 題目解析與架構圖｜Low-Code 與預訓練 LLM API 整合</title>
+  <title>初級 115.4-1.第二科.(33) 題目解析與架構圖｜場景：醫療院所讓**各科室人員自行建立表單**，並要**自動判讀／分類*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(33) 題目解析與架構圖：醫療行政表單自動化：Low-Code × 預訓練語言模型 API</h1>
+      <h1>初級 115.4-1.第二科.(33) 題目解析與架構圖：場景：醫療院所讓**各科室人員自行建立表單**，並要**自動判讀／分類*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（醫療院所跨科室表單與語意分類）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>業務需求：</strong>某醫療院所欲提升行政效率，規劃讓<mark class="kw-mark">各科室人員自行建立</mark>行政回報與內部申請表單。</li>
-              <li><strong>AI 能力：</strong>需導入 AI 自動<mark class="kw-mark">判讀與分類填寫內容</mark>（如非結構化文字中的問題類型或需求性質）。</li>
-              <li><strong>核心限制：</strong>必須同時兼顧<mark class="kw-mark-blue">流程調整彈性</mark>與<mark class="kw-mark-blue">降低系統開發維運負擔</mark>。</li>
+              <li>場景：醫療院所讓**各科室人員自行建立表單**，並要**自動判讀／分類**填寫內容（問題類型、需求性質）；限制是「**流程調整彈性**」與「**降低開發維運負擔**」要同時滿足。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">Low-Code 平台</span>
+              <span class="pill">citizen developer（市民開發者）</span>
+              <span class="pill">Low-Code</span>
+              <span class="pill">No-Code</span>
               <span class="pill">預訓練語言模型 API</span>
-              <span class="pill">表單自動化</span>
-              <span class="pill">語意分類</span>
-              <span class="pill">低維運負擔</span>
+              <span class="pill">文件處理／分類</span>
+              <span class="pill">規則式自動化</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>雙軸設計命題：</strong>「跨科室自建表單彈性」＋「非結構化填寫語意分類」＋「低開發維運負擔」→ 最佳解必須同時滿足<strong>表單工作流彈性</strong>與<strong>開箱即用 NLP 語意能力</strong>。
+            <strong>題幹重點：</strong>某醫療院所希望改善行政效率，規劃讓各科室人員可自行建立行政回報與內部申請表單，並導入 AI 功能以自動判讀與分類填寫內容（如問題類型或需求性質），同時需兼顧流程調整彈性與降低系統開發維運負擔。下列哪一種技術組合最適合？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) Low-Code 平台 × 預訓練語言模型 API</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>以 <mark class="kw-mark">Low-Code 平台</mark>快速搭建可客製化的表單與審簽流程，並在提交節點串接 <mark class="kw-mark">預訓練 LLM API</mark> 完成自然語言判讀與自動派案分類。</li>
-              <li><strong>網路比對優勢：</strong>無需從頭訓練深度學習模型或撰寫繁瑣規則，兼具「低維運門檻」、「語意理解高準度」與「日後擴充新表單欄位極快」三大優勢。</li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹同時出現「人員自建表單／流程彈性＋自動判讀非結構化文字＋降低開發維運負擔」→ 鎖定 <strong>Low-Code 平台 × 預訓練語言模型 API</strong>！
+              看到「非技術人員自建表單／流程」→ Low-Code／No-Code；再加「需要判讀自由文字、自動分類」→ 優先預訓練語言模型 API；同時要求「彈性＋低維運」→ 避開自建模型與純規則式；看到「手動」字樣而題目要求 AI → 直接排除
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) No-Code 平台 × 規則式自動化（Rule-based Automation）：</span>
-              規則式僅能比對<mark class="kw-mark-red">固定關鍵字與 if-else 條件</mark>，面對各科室自由填寫的多樣口語敘述無法精準語意分類。
+              <span class="opt-tag">(A Low-Code × 預訓練語言模型 API) **最正確**</span>
+              Low-Code 讓科室在可控框架下自行調表單與流程（Gartner：加速應用開發與維護；Microsoft Power Platform：low-code tools 建立 app 與 workflow）；預訓練語言模型 API 提供自然語言判讀與分類能力，不必自建模型，正好降低維運負擔。Microsoft 官方文件亦區分：Azure OpenAI 供開發者以 API 整合進階 AI，AI Builder 供 citizen developers 做表單／文件處理。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 傳統程式開發 × 自建深度學習模型：</span>
-              需自行標註資料、訓練模型並維護伺服器，完全違反題幹<mark class="kw-mark-red">降低開發維運負擔與科室彈性自建</mark>的核心限制。
+              <span class="opt-tag">(B No-Code × 規則式自動化) ❌ 錯誤</span>
+              規則式自動化依賴固定 if-then 條件，難以處理「問題類型／需求性質」這類自由文字的語意分類；且 No-Code 在流程調整彈性上通常低於 Low-Code，不符合題目「兼顧彈性」的要求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 試算表工具 × 手動資料標記分析：</span>
-              仍依賴<mark class="kw-mark-red">人工手動判讀標記</mark>，既無法自動化即時分類，也缺乏安全表單流程與權限控管。
+              <span class="opt-tag">(C 傳統程式開發 × 自建深度學習模型) ❌ 錯誤</span>
+              自建模型需要資料標註、訓練、部署與監控，與「降低系統開發維運負擔」直接衝突；也不利各科室自行調整表單。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 試算表 × 手動資料標記分析) ❌ 錯誤</span>
+              手動標記不是 AI 自動判讀／分類，完全未滿足「導入 AI 功能」的需求。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（架構分工原理與四方案比較）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Low-Code 工作流 × LLM API 分層架構】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>介面與流程層（Low-Code）：</strong>處理表單欄位、權限、簽核路由與跨科室調整。<br><strong>語意智慧層（LLM API）：</strong>透過 Structured Output / Prompt 判讀申請內容並輸出標準 JSON 分類標籤，免模型訓練維運。
+              看到「非技術人員自建表單／流程」→ Low-Code／No-Code；再加「需要判讀自由文字、自動分類」→ 優先預訓練語言模型 API；同時要求「彈性＋低維運」→ 避開自建模型與純規則式；看到「手動」字樣而題目要求 AI → 直接排除
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td><strong>Low-Code × LLM API</strong></td>
-                  <td><strong>彈性自建＋語意精準＋免模型維運</strong></td>
+                  <td><strong>Low-Code 平台定位</strong></td>
+                  <td>已查證</td>
+                  <td>以加速應用開發與維護為核心，讓業務單位能以圖形化方式建立 app 與 workflow，縮短需求到上線的距離</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>No-Code × 規則式</td>
-                  <td>規則僵化，難處理自由文本語意判讀</td>
+                  <td><strong>表單／文件判讀與分類</strong></td>
+                  <td>已查證</td>
+                  <td>讓 Power Platform 使用者不需 coding 或資料科學技能，即可建立／訓練 AI 模型，處理文件與表單的擷取與分類</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>傳統開發 × 自建 DL</td>
-                  <td>開發成本與 GPU 維運負擔過重</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>試算表 × 手動標記</td>
-                  <td>未自動化，無法提升行政即時效率</td>
+                  <td><strong>預訓練語言模型 API</strong></td>
+                  <td>已查證</td>
+                  <td>以 API 取用既有語言模型能力（分類、擷取、生成），避免自建與訓練模型；官方建議依使用情境在 Azure OpenAI（API 整合）與 AI Builder</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（醫療院所行政表單落地架構）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>科室表單模組化：</strong>IT 提供標準表單元件庫與 API 連接器，各科室依業務需求快速組裝申請單。</li>
-              <li><strong>LLM API 自動分類：</strong>表單送出後即呼叫預訓練語言模型 API（搭配去識別化前處理），自動辨識類別與緊急程度。</li>
-              <li><strong>人工覆核與路由：</strong>依分類標籤自動分派給對應承辦窗口，低信心度案件轉人工確認。</li>
-              <li><strong>醫療合規控管：</strong>表單嚴禁夾帶病患機敏個資送至外部公開端點，或改接院內/專線加密 LLM API。</li>
+              <li><strong>Low-Code 平台定位</strong>：以加速應用開發與維護為核心，讓業務單位能以圖形化方式建立 app 與 workflow，縮短需求到上線的距離</li>
+              <li><strong>表單／文件判讀與分類</strong>：讓 Power Platform 使用者不需 coding 或資料科學技能，即可建立／訓練 AI 模型，處理文件與表單的擷取與分類</li>
+              <li><strong>預訓練語言模型 API</strong>：以 API 取用既有語言模型能力（分類、擷取、生成），避免自建與訓練模型；官方建議依使用情境在 Azure OpenAI（API 整合）與 AI Builder（citizen developer 表單處理）之間取捨</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「非技術人員自建表單／流程」→ Low-Code／No-Code；再加「需要判讀自由文字、自動分類」→ 優先預訓練語言模型 API；同時要求「彈性＋低維運」→ 避開自建模型與純規則式；看到「手動」字樣而題目要求 AI → 直接排除
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（醫療表單 AI 分類 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 科室於 Low-Code 平台建立表單
-              <span>定義欄位與申請類型選項</span>
+              「各科室自行建立表單、流程要能調整」→ Low-Code 平台
+              <span>Microsoft Power Platform：Create apps and workflows across yo</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 人員填寫非結構化需求內容
-              <span>提交行政回報或設備申請</span>
+              「自動判讀與分類填寫內容」→ 需要語言模型而非固定規則
+              <span>Microsoft Learn：AI Builder 提供文件處理、文字辨識與預建模型；OpenAI Prompt en</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 呼叫預訓練 LLM API 語意判讀
-              <span>輸出問題分類與優先級標籤</span>
+              「降低開發維運負擔」→ 用 API 取用預訓練模型，不自建
+              <span>Microsoft 官方說明：Azure OpenAI 供 API 整合、AI Builder 供 citizen de</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,72 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 自動路由分派至對應承辦單位
-              <span>觸發核簽與通知流程</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 追蹤分類準確率並微調 Prompt
-              <span>依誤判案例優化分類提示詞</span>
+              B 的規則式自動化缺乏語意分類能力，且 No-Code 彈性較低
+              <span>規則式自動化依賴固定條件；題目要求「問題類型／需求性質」屬自由文字語意</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 誤判追蹤回饋至 Step 3 分類 Prompt 與 Step 1 表單設計">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">誤判回饋／優化分類規則</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(33) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(33)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題著重評估場景需求下「開發工具（Low-Code）與 AI 服務（預訓練 API）」的務實組合選型，屬生成式 AI 應用規劃初級常見實務題。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需同時權衡兩個條件（流程彈性＋低維運），比單純選 RAG／Low-Code 多一層取捨；但四個選項的差異仍在「AI 能力強弱 vs 開發成本」的直觀層次，未涉及計算或架構推導。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對「需要高度彈性自建表單＋語意分類＋降低開發維運成本」的組織情境時，能否辨識 Low-Code 與預訓練 LLM API 的互補優勢。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「誰來做表單（Low-Code／科室人員）」與「用什麼做語意判讀（預訓練語言模型 API）」兩件事正確配對，並排除「規則式不夠語意」「自建模型太重」「手動不算 AI」三種常見誤配。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#LowCode平台</span>
-            <span class="hash-tag">#預訓練LLM_API</span>
-            <span class="hash-tag">#規則式對比</span>
-            <span class="hash-tag">#醫療行政自動化</span>
-            <span class="hash-tag">#初級第二科(33)</span>
+            <span class="hash-tag">citizen developer（市民開發者）</span>
+            <span class="hash-tag">Low-Code</span>
+            <span class="hash-tag">No-Code</span>
+            <span class="hash-tag">預訓練語言模型 API</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. Generative Pre-Training 典範：Alec Radford et al. (2018, OpenAI)</strong><br>
-            論文《Improving Language Understanding by Generative Pre-Training》— <strong>設計目的：</strong>透過大規模預訓練語言模型搭配輕量適配即可處理分類等下游 NLP 任務，免除每項任務從頭建置深度模型。<br>依據：OpenAI GPT-1 原始論文（查核：2026-11-26）
+            <strong>Low-Code 加速應用開發與維護</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Few-Shot 與 API 化範式：Tom B. Brown et al. (2020, OpenAI)</strong><br>
-            論文《Language Models are Few-Shot Learners》(NeurIPS 2020) — <strong>設計目的：</strong>使通用語言模型直接透過提示詞與 API 即可執行文本分類與資訊抽取。<br><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv:2005.14165 ↗</a>（查核：2026-11-26）
+            <strong>AI Builder 無需程式即可建置／訓練 AI 模型並處理表單文件</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>預訓練語言模型 API 與 citizen developer 工具的分工</strong><br>
+            一致
           </div>
         </div>
       </article>

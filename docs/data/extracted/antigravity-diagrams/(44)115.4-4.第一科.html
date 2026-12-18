@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-4.第一科.(44) 題目解析與架構圖｜某製造工廠生成式 AI 維修助理。現場算力有限、網路偶中斷；一般操作查詢…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-4.第一科.(44) 題目解析與架構圖：某製造工廠生成式 AI 維修助理。現場算力有限、網路偶中斷；一般操作查詢…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造工廠規劃生成式 AI維修助理。現場設備算力有限、網路偶有中斷，且一般 操作查詢須快速回應；少數複雜故障則需綜合跨系統、跨時期的大量維修紀錄與工 程知識進行分析，其所需知識範圍超出現場設備可承載之容量。下列何種模型配置 最符合大型與小型語言模型的特性？&#x27;]</li>
+              <li>某製造工廠生成式 AI 維修助理。現場算力有限、網路偶中斷；一般操作查詢須快速回應；少數複雜故障需綜合跨系統/跨時期大量維修紀錄+工程知識，知識範圍超出現場可承載。問何模型配置最符合大型/小型語言模型特性。核心：edge small local 處理一般 + 雲端 large 處理複雜；hybrid；非全大型/全本地/大型現場+縮輸出。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Small Language Model</span>
+              <span class="pill">Large Language Model</span>
+              <span class="pill">本地</span>
+              <span class="pill">雲端</span>
+              <span class="pill">edge</span>
+              <span class="pill">hybrid</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造工廠規劃生成式 AI維修助理。現場設備算力有限、網路偶有中斷，且一般 操作查詢須快速回應；少數複雜故障則需綜合跨系統、跨時期的大量維修紀錄與工 程知識進行分析，其所需知識範圍超出現場設備可承載之容量。下列何種模型配置 最符合大型與小型語言模型的特性？&#x27;]
+            <strong>題幹重點：</strong>某製造工廠規劃生成式 AI維修助理。現場設備算力有限、網路偶有中斷，且一般 操作查詢須快速回應；少數複雜故障則需綜合跨系統、跨時期的大量維修紀錄與工 程知識進行分析，其所需知識範圍超出現場設備可承載之容量。下列何種模型配置 最符合大型與小型語言模型的特性？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 一般查詢由本地小型語言模型處理，複雜故障再交由大型語言模型分析)</strong> 本地 small 快/省/離線處理一般；複雜需大型知識→large；各取所長。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              受限算力/網路/速度→本地小型處理常見；複雜/知識超出→大型；hybrid 路由；非全大型/全小型；非僅靠 prompt/縮輸出。具體部署依題述
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 所有任務皆交由雲端大型語言模型，統一由較大型模型產生回應) ✗ 錯誤</span>
+              忽略現場算力/網路/速度；一般查詢不需大型；網路中斷風險。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 所有任務皆由本地小型語言模型處理，並提示設計提升) ✗ 錯誤</span>
+              複雜故障知識範圍超出本地可承載；非提示能補。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 將大型語言模型部署於現場設備，並縮短輸出降低運算) ✗ 錯誤</span>
+              大型現場需大算力；縮輸出不解決容量/知識；與題設相反。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              受限算力/網路/速度→本地小型處理常見；複雜/知識超出→大型；hybrid 路由；非全大型/全小型；非僅靠 prompt/縮輸出。具體部署依題述
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Small language model</strong></td>
+                  <td>已查證</td>
+                  <td>本地/邊緣、低資源、快</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Large language model</strong></td>
+                  <td>已查證</td>
+                  <td>大規模、知識廣、複雜推理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Hybrid / edge-cloud</strong></td>
+                  <td>已查證</td>
+                  <td>分流</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Small language model</strong>：本地/邊緣、低資源、快</li>
+              <li><strong>Large language model</strong>：大規模、知識廣、複雜推理</li>
+              <li><strong>Hybrid / edge-cloud</strong>：分流</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            受限算力/網路/速度→本地小型處理常見；複雜/知識超出→大型；hybrid 路由；非全大型/全小型；非僅靠 prompt/縮輸出。具體部署依題述
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 現場算力有限+網路中斷+一般查詢快→本地小型
+              <span>SLM 特性</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 複雜故障知識超出現場→大型語言模型
+              <span>LLM 知識/推理</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. hybrid 分流→B
+              <span>架構</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/C/D
+              <span>逐項比對</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(44) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(44)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需綜合部署條件。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否能依「算力/網路/速度 vs 複雜知識」選 hybrid（本地小型+大型）。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Small Language Model</span>
+            <span class="hash-tag">Large Language Model</span>
+            <span class="hash-tag">本地</span>
+            <span class="hash-tag">雲端</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Large language model</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Small language model</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Edge AI / 本地部署</strong><br>
+            已查證
           </div>
         </div>
       </article>

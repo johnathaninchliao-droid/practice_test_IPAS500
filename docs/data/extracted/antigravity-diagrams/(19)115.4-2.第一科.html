@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(19) 題目解析與架構圖｜第 19 題</title>
+  <title>初級 115.4-2.第一科.(19) 題目解析與架構圖｜場景：溫室害蟲檢測，題幹特意給出「誤判 20 張正常葉片（假陽性）」與「…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(19) 題目解析與架構圖：第 19 題</h1>
+      <h1>初級 115.4-2.第一科.(19) 題目解析與架構圖：場景：溫室害蟲檢測，題幹特意給出「誤判 20 張正常葉片（假陽性）」與「…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某溫室農場開發 AI 系統自動識別作物葉片上的害蟲種類，測試結果顯示：在 1000 張測試影像中，系統正確識別出 80 隻害蟲，但誤判了 20 張正常葉片為有害蟲，同時漏檢了 10 隻實際存在的害蟲。對於害蟲檢測這個關鍵任務，下列哪個評估指標最需要優先關注？&#x27;]</li>
+              <li>場景：溫室害蟲檢測，題幹特意給出「誤判 20 張正常葉片（假陽性）」與「**漏檢 10 隻實際害蟲（假陰性）**」兩類錯誤，並問「關鍵任務」下**最需要優先關注**的指標。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">召回率／敏感度（Recall／sensitivity）</span>
+              <span class="pill">漏檢（false negative）代價高</span>
+              <span class="pill">精確率（false positive）</span>
+              <span class="pill">準確率</span>
+              <span class="pill">F1 分數</span>
+              <span class="pill">TP＝80</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某溫室農場開發 AI 系統自動識別作物葉片上的害蟲種類，測試結果顯示：在 1000 張測試影像中，系統正確識別出 80 隻害蟲，但誤判了 20 張正常葉片為有害蟲，同時漏檢了 10 隻實際存在的害蟲。對於害蟲檢測這個關鍵任務，下列哪個評估指標最需要優先關注？&#x27;]
+            <strong>題幹重點：</strong>某溫室農場開發 AI 系統自動識別作物葉片上的害蟲種類，測試結果顯示：在 1000 張測試影像中，系統正確識別出 80 隻害蟲，但誤判了 20 張正常葉片為有害蟲，同時漏檢了 10 隻實際存在的害蟲。對於害蟲檢測這個關鍵任務，下列哪個評估指標最需要優先關注？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 召回率 Recall)</strong> Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」，即 TP/(TP+FN)；scikit-learn 也說 recall 是「找出所有正樣本的能力」。害蟲防治若漏檢，蟲害會擴散，故關鍵任務應優先壓低假陰性、提高 Recall。本題 TP=80、FN=10，Recall = 80/(80+10) = 80/90 ≈ 88.9%。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「哪種錯誤代價較高？」：漏掉病蟲／腫瘤／詐騙 → 顧 Recall；誤報造成不必要的介入處置 → 顧 Precision；看到「不平衡資料＋絕大多數為負樣本」→ 不要直接用 Accuracy；題目若說「兼顧兩者」「平衡」→ 才選 F1；若說「優先」「最需要關注」→ 選代價較高的那一邊
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 精確率 Precision) ❌ 次優</span>
+              Precision = TP/(TP+FP) = 80/(80+20) = 80%，衡量「報出來的是否真的有害蟲」。較高 Precision 代表誤判少，但題幹強調的是「漏檢」風險；若只追求 Precision，系統傾向保守不報，反而增加漏檢。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 準確率 Accuracy) ❌ 不符合</span>
+              Accuracy = (TP+TN)/全部樣本，會被大量正常葉片主導。本題 1000 張影像中多數為正常葉片，即使漏掉全部害蟲，Accuracy 仍可能很高，因此不適合作為關鍵任務的首選指標。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D F1 分數) ❌ 不符合</span>
+              F1 是 Precision 與 Recall 的調和平均，兩者權重相同；本題明確要求「最需要優先關注」單一指標，且任務代價偏重漏檢，故不選兼顧型指標。本題 F1 = 2×0.80×0.8889/(0.80+0.8889) ≈ 84.2%，低於 Recall。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「哪種錯誤代價較高？」：漏掉病蟲／腫瘤／詐騙 → 顧 Recall；誤報造成不必要的介入處置 → 顧 Precision；看到「不平衡資料＋絕大多數為負樣本」→ 不要直接用 Accuracy；題目若說「兼顧兩者」「平衡」→ 才選 F1；若說「優先」「最需要關注」→ 選代價較高的那一邊
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Recall 定義與 sensitivity 別</strong></td>
+                  <td>已查證</td>
+                  <td>recall = 相關樣本中被檢出的比例；對應「漏檢」的相反指標</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Recall 是找出所有正樣本的能力</strong></td>
+                  <td>已查證</td>
+                  <td>官方文件對照 precision／recall 的任務定位</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>完美 recall 等於沒有漏檢（false n</strong></td>
+                  <td>已查證</td>
+                  <td>直接支撐「關鍵任務優先顧漏檢」的推論</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>F1 為 Precision 與 Recall</strong></td>
+                  <td>已查證</td>
+                  <td>用來說明 D 為兼顧型指標，不是單一優先指標</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Recall 定義與 sensitivity 別名</strong>：recall = 相關樣本中被檢出的比例；對應「漏檢」的相反指標</li>
+              <li><strong>Recall 是找出所有正樣本的能力</strong>：官方文件對照 precision／recall 的任務定位</li>
+              <li><strong>完美 recall 等於沒有漏檢（false negative）</strong>：直接支撐「關鍵任務優先顧漏檢」的推論</li>
+              <li><strong>F1 為 Precision 與 Recall 的調和平均</strong>：用來說明 D 為兼顧型指標，不是單一優先指標</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「哪種錯誤代價較高？」：漏掉病蟲／腫瘤／詐騙 → 顧 Recall；誤報造成不必要的介入處置 → 顧 Precision；看到「不平衡資料＋絕大多數為負樣本」→ 不要直接用 Accuracy；題目若說「兼顧兩者」「平衡」→ 才選 F1；若說「優先」「最需要關注」→ 選代價較高的那一邊
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              由題幹取出混淆矩陣要素
+              <span>TP（正確識別害蟲）＝80；FP（正常葉片誤判為有害蟲）＝20；FN（漏檢害蟲）＝10</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              計算 Recall
+              <span>Recall = TP/(TP+FN) = 80/(80+10) = 80/90 = 0.8889 ≈ **88.9%*</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              計算 Precision（對照）
+              <span>Precision = TP/(TP+FP) = 80/(80+20) = 80/100 = **80%**</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              計算 F1（對照）
+              <span>F1 = 2PR/(P+R) = 2×0.80×0.8889/(0.80+0.8889) = 1.4222/1.6889</span>
             </div>
           </div>
 
@@ -651,8 +668,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(19)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需先算或至少辨識 TP／FP／FN，再依任務代價排序指標；「 Accuracy 高但漏檢」的陷阱對初級考生有辨別度，故列偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「指標定義」轉成「任務代價判斷」：同樣的數據，若問「哪個指標最高」答案不同，但本題問「哪個最需要優先關注」，必須從害蟲防治的漏檢後果出發。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">召回率／敏感度（Recall／sensitivity）</span>
+            <span class="hash-tag">漏檢（false negative）代價高</span>
+            <span class="hash-tag">精確率（false positive）</span>
+            <span class="hash-tag">準確率</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>Recall = TP/(TP+FN)，又稱 sensitivity</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>完美 recall 代表沒有 false negative</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn：recall 是找出所有正樣本的能力</strong><br>
+            一致
           </div>
         </div>
       </article>

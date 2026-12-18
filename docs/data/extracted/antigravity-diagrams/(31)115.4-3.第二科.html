@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(31) 題目解析與架構圖｜第 31 題</title>
+  <title>初級 115.4-3.第二科.(31) 題目解析與架構圖｜場景：客服 LLM 提示詞先指定**角色、年資、語氣、用詞限制**，再給…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(31) 題目解析與架構圖：第 31 題</h1>
+      <h1>初級 115.4-3.第二科.(31) 題目解析與架構圖：場景：客服 LLM 提示詞先指定**角色、年資、語氣、用詞限制**，再給…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司導入大型語言模型協助客服回覆保單相關問題。工程師撰寫提示詞時，先要求模型：「請扮演一位具有 15年保險理賠經驗的資深客服專員，以專業且具同理心的語氣回答客戶問題，並避免使用艱澀的保險術語。」接著再提供客戶問題，要求模型產生回覆內容。請問上述使用的提示詞（Prompt）技巧稱為下列何者？&#x27;]</li>
+              <li>場景：客服 LLM 提示詞先指定**角色、年資、語氣、用詞限制**，再給客戶問題；題目問此提示技巧的名稱。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">角色／人物設定（Role／Persona Prompting）</span>
+              <span class="pill">Context Prompting</span>
+              <span class="pill">情境設定</span>
+              <span class="pill">語氣與風格控制</span>
+              <span class="pill">Zero-Shot</span>
+              <span class="pill">Few-Shot</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司導入大型語言模型協助客服回覆保單相關問題。工程師撰寫提示詞時，先要求模型：「請扮演一位具有 15年保險理賠經驗的資深客服專員，以專業且具同理心的語氣回答客戶問題，並避免使用艱澀的保險術語。」接著再提供客戶問題，要求模型產生回覆內容。請問上述使用的提示詞（Prompt）技巧稱為下列何者？&#x27;]
+            <strong>題幹重點：</strong>某保險公司導入大型語言模型協助客服回覆保單相關問題。工程師撰寫提示詞時，先要求模型：「請扮演一位具有 15年保險理賠經驗的資深客服專員，以專業且具同理心的語氣回答客戶問題，並避免使用艱澀的保險術語。」接著再提供客戶問題，要求模型產生回覆內容。請問上述使用的提示詞（Prompt）技巧稱為下列何者？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 情境設定提示（Context Prompting）；)</strong> 「請扮演具有 15 年經驗的資深客服專員，以專業且具同理心語氣回答、避免艱澀術語」是在設定模型回答的情境與角色框架。公開技術文件多稱此為 Role／Persona Prompting；本題選項未提供該詞，B 的「情境設定提示」是最接近的分類，且相較 A／C／D 明顯更貼題。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「請扮演／你是…專家／以某語氣回答」→ 首選 Role／Persona Prompting；選項沒有時，選「情境／脈絡設定」類選項；看到「逐步思考／先…再…」→ CoT；看到「以下是三個範例…」→ Few-Shot；看到「不給範例」→ Zero-Shot，但如果同時有角色設定，優先選點出角色／情境的選項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 思維鏈提示（Chain-of-Thought Prompting）；) ❌ 錯誤</span>
+              CoT 要求模型產出中間推理步驟；本題只設定角色與語氣，沒有要求逐步推論，故非 CoT。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 零樣本提示（Zero-Shot Prompting）；) ⚠️ 廣義上相符但不是最佳</span>
+              Zero-Shot 指不提供示例，本題確實未提供範例，技術上可稱 Zero-Shot＋角色設定；但 Zero-Shot 只描述「有無範例」，沒有點出「角色／情境設定」這個題目要問的技巧，故不是最佳。此處如實記錄，供人工覆核。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 少樣本提示（Few-Shot Prompting）) ❌ 錯誤</span>
+              Few-Shot 需在提示詞中給出若干範例；本題完全沒有提供問答範例。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「請扮演／你是…專家／以某語氣回答」→ 首選 Role／Persona Prompting；選項沒有時，選「情境／脈絡設定」類選項；看到「逐步思考／先…再…」→ CoT；看到「以下是三個範例…」→ Few-Shot；看到「不給範例」→ Zero-Shot，但如果同時有角色設定，優先選點出角色／情境的選項
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Role／Persona Prompting</strong></td>
+                  <td>已查證</td>
+                  <td>指派角色或人物，引導模型的語氣、風格、專業視角與回答重點</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Context／情境設定</strong></td>
+                  <td>已查證</td>
+                  <td>說明本題選項 B 的用語與 Role Prompting 的對應關係</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Zero-Shot／Few-Shot／CoT</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 A／C／D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Role／Persona Prompting</strong>：指派角色或人物，引導模型的語氣、風格、專業視角與回答重點</li>
+              <li><strong>Context／情境設定</strong>：說明本題選項 B 的用語與 Role Prompting 的對應關係</li>
+              <li><strong>Zero-Shot／Few-Shot／CoT</strong>：用來排除 A／C／D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「請扮演／你是…專家／以某語氣回答」→ 首選 Role／Persona Prompting；選項沒有時，選「情境／脈絡設定」類選項；看到「逐步思考／先…再…」→ CoT；看到「以下是三個範例…」→ Few-Shot；看到「不給範例」→ Zero-Shot，但如果同時有角色設定，優先選點出角色／情境的選項
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              拆解提示詞：角色（資深客服專員）、年資（15 年）、語氣（專業、同理心）、用詞限制（避免艱澀術語）
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              公開文獻將此類技巧稱為 Role／Persona Prompting
+              <span>IBM、Learn Prompting、GESIS 2025</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              本題選項沒有 Role／Persona，最接近者是 B「情境設定提示（Context Prompting）」
+              <span>GeeksforGeeks 將 Context Prompting 列為 role-based prompting 別名</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 無推理步驟、D 無範例，均排除
+              <span>Wei 等人 2022；Brown 等人 2020</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(31) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(31)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>直觀上可排除 CoT 與 Few-Shot，但 Zero-Shot 廣義上也成立，且「Context Prompting」並非公開文獻對角色設定的最常見名稱，需要一層用語轉換。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生對提示技巧分類的掌握：題幹明確描述角色、年資、語氣、用詞四項設定，測的是能否辨識「設定回答情境／角色」與「給範例」「要推理」的不同；同時考驗在選項用語與公開文獻用語不完全一致時的判斷。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">角色／人物設定（Role／Persona Prompting）</span>
+            <span class="hash-tag">Context Prompting</span>
+            <span class="hash-tag">情境設定</span>
+            <span class="hash-tag">語氣與風格控制</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Role／Persona Prompting 的定義與用途</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Context Prompting 可作為 role-based prompting 的別名</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>CoT／Few-Shot／Zero-Shot 的差異</strong><br>
+            一致
           </div>
         </div>
       </article>

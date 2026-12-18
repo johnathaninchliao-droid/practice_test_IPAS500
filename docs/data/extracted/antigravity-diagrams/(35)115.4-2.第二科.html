@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(35) 題目解析與架構圖｜第 35 題</title>
+  <title>初級 115.4-2.第二科.(35) 題目解析與架構圖｜場景：金融多代理系統中，Agent A 更新判斷後，Agent B 仍用…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(35) 題目解析與架構圖：第 35 題</h1>
+      <h1>初級 115.4-2.第二科.(35) 題目解析與架構圖：場景：金融多代理系統中，Agent A 更新判斷後，Agent B 仍用…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融集團建構了多代理（Multi-Agent）AI 系統，由不同的 Agent 分別負責市場分析、風險評估與交易執行。系統架構師發現，當 Agent A 完成市場分析後更新了判斷，Agent B 的風險評估卻仍基於舊資訊，最終導致 Agent C 執行了不一致的交易策略。這種現象最根本的成因是什麼？&#x27;]</li>
+              <li>場景：金融多代理系統中，Agent A 更新判斷後，Agent B 仍用舊資訊、Agent C 據此執行不一致策略；問**最根本原因**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">多代理共享狀態（shared state）</span>
+              <span class="pill">上下文同步／一致性（context synchronization）</span>
+              <span class="pill">stale read（讀到過期資訊）</span>
+              <span class="pill">race condition</span>
+              <span class="pill">並行控制（concurrency control）</span>
+              <span class="pill">「各自持有不一致資訊狀態」；記憶體不足</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融集團建構了多代理（Multi-Agent）AI 系統，由不同的 Agent 分別負責市場分析、風險評估與交易執行。系統架構師發現，當 Agent A 完成市場分析後更新了判斷，Agent B 的風險評估卻仍基於舊資訊，最終導致 Agent C 執行了不一致的交易策略。這種現象最根本的成因是什麼？&#x27;]
+            <strong>題幹重點：</strong>某金融集團建構了多代理（Multi-Agent）AI 系統，由不同的 Agent 分別負責市場分析、風險評估與交易執行。系統架構師發現，當 Agent A 完成市場分析後更新了判斷，Agent B 的風險評估卻仍基於舊資訊，最終導致 Agent C 執行了不一致的交易策略。這種現象最根本的成因是什麼？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到多代理「更新後別人還用舊資訊」→ 找上下文／共享狀態同步機制；出現「記憶體不足」「不同廠商格式」「context window 太小」→ 屬基層環境或單體限制，非跨代理協調根本原因；選項若出現「但不會影響……」的自我否定句，通常可直接排除；關鍵術語：stale read、lost update、concurrency control、versioning
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 缺乏有效的上下文同步機制) **最正確**</span>
+              題幹描述的是典型「stale read／狀態不一致」：A 更新後 B、C 未取得最新狀態；多篇多代理研究指出共享狀態的同步與並行控制是此類矛盾的根源。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 伺服器記憶體不足) ❌ 錯誤</span>
+              把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 不同廠商模型、格式不相容) ❌ 錯誤</span>
+              格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 部分 Agent 上下文視窗較小) ❌ 錯誤</span>
+              選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window 大小影響單一回應完整性，不解釋跨代理狀態落差。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到多代理「更新後別人還用舊資訊」→ 找上下文／共享狀態同步機制；出現「記憶體不足」「不同廠商格式」「context window 太小」→ 屬基層環境或單體限制，非跨代理協調根本原因；選項若出現「但不會影響……」的自我否定句，通常可直接排除；關鍵術語：stale read、lost update、concurrency control、versioning
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>多代理共享狀態同步</strong></td>
+                  <td>已查證</td>
+                  <td>指出多代理讀寫共享狀態會造成衝突、過期讀取、競爭條件，需明確同步與並行控制</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>過期狀態與幻覺</strong></td>
+                  <td>已查證</td>
+                  <td>不同代理持有不一致的世界狀態／任務歷史會導致矛盾推理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>版本化狀態</strong></td>
+                  <td>已查證</td>
+                  <td>以版本號比對 observation 與 current state，拒絕過期寫入並要求代理刷新脈絡</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>上下文工程</strong></td>
+                  <td>已查證</td>
+                  <td>說明如何設計、儲存與擷取脈絡，使代理能一致且可追溯地協作</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>多代理共享狀態同步</strong>：指出多代理讀寫共享狀態會造成衝突、過期讀取、競爭條件，需明確同步與並行控制</li>
+              <li><strong>過期狀態與幻覺</strong>：不同代理持有不一致的世界狀態／任務歷史會導致矛盾推理</li>
+              <li><strong>版本化狀態</strong>：以版本號比對 observation 與 current state，拒絕過期寫入並要求代理刷新脈絡</li>
+              <li><strong>上下文工程</strong>：說明如何設計、儲存與擷取脈絡，使代理能一致且可追溯地協作</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到多代理「更新後別人還用舊資訊」→ 找上下文／共享狀態同步機制；出現「記憶體不足」「不同廠商格式」「context window 太小」→ 屬基層環境或單體限制，非跨代理協調根本原因；選項若出現「但不會影響……」的自我否定句，通常可直接排除；關鍵術語：stale read、lost update、concurrency control、versioning
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹「A 更新後 B 仍用舊資訊」＝ stale read
+              <span>多代理共享狀態研究定義此為 synchronization／concurrency 問題</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              共享狀態缺乏同步會造成衝突與不一致
+              <span>arXiv:2608.18092；Shared State Management 設計模式</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              不同代理持有不一致世界狀態會產生矛盾結論
+              <span>arXiv:2606.21666（context drift）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              B 記憶體、C 模型格式皆非題幹核心
+              <span>與上述來源比對；同步機制與硬體／格式無必然關係</span>
             </div>
           </div>
 
@@ -651,8 +672,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(35)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解多代理協調的概念，但題幹「更新了判斷、別人還用舊資訊」已強烈暗示同步問題，D 又自我排除，整體難度中等偏易。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解多代理系統的協調瓶頸在於「共享狀態／上下文一致性」，而非硬體或模型選型；金融交易情境凸顯不一致資訊可能導致實質決策錯誤的嚴重性。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">多代理共享狀態（shared state）</span>
+            <span class="hash-tag">上下文同步／一致性（context synchronization）</span>
+            <span class="hash-tag">stale read（讀到過期資訊）</span>
+            <span class="hash-tag">race condition</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>多代理共享狀態需並行控制</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>狀態不一致造成矛盾推理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>版本化狀態避免過期寫入</strong><br>
+            一致
           </div>
         </div>
       </article>

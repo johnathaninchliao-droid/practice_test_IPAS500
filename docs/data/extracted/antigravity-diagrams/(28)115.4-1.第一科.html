@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-1.第一科.(28) 題目解析與架構圖｜場景：金融授信場景要的是「如果這個客戶的申請資料改成某個值，模型會不會核…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-1.第一科.(28) 題目解析與架構圖：場景：金融授信場景要的是「如果這個客戶的申請資料改成某個值，模型會不會核…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在金融業導入 AI 模型與可解釋性技術時，反事實解釋（Counterfactual Explanation）最符合下列哪一種應用？&#x27;]</li>
+              <li>場景：金融授信場景要的是「如果這個客戶的申請資料改成某個值，模型會不會核准？」也就是**模型固定、改變輸入、觀察決策變化**的假設性說明。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">反事實解釋</span>
+              <span class="pill">Counterfactual</span>
+              <span class="pill">what-if</span>
+              <span class="pill">輸入 perturbation</span>
+              <span class="pill">決策翻轉</span>
+              <span class="pill">模型不變</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在金融業導入 AI 模型與可解釋性技術時，反事實解釋（Counterfactual Explanation）最符合下列哪一種應用？&#x27;]
+            <strong>題幹重點：</strong>在金融業導入 AI 模型與可解釋性技術時，反事實解釋（Counterfactual Explanation）最符合下列哪一種應用？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「如果改某欄位，結果會不會不同」→ 反事實解釋；看到「哪些因素造成／貢獻多少」→ 特徵歸因（SHAP／LIME）；看到「整體分布、趨勢、平均」→ 聚合分析，不是單筆解釋；看到「推薦商品」→ 推薦系統，與 XAI 不同任務
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 分析整體客戶群信用風險分布、預測違約率趨勢) ❌ 錯誤</span>
+              這是**群體聚合分析／風險預測**，回答「整體有多少人會違約」；反事實解釋回答的是「這個人的資料怎樣改，結果才會不同」
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 回溯歷史呆帳案例、辨識造成違約的主要因素) ❌ 錯誤（最強干擾項）</span>
+              這是**事後歸因／特徵重要性**（可用 SHAP 等），回答「哪些因素造成過去結果」；不是「改動輸入看輸出是否翻轉」
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 模型不變下，申請資料變動對授信決策結果的影響) **最正確**</span>
+              Wachter、Mittelstadt 與 Russell 的反事實解釋核心：在不打開黑盒的前提下，指出資料主體要如何改變輸入才能獲得不同決策；Mothilal 等（FAT* 2020）亦定義反事實為「顯示如何得到不同預測的假設性範例」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 依客戶輪廓推薦金融商品提升交叉銷售) ❌ 錯誤</span>
+              這是**推薦系統／行銷**任務，不是模型解釋；與「模型不變、輸入變動與決策關係」無關。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「如果改某欄位，結果會不會不同」→ 反事實解釋；看到「哪些因素造成／貢獻多少」→ 特徵歸因（SHAP／LIME）；看到「整體分布、趨勢、平均」→ 聚合分析，不是單筆解釋；看到「推薦商品」→ 推薦系統，與 XAI 不同任務
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>反事實解釋與自動決策</strong></td>
+                  <td>已查證</td>
+                  <td>主張解釋不必然要打開黑盒，可透過「輸入要怎麼改才會得到不同結果」提供有意義的說明 → 對應 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>可行且多樣的反事實</strong></td>
+                  <td>已查證</td>
+                  <td>明確定義反事實為「hypothetical examples that show people how to obtain a different predic</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與歸因方法的對照</strong></td>
+                  <td>已查證</td>
+                  <td>對照用：SHAP 分配單筆預測的特徵貢獻；反事實解釋則陳述「改輸入會怎樣」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>反事實解釋與自動決策</strong>：主張解釋不必然要打開黑盒，可透過「輸入要怎麼改才會得到不同結果」提供有意義的說明 → 對應 C</li>
+              <li><strong>可行且多樣的反事實</strong>：明確定義反事實為「hypothetical examples that show people how to obtain a different prediction」，並強調可行性與多樣性</li>
+              <li><strong>與歸因方法的對照</strong>：對照用：SHAP 分配單筆預測的特徵貢獻；反事實解釋則陳述「改輸入會怎樣」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「如果改某欄位，結果會不會不同」→ 反事實解釋；看到「哪些因素造成／貢獻多少」→ 特徵歸因（SHAP／LIME）；看到「整體分布、趨勢、平均」→ 聚合分析，不是單筆解釋；看到「推薦商品」→ 推薦系統，與 XAI 不同任務
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查反事實解釋定義
+              <span>Wachter et al.：說明自動決策時，不必打開黑盒，可提供「如何改變輸入以得到不同結果」的資訊</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查第二來源
+              <span>Mothilal et al. 2019/2020：反事實是假設性範例，顯示如何取得不同預測；並要求可行性與多樣性</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A／B／D
+              <span>A 為群體聚合分析；B 為事後歸因（SHAP 類）；D 為推薦系統</span>
             </div>
           </div>
 
@@ -650,9 +656,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題幹沒有直接寫「what-if」，需從「模型不變＋資料變動＋決策結果」自行判定為反事實，並排除最像的歸因選項 B；仍屬定義辨析題。</p>
         </div>
       </article>
 
@@ -662,7 +668,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分三種常被混用的「解釋」：群體風險分析、事件歸因、反事實假設；並辨識反事實與推薦任務的邊界。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">反事實解釋</span>
+            <span class="hash-tag">Counterfactual</span>
+            <span class="hash-tag">what-if</span>
+            <span class="hash-tag">輸入 perturbation</span>
           </div>
         </div>
       </article>
@@ -671,8 +680,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>反事實解釋不打開黑盒、改變輸入得到不同決策</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>反事實為假設性範例，顯示如何得到不同預測</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>SHAP 為單筆特徵歸因而非反事實</strong><br>
+            一致
           </div>
         </div>
       </article>

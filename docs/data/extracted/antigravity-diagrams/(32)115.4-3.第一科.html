@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(32) 題目解析與架構圖｜第 32 題</title>
+  <title>初級 115.4-3.第一科.(32) 題目解析與架構圖｜場景：證券 AI 分析長篇法說會逐字稿，要求**長距離語意關聯**、**…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(32) 題目解析與架構圖：第 32 題</h1>
+      <h1>初級 115.4-3.第一科.(32) 題目解析與架構圖：場景：證券 AI 分析長篇法說會逐字稿，要求**長距離語意關聯**、**…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某證券公司開發 AI 輔助分析系統，需要分析長篇的法人說明會逐字稿。系統須有效建立逐字稿前後段落之間的長距離語意關聯，並在處理長篇文本時，能直接關聯相距較遠的文字內容，而無須依序傳遞前文資訊，以提升分析效率與準確性。下列哪一種模型架構最適合？&#x27;]</li>
+              <li>場景：證券 AI 分析長篇法說會逐字稿，要求**長距離語意關聯**、**直接關聯相距較遠文字**、**無須依序傳遞前文**、提升效率與準確性。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">長距離依賴</span>
+              <span class="pill">自注意力一次建立任意位置關聯</span>
+              <span class="pill">可平行處理；對照關鍵字：依序傳遞</span>
+              <span class="pill">遞迴</span>
+              <span class="pill">區域卷積</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某證券公司開發 AI 輔助分析系統，需要分析長篇的法人說明會逐字稿。系統須有效建立逐字稿前後段落之間的長距離語意關聯，並在處理長篇文本時，能直接關聯相距較遠的文字內容，而無須依序傳遞前文資訊，以提升分析效率與準確性。下列哪一種模型架構最適合？&#x27;]
+            <strong>題幹重點：</strong>某證券公司開發 AI 輔助分析系統，需要分析長篇的法人說明會逐字稿。系統須有效建立逐字稿前後段落之間的長距離語意關聯，並在處理長篇文本時，能直接關聯相距較遠的文字內容，而無須依序傳遞前文資訊，以提升分析效率與準確性。下列哪一種模型架構最適合？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C Transformer)</strong> 自注意力讓序列中任意兩個位置直接計算關聯，不必逐步傳遞；Wikipedia 指出可捕捉更複雜的長距離依賴，且訓練時可平行處理。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「長距離依賴」「任意位置直接關聯」「無須依序」「平行化」→ Transformer；看到「時間步逐步傳遞」「前一時刻影響下一時刻」→ RNN／LSTM；看到「局部特徵」「影像卷積」→ CNN；注意取捨：標準自注意力的計算與記憶體成本隨序列長度平方成長，但這不改變它能直接建立長距離關聯的本質
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A LSTM) ❌ 不符合</span>
+              屬遞迴架構，記憶需沿時間步依序傳遞，長距離路徑仍較長，且不利平行化；題幹明確要求「無須依序傳遞」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B RNN) ❌ 不符合</span>
+              同樣按序列逐步處理，前文資訊要逐步傳下去，長距離依賴易衰減，不符「直接關聯」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D CNN) ❌ 不符合</span>
+              卷積以局部感受野提取特徵，要建立長距離關聯需疊很多層，不是最直接架構。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「長距離依賴」「任意位置直接關聯」「無須依序」「平行化」→ Transformer；看到「時間步逐步傳遞」「前一時刻影響下一時刻」→ RNN／LSTM；看到「局部特徵」「影像卷積」→ CNN；注意取捨：標準自注意力的計算與記憶體成本隨序列長度平方成長，但這不改變它能直接建立長距離關聯的本質
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Transformer 架構</strong></td>
+                  <td>已查證</td>
+                  <td>提出以注意力取代遞迴與卷積的序列轉換架構，改善平行化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>長距離依賴與平行處理</strong></td>
+                  <td>已查證</td>
+                  <td>說明多頭自注意力可在深層捕捉較複雜的長距離依賴，並可平行處理 token</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>自注意力定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明自注意力將同一序列不同位置相互關聯以計算表徵</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Transformer 架構</strong>：提出以注意力取代遞迴與卷積的序列轉換架構，改善平行化</li>
+              <li><strong>長距離依賴與平行處理</strong>：說明多頭自注意力可在深層捕捉較複雜的長距離依賴，並可平行處理 token</li>
+              <li><strong>自注意力定義</strong>：說明自注意力將同一序列不同位置相互關聯以計算表徵</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「長距離依賴」「任意位置直接關聯」「無須依序」「平行化」→ Transformer；看到「時間步逐步傳遞」「前一時刻影響下一時刻」→ RNN／LSTM；看到「局部特徵」「影像卷積」→ CNN；注意取捨：標準自注意力的計算與記憶體成本隨序列長度平方成長，但這不改變它能直接建立長距離關聯的本質
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 Transformer 起源
+              <span>Vaswani 等 2017 論文摘要：主流序列轉換依賴複雜的遞迴或卷積，新架構僅以注意力機制為基礎</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查長距離能力
+              <span>Wikipedia：注意力頭可捕捉更複雜的長距離依賴；相較遞迴模型無法對所有 token 平行運算，Transforme</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查自注意力
+              <span>Harvard NLP：自注意力將單一序列中不同位置相互關聯以計算序列表徵</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A、B
+              <span>兩者需依時間步順序傳遞，與題幹「無須依序傳遞」相反</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(32) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(32)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接寫出「無須依序傳遞前文資訊」這個強線索，對照四種架構的基本差異即可作答。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「長距離、非依序、效率」三個線索分辨 Transformer 與 RNN／LSTM／CNN，而非只記得 Transformer 名字。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">長距離依賴</span>
+            <span class="hash-tag">自注意力一次建立任意位置關聯</span>
+            <span class="hash-tag">可平行處理；對照關鍵字：依序傳遞</span>
+            <span class="hash-tag">遞迴</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>Transformer 以注意力取代遞迴／卷積</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>可捕捉長距離依賴並平行處理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>自注意力關聯同一序列不同位置</strong><br>
+            一致
           </div>
         </div>
       </article>

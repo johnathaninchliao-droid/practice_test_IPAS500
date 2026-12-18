@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(01) 題目解析與架構圖｜第 01 題</title>
+  <title>初級 115.4-4.第一科.(01) 題目解析與架構圖｜某銀行交易風險系統：先用歷史資料訓練模型判斷每筆交易異常風險（資料驅動）…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(01) 題目解析與架構圖：第 01 題</h1>
+      <h1>初級 115.4-4.第一科.(01) 題目解析與架構圖：某銀行交易風險系統：先用歷史資料訓練模型判斷每筆交易異常風險（資料驅動）…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依 「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用 的方法判斷，下列何者最適切？&#x27;]</li>
+              <li>某銀行交易風險系統：先用歷史資料訓練模型判斷每筆交易異常風險（資料驅動），再疊加人工規則（高風險地區、短時間多次交易）調整風險等級。問此混合架構屬於哪種 AI。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">混合式 AI</span>
+              <span class="pill">Hybrid AI</span>
+              <span class="pill">規則式 AI</span>
+              <span class="pill">Rule-based AI</span>
+              <span class="pill">資料驅動 AI</span>
+              <span class="pill">Data-driven AI</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依 「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用 的方法判斷，下列何者最適切？&#x27;]
+            <strong>題幹重點：</strong>某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依 「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用 的方法判斷，下列何者最適切？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((D) 屬於混合式 AI（Hybrid AI），結合資料學習與人工設定規則)</strong> 同時具備資料驅動模型與人工規則，屬混合式／混合架構。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              若系統同時用「學得的模型」+「人工規則」，選 Hybrid；只有人工規則、無學習才選 Rule-based；只有學習、無規則才選 Data-driven；產生新內容才選 Generative。「最終經人工調整」不等於「僅規則式」
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 僅屬規則式 AI（Rule-based AI），因為最終結果須經人工規則調整) ✗ 錯誤</span>
+              系統並非「僅」規則式；先用歷史資料訓練模型（資料驅動），再疊加規則。「最終結果須經人工規則調整」不等於僅屬規則式。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 僅屬資料驅動 AI（Data-driven AI），因為初始風險由模型進行判斷) ✗ 錯誤</span>
+              系統並非「僅」資料驅動；人工規則（高風險地區、短時間多次交易）參與調整。資料模型輸出不是最終判斷。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 屬於生成式 AI（Generative AI），根據交易資料產生新的風險等級) ✗ 錯誤</span>
+              無生成新內容；風險等級調整是規則＋分類，不是生成式模型。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              若系統同時用「學得的模型」+「人工規則」，選 Hybrid；只有人工規則、無學習才選 Rule-based；只有學習、無規則才選 Data-driven；產生新內容才選 Generative。「最終經人工調整」不等於「僅規則式」
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Hybrid AI / 混合式</strong></td>
+                  <td>已查證</td>
+                  <td>結合子符號學習與符號規則以提升可解釋與可控</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Rule-based AI / 規則式</strong></td>
+                  <td>已查證</td>
+                  <td>以人工符號規則推理</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Data-driven AI / 資料驅動</strong></td>
+                  <td>已查證</td>
+                  <td>由資料學習模式</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Generative AI / 生成式</strong></td>
+                  <td>已查證</td>
+                  <td>產生新內容</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Hybrid AI / 混合式</strong>：結合子符號學習與符號規則以提升可解釋與可控</li>
+              <li><strong>Rule-based AI / 規則式</strong>：以人工符號規則推理</li>
+              <li><strong>Data-driven AI / 資料驅動</strong>：由資料學習模式</li>
+              <li><strong>Generative AI / 生成式</strong>：產生新內容</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            若系統同時用「學得的模型」+「人工規則」，選 Hybrid；只有人工規則、無學習才選 Rule-based；只有學習、無規則才選 Data-driven；產生新內容才選 Generative。「最終經人工調整」不等於「僅規則式」
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 系統先用歷史資料訓練模型 → 含資料驅動成分
+              <span>混合／神經符號 AI 結合學習與規則（Neuro-symbolic AI；Symbolic AI）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 再疊加人工規則（高風險地區、短時間多次交易）→ 含規則式成分
+              <span>Rule-based AI 以人工規則；Hybrid 同時具備兩者</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 排除「僅規則式」(A)
+              <span>有學習成分，非僅規則</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除「僅資料驅動」(B)
+              <span>有人工規則，非僅學習</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(01) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(01)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念辨析，需區分四類 AI 與「僅」的排他語意，無需計算或深入原理。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者能否區分規則式、資料驅動、生成式與混合式 AI，特別是辨識「混合」不是「僅規則」也不是「僅資料」。金融風控常見模型＋規則混合，故以銀行風險系統為情境。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">混合式 AI</span>
+            <span class="hash-tag">Hybrid AI</span>
+            <span class="hash-tag">規則式 AI</span>
+            <span class="hash-tag">Rule-based AI</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Hybrid／神經符號 AI 結合學習與符號規則</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Symbolic／Rule-based AI 以符號規則</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Generative AI 定義（產生新內容）</strong><br>
+            已查證
           </div>
         </div>
       </article>

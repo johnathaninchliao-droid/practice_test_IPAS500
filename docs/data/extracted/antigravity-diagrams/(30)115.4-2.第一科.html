@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(30) 題目解析與架構圖｜第 30 題</title>
+  <title>初級 115.4-2.第一科.(30) 題目解析與架構圖｜場景：合約風險審查 NLP 模型；律師要知道「本次風險判斷」的依據，導入…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(30) 題目解析與架構圖：第 30 題</h1>
+      <h1>初級 115.4-2.第一科.(30) 題目解析與架構圖：場景：合約風險審查 NLP 模型；律師要知道「本次風險判斷」的依據，導入…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某法律科技公司開發一套合約風險審查系統，可自動分析合約內容並標示潛在的高風險條款。律師在使用過程中，希望了解模型做出風險判斷的依據，因此系統導入顯著性圖（Saliency Map）作為可解釋 AI 的方法。請問在此自然語言處理（Natural Language Processing, NLP）應用情境中，顯著性圖主要用來標示什麼？&#x27;]</li>
+              <li>場景：合約風險審查 NLP 模型；律師要知道「本次風險判斷」的依據，導入 saliency map。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">Saliency Map</span>
+              <span class="pill">梯度 attribution</span>
+              <span class="pill">單筆預測解釋</span>
+              <span class="pill">文字片段重要性</span>
+              <span class="pill">LIT text salience</span>
+              <span class="pill">Simonyan et al. 2013</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某法律科技公司開發一套合約風險審查系統，可自動分析合約內容並標示潛在的高風險條款。律師在使用過程中，希望了解模型做出風險判斷的依據，因此系統導入顯著性圖（Saliency Map）作為可解釋 AI 的方法。請問在此自然語言處理（Natural Language Processing, NLP）應用情境中，顯著性圖主要用來標示什麼？&#x27;]
+            <strong>題幹重點：</strong>某法律科技公司開發一套合約風險審查系統，可自動分析合約內容並標示潛在的高風險條款。律師在使用過程中，希望了解模型做出風險判斷的依據，因此系統導入顯著性圖（Saliency Map）作為可解釋 AI 的方法。請問在此自然語言處理（Natural Language Processing, NLP）應用情境中，顯著性圖主要用來標示什麼？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 saliency map → 想「哪個輸入位置最影響這次輸出」；文字就是 token／片段，影像就是像素區域
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 段落語意相似度) ❌ 錯誤</span>
+              語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map 的輸出。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 輸入文字中影響結果較高的片段) **最正確**</span>
+              Google LIT 官方教學明言：以 salience maps 分析個別文字預測，梯度或黑箱方法可算出每個 token 對該次預測的貢獻並投資料視覺化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 不同版本合約的文字差異) ❌ 錯誤</span>
+              這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 訓練資料中的高頻詞彙) ❌ 錯誤</span>
+              高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 local、instance-specific 的解釋。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 saliency map → 想「哪個輸入位置最影響這次輸出」；文字就是 token／片段，影像就是像素區域
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Saliency map 原型</strong></td>
+                  <td>已查證</td>
+                  <td>以輸出對輸入的梯度標示哪些像素／輸入維度最影響分類分數，奠定 saliency map 方法</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>NLP 文字顯著性</strong></td>
+                  <td>已查證</td>
+                  <td>明確說明在 NLP 中以 salience map 分析個別預測、找出對結果重要的文字片段</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>梯度歸因語義</strong></td>
+                  <td>已查證</td>
+                  <td>補充說明「重要性＝對輸出的貢獻」的正式歸因觀點（若需要交叉比對）</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Saliency map 原型</strong>：以輸出對輸入的梯度標示哪些像素／輸入維度最影響分類分數，奠定 saliency map 方法</li>
+              <li><strong>NLP 文字顯著性</strong>：明確說明在 NLP 中以 salience map 分析個別預測、找出對結果重要的文字片段</li>
+              <li><strong>梯度歸因語義</strong>：補充說明「重要性＝對輸出的貢獻」的正式歸因觀點（若需要交叉比對）</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 saliency map → 想「哪個輸入位置最影響這次輸出」；文字就是 token／片段，影像就是像素區域
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先查 saliency map 的定義
+              <span>Simonyan et al.（2013）：以梯度找出對分類分數影響最大的輸入區域</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查文字版實作
+              <span>LIT *Salience Maps for Text*：分析單筆文字預測，梯度／黑箱方法皆可產生 token 重要性</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對 B
+              <span>「輸入文字中對結果影響程度較高的文字片段」與上述完全一致</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／C／D
+              <span>A 是相似度、C 是 diff、D 是詞頻；三者皆非對單次預測的貢獻</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(30) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(30)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>B 選項直接寫出「輸入文字中對結果影響程度較高的文字片段」，即為 saliency 的定義；其他選項任務明顯不同。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把 XAI 的「局部歸因」與語意相似度、文件比對、詞頻統計等其他 NLP 功能分開。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">Saliency Map</span>
+            <span class="hash-tag">梯度 attribution</span>
+            <span class="hash-tag">單筆預測解釋</span>
+            <span class="hash-tag">文字片段重要性</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>Saliency map 以梯度找出重要輸入</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>NLP 文字 salience 標示重要文字片段</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Integrated Gradients 的歸因觀點（補充）</strong><br>
+            一致
           </div>
         </div>
       </article>

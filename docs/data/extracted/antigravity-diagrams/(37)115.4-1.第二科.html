@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(37) 題目解析與架構圖｜Prompt Engineering × RAG 雙軌整合</title>
+  <title>初級 115.4-1.第二科.(37) 題目解析與架構圖｜場景：電商 AI 客服要同時滿足**三件事**——(1) 每日更新的促銷…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(37) 題目解析與架構圖：電商客服雙軌策略：Prompt 控制風格 × RAG 更新即時促銷</h1>
+      <h1>初級 115.4-1.第二科.(37) 題目解析與架構圖：場景：電商 AI 客服要同時滿足**三件事**——(1) 每日更新的促銷…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（電商每日變動資訊與品牌一致語氣）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>動態資訊需求：</strong>電商 AI 客服須<mark class="kw-mark">即時反映每日更新的促銷活動與商品資訊</mark>。</li>
-              <li><strong>風格一致性需求：</strong>回覆必須始終維持<mark class="kw-mark">品牌一致的語氣</mark>與客服禮儀。</li>
-              <li><strong>成本與穩定限制：</strong>企業明確希望<mark class="kw-mark-blue">避免因模型重新訓練所造成的成本增加與系統不穩定</mark>。</li>
+              <li>場景：電商 AI 客服要同時滿足**三件事**——(1) 每日更新的促銷／商品資訊要即時反映；(2) 回覆語氣維持品牌一致；(3) 避免重新訓練的成本與不穩定。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
+              <span class="pill">即時更新／事實會變動</span>
+              <span class="pill">品牌語氣與風格控制</span>
               <span class="pill">Prompt Engineering</span>
-              <span class="pill">RAG 即時檢索</span>
-              <span class="pill">品牌語氣</span>
-              <span class="pill">免重新訓練</span>
-              <span class="pill">電商客服</span>
+              <span class="pill">RAG</span>
+              <span class="pill">Fine-tuning</span>
+              <span class="pill">增量微調</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>雙需求拆解命題：</strong>將「不常變的行為風格」交給 <strong>System Prompt</strong>，將「天天變的商品促銷」交給 <strong>RAG 外部檢索</strong>，完全避開頻繁 Fine-tuning！
+            <strong>題幹重點：</strong>某電商平台導入生成式 AI 客服助理，用於自動回覆顧客詢問。營運需求包含：需即時反映每日更新的促銷活動與商品資訊，同時維持品牌一致的回覆語氣，且企業希望避免因模型重新訓練所造成的成本增加與系統不穩定。在此情境下，下列哪一種技術策略最合理？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) 透過 Prompt Engineering 控制回覆風格，並以 RAG 引入最新商品與活動資訊</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>用 <mark class="kw-mark">System Prompt / Few-shot 規範品牌語氣與回覆模板</mark>，同時以 <mark class="kw-mark">RAG 向量／商品資料庫</mark>即時查詢當日價格、折扣與庫存並作為生成依據。</li>
-              <li><strong>網路比對優勢：</strong>既免去高昂重訓成本與災難性遺忘風險，又能秒級同步每日促銷變更，是業界標準雙軌架構。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹同時要求「品牌語氣／格式風格」＋「每日即時變動資訊」＋「避免重訓成本與不穩定」→ 鎖定「<strong>Prompt 控制風格 ＋ RAG 引入即時知識</strong>」！
+              看到「資訊每日更新／會變動」→ 想 RAG，不是微調；看到「語氣／風格／角色一致性」→ 想 Prompt Engineering（指令、角色設定、輸出格式）；看到「避免重新訓練／成本／不穩定」→ 排除所有 Fine-tuning 選項；兩個需求同時出現時，選兩工具分工的選項，而非「單一工具包辦全部」的選項
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 僅進行 Fine-tuning，使模型同時學習品牌語氣與即時促銷內容：</span>
-              Fine-tuning 無法即時反映「每日更新」的商品與促銷，且直接違反題幹<mark class="kw-mark-red">避免重訓成本與不穩定</mark>的前提。
+              <span class="opt-tag">(A 僅 Fine-tuning，同時學語氣與即時促銷) ❌ 錯誤</span>
+              Fine-tuning 把知識固化在模型參數中，不適合「每日更新」的動態事實；且題目明確要避免重新訓練成本，與之直接衝突。Ovadia et al.（2023）比較微調與檢索後亦指出，對頻繁變動的知識，檢索比把知識寫進參數更合適。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 僅導入 RAG 更新促銷資訊，期望模型直接從檢索內容學習品牌語氣：</span>
-              檢索內容多為客觀商品與優惠條款，未透過 <mark class="kw-mark-red">Prompt 規範角色與語氣</mark>，輸出風格易飄移不一致。
+              <span class="opt-tag">(B 僅 RAG 更新促銷，期望模型從檢索內容學品牌語氣) ❌ 錯誤</span>
+              RAG 擅長注入**外部事實**，但「品牌語氣」是**輸出風格／行為偏好**，不是靠檢索片段就能學會；此項把 RAG 的功能誤擴張到風格控制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 持續進行增量 Fine-tuning，以確保活動資訊同步更新：</span>
-              高頻率增量微調不僅 GPU 維運成本高，更易引發<mark class="kw-mark-red">災難性遺忘（Catastrophic Forgetting）與行為漂移</mark>。
+              <span class="opt-tag">(C Prompt Engineering 控風格＋RAG 引入最新資訊) **最正確**</span>
+              兩件事各有對應工具：RAG 處理會變動的商品／活動事實（Lewis et al., 2020；promptingguide.ai RAG）；Prompt Engineering 以清楚指令／角色設定控制回覆語氣與風格（OpenAI Prompt engineering guide）。兩者都不需重新訓練，正好符合第三個限制。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 持續增量 Fine-tuning 確保資訊同步) ❌ 錯誤</span>
+              增量微調仍是重新訓練，會持續產生成本與系統不穩定，正是題目要避免的；而且更新事實的首選是檢索，不是反覆微調。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（知識層與風格層解耦原理）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Prompt（控制行為）× RAG（提供事實）解耦】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>行為與語氣（Style/Policy）：</strong>由系統提示詞設定「親切專業語氣、禁止承諾未公告優惠、附上來源連結」。<br><strong>動態事實（Dynamic Facts）：</strong>由 RAG 在每次推論前擷取最新促銷表單注入上下文，實現<strong>零重訓即時更新</strong>。
+              看到「資訊每日更新／會變動」→ 想 RAG，不是微調；看到「語氣／風格／角色一致性」→ 想 Prompt Engineering（指令、角色設定、輸出格式）；看到「避免重新訓練／成本／不穩定」→ 排除所有 Fine-tuning 選項；兩個需求同時出現時，選兩工具分工的選項，而非「單一工具包辦全部」的選項
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>僅 Fine-tuning</td>
-                  <td>難應付每日變動，且有重訓成本與延遲</td>
+                  <td><strong>RAG 處理會變動的知識</strong></td>
+                  <td>已查證</td>
+                  <td>以 dense vector index 作為非參數記憶，讓事實更新不必重新訓練整個模型；適合 facts could evolve over time 的情境</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>僅 RAG 無風格規範</td>
-                  <td>事實雖新，但語氣欠缺系統性約束</td>
+                  <td><strong>微調 vs 檢索的取捨</strong></td>
+                  <td>已查證</td>
+                  <td>比較把知識注入參數（fine-tuning）與外部檢索（RAG），說明頻繁更新知識時檢索的優勢</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>Prompt＋RAG 雙軌</strong></td>
-                  <td><strong>語氣穩定＋即時同步＋零重訓成本</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>持續增量微調</td>
-                  <td>違反題幹限制，且易導致模型不穩定</td>
+                  <td><strong>以提示控制語氣／風格</strong></td>
+                  <td>已查證</td>
+                  <td>以清楚指令、developer／user 訊息與輸出格式要求，引導模型產生符合指定角色與風格的回覆</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（電商雙軌客服系統交付架構）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>品牌語氣模板化：</strong>將品牌人設、禁用詞彙與回應結構固化於版本化的 System Prompt 中。</li>
-              <li><strong>促銷知識管線自動化：</strong>每日營運排程或 Webhook 觸發商品與促銷文件切塊更新向量庫／索引。</li>
-              <li><strong>防過期護欄：</strong>為檢索條目加上活動起訖時間 Metadata 過濾，避免誤引用已過期優惠。</li>
-              <li><strong>異常監控：</strong>監測檢索空值率與語氣合規評分，即時調整提示詞或索引策略。</li>
+              <li><strong>RAG 處理會變動的知識</strong>：以 dense vector index 作為非參數記憶，讓事實更新不必重新訓練整個模型；適合 facts could evolve over time 的情境</li>
+              <li><strong>微調 vs 檢索的取捨</strong>：比較把知識注入參數（fine-tuning）與外部檢索（RAG），說明頻繁更新知識時檢索的優勢</li>
+              <li><strong>以提示控制語氣／風格</strong>：以清楚指令、developer／user 訊息與輸出格式要求，引導模型產生符合指定角色與風格的回覆</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到「資訊每日更新／會變動」→ 想 RAG，不是微調；看到「語氣／風格／角色一致性」→ 想 Prompt Engineering（指令、角色設定、輸出格式）；看到「避免重新訓練／成本／不穩定」→ 排除所有 Fine-tuning 選項；兩個需求同時出現時，選兩工具分工的選項，而非「單一工具包辦全部」的選項
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（電商客服雙軌運行 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 設計品牌語氣 System Prompt
-              <span>固定客服人設、禮儀與輸出格式</span>
+              「每日促銷／商品資訊」屬會變動的事實 → 用 RAG
+              <span>promptingguide.ai RAG：RAG is adaptive for situations where f</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 每日同步商品與促銷至 RAG 索引
-              <span>附帶有效期限與價格欄位</span>
+              把變動事實寫進參數需反覆微調 → 不符合「避免重新訓練」
+              <span>Ovadia et al. (2023)：比較 knowledge injection 的 fine-tuning 與</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 接收顧客提問並檢索當期資訊
-              <span>過濾失效活動並召回最新條款</span>
+              「品牌一致語氣」是輸出風格，不是外部知識 → 用 Prompt 控制
+              <span>OpenAI Prompt engineering guide：以清楚指令與角色／輸出格式引導生成風格</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,73 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 結合語氣規範與檢索事實生成回覆
-              <span>確保口吻一致且價格優惠零誤差</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 蒐集客訴與轉人工紀錄調校系統
-              <span>優化檢索欄位與語氣提示詞</span>
+              RAG 只注入知識，不能保證語氣 → 排除 B
+              <span>Lewis et al. (2020) 與 promptingguide 對 RAG 的定位皆為「擷取相關文件作為 co</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 客訴與對話稽核回饋修正 Step 1 Prompt 語氣與 Step 2 促銷索引">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">客服回饋／調校提示與索引</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(37) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(37)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題考驗生成式 AI 導入實務中最核心的技術分工概念——區分 Prompt Engineering、RAG 與 Fine-tuning 的適用情境與成本限制，屬初級必考題型。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需同時權衡三個條件並做工具分工，比單點定義題多一層；但「動態資訊→RAG、語氣→Prompt、別重新訓練」都是直觀對應，不涉及計算或架構推導。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Fine-tuning 不適用於「高頻率即時更新的事實資料」，並懂得結合 Prompt 控制語氣與 RAG 更新知識的最佳實務。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「知識（會變動的促銷資訊）」與「行為（品牌語氣）」分開處理，並識別「用微調解所有問題」的常見誤區；四個選項刻意形成「只微調／只 RAG／分工／持續微調」的對比。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#PromptEngineering</span>
-            <span class="hash-tag">#RAG</span>
-            <span class="hash-tag">#FineTuning比較</span>
-            <span class="hash-tag">#電商客服</span>
-            <span class="hash-tag">#免重訓更新</span>
-            <span class="hash-tag">#初級第二科(37)</span>
+            <span class="hash-tag">即時更新／事實會變動</span>
+            <span class="hash-tag">品牌語氣與風格控制</span>
+            <span class="hash-tag">Prompt Engineering</span>
+            <span class="hash-tag">RAG</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. RAG 動態知識架構：Patrick Lewis et al. (2020, Facebook AI / UCL / NYU)</strong><br>
-            論文《Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks》(NeurIPS 2020) — <strong>設計目的：</strong>無需重新訓練模型參數即可即時替換與更新非參數化外部知識庫。<br><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv:2005.11401 ↗</a>（查核：2026-11-26）
+            <strong>RAG 以外部索引注入知識、適合事實變動</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Few-Shot / 提示控制風格：Tom B. Brown et al. (2020, OpenAI)</strong><br>
-            論文《Language Models are Few-Shot Learners》(NeurIPS 2020) — <strong>設計目的：</strong>證明不更新權重僅靠提示設計即可穩定引導模型輸出格式與語氣行為。<br><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv:2005.14165 ↗</a>（查核：2026-11-26）
+            <strong>微調與檢索在知識注入上的取捨</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>以提示／角色指令控制回覆風格</strong><br>
+            一致
           </div>
         </div>
       </article>

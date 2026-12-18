@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(37) 題目解析與架構圖｜第 37 題</title>
+  <title>初級 115.4-2.第一科.(37) 題目解析與架構圖｜場景：胸腔 X 光肺炎判讀需要直接在影像上指出哪些像素或區域對本次預測影…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(37) 題目解析與架構圖：第 37 題</h1>
+      <h1>初級 115.4-2.第一科.(37) 題目解析與架構圖：場景：胸腔 X 光肺炎判讀需要直接在影像上指出哪些像素或區域對本次預測影…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某醫療 AI 系統使用深度學習模型分析胸腔 X 光影像，判斷患者是否罹患肺炎。醫院評估委員會要求系統必須能夠標示「影像中哪些區域對本次診斷判斷影響最大」，以供放射科醫師進行審核確認。下列哪一種可解釋 AI 技術最能直接滿足「標示影像中對預測結果影響最大的區域」此一需求？&#x27;]</li>
+              <li>場景：胸腔 X 光肺炎判讀需要直接在影像上指出哪些像素或區域對本次預測影響最大，供醫師覆核。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">saliency map</span>
+              <span class="pill">pixel attribution</span>
+              <span class="pill">影像區域</span>
+              <span class="pill">X 光</span>
+              <span class="pill">模型可視覺化</span>
+              <span class="pill">local attribution</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某醫療 AI 系統使用深度學習模型分析胸腔 X 光影像，判斷患者是否罹患肺炎。醫院評估委員會要求系統必須能夠標示「影像中哪些區域對本次診斷判斷影響最大」，以供放射科醫師進行審核確認。下列哪一種可解釋 AI 技術最能直接滿足「標示影像中對預測結果影響最大的區域」此一需求？&#x27;]
+            <strong>題幹重點：</strong>某醫療 AI 系統使用深度學習模型分析胸腔 X 光影像，判斷患者是否罹患肺炎。醫院評估委員會要求系統必須能夠標示「影像中哪些區域對本次診斷判斷影響最大」，以供放射科醫師進行審核確認。下列哪一種可解釋 AI 技術最能直接滿足「標示影像中對預測結果影響最大的區域」此一需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到『影像中哪些區域／像素影響最大』首選 saliency／attribution map；看到表格特徵貢獻才選 SHAP
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A LIME) ❌ 錯誤</span>
+              LIME 可用超像素做局部解釋，但不是最直接以像素／梯度熱點呈現影像影響的工具。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B SHAP) ❌ 錯誤</span>
+              SHAP 可做特徵歸因，但題目要的是直接在影像上標示區域，saliency map 更直接。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C PDP) ❌ 錯誤</span>
+              PDP 是全域平均特徵效果，無法回答這張影像哪個區域影響最大。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 顯著性圖) **最正確**</span>
+              Simonyan 等人 2013 與 Molnar 專書都把 saliency map 定義為輸入像素對分數的敏感度視覺化。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到『影像中哪些區域／像素影響最大』首選 saliency／attribution map；看到表格特徵貢獻才選 SHAP
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Saliency Map 原始方法</strong></td>
+                  <td>已查證</td>
+                  <td>以梯度計算輸入影像對分類分數的敏感度並視覺化；沒有單一 inventor，以代表論文呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>像素歸因說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明 saliency map 以像素層級歸因呈現輸入對預測的影響</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Saliency Map 原始方法</strong>：以梯度計算輸入影像對分類分數的敏感度並視覺化；沒有單一 inventor，以代表論文呈現</li>
+              <li><strong>像素歸因說明</strong>：說明 saliency map 以像素層級歸因呈現輸入對預測的影響</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到『影像中哪些區域／像素影響最大』首選 saliency／attribution map；看到表格特徵貢獻才選 SHAP
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 saliency map
+              <span>原始論文與 Molnar 專書都將其作為影像分類的像素敏感度可視覺化。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對需求
+              <span>要標示影像中影響最大的區域，正是像素／區域歸因。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除他項
+              <span>LIME／SHAP 非影像熱點首選，PDP 是全局平均。</span>
             </div>
           </div>
 
@@ -650,9 +650,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(37) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(37)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>關鍵詞直接指向影像影響區域，選 D 相對明確。</p>
         </div>
       </article>
 
@@ -662,7 +662,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依輸出形式挑 XAI 方法：影像熱點、表格特徵歸因、全局趨勢各有對應工具。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">saliency map</span>
+            <span class="hash-tag">pixel attribution</span>
+            <span class="hash-tag">影像區域</span>
+            <span class="hash-tag">X 光</span>
           </div>
         </div>
       </article>
@@ -671,8 +674,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>saliency map 以梯度顯示影像敏感度</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>像素歸因與影像可視覺化</strong><br>
+            一致
           </div>
         </div>
       </article>

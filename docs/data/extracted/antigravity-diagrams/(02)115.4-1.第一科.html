@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(02) 題目解析與架構圖｜第 02 題</title>
+  <title>初級 115.4-1.第一科.(02) 題目解析與架構圖｜場景：智慧城市需要「持續蒐集」環境感測值（PM2.5、氣體濃度）與設備狀…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(02) 題目解析與架構圖：第 02 題</h1>
+      <h1>初級 115.4-1.第一科.(02) 題目解析與架構圖：場景：智慧城市需要「持續蒐集」環境感測值（PM2.5、氣體濃度）與設備狀…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某智慧城市專案導入 AI 技術，以優化垃圾收集路線調度並即時監測空氣品質變化。系統需持續蒐集環境數據（如 PM2.5、氣體濃度）與設備狀態（如垃圾桶滿溢度）。下列何種技術最直接支援上述需求？&#x27;]</li>
+              <li>場景：智慧城市需要「持續蒐集」環境感測值（PM2.5、氣體濃度）與設備狀態（垃圾桶滿溢度），再做路線調度與即時監測。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">持續蒐集環境數據</span>
+              <span class="pill">PM2.5</span>
+              <span class="pill">氣體濃度</span>
+              <span class="pill">垃圾桶滿溢度</span>
+              <span class="pill">感測網路／感知器網路（Sensor Network）</span>
+              <span class="pill">物聯網（IoT）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某智慧城市專案導入 AI 技術，以優化垃圾收集路線調度並即時監測空氣品質變化。系統需持續蒐集環境數據（如 PM2.5、氣體濃度）與設備狀態（如垃圾桶滿溢度）。下列何種技術最直接支援上述需求？&#x27;]
+            <strong>題幹重點：</strong>某智慧城市專案導入 AI 技術，以優化垃圾收集路線調度並即時監測空氣品質變化。系統需持續蒐集環境數據（如 PM2.5、氣體濃度）與設備狀態（如垃圾桶滿溢度）。下列何種技術最直接支援上述需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題目出現「持續蒐集、即時監測、感測數值、設備狀態」→ 先找 Sensor Network／IoT；出現「專家知識、規則庫、推論」→ Expert System；出現「輔助判斷、報表、決策流程」→ DSS；出現「經驗法則、近似最佳、搜尋調度」→ 啟發式引擎
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 專家系統) ❌ 非最直接</span>
+              專家系統以知識庫與規則／推論引擎模擬專家決策，屬「怎麼判斷」的推理層；題目瓶頸在「持續取得現場感測資料」，不是專家規則推論。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 決策支援系統) ❌ 非最直接</span>
+              DSS 是輔助管理決策的資訊系統，位在決策呈現層；本身不負責現場感測資料的持續採集。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 啟發式決策引擎) ❌ 非最直接</span>
+              啟發式引擎用經驗法則求滿意解，屬調度最佳化方法；但「最先需要的」是把 PM2.5／滿溢度等資料感測回來，故非最直接。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 感知器網路（Sensor Network）) **最正確**</span>
+              以分散式感測器節點持續監測物理環境並回傳資料（NIST SP 1900-206、MIT Senseable City 智慧城市監測研究），正是題幹「持續蒐集環境數據與設備狀態」的直接支撐技術。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題目出現「持續蒐集、即時監測、感測數值、設備狀態」→ 先找 Sensor Network／IoT；出現「專家知識、規則庫、推論」→ Expert System；出現「輔助判斷、報表、決策流程」→ DSS；出現「經驗法則、近似最佳、搜尋調度」→ 啟發式引擎
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>感測網路／IoT 定義</strong></td>
+                  <td>已查證</td>
+                  <td>界定具備感測、通訊能力的裝置網路，用於持續觀測物理環境</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>智慧城市感測監測</strong></td>
+                  <td>已查證</td>
+                  <td>說明以感測網路支援城市環境監測與即時資料回傳</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>環境監測應用</strong></td>
+                  <td>已查證</td>
+                  <td>呈現感測資料如何用於空氣品質與城市狀態監測</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>感測網路／IoT 定義</strong>：界定具備感測、通訊能力的裝置網路，用於持續觀測物理環境</li>
+              <li><strong>智慧城市感測監測</strong>：說明以感測網路支援城市環境監測與即時資料回傳</li>
+              <li><strong>環境監測應用</strong>：呈現感測資料如何用於空氣品質與城市狀態監測</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題目出現「持續蒐集、即時監測、感測數值、設備狀態」→ 先找 Sensor Network／IoT；出現「專家知識、規則庫、推論」→ Expert System；出現「輔助判斷、報表、決策流程」→ DSS；出現「經驗法則、近似最佳、搜尋調度」→ 啟發式引擎
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              解析需求動詞：「持續蒐collect 環境數據與設備狀態」
+              <span>NIST SP 1900-206 定義感測／IoT 裝置用於觀測與回報物理環境狀態</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查智慧城市感測應用
+              <span>MIT Senseable City Lab 研究以感測網路進行城市監測，直接對應空氣品質與設施狀態</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對 A 專家系統
+              <span>核心是知識庫與推論規則，非資料採集 → 排除</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對 B DSS
+              <span>核心是輔助決策呈現，非資料採集 → 排除</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(02) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(02)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹重複出現「持續蒐集」「感測數值」「設備狀態」，線索明確；三個錯項皆屬上層決策工具，屬定義層次的直接對應題。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從題幹動詞「持續蒐集／即時監測」判斷需求落在 sensing 層，而非被「調度」「監測」等決策字眼誤導到專家系統或 DSS。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">持續蒐集環境數據</span>
+            <span class="hash-tag">PM2.5</span>
+            <span class="hash-tag">氣體濃度</span>
+            <span class="hash-tag">垃圾桶滿溢度</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>感測網路／IoT 用於環境觀測</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>智慧城市感測監測實例</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>環境／空氣品質監測綜述</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(37) 題目解析與架構圖｜第 37 題</title>
+  <title>初級 115.4-4.第一科.(37) 題目解析與架構圖｜某內容平台將生成式 AI 文章加入下一輪訓練，未篩選合成內容，真實資料占…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(37) 題目解析與架構圖：第 37 題</h1>
+      <h1>初級 115.4-4.第一科.(37) 題目解析與架構圖：某內容平台將生成式 AI 文章加入下一輪訓練，未篩選合成內容，真實資料占…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某內容平台定期將生成式 AI產生的文章加入下一輪模型的訓練資料，但未篩選合 成內容，導致真實資料占比隨訓練輪次逐步降低。經過多輪重新訓練後，最可能出 現下列何種情形？&#x27;]</li>
+              <li>某內容平台將生成式 AI 文章加入下一輪訓練，未篩選合成內容，真實資料占比隨輪次降低；多輪重新訓練。問最可能出現何情形。核心：model collapse；recursive training on model-generated data；分布退化；常見/均值；多樣性下降；稀有特徵消失。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Model Collapse</span>
+              <span class="pill">模型崩潰</span>
+              <span class="pill">合成資料</span>
+              <span class="pill">synthetic data</span>
+              <span class="pill">真實資料占比</span>
+              <span class="pill">遞迴訓練</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某內容平台定期將生成式 AI產生的文章加入下一輪模型的訓練資料，但未篩選合 成內容，導致真實資料占比隨訓練輪次逐步降低。經過多輪重新訓練後，最可能出 現下列何種情形？&#x27;]
+            <strong>題幹重點：</strong>某內容平台定期將生成式 AI產生的文章加入下一輪模型的訓練資料，但未篩選合 成內容，導致真實資料占比隨訓練輪次逐步降低。經過多輪重新訓練後，最可能出 現下列何種情形？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((A) 模型逐漸偏向常見或均值內容，較少見的特徵與輸出多樣性降低)</strong> model collapse：反覆在自身輸出訓練→分布退化、尾部/稀有消失、收斂常見/均值。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              反覆用模型輸出訓練且未篩選→model collapse；保留真實資料/篩選合成/人工審核可緩解；不要把 model collapse 與 context rot/catastrophic forgetting 混淆（Q38 區分）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 模型逐漸縮短回應內容，每次生成所需時間持續下降) ✗ 錯誤</span>
+              非主要；長度/速度不必然。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 模型逐漸減少資料需求，使後續訓練所需樣本數降低) ✗ 錯誤</span>
+              與 model collapse 相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 模型逐漸強化創新能力，使產生內容與原始資料差異擴大) ✗ 錯誤</span>
+              model collapse 使與原始資料更同質而非差異擴大。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              反覆用模型輸出訓練且未篩選→model collapse；保留真實資料/篩選合成/人工審核可緩解；不要把 model collapse 與 context rot/catastrophic forgetting 混淆（Q38 區分）
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Model collapse</strong></td>
+                  <td>已查證</td>
+                  <td>遞迴合成訓練分布退化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>合成資料風險</strong></td>
+                  <td>已查證</td>
+                  <td>篩選/保留真實</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Model collapse</strong>：遞迴合成訓練分布退化</li>
+              <li><strong>合成資料風險</strong>：篩選/保留真實</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            反覆用模型輸出訓練且未篩選→model collapse；保留真實資料/篩選合成/人工審核可緩解；不要把 model collapse 與 context rot/catastrophic forgetting 混淆（Q38 區分）
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 生成內容加入下輪訓練+真實占比降
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 未篩選合成→model collapse
+              <span>Shumailov 2024</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 分布退化→常見/均值+稀有/多樣性降
+              <span>model collapse</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 B/C/D
+              <span>—</span>
             </div>
           </div>
 
@@ -651,8 +656,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(37)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需辨識 model collapse。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「未篩選合成資料遞迴訓練→model collapse、多樣性下降」，並與其他概念區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Model Collapse</span>
+            <span class="hash-tag">模型崩潰</span>
+            <span class="hash-tag">合成資料</span>
+            <span class="hash-tag">synthetic data</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Model collapse（Shumailov et al. 2024 Nature）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Model collapse arXiv:2305.17493</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Model collapse（Wikipedia）</strong><br>
+            已查證
           </div>
         </div>
       </article>

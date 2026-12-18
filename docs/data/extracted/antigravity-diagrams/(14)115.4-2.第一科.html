@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(14) 題目解析與架構圖｜第 14 題</title>
+  <title>初級 115.4-2.第一科.(14) 題目解析與架構圖｜場景：每小時用電**時間序列**資料，用標準 5-fold CV 評估，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(14) 題目解析與架構圖：第 14 題</h1>
+      <h1>初級 115.4-2.第一科.(14) 題目解析與架構圖：場景：每小時用電**時間序列**資料，用標準 5-fold CV 評估，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某能源公司以過去三年每小時用電資料建立需求預測模型，並以 5-fold 交叉驗證評估，但上線後誤差偏高。技術主管認為問題出在資料分割方式。下列何者最能說明使用標準 k-fold 交叉驗證的根本問題？&#x27;]</li>
+              <li>場景：每小時用電**時間序列**資料，用標準 5-fold CV 評估，上線誤差偏高；問題在分割方式。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">時間序列交叉驗證</span>
+              <span class="pill">k-fold 隨機分割</span>
+              <span class="pill">時間依賴性（autocorrelation）</span>
+              <span class="pill">資料洩漏（用未來預測過去）</span>
+              <span class="pill">TimeSeriesSplit</span>
+              <span class="pill">「用未來資料訓練」</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某能源公司以過去三年每小時用電資料建立需求預測模型，並以 5-fold 交叉驗證評估，但上線後誤差偏高。技術主管認為問題出在資料分割方式。下列何者最能說明使用標準 k-fold 交叉驗證的根本問題？&#x27;]
+            <strong>題幹重點：</strong>某能源公司以過去三年每小時用電資料建立需求預測模型，並以 5-fold 交叉驗證評估，但上線後誤差偏高。技術主管認為問題出在資料分割方式。下列何者最能說明使用標準 k-fold 交叉驗證的根本問題？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 隨機分割破壞時間依賴)</strong> scikit-learn 明文：KFold/ShuffleSplit 假設 i.i.d.，對時間序列會造成 training 與 testing 間不合理相關（「用未來資料訓練、預測過去」），應改用 TimeSeriesSplit。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「時間序列／每小時／每日／依時間排序」＋交叉驗證 → 警惕標準 k-fold 的資料洩漏；正確做法是用 TimeSeriesSplit（訓練集是先前時間、測試集是後續時間）；記住 scikit-learn 的原則：資料時間相關時，應在「未來」觀測上評估，避免隨機分割
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 計算資源過大) ❌ 非根本</span>
+              k-fold 的計算成本可控，不是本題誤差偏高的根本原因。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 折數太少改 10-fold) ❌ 非根本</span>
+              改變 fold 數仍不改隨機分割的本質問題。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D k-fold 僅適合分類) ❌ 錯誤</span>
+              k-fold 同樣可用於迴歸；問題不在任務類型而在時間依賴。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「時間序列／每小時／每日／依時間排序」＋交叉驗證 → 警惕標準 k-fold 的資料洩漏；正確做法是用 TimeSeriesSplit（訓練集是先前時間、測試集是後續時間）；記住 scikit-learn 的原則：資料時間相關時，應在「未來」觀測上評估，避免隨機分割
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>時間序列交叉驗證</strong></td>
+                  <td>已查證</td>
+                  <td>明文：KFold/ShuffleSplit 假設 i.i.d.，對時間序列造成不合理相關，應用 TimeSeriesSplit</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>TimeSeriesSplit 機制</strong></td>
+                  <td>已查證</td>
+                  <td>訓練集為先前 k 折、測試為第 k+1 折，保留時間順序</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>k-fold 定義</strong></td>
+                  <td>已查證</td>
+                  <td>k 折隨機分割，適合 i.i.d. 資料</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>時間序列交叉驗證</strong>：明文：KFold/ShuffleSplit 假設 i.i.d.，對時間序列造成不合理相關，應用 TimeSeriesSplit</li>
+              <li><strong>TimeSeriesSplit 機制</strong>：訓練集為先前 k 折、測試為第 k+1 折，保留時間順序</li>
+              <li><strong>k-fold 定義</strong>：k 折隨機分割，適合 i.i.d. 資料</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「時間序列／每小時／每日／依時間排序」＋交叉驗證 → 警惕標準 k-fold 的資料洩漏；正確做法是用 TimeSeriesSplit（訓練集是先前時間、測試集是後續時間）；記住 scikit-learn 的原則：資料時間相關時，應在「未來」觀測上評估，避免隨機分割
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              判定資料型態
+              <span>「每小時用電、過去三年」→ 時間序列，具 autocorrelation</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 scikit-learn
+              <span>KFold/ShuffleSplit 假設 i.i.d.，對時間序列造成 training/testing 不合理相關</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              評 B
+              <span>隨機分割使訓練含更晚時間點、破壞時間依賴 → 根本問題</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排 A／C／D
+              <span>計算資源、折數、任務類型皆非根本原因</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(14) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(14)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道時間序列交叉驗證的特殊性；但 B 的「訓練含更晚時間點、破壞時間依賴」描述精確，屬關鍵觀念題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解時間序列資料不能用隨機 k-fold，避免「用未來預測過去」的資料洩漏。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">時間序列交叉驗證</span>
+            <span class="hash-tag">k-fold 隨機分割</span>
+            <span class="hash-tag">時間依賴性（autocorrelation）</span>
+            <span class="hash-tag">資料洩漏（用未來預測過去）</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>時間序列不能用 k-fold、應用 TimeSeriesSplit</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>k-fold 隨機分割定義</strong><br>
+            一致
           </div>
         </div>
       </article>

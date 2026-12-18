@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(41) 題目解析與架構圖｜第 41 題</title>
+  <title>初級 115.4-3.第一科.(41) 題目解析與架構圖｜場景：製造廠區要統計各產線安全帽與反光背心的**整體穿戴達成率**，同時…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(41) 題目解析與架構圖：第 41 題</h1>
+      <h1>初級 115.4-3.第一科.(41) 題目解析與架構圖：場景：製造廠區要統計各產線安全帽與反光背心的**整體穿戴達成率**，同時…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造業廠區計劃導入 AI 影像分析系統，希望統計各產線員工穿戴安全帽與反光背心的整體遵從率，作為職業安全管理改善的參考依據。為兼顧職業安全管理與員工隱私保護，系統在分析及產出報表時不得識別或記錄任何特定員工的身分資訊。下列何種 AI 技術最適合此需求？&#x27;]</li>
+              <li>場景：製造廠區要統計各產線安全帽與反光背心的**整體穿戴達成率**，同時要求**不得識別或記錄特定員工身分**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">只看防護具物件</span>
+              <span class="pill">群體統計</span>
+              <span class="pill">去身分化；對照關鍵字：人臉</span>
+              <span class="pill">步態</span>
+              <span class="pill">個人歷史紀錄</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造業廠區計劃導入 AI 影像分析系統，希望統計各產線員工穿戴安全帽與反光背心的整體遵從率，作為職業安全管理改善的參考依據。為兼顧職業安全管理與員工隱私保護，系統在分析及產出報表時不得識別或記錄任何特定員工的身分資訊。下列何種 AI 技術最適合此需求？&#x27;]
+            <strong>題幹重點：</strong>某製造業廠區計劃導入 AI 影像分析系統，希望統計各產線員工穿戴安全帽與反光背心的整體遵從率，作為職業安全管理改善的參考依據。為兼顧職業安全管理與員工隱私保護，系統在分析及產出報表時不得識別或記錄任何特定員工的身分資訊。下列何種 AI 技術最適合此需求？
           </div>
         </div>
       </article>
@@ -491,27 +495,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 物件偵測＋整體統計)</strong> Wikipedia《Object detection》說明偵測任務在影像中找出物件（如交通標誌）；只抓安全帽／背心並做產線加總，不需要也不記錄人是誰。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「統計整體／群體，不識別個人」→ 物件偵測＋去識別加總；看到「人臉／步態／個人紀錄」→ 涉及身分識別，先檢查是否違反隱私要求；在工安場景，「穿戴率」是物件出現比例，不需要知道是誰沒穿戴；隱私要求通常優先於模型能力，即使技術做得到也不代表合規
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 人臉辨識) ❌ 不符合</span>
+              人臉辨識的目的正是驗證或識別人的身分，與「不得識別特定員工」直接衝突；Wikipedia 亦列出其隱私爭議。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 步態分析辨識身分) ❌ 不符合</span>
+              明確以「辨識員工身分」為目的，違反題幹隱私限制。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 行為分析＋個人紀錄) ❌ 不符合</span>
+              結合個人歷史紀錄即記錄可識別個人的資料，且輸出是個人風險預測，不是整體穿戴達成率。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「統計整體／群體，不識別個人」→ 物件偵測＋去識別加總；看到「人臉／步態／個人紀錄」→ 涉及身分識別，先檢查是否違反隱私要求；在工安場景，「穿戴率」是物件出現比例，不需要知道是誰沒穿戴；隱私要求通常優先於模型能力，即使技術做得到也不代表合規
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>物件偵測任務</strong></td>
+                  <td>已查證</td>
+                  <td>說明在影像中偵測物件並定位（如交通標誌與邊界框），不需辨識人的身分</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>人臉辨識與隱私</strong></td>
+                  <td>已查證</td>
+                  <td>說明其用於驗證或識別個人身分，並列出隱私侵害爭議，作為 B 的排除依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>去識別統計</strong></td>
+                  <td>已查證</td>
+                  <td>只統計防護具物件與產線總量，即不產出可識別個人的報表</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>物件偵測任務</strong>：說明在影像中偵測物件並定位（如交通標誌與邊界框），不需辨識人的身分</li>
+              <li><strong>人臉辨識與隱私</strong>：說明其用於驗證或識別個人身分，並列出隱私侵害爭議，作為 B 的排除依據</li>
+              <li><strong>去識別統計</strong>：只統計防護具物件與產線總量，即不產出可識別個人的報表</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「統計整體／群體，不識別個人」→ 物件偵測＋去識別加總；看到「人臉／步態／個人紀錄」→ 涉及身分識別，先檢查是否違反隱私要求；在工安場景，「穿戴率」是物件出現比例，不需要知道是誰沒穿戴；隱私要求通常優先於模型能力，即使技術做得到也不代表合規
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查物件偵測
+              <span>Wikipedia《Object detection》：在影像中偵測物體並定位，例為交通標誌；不需識別人的身分</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查人臉辨識
+              <span>Wikipedia《Facial recognition system》：用於驗證或識別身分，且有隱私爭議</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>需求是「防護具穿戴率」＋「不識別個人」，只抓物件並做群體加總即可</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B、C
+              <span>人臉與步態分析都以識別身分為目的，違反限制</span>
             </div>
           </div>
 
@@ -652,7 +662,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(41)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「不得識別或記錄特定員工身分」明確排除 B、C、D，剩餘 A 自然是物件偵測。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否在工安應用中同時兼顧「功能正確」與「隱私最小化」，避免為了解決問題就導入人別識別。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">只看防護具物件</span>
+            <span class="hash-tag">群體統計</span>
+            <span class="hash-tag">去身分化；對照關鍵字：人臉</span>
+            <span class="hash-tag">步態</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>物件偵測在影像中找出並定位物件</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>人臉辨識用於驗證或識別身分且有隱私爭議</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>偵測可用於80類常見物件（含交通標誌）</strong><br>
+            一致
           </div>
         </div>
       </article>

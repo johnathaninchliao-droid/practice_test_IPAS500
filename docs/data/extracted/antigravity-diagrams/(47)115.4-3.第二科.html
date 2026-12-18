@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 115.4-3.第二科.(47) 題目解析與架構圖｜場景：AI 寫程式服務持續把使用者修改後的程式碼拿去優化模型；部分有安全…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 115.4-3.第二科.(47) 題目解析與架構圖：場景：AI 寫程式服務持續把使用者修改後的程式碼拿去優化模型；部分有安全…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某生成式 AI服務用於協助工程師撰寫程式碼，並持續蒐集使用者修改後的程式碼，定期作為模型優化的訓練資料。數個月後，該服務的資訊安全團隊發現 AI開始頻繁產生有安全漏洞的程式碼範例。經調查，發現部分回饋資料因具有安全問題的程式碼，混入模型優化流程而造成此漏洞。從 AI導入與資訊安全的角度來看，下列何者最可能是造成此問題的主要原因？&#x27;]</li>
+              <li>場景：AI 寫程式服務持續把使用者修改後的程式碼拿去優化模型；部分有安全漏洞的回饋程式碼混入流程，數月後模型開始頻繁產出漏洞範例；題目問主要原因。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">資料汙染（data poisoning）</span>
+              <span class="pill">回饋資料</span>
+              <span class="pill">訓練資料驗證</span>
+              <span class="pill">模型優化</span>
+              <span class="pill">NIST AI 100-2e2025</span>
+              <span class="pill">OWASP LLM04:2025</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某生成式 AI服務用於協助工程師撰寫程式碼，並持續蒐集使用者修改後的程式碼，定期作為模型優化的訓練資料。數個月後，該服務的資訊安全團隊發現 AI開始頻繁產生有安全漏洞的程式碼範例。經調查，發現部分回饋資料因具有安全問題的程式碼，混入模型優化流程而造成此漏洞。從 AI導入與資訊安全的角度來看，下列何者最可能是造成此問題的主要原因？&#x27;]
+            <strong>題幹重點：</strong>某生成式 AI服務用於協助工程師撰寫程式碼，並持續蒐集使用者修改後的程式碼，定期作為模型優化的訓練資料。數個月後，該服務的資訊安全團隊發現 AI開始頻繁產生有安全漏洞的程式碼範例。經調查，發現部分回饋資料因具有安全問題的程式碼，混入模型優化流程而造成此漏洞。從 AI導入與資訊安全的角度來看，下列何者最可能是造成此問題的主要原因？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「回饋／使用者修改內容混入訓練或優化流程」→ 資料汙染；看到「提示未更新／技術規格過時」→ 時效性；看到「輸出長度／邏輯複雜」→ 輸出控制；看到「RAG／知識庫」→ 檢索增強，先問它是根因還是補償措施
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 未定期更新 AI使用的提示內容（Prompt），導致模型無法產生最新技術規格的程式碼；) ❌ 錯誤（是時效性問題，非汙染）</span>
+              提示內容未更新會讓程式碼不符合最新技術規格，但無法解釋「有安全問題的程式碼被學進模型」；題幹已明確指出汙染路徑。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 未建立訓練資料驗證機制，導致回饋資料汙染模型的學習內容；) **最正確**</span>
+              題幹「部分回饋資料因具有安全問題的程式碼，混入模型優化流程而造成此漏洞」正是資料汙染：訓練／回饋資料被不良內容汙染，模型學到錯誤行為。NIST AI 100-2e2025 與 IBM 都把 data poisoning 列為重要攻擊與風險類別，OWASP LLM04:2025 亦針對資料與模型汙染提出防護，故 B 正確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 未限制AI 每次產生程式碼的長度，使模型容易產生邏輯複雜且帶有漏洞的範例；) ❌ 錯誤（長度與漏洞學習無因果）</span>
+              限制輸出長度可控制程式碼複雜度，但題幹的漏洞來自回饋資料被汙染，不是程式碼太長；兩者沒有因果關係。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 未將程式碼知識文件建置為 RAG知識庫，導致模型無法檢索到正確且安全的編寫規範) ❌ 錯誤（是補償措施，非根因）</span>
+              建立 RAG 知識庫可提供安全編寫規範，是合理的補償措施，但無法修好已被汙染的權重，也不是題幹所問的「造成此問題的主要原因」。此處如實記錄其部分合理性。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「回饋／使用者修改內容混入訓練或優化流程」→ 資料汙染；看到「提示未更新／技術規格過時」→ 時效性；看到「輸出長度／邏輯複雜」→ 輸出控制；看到「RAG／知識庫」→ 檢索增強，先問它是根因還是補償措施
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>資料汙染（NIST AI 100-2e2025，</strong></td>
+                  <td>已查證</td>
+                  <td>惡意或有缺陷的資料混入訓練，使模型學到錯誤行為，對應「有問題的回饋程式碼混入優化流程」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>LLM 資料與模型汙染（OWASP LLM04:</strong></td>
+                  <td>已查證</td>
+                  <td>訓練／回饋／嵌入資料遭汙染會影響模型安全與輸出可信度</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：提示更新與 RAG</strong></td>
+                  <td>已查證</td>
+                  <td>屬時效性與檢索增強，非本題汙染根因</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>資料汙染（NIST AI 100-2e2025，2025-03；IBM《What Is Data Poisoning?》，查核 2026-11-26）</strong>：惡意或有缺陷的資料混入訓練，使模型學到錯誤行為，對應「有問題的回饋程式碼混入優化流程」</li>
+              <li><strong>LLM 資料與模型汙染（OWASP LLM04:2025，查核 2026-11-26）</strong>：訓練／回饋／嵌入資料遭汙染會影響模型安全與輸出可信度</li>
+              <li><strong>對比：提示更新與 RAG</strong>：屬時效性與檢索增強，非本題汙染根因</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「回饋／使用者修改內容混入訓練或優化流程」→ 資料汙染；看到「提示未更新／技術規格過時」→ 時效性；看到「輸出長度／邏輯複雜」→ 輸出控制；看到「RAG／知識庫」→ 檢索增強，先問它是根因還是補償措施
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出因果鏈：有安全問題的回饋程式碼 → 混入模型優化 → 頻繁產出漏洞範例
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              資料汙染定義：訓練／回饋資料被不良內容汙染，模型學到錯誤模式
+              <span>IBM data poisoning；NIST AI 100-2e2025</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              LLM 情境下 OWASP LLM04:2025 亦列出資料與模型汙染
+              <span>OWASP Gen AI Security Project</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 是時效、C 是輸出控制、D 是檢索補償，皆非根因
+              <span>逐項排除；D 已如實記錄部分合理性</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(47)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已把因果寫得很明白（有安全問題的程式碼→混入優化→模型產出漏洞），其餘選項都能貼上別的標籤，排除直接。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「有問題的回饋資料混入模型優化」辨識為資料汙染，並區隔提示更新、輸出長度與 RAG 等其他真實但非根因的改善措施。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">資料汙染（data poisoning）</span>
+            <span class="hash-tag">回饋資料</span>
+            <span class="hash-tag">訓練資料驗證</span>
+            <span class="hash-tag">模型優化</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>data poisoning 的定義與風險</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>LLM 資料與模型汙染（LLM04:2025）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>提示更新與 RAG 的定位</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(04) 題目解析與架構圖｜第 04 題</title>
+  <title>初級 115.4-2.第一科.(04) 題目解析與架構圖｜場景：金融科技交易系統在**毫秒等級**掃描跨市場價差、分析大量即時報價…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(04) 題目解析與架構圖：第 04 題</h1>
+      <h1>初級 115.4-2.第一科.(04) 題目解析與架構圖：場景：金融科技交易系統在**毫秒等級**掃描跨市場價差、分析大量即時報價…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金融科技公司的交易系統，在毫秒等級的時間內持續掃描跨市場價格差異、分析大量即時報價，並自動執行交易指令。系統架構師在技術選用評估時，需確認該系統於即時交易決策中最核心依賴的 AI 能力。下列何者最能正確說明其核心 AI 能力？&#x27;]</li>
+              <li>場景：金融科技交易系統在**毫秒等級**掃描跨市場價差、分析大量即時報價並**自動執行交易**，題目要找「即時交易決策中最核心依賴的 AI 能力」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">毫秒等級</span>
+              <span class="pill">跨市場價格差異</span>
+              <span class="pill">大量即時報價</span>
+              <span class="pill">自動執行交易指令</span>
+              <span class="pill">高頻交易（HFT）</span>
+              <span class="pill">演算法交易</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金融科技公司的交易系統，在毫秒等級的時間內持續掃描跨市場價格差異、分析大量即時報價，並自動執行交易指令。系統架構師在技術選用評估時，需確認該系統於即時交易決策中最核心依賴的 AI 能力。下列何者最能正確說明其核心 AI 能力？&#x27;]
+            <strong>題幹重點：</strong>某金融科技公司的交易系統，在毫秒等級的時間內持續掃描跨市場價格差異、分析大量即時報價，並自動執行交易指令。系統架構師在技術選用評估時，需確認該系統於即時交易決策中最核心依賴的 AI 能力。下列何者最能正確說明其核心 AI 能力？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 快速分析龐大數據、極短時間識別機會、驅動自動化決策)</strong> Wikipedia：HFT 以高速、高週轉、演算法與極短期投機為特徵，由電腦在幾秒或幾分之一秒內進出部位；正是題幹「毫秒掃描價差＋自動下單」的核心能力。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「毫秒、極短時間、大量即時報價、自動執行」→ 高頻交易核心＝快速數據分析＋自動化決策；看到「輔助指標」「模擬情境」「推薦標的」等字眼，先標記為配角，不選為「最核心」；抓題幹的時間尺度與資料型態：本題是即時市場數據，不是新聞文本或歷史偏好
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A NLP 分析財經新聞情緒) ❌ 非核心</span>
+              題幹已明說是「輔助性市場情緒指標」，且主要資料是即時報價而非新聞文字；屬輔助，不是最核心依賴。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C GAN 模擬黑天鵝情境) ❌ 非核心</span>
+              GAN 生成極端情境是風險模擬／情境測試，不是毫秒級即時交易決策的核心依賴。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 推薦系統推薦投資組合) ❌ 非核心</span>
+              推薦系統屬個人化推薦，與「掃描價差、即時下單」的高頻交易流程無直接對應。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「毫秒、極短時間、大量即時報價、自動執行」→ 高頻交易核心＝快速數據分析＋自動化決策；看到「輔助指標」「模擬情境」「推薦標的」等字眼，先標記為配角，不選為「最核心」；抓題幹的時間尺度與資料型態：本題是即時市場數據，不是新聞文本或歷史偏好
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>高頻交易（HFT）定義</strong></td>
+                  <td>已查證</td>
+                  <td>高速、高週轉、演算法驅動，在幾秒或幾分之一秒內進出部位</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>演算法交易核心</strong></td>
+                  <td>已查證</td>
+                  <td>以高頻資料與電子交易工具辨識機會並自動執行</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>輔助性 NLP 情緒指標對照</strong></td>
+                  <td>已查證</td>
+                  <td>情緒分析可作市場輔助資訊，但非即時下單核心</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>高頻交易（HFT）定義</strong>：高速、高週轉、演算法驅動，在幾秒或幾分之一秒內進出部位</li>
+              <li><strong>演算法交易核心</strong>：以高頻資料與電子交易工具辨識機會並自動執行</li>
+              <li><strong>輔助性 NLP 情緒指標對照</strong>：情緒分析可作市場輔助資訊，但非即時下單核心</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「毫秒、極短時間、大量即時報價、自動執行」→ 高頻交易核心＝快速數據分析＋自動化決策；看到「輔助指標」「模擬情境」「推薦標的」等字眼，先標記為配角，不選為「最核心」；抓題幹的時間尺度與資料型態：本題是即時市場數據，不是新聞文本或歷史偏好
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 HFT 定義
+              <span>Wikipedia：高頻交易是演算法自動交易，特徵為高速度、高週轉、高下單成交比，運用高頻財務資料與電子交易工具</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對題幹
+              <span>「毫秒等級、跨市場價差、大量即時報價、自動執行」逐項對應 HFT 特徵</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定核心能力
+              <span>HFT 的關鍵是「快速分析→識別機會→自動下單」的閉環，即 B</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／C／D
+              <span>A 自稱輔助性情緒指標；C 是情境模擬；D 是個人化推薦，皆非即時決策核心</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(04) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(04)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「毫秒、即時報價、自動執行」線索明確，選項中 A 自帶「輔助性」、C 為「模擬」、D 為「推薦」，據此即可鎖定 B。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「毫秒等級、自動執行」辨識出高頻交易情境，並區分核心能力與周邊輔助應用（新聞情緒、情境模擬、推薦）。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">毫秒等級</span>
+            <span class="hash-tag">跨市場價格差異</span>
+            <span class="hash-tag">大量即時報價</span>
+            <span class="hash-tag">自動執行交易指令</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>HFT 高速、演算法、自動下單特徵</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>情緒分析可作市場輔助資訊</strong><br>
+            一致
           </div>
         </div>
       </article>

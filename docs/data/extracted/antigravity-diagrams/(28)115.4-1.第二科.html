@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(28) 題目解析與架構圖｜第 28 題</title>
+  <title>初級 115.4-1.第二科.(28) 題目解析與架構圖｜場景：交通局評估生成式 AI 報告成本，題幹**明確定義** Token…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(28) 題目解析與架構圖：第 28 題</h1>
+      <h1>初級 115.4-1.第二科.(28) 題目解析與架構圖：場景：交通局評估生成式 AI 報告成本，題幹**明確定義** Token…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某市政府交通局計劃導入生成式 AI 技術來自動生成公車到站時間預測的文字報告，每日需處理約 50 萬筆交通資料並生成 1000 份報告。在評估導入成本時，團隊希望進行 Token Economics 分析（指模型推理與生成過程中，Token 使用量及其費用）。下列何者不屬於 Token Economics 的考量範圍？&#x27;]</li>
+              <li>場景：交通局評估生成式 AI 報告成本，題幹**明確定義** Token Economics 為「模型推理與生成過程中 Token 使用量及其費用」，問哪一項不屬此範圍。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">Token Economics</span>
+              <span class="pill">推理與生成階段</span>
+              <span class="pill">輸入 Token</span>
+              <span class="pill">輸出 Token</span>
+              <span class="pill">Token 使用量統計</span>
+              <span class="pill">訓練階段 GPU 記憶體成本</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某市政府交通局計劃導入生成式 AI 技術來自動生成公車到站時間預測的文字報告，每日需處理約 50 萬筆交通資料並生成 1000 份報告。在評估導入成本時，團隊希望進行 Token Economics 分析（指模型推理與生成過程中，Token 使用量及其費用）。下列何者不屬於 Token Economics 的考量範圍？&#x27;]
+            <strong>題幹重點：</strong>某市政府交通局計劃導入生成式 AI 技術來自動生成公車到站時間預測的文字報告，每日需處理約 50 萬筆交通資料並生成 1000 份報告。在評估導入成本時，團隊希望進行 Token Economics 分析（指模型推理與生成過程中，Token 使用量及其費用）。下列何者不屬於 Token Economics 的考量範圍？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先讀題幹定義（inference &amp; generation），不要用外部印象改範圍；看到「input token／output token／token 用量統計」＝ Token Economics；看到「訓練／微調 GPU、模型Artifacts儲存、向量庫」＝其他成本類別，不屬推理 token 帳單
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 每次 API 呼叫的輸入 Token 數量) ✅ 屬於範圍（非答案）</span>
+              Wiz（AI tokenomics）說明計費包含 input（prompt）tokens；nOps 公式為 input tokens × input rate + output tokens × output rate。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 生成報告的輸出 Token 費用) ✅ 屬於範圍（非答案）</span>
+              同上；輸出 token 因逐步生成通常單價更高，正是 Token Economics 核心。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 訓練階段 Token 所需的 GPU 記憶體成本) **不屬於範圍（答案）**</span>
+              題幹已限定為推理／生成過程；Wiz 明確指出「Tokens are the meter for inference」，而訓練與微調的 compute／硬體成本屬整體 AI 成本（AI cost／TCO），不是以 token 計費的推理帳單。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 推理過程的 Token 使用量統計) ✅ 屬於範圍（非答案）</span>
+              Wiz／nOps 都要求追蹤 token 用量與歸屬，做為成本控制基礎。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先讀題幹定義（inference &amp; generation），不要用外部印象改範圍；看到「input token／output token／token 用量統計」＝ Token Economics；看到「訓練／微調 GPU、模型Artifacts儲存、向量庫」＝其他成本類別，不屬推理 token 帳單
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Token 為推理計費單位</strong></td>
+                  <td>已查證</td>
+                  <td>定義 AI tokenomics 為 LLM 產生、定價與消耗 token 的管理；明確區分推理 token 成本與整體 AI 成本</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>成本公式與輸入／輸出費率</strong></td>
+                  <td>已查證</td>
+                  <td>AI cost = input tokens × input rate + output tokens × output rate + 其他費用；並指出只有 A</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方計價範例</strong></td>
+                  <td>已查證</td>
+                  <td>以每 1M input／output tokens 定價，印證推理階段的 token 計費模式</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>訓練成本另屬其他類別</strong></td>
+                  <td>已查證</td>
+                  <td>明確說明 training／fine-tuning compute 與模型 Artifacts 儲存為其他成本，非 token 計價</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Token 為推理計費單位</strong>：定義 AI tokenomics 為 LLM 產生、定價與消耗 token 的管理；明確區分推理 token 成本與整體 AI 成本</li>
+              <li><strong>成本公式與輸入／輸出費率</strong>：AI cost = input tokens × input rate + output tokens × output rate + 其他費用；並指出只有 API 推論線項目嚴格以 token 計價</li>
+              <li><strong>官方計價範例</strong>：以每 1M input／output tokens 定價，印證推理階段的 token 計費模式</li>
+              <li><strong>訓練成本另屬其他類別</strong>：明確說明 training／fine-tuning compute 與模型 Artifacts 儲存為其他成本，非 token 計價</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先讀題幹定義（inference &amp; generation），不要用外部印象改範圍；看到「input token／output token／token 用量統計」＝ Token Economics；看到「訓練／微調 GPU、模型Artifacts儲存、向量庫」＝其他成本類別，不屬推理 token 帳單
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              先摘出題幹定義
+              <span>Token Economics ＝模型推理與生成過程中的 token 用量及費用</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 token 計價範圍
+              <span>Wiz：prompt／output／cached／reasoning token 皆屬推理帳單；nOps：只有 mode</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定 A、B、D
+              <span>皆為推理階段的輸入／輸出用量與統計 → 屬於範圍</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 C
+              <span>訓練／微調 compute 與 GPU 屬整體 AI 成本，非推理 token 計價 → 不屬範圍</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(28) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(28)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需在「否定型問法」下逐項判斷範圍，且訓練成本確實是 AI 成本的一環，容易被誤認；但只要依題幹定義即可正確作答，仍屬觀念題。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否讀清題幹對 Token Economics 的範圍定義，能把「推理計價」與「訓練硬體成本」分開，不被「GPU 也很貴」的直覺帶偏。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">Token Economics</span>
+            <span class="hash-tag">推理與生成階段</span>
+            <span class="hash-tag">輸入 Token</span>
+            <span class="hash-tag">輸出 Token</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>Token 為推理計費單位且與總 AI 成本不同</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>成本公式與只有推論按 token 計價</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>官方輸入／輸出 token 定價</strong><br>
+            一致
           </div>
         </div>
       </article>

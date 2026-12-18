@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(01) 題目解析與架構圖｜第 01 題</title>
+  <title>初級 115.4-3.第二科.(01) 題目解析與架構圖｜場景：跨國零售企業從單一雲端轉為多雲（Multi-Cloud）架構，動機…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(01) 題目解析與架構圖：第 01 題</h1>
+      <h1>初級 115.4-3.第二科.(01) 題目解析與架構圖：場景：跨國零售企業從單一雲端轉為多雲（Multi-Cloud）架構，動機…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某跨國零售企業原採用單一雲端服務供應商建置庫存管理系統。為滿足部分歐盟客戶要求將資料部署於歐洲地區資料中心的需求，以及降低單一供應商依賴，企業決定調整為多雲（Multi-Cloud）架構，將部分服務與資料部署至不同的雲端平台。IT 部門評估使用 No-Code／Low-Code 平台建置或重構部分應用系統。請問下列何者最符合此類平台在多雲環境中的應用與限制？&#x27;]</li>
+              <li>場景：跨國零售企業從單一雲端轉為多雲（Multi-Cloud）架構，動機有兩個：一是歐盟客戶要求資料部署於歐洲資料中心（資料落地／數位主權），二是降低單一供應商依賴（vendor lock-in 風險）。IT 部門同時評估用 No-Code／Low-Code 平台建置或重構部分系統，題目問「平台在多雲環境中的應用與限制」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Multi-Cloud（多雲）</span>
+              <span class="pill">No-Code／Low-Code</span>
+              <span class="pill">資料落地／歐洲資料中心</span>
+              <span class="pill">數位主權（digital sovereignty）</span>
+              <span class="pill">供應商鎖定</span>
+              <span class="pill">跨平台部署與整合限制</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某跨國零售企業原採用單一雲端服務供應商建置庫存管理系統。為滿足部分歐盟客戶要求將資料部署於歐洲地區資料中心的需求，以及降低單一供應商依賴，企業決定調整為多雲（Multi-Cloud）架構，將部分服務與資料部署至不同的雲端平台。IT 部門評估使用 No-Code／Low-Code 平台建置或重構部分應用系統。請問下列何者最符合此類平台在多雲環境中的應用與限制？&#x27;]
+            <strong>題幹重點：</strong>某跨國零售企業原採用單一雲端服務供應商建置庫存管理系統。為滿足部分歐盟客戶要求將資料部署於歐洲地區資料中心的需求，以及降低單一供應商依賴，企業決定調整為多雲（Multi-Cloud）架構，將部分服務與資料部署至不同的雲端平台。IT 部門評估使用 No-Code／Low-Code 平台建置或重構部分應用系統。請問下列何者最符合此類平台在多雲環境中的應用與限制？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹的「需求」是什麼？本題是資料落地 + 降低供應商依賴，不是單純開發速度；選項有沒有出現「無須／只要…即可／完全」等絕對化字眼？有就先警惕；平台選型題要把「開發效率」與「部署、整合、資安、法規遵循」分開評估，後者在跨國／多雲情境優先
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 多雲僅影響基礎設施，平台部署能力不受影響，無須納入評選) ❌ 錯誤</span>
+              多雲不只是基礎設施配置，還涉及應用程式部署位置、資料落地與跨平台整合；低碼平台的部署能力直接受影響。「無須考量」與題幹的歐洲資料中心要求矛盾。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 平台有部署與整合限制，因此應改採傳統程式開發（Pro-Code）) ❌ 錯誤</span>
+              前半段「可能面臨部署與整合限制」沒錯，但結論跳到「應改採 Pro-Code」是過度推論。正確做法是審慎選型、混合架構或補充整合層，不是全面回到全客製開發。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 只要支援跨雲資料連線即可，不需再評估應用程式部署限制) ❌ 錯誤</span>
+              跨雲資料連線只是其中一環；部署、維運、權限、資安與法規遵循都需評估。「只要…即可」是典型絕對化錯項。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 導入前確認平台支援多雲部署需求並符合資安及法規遵循，而非僅比較開發效率) **最正確**</span>
+              正好對應題幹兩個動機：支援多雲部署（含歐洲資料中心）與降低供應商依賴，加上資安／法規遵循；並提醒平台評選不能只看開發效率。Gartner 2026 策略技術趨勢把「數位主權」列為驅動架構決策的關鍵，Microsoft 低碼指南亦強調治理與合規評估。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹的「需求」是什麼？本題是資料落地 + 降低供應商依賴，不是單純開發速度；選項有沒有出現「無須／只要…即可／完全」等絕對化字眼？有就先警惕；平台選型題要把「開發效率」與「部署、整合、資安、法規遵循」分開評估，後者在跨國／多雲情境優先
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>數位主權／資料落地驅動架構決策</strong></td>
+                  <td>已查證</td>
+                  <td>說明資料在地化與法規遵循已成為雲端與平台選型的核心驅動，對應題幹「歐盟客戶要求部署於歐洲資料中心」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>低碼平台評估面向</strong></td>
+                  <td>已查證</td>
+                  <td>提醒評選時須同時考量部署、整合、治理與合規，不只是開發效率</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>低碼平台的適用與治理</strong></td>
+                  <td>已查證</td>
+                  <td>定義低碼以視覺化設計與可重用元件降低門檻，同時需要企業治理、安全與合規盤點</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>低碼的學術整理</strong></td>
+                  <td>已查證</td>
+                  <td>統整低碼的底層模型與取捨，說明視覺抽象遇到部署／整合限制時需額外評估</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>數位主權／資料落地驅動架構決策</strong>：說明資料在地化與法規遵循已成為雲端與平台選型的核心驅動，對應題幹「歐盟客戶要求部署於歐洲資料中心」</li>
+              <li><strong>低碼平台評估面向</strong>：提醒評選時須同時考量部署、整合、治理與合規，不只是開發效率</li>
+              <li><strong>低碼平台的適用與治理</strong>：定義低碼以視覺化設計與可重用元件降低門檻，同時需要企業治理、安全與合規盤點</li>
+              <li><strong>低碼的學術整理</strong>：統整低碼的底層模型與取捨，說明視覺抽象遇到部署／整合限制時需額外評估</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹的「需求」是什麼？本題是資料落地 + 降低供應商依賴，不是單純開發速度；選項有沒有出現「無須／只要…即可／完全」等絕對化字眼？有就先警惕；平台選型題要把「開發效率」與「部署、整合、資安、法規遵循」分開評估，後者在跨國／多雲情境優先
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              先確認多雲轉型的真正動機
+              <span>Gartner 2026 趨勢中的「數位主權」指出資料落地與法規遵循會驅動架構決策，對應題幹的歐洲資料中心要求</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              再查低碼平台的選型考量
+              <span>Microsoft 低碼指南與 Gartner 文件 6611602：低碼降低開發門檻，但部署、整合、治理與合規需納入評</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>題幹已明確「資料部署於歐洲地區」，不可能不影響平台部署能力</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>「有限制」不等於「必須改採 Pro-Code」，屬過度推論</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(01) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(01)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需同時掌握多雲動機與低碼平台限制，但三個錯項都有「無須考量／應改採 Pro-Code／只要…即可」等絕對化語氣，用刪去法即可選出 D，仍屬觀念辨析層次。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「多雲轉型動機（資料落地、降低供應商依賴）」與「低碼平台選型限制」連起來，並拒絕「只看開發效率」「絕對化結論」的直覺選項，屬於生成式 AI 應用規劃的治理入門題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Multi-Cloud（多雲）</span>
+            <span class="hash-tag">No-Code／Low-Code</span>
+            <span class="hash-tag">資料落地／歐洲資料中心</span>
+            <span class="hash-tag">數位主權（digital sovereignty）</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>數位主權與資料落地驅動雲端／平台決策</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>低碼平台需要部署、整合與合規評估</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>低碼以視覺化降低門檻但仍有取捨</strong><br>
+            一致
           </div>
         </div>
       </article>

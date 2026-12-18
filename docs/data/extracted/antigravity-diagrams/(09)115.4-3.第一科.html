@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(09) 題目解析與架構圖｜第 09 題</title>
+  <title>初級 115.4-3.第一科.(09) 題目解析與架構圖｜場景：月底要預測下個月流失，特徵工程該如何挑特徵；關鍵是預測當下能否取得…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(09) 題目解析與架構圖：第 09 題</h1>
+      <h1>初級 115.4-3.第一科.(09) 題目解析與架構圖：場景：月底要預測下個月流失，特徵工程該如何挑特徵；關鍵是預測當下能否取得…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台計劃開發一個機器學習模型，目標是在每個月底自動預測哪些現有會員在下個月可能會流失（不再消費），以便行銷團隊提前發送優惠券進行挽留。若要提升模型預測會員流失的效果，在進行特徵工程（Feature Engineering）時，下列哪一項作法最適合？&#x27;]</li>
+              <li>場景：月底要預測下個月流失，特徵工程該如何挑特徵；關鍵是預測當下能否取得，而非只追求統計關聯或縮短時間窗。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">特徵工程的時間有效性</span>
+              <span class="pill">資料洩漏（Data Leakage）</span>
+              <span class="pill">目標代理變數</span>
+              <span class="pill">預測當下可取得；對照：無關特徵</span>
+              <span class="pill">未來資訊</span>
+              <span class="pill">過短時間窗</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台計劃開發一個機器學習模型，目標是在每個月底自動預測哪些現有會員在下個月可能會流失（不再消費），以便行銷團隊提前發送優惠券進行挽留。若要提升模型預測會員流失的效果，在進行特徵工程（Feature Engineering）時，下列哪一項作法最適合？&#x27;]
+            <strong>題幹重點：</strong>某電商平台計劃開發一個機器學習模型，目標是在每個月底自動預測哪些現有會員在下個月可能會流失（不再消費），以便行銷團隊提前發送優惠券進行挽留。若要提升模型預測會員流失的效果，在進行特徵工程（Feature Engineering）時，下列哪一項作法最適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D)</strong> 預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「下個月是否消費」這類與目標同時或之後才出現的欄位 → 判為資料洩漏，排除；特徵要有統計關聯或合理因果，但「高度關聯」不能凌駕可取得性；時間窗長短依任務而定，不一律越短越好；把「模型上線時拿不拿得到」當作特徵挑選的第一道關卡
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「下個月是否消費」這類與目標同時或之後才出現的欄位 → 判為資料洩漏，排除；特徵要有統計關聯或合理因果，但「高度關聯」不能凌駕可取得性；時間窗長短依任務而定，不一律越短越好；把「模型上線時拿不拿得到」當作特徵挑選的第一道關卡
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>資料洩漏定義</strong></td>
+                  <td>已查證</td>
+                  <td>訓練時用了推論時不可得的資訊，會高估模型表現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>特徵可取得性</strong></td>
+                  <td>已查證</td>
+                  <td>提醒特徵與分割流程避免前瞻資訊混入</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>資料洩漏定義</strong>：訓練時用了推論時不可得的資訊，會高估模型表現</li>
+              <li><strong>特徵可取得性</strong>：提醒特徵與分割流程避免前瞻資訊混入</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「下個月是否消費」這類與目標同時或之後才出現的欄位 → 判為資料洩漏，排除；特徵要有統計關聯或合理因果，但「高度關聯」不能凌駕可取得性；時間窗長短依任務而定，不一律越短越好；把「模型上線時拿不拿得到」當作特徵挑選的第一道關卡
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查資料洩漏定義
+              <span>Wikipedia：leakage 是訓練用了推論時點不可得的資訊，導致過度樂觀的表現估計</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對照題幹
+              <span>月底預測下月流失 → 下月消費紀錄在預測當下不存在，不可作特徵</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>無關特徵無法提供訊號</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>單日時間窗不是通則，且與可取得性無關</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(09) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(09)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>B 的目標洩漏很直觀，但 A、C 也各有迷惑性，需要同時掌握關聯性與時點限制。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解特徵工程不只是「找相關欄位」，更要確保欄位在 prediction 時點真的存在，避免離線漂亮、上線失靈。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">特徵工程的時間有效性</span>
+            <span class="hash-tag">資料洩漏（Data Leakage）</span>
+            <span class="hash-tag">目標代理變數</span>
+            <span class="hash-tag">預測當下可取得；對照：無關特徵</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>訓練時使用推論時不可得資訊即資料洩漏</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn 常見陷阱與資料洩漏提醒</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(34) 題目解析與架構圖｜No-Code/Low-Code 治理與影子 IT</title>
+  <title>初級 115.4-1.第二科.(34) 題目解析與架構圖｜場景：企業開放各部門用 No-Code/Low-Code 自行開發，半年…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(34) 題目解析與架構圖：公民開發治理失控：缺乏統一開發與上線管理機制</h1>
+      <h1>初級 115.4-1.第二科.(34) 題目解析與架構圖：場景：企業開放各部門用 No-Code/Low-Code 自行開發，半年…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（開放部門自建半年後的組織亂象）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>導入做法：</strong>企業導入 No-Code/Low-Code 平台，全面開放各部門自行開發業務應用（Citizen Development）。</li>
-              <li><strong>半年後異常：</strong>同時出現<mark class="kw-mark">多個功能相近系統</mark>、<mark class="kw-mark">資料欄位定義不一致</mark>、部分應用<mark class="kw-mark-red">未經審核即上線</mark>。</li>
-              <li><strong>管理後果：</strong>伴隨<mark class="kw-mark-red">權限與維運管理混亂</mark>，形成典型的平台治理失控與影子 IT（Shadow IT）風險。</li>
+              <li>場景：企業開放各部門用 No-Code/Low-Code 自行開發，半年後出現**重複系統、欄位定義不一致、未審核即上線、權限與維運混亂**；題目問的是**根本原因**，不是單一表象。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">影子 IT</span>
-              <span class="pill">公民開發治理</span>
-              <span class="pill">未審核上線</span>
-              <span class="pill">重複造輪</span>
-              <span class="pill">CoE 卓越中心</span>
+              <span class="pill">市民開發（citizen development）治理</span>
+              <span class="pill">影子 IT（shadow IT）</span>
+              <span class="pill">生命週期治理</span>
+              <span class="pill">審核／上線流程</span>
+              <span class="pill">標準與權限</span>
+              <span class="pill">治理債（governance debt）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>根因診斷命題：</strong>重複開發、欄位不一、未審核上線與權限混亂「同時發生」時，代表問題不在單一技術細節，而在缺乏<strong>全生命週期治理規範</strong>。
+            <strong>題幹重點：</strong>某企業導入 No-Code/Low-Code 平台開放各部門自行開發應用。半年後發現：出現多個功能相近系統、資料欄位定義不一致，且部分應用未經審核即上線，並伴隨權限與維運管理混亂。下列何者最可能為根本問題？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 A 項 vs 錯置選項 B/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(A) 缺乏統一的開發與上線管理機制</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>開放部門自助開發前，未建立 <mark class="kw-mark">應用審查閘道（Gate Review）</mark>、共用元件目錄、資料字典標準與權限生命周期控管，導致「各自開發、直接上線、無人負責」。</li>
-              <li><strong>網路比對優勢：</strong>Gartner 針對 Low-Code 治理明確建議成立 <strong>Center of Excellence（CoE）</strong>，以「賦能取代限制」，透過環境隔離與審核機制消除影子 IT。</li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「多部門重複開發＋標準不一＋未審核上線＋權限維運混亂」四大治理警訊 → 直接鎖定「<strong>缺乏統一開發與上線管理機制</strong>」！
+              題目同時出現「重複系統＋欄位不一致＋未審核上線＋權限混亂」→ 想治理機制，不是單一模組功能；問「根本原因」時，選能一次解釋所有症狀的那一項；出現「自主性太高」但沒有「缺乏控管」字眼 → 通常是干擾項；治理關鍵詞：審核、上線流程、權限模型、稽核、標準、生命週期
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 平台提供過高的應用設計自主性：</span>
-              高自主性是 Low-Code 的<mark class="kw-mark-red">工具優勢與表象</mark>，本身並非錯誤；問題在於「有賦能卻無護欄（Guardrails）」。
+              <span class="opt-tag">(A 缺乏統一的開發與上線管理機制) **最正確**</span>
+              四項症狀（重複系統、欄位不一致、未審核上線、權限／維運混亂）共同指向「沒有一套貫徹開發到上線的治理機制」。Gartner 以「End-to-End Life Cycle Governance」處理 AI 輔助市民開發；Gartner 2026 新聞稿亦指出缺乏治理（政策控制、權限模型、可觀測性、稽核）會導致服務中斷；NIST AI RMF 1.0 把 Govern 列為貫穿全域的持續性要求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 部門未建立共用的資料分析呈現標準：</span>
-              僅對應「呈現／報表不一致」的局部問題，無法解釋為何會有<mark class="kw-mark-red">未審核上線與權限混亂</mark>。
+              <span class="opt-tag">(B 平台提供過高的應用設計自主性) ❌ 錯誤</span>
+              自主性是 Low-Code 平台的設計特性，不是根因；有治理機制（標準、審核、權限、稽核）時，自主性可以被框住。此項把「特性」誤當「病因」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 系統整合與自動化能力尚未完善：</span>
-              屬於技術整合功能面的不足，與題幹描述的<mark class="kw-mark-red">跨部門重複建置、缺乏審核與權限失序</mark>無直接因果。
+              <span class="opt-tag">(C 部門未建立共用的資料分析呈現標準) ❌ 錯誤</span>
+              只能解釋「欄位定義／呈現不一致」的一部分，無法解釋「未經審核即上線」與「權限混亂」；層級太窄。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 系統整合與自動化能力尚未完善) ❌ 錯誤</span>
+              整合能力不足可能造成孤島，但不會直接導致「未審核就上線」這種流程與授權問題；仍屬表面技術問題而非治理根因。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（影子 IT 成因與四選項涵蓋範圍比對）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【Low-Code 治理框架（ALM × CoE）】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              健全的公民開發須具備三道防線：<br>1. <strong>開發環境隔離（Sandbox vs Prod）</strong>；<br>2. <strong>資料損失防護（DLP）與統一主資料標準</strong>；<br>3. <strong>上線前資安／權限／重複性審查</strong>。
+              題目同時出現「重複系統＋欄位不一致＋未審核上線＋權限混亂」→ 想治理機制，不是單一模組功能；問「根本原因」時，選能一次解釋所有症狀的那一項；出現「自主性太高」但沒有「缺乏控管」字眼 → 通常是干擾項；治理關鍵詞：審核、上線流程、權限模型、稽核、標準、生命週期
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td><strong>統一治理與上線管理缺失</strong></td>
-                  <td><strong>唯一能同時解釋重複、不一、未審核與權限混亂</strong></td>
+                  <td><strong>市民開發生命週期治理</strong></td>
+                  <td>已查證</td>
+                  <td>讓非技術人員開發的應用在可控範圍內，從建立、審核到上線與維運都有治理流程</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>平台自主性過高</td>
-                  <td>倒果為因；缺治理才是問題根源</td>
+                  <td><strong>影子 IT 與治理債</strong></td>
+                  <td>已查證</td>
+                  <td>指出未治理的市民開發會增加資料外洩、Shadow IT／Shadow AI 與技術債風險</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>缺乏呈現標準</td>
-                  <td>範圍過窄，未涵蓋上線審核與權限</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>整合與自動化不足</td>
-                  <td>偏離流程治理與權限控管核心</td>
+                  <td><strong>AI 治理架構</strong></td>
+                  <td>已查證</td>
+                  <td>以 Govern 功能貫穿風險文化、政策、權限、監控與問責，作為組織級治理依據</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（企業公民開發 CoE 落地治理）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>設立卓越中心（CoE）：</strong>由 IT 與業務代表組成平台治理團隊，維護可重複使用的範本與共用欄位資料字典。</li>
-              <li><strong>環境分層管理：</strong>區分個人沙盒、部門測試與正式營運環境，禁止未經審查直接發布至生產環境。</li>
-              <li><strong>上線閘道審查（ALM）：</strong>新應用上線前須檢核是否已有同質系統、權限最小化設定（RBAC）及維護責任人。</li>
-              <li><strong>自動化盤點監控：</strong>定期掃描長期無人維護的孤兒應用（Orphan Apps）與異常跨系統資料連線。</li>
+              <li><strong>市民開發生命週期治理</strong>：讓非技術人員開發的應用在可控範圍內，從建立、審核到上線與維運都有治理流程</li>
+              <li><strong>影子 IT 與治理債</strong>：指出未治理的市民開發會增加資料外洩、Shadow IT／Shadow AI 與技術債風險</li>
+              <li><strong>AI 治理架構</strong>：以 Govern 功能貫穿風險文化、政策、權限、監控與問責，作為組織級治理依據</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            題目同時出現「重複系統＋欄位不一致＋未審核上線＋權限混亂」→ 想治理機制，不是單一模組功能；問「根本原因」時，選能一次解釋所有症狀的那一項；出現「自主性太高」但沒有「缺乏控管」字眼 → 通常是干擾項；治理關鍵詞：審核、上線流程、權限模型、稽核、標準、生命週期
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（低程式碼治理閉環 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 訂定資料標準與元件規範
-              <span>統一核心欄位定義與共用範本</span>
+              「各部門自行開發」＋「未審核即上線」→ 屬 citizen development 治理議題
+              <span>Gartner：AI-assisted citizen development makes creating appli</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 部門於沙盒環境開發驗證
-              <span>先查詢現有應用目錄避免重複</span>
+              未治理的市民開發會產生影子 IT 與治理債
+              <span>PivotPoint Security：Ungoverned citizen development greatly i</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 提交上線前審查與權限檢核
-              <span>檢查資安、DLP 與維運負責人</span>
+              治理應含政策控制、權限模型、可觀測性與稽核
+              <span>Gartner 2026-11-16 新聞稿：AI governance that includes policy co</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,72 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 核准發布至正式環境並納管
-              <span>登記資產清冊與存取控制</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 定期稽核使用率與系統整併
-              <span>淘汰重複或孤兒應用</span>
+              組織級治理架構以 Govern 為核心
+              <span>NIST AI RMF 1.0（2023）：Strong governance can drive and enhanc</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 定期稽核結果回饋修訂 Step 1 開發規範與元件庫">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">稽核回饋／修正治理規範</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(34) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(34)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗企業導入 No-Code/Low-Code 後最常見的治理與管理風險識別（影子 IT 與上線管控缺失），屬 AI 應用規劃管理常識。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要從四個症狀歸納共同根因，比單點定義題多一步抽象；但錯項都明顯只覆蓋部分症狀，仍屬情境推理而非技術計算。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否能從「重複建置、資料不一、未審核上線、權限混亂」等現象，穿透表象歸納出「缺乏統一治理與上線管理機制」的根本原因。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否從一堆「表象症狀」反推共同根因——缺乏統一開發與上線治理；三個錯項分別把治理問題誤歸為平台自主性、呈現標準、整合能力，都是實務上常見的單點歸因。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#NoCode治理</span>
-            <span class="hash-tag">#影子IT</span>
-            <span class="hash-tag">#CoE卓越中心</span>
-            <span class="hash-tag">#上線審查機制</span>
-            <span class="hash-tag">#初級第二科(34)</span>
+            <span class="hash-tag">市民開發（citizen development）治理</span>
+            <span class="hash-tag">影子 IT（shadow IT）</span>
+            <span class="hash-tag">生命週期治理</span>
+            <span class="hash-tag">審核／上線流程</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. 低程式碼治理與 CoE 架構：Gartner Enterprise LCAP Research</strong><br>
-            Gartner 指出缺乏集中治理的公民開發將快速累積 Shadow IT，建議透過 Center of Excellence（CoE）與環境護欄落實「以賦能替代封鎖」。<br>依據：Gartner Low-Code Governance 框架（查核：2026-11-26）
+            <strong>市民開發需端到端生命週期治理</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 平台生命週期與環境控管實務：Microsoft Power Platform CoE / Mendix Control Tower</strong><br>
-            企業平台皆設計環境隔離、DLP 政策與 ALM 審核流程，以解決重複應用與權限混亂。<br>依據：官方治理白皮書原則（查核：2026-11-26）
+            <strong>未治理的市民開發造成影子 IT 與治理債</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>治理需含政策、權限、稽核</strong><br>
+            一致
           </div>
         </div>
       </article>

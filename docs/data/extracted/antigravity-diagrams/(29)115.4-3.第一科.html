@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 115.4-3.第一科.(29) 題目解析與架構圖｜場景：保險理賠風險模型的驗證流程需**可重現**以利稽核；使用 k-fo…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 115.4-3.第一科.(29) 題目解析與架構圖：場景：保險理賠風險模型的驗證流程需**可重現**以利稽核；使用 k-fo…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司建置理賠風險預測模型，主管要求模型驗證流程需具備可重現性，以符合模型治理與稽核要求。若模型驗證採用包含隨機資料切分的 k-fold 交叉驗證，下列何者最能確保每次執行時樣本分割結果一致？&#x27;]</li>
+              <li>場景：保險理賠風險模型的驗證流程需**可重現**以利稽核；使用 k-fold 交叉驗證且涉及**隨機資料切分**，問如何讓每次分割結果一致。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">可重現性（reproducibility）</span>
+              <span class="pill">隨機資料切分</span>
+              <span class="pill">Random Seed／random_state</span>
+              <span class="pill">KFold</span>
+              <span class="pill">稽核；對照關鍵字：特徵數量</span>
+              <span class="pill">k 值</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司建置理賠風險預測模型，主管要求模型驗證流程需具備可重現性，以符合模型治理與稽核要求。若模型驗證採用包含隨機資料切分的 k-fold 交叉驗證，下列何者最能確保每次執行時樣本分割結果一致？&#x27;]
+            <strong>題幹重點：</strong>某保險公司建置理賠風險預測模型，主管要求模型驗證流程需具備可重現性，以符合模型治理與稽核要求。若模型驗證採用包含隨機資料切分的 k-fold 交叉驗證，下列何者最能確保每次執行時樣本分割結果一致？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 固定隨機數種子)</strong> scikit-learn 的 KFold 提供 `random_state` 參數；官方詞彙說明 random_state 控制隨機數生成器的種子，固定後可多次執行得到相同結果。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題目出現「每次執行結果一致」「可重現」「稽核重放」→ 先找 random seed／random_state；若問「降低變異／更細緻評估」才考慮增加 folds 或重複交叉驗證；若問「提升預測能力」才考慮特徵工程，與切分可重現無關；補充：scikit-learn 的 KFold 在 shuffle=True 時才會使用 random_state；本題已明說「包含隨機資料切分」，因此固定種子正是關鍵
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 增加特徵數量) ❌ 錯誤</span>
+              增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 把 5 折提高為 10 折) ❌ 錯誤</span>
+              改變 k 會改變 folds 數量與分割方式，但每次仍可能因未固定種子而不同；且提高 k 不等於可重現。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 重複多次取平均) ❌ 錯誤</span>
+              多次平均可降低評估變異，但每次分割仍可能不同；稽核要求的是「同一分割可重放」，平均結果無法保證這一點。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題目出現「每次執行結果一致」「可重現」「稽核重放」→ 先找 random seed／random_state；若問「降低變異／更細緻評估」才考慮增加 folds 或重複交叉驗證；若問「提升預測能力」才考慮特徵工程，與切分可重現無關；補充：scikit-learn 的 KFold 在 shuffle=True 時才會使用 random_state；本題已明說「包含隨機資料切分」，因此固定種子正是關鍵
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>KFold 與 random_state</strong></td>
+                  <td>已查證</td>
+                  <td>說明 shuffle 為 True 時可用 random_state 控制切分</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>random_state 定義</strong></td>
+                  <td>已查證</td>
+                  <td>界定種子用於控制隨機數生成器，使多次呼叫結果相同</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>交叉驗證</strong></td>
+                  <td>已查證</td>
+                  <td>說明 k-fold 將資料切成 k 份輪流驗證</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>重現性概念</strong></td>
+                  <td>已查證</td>
+                  <td>對照可重現實驗需要固定隨機條件</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>KFold 與 random_state</strong>：說明 shuffle 為 True 時可用 random_state 控制切分</li>
+              <li><strong>random_state 定義</strong>：界定種子用於控制隨機數生成器，使多次呼叫結果相同</li>
+              <li><strong>交叉驗證</strong>：說明 k-fold 將資料切成 k 份輪流驗證</li>
+              <li><strong>重現性概念</strong>：對照可重現實驗需要固定隨機條件</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題目出現「每次執行結果一致」「可重現」「稽核重放」→ 先找 random seed／random_state；若問「降低變異／更細緻評估」才考慮增加 folds 或重複交叉驗證；若問「提升預測能力」才考慮特徵工程，與切分可重現無關；補充：scikit-learn 的 KFold 在 shuffle=True 時才會使用 random_state；本題已明說「包含隨機資料切分」，因此固定種子正是關鍵
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              辨識需求
+              <span>題幹要求每次執行樣本分割結果一致，屬可重現性問題</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 KFold 文件
+              <span>scikit-learn：KFold 在 shuffle=True 時可用 random_state 控制切分</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查 random_state 詞彙
+              <span>scikit-learn：random_state 是隨機數生成器的種子，固定可多次得到相同結果</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              評估 B
+              <span>固定種子直接滿足「同一分割可重放」</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接點出「隨機資料切分」與「每次分割一致」，固定隨機種子是標準做法；屬基礎治理觀念題。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「模型治理／稽核所需的再現性」與「隨機切分種子」連結，而不是誤以為增加 folds、平均或特徵就能讓分割一致。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">可重現性（reproducibility）</span>
+            <span class="hash-tag">隨機資料切分</span>
+            <span class="hash-tag">Random Seed／random_state</span>
+            <span class="hash-tag">KFold</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>KFold 的 random_state 控制切分</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>random_state 固定可重現結果</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>k-fold 交叉驗證基本概念</strong><br>
+            一致
           </div>
         </div>
       </article>

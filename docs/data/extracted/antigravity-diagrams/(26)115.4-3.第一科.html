@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(26) 題目解析與架構圖｜第 26 題</title>
+  <title>初級 115.4-3.第一科.(26) 題目解析與架構圖｜場景：電商退貨預測模型從第 1 個 Epoch 表現不佳，到第 50 個…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(26) 題目解析與架構圖：第 26 題</h1>
+      <h1>初級 115.4-3.第一科.(26) 題目解析與架構圖：場景：電商退貨預測模型從第 1 個 Epoch 表現不佳，到第 50 個…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第 1 個 Epoch（輪次）時預測表現不佳，隨著訓練進行，內部參數不斷被自動更新，到第 50 個 Epoch 時預測準確度已大幅提升。模型在訓練過程中，主要根據下列哪一項資訊決定模型參數的更新方向？&#x27;]</li>
+              <li>場景：電商退貨預測模型從第 1 個 Epoch 表現不佳，到第 50 個 Epoch 準確度提升；題幹問訓練中**內部參數更新方向**的主要依據。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">訓練過程</span>
+              <span class="pill">參數自動更新</span>
+              <span class="pill">損失函數梯度</span>
+              <span class="pill">梯度下降</span>
+              <span class="pill">Epoch</span>
+              <span class="pill">準確率只是結果觀察；對照關鍵字：激活函數輸出</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第 1 個 Epoch（輪次）時預測表現不佳，隨著訓練進行，內部參數不斷被自動更新，到第 50 個 Epoch 時預測準確度已大幅提升。模型在訓練過程中，主要根據下列哪一項資訊決定模型參數的更新方向？&#x27;]
+            <strong>題幹重點：</strong>某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第 1 個 Epoch（輪次）時預測表現不佳，隨著訓練進行，內部參數不斷被自動更新，到第 50 個 Epoch 時預測準確度已大幅提升。模型在訓練過程中，主要根據下列哪一項資訊決定模型參數的更新方向？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 計算損失函數梯度並反向更新)</strong> IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度，並朝梯度反方向調整參數以逐步降低損失。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「訓練中自動更新參數」「更新方向」「最小化損失」→ 優先聯想損失函數梯度與梯度下降；先問「是否可微分且直接對應優化目標」；損失函數與梯度是，Accuracy 通常不是；Activation Function 負責非線性與輸出轉換，不是更新依據；Optimizer 是把梯度轉為更新步驟的方法，但方向根源仍是梯度
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 激活函數輸出值直接決定方向) ❌ 錯誤</span>
+              激活函數提供非線性映射與輸出訊號，本身不是優化目標；參數更新方向來自損失對參數的梯度，而非激活值大小。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 依目前權重大小自動調整方向) ❌ 錯誤</span>
+              權重大小是參數現況，不是更新方向的依據；同一權重值在不同資料與損失表面上可能需要不同方向。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 依每次 Epoch 的 Accuracy 變化直接更新) ❌ 錯誤</span>
+              Accuracy 是評估指標，通常不適合直接當作可微分的訓練訊號；更新方向由可微損失函數的梯度決定，Accuracy 提升是結果而非依據。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「訓練中自動更新參數」「更新方向」「最小化損失」→ 優先聯想損失函數梯度與梯度下降；先問「是否可微分且直接對應優化目標」；損失函數與梯度是，Accuracy 通常不是；Activation Function 負責非線性與輸出轉換，不是更新依據；Optimizer 是把梯度轉為更新步驟的方法，但方向根源仍是梯度
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>梯度下降定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明以損失函數梯度調整模型權重、逐步逼近最小損失</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>損失與優化</strong></td>
+                  <td>已查證</td>
+                  <td>界定損失函數衡量預測與正確答案的偏差，優化即最小化損失</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>優化方法綜覽</strong></td>
+                  <td>已查證</td>
+                  <td>整理梯度下降及其變體如何依梯度更新參數</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>激活函數角色</strong></td>
+                  <td>已查證</td>
+                  <td>對照激活函數負責.nonlinear 輸出轉換，不等同訓練目標</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>梯度下降定義</strong>：說明以損失函數梯度調整模型權重、逐步逼近最小損失</li>
+              <li><strong>損失與優化</strong>：界定損失函數衡量預測與正確答案的偏差，優化即最小化損失</li>
+              <li><strong>優化方法綜覽</strong>：整理梯度下降及其變體如何依梯度更新參數</li>
+              <li><strong>激活函數角色</strong>：對照激活函數負責.nonlinear 輸出轉換，不等同訓練目標</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「訓練中自動更新參數」「更新方向」「最小化損失」→ 優先聯想損失函數梯度與梯度下降；先問「是否可微分且直接對應優化目標」；損失函數與梯度是，Accuracy 通常不是；Activation Function 負責非線性與輸出轉換，不是更新依據；Optimizer 是把梯度轉為更新步驟的方法，但方向根源仍是梯度
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查梯度下降定義
+              <span>IBM：gradient descent 使用損失函數對參數的梯度來調整權重，目標是最小化損失</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查損失函數角色
+              <span>IBM：loss function 衡量模型預測與 ground truth 的偏差，優化即調整參數降低損失</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「參數不斷被自動更新」「更新方向」直接對應梯度下降中的參數更新步驟</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>激活函數輸出不是優化目標，也未計算損失對參數的敏感度</span>
             </div>
           </div>
 
@@ -651,8 +668,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(26)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>梯度下降是核心概念，但四個選項都圍繞訓練流程，需分清「優化依據」與「評估／激活／狀態」，比單純定義題多一步判別。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗初級考生是否真正理解深度學習訓練迴圈，而不是只看 Accuracy 上升就誤認 Accuracy 是更新依據；同時區分激活函數、權重狀態與優化訊號。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">訓練過程</span>
+            <span class="hash-tag">參數自動更新</span>
+            <span class="hash-tag">損失函數梯度</span>
+            <span class="hash-tag">梯度下降</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>梯度下降以損失梯度更新參數</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>損失函數衡量預測與真實值偏差並供優化</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>梯度優化演算法以梯度調整模型參數</strong><br>
+            一致
           </div>
         </div>
       </article>

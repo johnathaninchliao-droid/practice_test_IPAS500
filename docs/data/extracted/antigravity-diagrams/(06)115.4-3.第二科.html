@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(06) 題目解析與架構圖｜第 06 題</title>
+  <title>初級 115.4-3.第二科.(06) 題目解析與架構圖｜場景：精密機械廠想用 Low-Code 做智慧排程，但核心是多年累積、需…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(06) 題目解析與架構圖：第 06 題</h1>
+      <h1>初級 115.4-3.第二科.(06) 題目解析與架構圖：場景：精密機械廠想用 Low-Code 做智慧排程，但核心是多年累積、需…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某精密機械製造廠計劃開發一套智慧生產排程系統，希望採用 Low-Code 平台縮短開發時程。然而，系統核心需實作企業多年累積的專屬排程演算法，且演算法需依不同生產條件進行大量客製化調整。若僅考量 Low-Code 平台原生能力，下列何者最可能成為開發上的限制？&#x27;]</li>
+              <li>場景：精密機械廠想用 Low-Code 做智慧排程，但核心是多年累積、需依不同生產條件大量調整的專屬演算法；題目問「僅使用平台原生能力」時最可能的限制。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Low-Code</span>
+              <span class="pill">通用元件與流程設計</span>
+              <span class="pill">專屬演算法</span>
+              <span class="pill">高度客製化</span>
+              <span class="pill">自行撰寫程式碼</span>
+              <span class="pill">搭配 Pro-Code</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某精密機械製造廠計劃開發一套智慧生產排程系統，希望採用 Low-Code 平台縮短開發時程。然而，系統核心需實作企業多年累積的專屬排程演算法，且演算法需依不同生產條件進行大量客製化調整。若僅考量 Low-Code 平台原生能力，下列何者最可能成為開發上的限制？&#x27;]
+            <strong>題幹重點：</strong>某精密機械製造廠計劃開發一套智慧生產排程系統，希望採用 Low-Code 平台縮短開發時程。然而，系統核心需實作企業多年累積的專屬排程演算法，且演算法需依不同生產條件進行大量客製化調整。若僅考量 Low-Code 平台原生能力，下列何者最可能成為開發上的限制？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問痛點是否在題幹：「專屬演算法、大量客製化」才是主軸；低碼的強項是通用流程與表單；遇到「企業獨有、演算法密集」就往「需搭配 Pro-Code／自訂程式碼」選；出現「全部都要重來／完全不支援／只能單一使用者」等絕對化字眼，先當錯項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 平台不支援 ERP／MES 整合需重建資料) ❌ 錯誤</span>
+              題幹沒有說平台不能串接 ERP／MES，更沒有「重新建置所有資料」的線索；微軟官方文件反而指出 Power Automate 有數百個連接器可串接外部系統。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 專屬複雜演算法仍需自寫程式或搭配傳統開發) **最正確**</span>
+              微軟 Learn 指出複雜邏輯的背景工作可能不適合低碼，建議把邏輯集中在 API、由低碼呼叫；Hirzel（CACM 2023）亦指出低碼在程式變複雜時容易猜錯使用者意圖。與題幹「專屬、大量客製化的演算法」完全吻合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 介面不能調整且無甘特圖或儀表板) ❌ 錯誤</span>
+              題幹未談介面配置或甘特圖；低碼平台通常具備儀表板與圖表元件，此為無據錯項。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 僅支援單一使用者無協同與權限控管) ❌ 錯誤</span>
+              低碼平台支援多使用者與權限控管是基本能力；題幹完全沒有協同或權限問題。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問痛點是否在題幹：「專屬演算法、大量客製化」才是主軸；低碼的強項是通用流程與表單；遇到「企業獨有、演算法密集」就往「需搭配 Pro-Code／自訂程式碼」選；出現「全部都要重來／完全不支援／只能單一使用者」等絕對化字眼，先當錯項
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>通用元件與客製化邊界</strong></td>
+                  <td>已查證</td>
+                  <td>指出複雜邏輯背景工作可集中於 API、由低碼呼叫，對應需搭配傳統開發</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>低碼的適用範圍</strong></td>
+                  <td>已查證</td>
+                  <td>說明低碼適合規則明確、例外少的任務；程式複雜時猜錯意圖的風險上升</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>低碼平台定位</strong></td>
+                  <td>已查證</td>
+                  <td>界定低碼以視覺化與可重用元件為主，仍可加自訂程式碼支援複雜需求</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>通用元件與客製化邊界</strong>：指出複雜邏輯背景工作可集中於 API、由低碼呼叫，對應需搭配傳統開發</li>
+              <li><strong>低碼的適用範圍</strong>：說明低碼適合規則明確、例外少的任務；程式複雜時猜錯意圖的風險上升</li>
+              <li><strong>低碼平台定位</strong>：界定低碼以視覺化與可重用元件為主，仍可加自訂程式碼支援複雜需求</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問痛點是否在題幹：「專屬演算法、大量客製化」才是主軸；低碼的強項是通用流程與表單；遇到「企業獨有、演算法密集」就往「需搭配 Pro-Code／自訂程式碼」選；出現「全部都要重來／完全不支援／只能單一使用者」等絕對化字眼，先當錯項
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              摘出題幹痛點
+              <span>核心是多年累積、需依不同生產條件大量客製化調整的專屬排程演算法</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查低碼適用邊界
+              <span>Microsoft Learn：複雜邏輯背景工作可集中在 API；Hirzel：低碼適合規則明確、例外少的任務</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>題幹未提 ERP／MES 整合，且平台通常有連接器</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>題幹未提介面或圖表，低碼平台多具備儀表板能力</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(06) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(06)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接點出「專屬演算法、需大量客製化調整」，B 幾乎是逐字改寫；三個錯項都偏離主軸，刪去法即可。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生理解 Low-Code 的甜蜜點與邊界：通用流程快，但企業專屬且需大量調整的演算法仍要回歸專業程式開發；同時排除把痛點誤換成整合、介面或權限的錯項。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Low-Code</span>
+            <span class="hash-tag">通用元件與流程設計</span>
+            <span class="hash-tag">專屬演算法</span>
+            <span class="hash-tag">高度客製化</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>複雜邏輯可改由 API 搭配傳統程式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>低碼在複雜程式下猜錯意圖的風險</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>低碼以視覺化與少量程式擴充為主</strong><br>
+            一致
           </div>
         </div>
       </article>

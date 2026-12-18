@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(44) 題目解析與架構圖｜第 44 題</title>
+  <title>初級 115.4-3.第一科.(44) 題目解析與架構圖｜場景：離線手機 App 要在 RAM 與電池限制下執行微型語言模型，部署…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(44) 題目解析與架構圖：第 44 題</h1>
+      <h1>初級 115.4-3.第一科.(44) 題目解析與架構圖：場景：離線手機 App 要在 RAM 與電池限制下執行微型語言模型，部署…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某軟體公司計劃開發一款手機 App，需要在沒有網路的環境下，也能在手機本機端（邊緣裝置）執行微型大語言模型來提供即時語音翻譯服務。考量到行動裝置的記憶體（RAM）容量限制以及電池續航力，工程師建議在部署前先對模型進行模型量化（Quantization）處理。請問關於此作法所帶來的預期效益與影響，下列敘述何者最正確？&#x27;]</li>
+              <li>場景：離線手機 App 要在 RAM 與電池限制下執行微型語言模型，部署前做**模型量化**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">降低精度換取體積／記憶體／延遲</span>
+              <span class="pill">可能輕微影響準確度</span>
+              <span class="pill">本機推論；對照關鍵字：必須連雲端</span>
+              <span class="pill">完全無損</span>
+              <span class="pill">自動增參數</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某軟體公司計劃開發一款手機 App，需要在沒有網路的環境下，也能在手機本機端（邊緣裝置）執行微型大語言模型來提供即時語音翻譯服務。考量到行動裝置的記憶體（RAM）容量限制以及電池續航力，工程師建議在部署前先對模型進行模型量化（Quantization）處理。請問關於此作法所帶來的預期效益與影響，下列敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>某軟體公司計劃開發一款手機 App，需要在沒有網路的環境下，也能在手機本機端（邊緣裝置）執行微型大語言模型來提供即時語音翻譯服務。考量到行動裝置的記憶體（RAM）容量限制以及電池續航力，工程師建議在部署前先對模型進行模型量化（Quantization）處理。請問關於此作法所帶來的預期效益與影響，下列敘述何者最正確？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 縮小體積與記憶體、加速推論、品質可能略降)</strong> LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「量化 quantization／INT8／定點數」→ 想到精度降低、體積變小、推論更快；量化不是無損壓縮，通常要評估準確度是否可接受；邊緣部署的目的正是本機推論，不應假設必須連回雲端；看到「完全不影響」「自動增加參數」等絕對化或反向說法，應排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 必須連雲端校正) ❌ 不符合</span>
+              量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 完全不影響品質) ❌ 不符合</span>
+              Google LiteRT 文件指出最佳化可能「以少量準確度為代價」；Wikipedia 亦說明量化會引入精度損失（distortion）。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 自動動態增加參數) ❌ 不符合</span>
+              量化是降低數值精度以縮小模型，不會增加參數數量；此說法與量化方向相反。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「量化 quantization／INT8／定點數」→ 想到精度降低、體積變小、推論更快；量化不是無損壓縮，通常要評估準確度是否可接受；邊緣部署的目的正是本機推論，不應假設必須連回雲端；看到「完全不影響」「自動增加參數」等絕對化或反向說法，應排除
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>邊緣最佳化</strong></td>
+                  <td>已查證</td>
+                  <td>說明邊緣裝置記憶體與算力有限，最佳化可縮小模型體積、降低延遲，可能犧牲準確度</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>精度損失</strong></td>
+                  <td>已查證</td>
+                  <td>說明量化以較少位元表示數值，會引入精度損失（distortion）</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>延遲與儲存</strong></td>
+                  <td>已查證</td>
+                  <td>說明較小模型佔用較少儲存空間並降低單次推論延遲</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>邊緣最佳化</strong>：說明邊緣裝置記憶體與算力有限，最佳化可縮小模型體積、降低延遲，可能犧牲準確度</li>
+              <li><strong>精度損失</strong>：說明量化以較少位元表示數值，會引入精度損失（distortion）</li>
+              <li><strong>延遲與儲存</strong>：說明較小模型佔用較少儲存空間並降低單次推論延遲</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「量化 quantization／INT8／定點數」→ 想到精度降低、體積變小、推論更快；量化不是無損壓縮，通常要評估準確度是否可接受；邊緣部署的目的正是本機推論，不應假設必須連回雲端；看到「完全不影響」「自動增加參數」等絕對化或反向說法，應排除
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查量化效益
+              <span>Google AI Edge：最佳化可縮小模型體積、降低推論延遲，適合記憶體與算力有限的邊緣裝置</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查品質代價
+              <span>Google AI Edge：部分最佳化可能以少量準確度為代價；Wikipedia：量化造成精度損失</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              逐步驗算（體積）
+              <span>以 FP32（每參數 32 位元）改為 INT8（8 位元）為例：32 ÷ 8 = 4，權重儲存約降為原來的 1/4（未</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>量化支援本機獨立推論，不需連雲端校正</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(44) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(44)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「RAM 限制、電池續航」直接指向體積與速度，且 D 是唯一提到品質可能略降的誠實選項。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解量化在邊緣部署中的效率收益與準確度取捨，而不是把它當成無損壓縮或雲端依賴技術。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">降低精度換取體積／記憶體／延遲</span>
+            <span class="hash-tag">可能輕微影響準確度</span>
+            <span class="hash-tag">本機推論；對照關鍵字：必須連雲端</span>
+            <span class="hash-tag">完全無損</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>邊緣最佳化可縮小體積並降低延遲</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>最佳化可能犧牲少量準確度</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>量化造成精度損失</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(16) 題目解析與架構圖｜第 16 題</title>
+  <title>初級 115.4-2.第一科.(16) 題目解析與架構圖｜場景：企業集團在多領域導入 AI，題目要求辨識「異常檢測（Anomaly…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(16) 題目解析與架構圖：第 16 題</h1>
+      <h1>初級 115.4-2.第一科.(16) 題目解析與架構圖：場景：企業集團在多領域導入 AI，題目要求辨識「異常檢測（Anomaly…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業集團在多個領域導入 AI 技術，應用於不同業務場景。請問下列哪一項最符合異常檢測（Anomaly Detection）的主要應用目標？&#x27;]</li>
+              <li>場景：企業集團在多領域導入 AI，題目要求辨識「異常檢測（Anomaly Detection）」的**主要應用目標**，而不是分群、違約預測或管理報表。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">異常檢測／離群值偵測（outlier detection）</span>
+              <span class="pill">偏離正常行為模式</span>
+              <span class="pill">即時預警故障</span>
+              <span class="pill">設備感測資料</span>
+              <span class="pill">對照項：客群分群（cluster）</span>
+              <span class="pill">違約預測（supervised classification）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業集團在多個領域導入 AI 技術，應用於不同業務場景。請問下列哪一項最符合異常檢測（Anomaly Detection）的主要應用目標？&#x27;]
+            <strong>題幹重點：</strong>某企業集團在多個領域導入 AI 技術，應用於不同業務場景。請問下列哪一項最符合異常檢測（Anomaly Detection）的主要應用目標？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 感測訊號偏離預警)</strong> Wikipedia 定義異常檢測為「辨識顯著偏離多數資料、且不符合明確正常行為定義的稀有項目、事件或觀測值」；D 的「與正常運作模式顯著偏離的訊號，以預警可能故障」正是此定義的工業應用，也對應 scikit-learn 所稱 unsupervised anomaly detection。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「異常檢測／anomaly detection／outlier detection」→ 直接聯想「稀有、偏離正常、預警」，優先找「即時偵測偏離訊號」的選項；看到「分群」→ 集群分析；看到「已標註歷史資料預測標籤」→ 監督式分類；看到「儀表板追蹤 KPI」→ 描述性分析
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 消費分群) ❌ 不符合</span>
+              「依偏好分群」是集群分析（clustering），目的在把相似個體聚在一起，不是找出偏離常態的少數異常點；scikit-learn 明白指出異常值不能形成密集群集，異常檢測假設異常位於低密度區域。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 違約預測) ❌ 不符合</span>
+              以歷史交易與客戶資料預測違約，屬**監督式學習的分類任務**（有明確標註「違約／未違約」），不是「找出與正常模式偏離的未知異常」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C KPI 儀表板) ❌ 不符合</span>
+              彙整數據供管理層追蹤指標，屬描述性分析與視覺化報表，沒有「偵測偏離並發出預警」的判定機制。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「異常檢測／anomaly detection／outlier detection」→ 直接聯想「稀有、偏離正常、預警」，優先找「即時偵測偏離訊號」的選項；看到「分群」→ 集群分析；看到「已標註歷史資料預測標籤」→ 監督式分類；看到「儀表板追蹤 KPI」→ 描述性分析
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Anomaly detection 定義</strong></td>
+                  <td>已查證</td>
+                  <td>辨識顯著偏離多數資料、不符合正常行為定義的稀有事件；對應「即時偵測偏離訊號」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>異常值與正常值密度差異</strong></td>
+                  <td>已查證</td>
+                  <td>說明 outlier detection 又稱 unsupervised anomaly detection；異常位於低密度區域，不能形成密集群集，用來排除 A</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與監督式分類的區別</strong></td>
+                  <td>已查證</td>
+                  <td>監督式學習需有標註輸入—輸出對，用來排除 B 的違約預測</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>工業預警目的</strong></td>
+                  <td>已查證</td>
+                  <td>異常檢測常見於網路入侵、設備故障等預警場景，支撐 D的「預警可能故障」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Anomaly detection 定義</strong>：辨識顯著偏離多數資料、不符合正常行為定義的稀有事件；對應「即時偵測偏離訊號」</li>
+              <li><strong>異常值與正常值密度差異</strong>：說明 outlier detection 又稱 unsupervised anomaly detection；異常位於低密度區域，不能形成密集群集，用來排除 A 的分群</li>
+              <li><strong>與監督式分類的區別</strong>：監督式學習需有標註輸入—輸出對，用來排除 B 的違約預測</li>
+              <li><strong>工業預警目的</strong>：異常檢測常見於網路入侵、設備故障等預警場景，支撐 D的「預警可能故障」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「異常檢測／anomaly detection／outlier detection」→ 直接聯想「稀有、偏離正常、預警」，優先找「即時偵測偏離訊號」的選項；看到「分群」→ 集群分析；看到「已標註歷史資料預測標籤」→ 監督式分類；看到「儀表板追蹤 KPI」→ 描述性分析
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查異常檢測定義
+              <span>Wikipedia：anomaly detection 是辨識稀有、顯著偏離多數資料且不符合良好定義的正常行為之項目、事</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查實務技術文件
+              <span>scikit-learn：outlier detection 與 novelty detection 都用於 anoma</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題幹「主要應用目標」
+              <span>題幹要求「主要目標」，D 的「偏離正常運作模式＋預警故障」與定義逐字對應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>分群是把相似樣本聚集，不是找低密度異常點（scikit-learn 明確對比）</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(16) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(16)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>四選項皆為常見 AI 應用，但只有 D 出現「顯著偏離＋預警」的異常檢測關鍵要素，屬定義直接對應題，無須計算或法規判斷。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「異常檢測」與其他常見 AI 任務（分群、分類預測、報表視覺化）區分開來；初級第一科常以「定義辨識」方式出題，必須抓住「稀有偏離＋預警」的核心，而不是被「都有用到 AI」迷惑。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">異常檢測／離群值偵測（outlier detection）</span>
+            <span class="hash-tag">偏離正常行為模式</span>
+            <span class="hash-tag">即時預警故障</span>
+            <span class="hash-tag">設備感測資料</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>異常檢測定義：稀有、偏離正常行為</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>異常檢測又稱非監督式異常偵測；異常位於低密度區</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>監督式學習需有標註資料（排除 B）</strong><br>
+            一致
           </div>
         </div>
       </article>

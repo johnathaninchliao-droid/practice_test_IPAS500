@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(10) 題目解析與架構圖｜第 10 題</title>
+  <title>初級 115.4-3.第二科.(10) 題目解析與架構圖｜場景：同一個退款 Agent 同時使用兩張圖：一張隨案件動態建立、供本次…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(10) 題目解析與架構圖：第 10 題</h1>
+      <h1>初級 115.4-3.第二科.(10) 題目解析與架構圖：場景：同一個退款 Agent 同時使用兩張圖：一張隨案件動態建立、供本次…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某AI Agent在處理客戶退款申請時，會先根據案件內容，自動建立一份僅供本次案件使用的解決方案圖（Solution Graph），作為後續 AI Agent協作與任務安排的依據；系統同時也維護一份長期保存的知識圖（Knowledge Graph），供各項任務查詢使用。下列何者最能說明兩者的主要差異？&#x27;]</li>
+              <li>場景：同一個退款 Agent 同時使用兩張圖：一張隨案件動態建立、供本次任務安排與協作；另一張長期保存、供所有任務查詢。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Solution Graph（解決方案圖）</span>
+              <span class="pill">Knowledge Graph（知識圖）</span>
+              <span class="pill">任務依賴</span>
+              <span class="pill">暫時性／永久性</span>
+              <span class="pill">結構化知識</span>
+              <span class="pill">可跨任務重用</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某AI Agent在處理客戶退款申請時，會先根據案件內容，自動建立一份僅供本次案件使用的解決方案圖（Solution Graph），作為後續 AI Agent協作與任務安排的依據；系統同時也維護一份長期保存的知識圖（Knowledge Graph），供各項任務查詢使用。下列何者最能說明兩者的主要差異？&#x27;]
+            <strong>題幹重點：</strong>某AI Agent在處理客戶退款申請時，會先根據案件內容，自動建立一份僅供本次案件使用的解決方案圖（Solution Graph），作為後續 AI Agent協作與任務安排的依據；系統同時也維護一份長期保存的知識圖（Knowledge Graph），供各項任務查詢使用。下列何者最能說明兩者的主要差異？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「這張圖是為了一次任務，還是長期共用？」；任務編排圖等於子任務、順序、依賴；知識圖等於實體、關係、可重用的結構化知識；看到「可互相取代」通常錯：資料結構相同不等於用途相同
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 兩者角色對調) ❌ 錯誤</span>
+              恰好把兩者對調：題幹說解決方案圖「僅供本次案件使用」，知識圖才是「長期保存、供各項任務查詢」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 任務安排與依賴對比共用結構化知識) **最正確**</span>
+              知識圖的通用定義是以圖結構保存實體、事件與關係的知識庫；解決方案圖依題幹是本次任務的子任務安排與依賴。兩者角色與生命週期不同，B 正確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 兩者皆保存長期知識) ❌ 錯誤</span>
+              解決方案圖不是長期保存知識的替代品；題幹已明確它僅供本次案件使用。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 同樣是圖故可互相取代) ❌ 錯誤</span>
+              兩者都可用圖表示，但「表示形式相同」不代表可互換；一個是任務編排、一個是知識庫，語意不同。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「這張圖是為了一次任務，還是長期共用？」；任務編排圖等於子任務、順序、依賴；知識圖等於實體、關係、可重用的結構化知識；看到「可互相取代」通常錯：資料結構相同不等於用途相同
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>知識圖定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義為以圖結構表示實體與關係的知識庫，對應長期共用的結構化知識</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>任務分解與計畫</strong></td>
+                  <td>已查證</td>
+                  <td>說明把整體任務拆成子任務並依計畫執行，對應解決方案圖的任務安排</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>動態任務編排</strong></td>
+                  <td>已查證</td>
+                  <td>orchestrator-workers 由中心模型動態分解任務並綜合結果，印證本次任務專屬的編排角色</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>知識圖定義</strong>：定義為以圖結構表示實體與關係的知識庫，對應長期共用的結構化知識</li>
+              <li><strong>任務分解與計畫</strong>：說明把整體任務拆成子任務並依計畫執行，對應解決方案圖的任務安排</li>
+              <li><strong>動態任務編排</strong>：orchestrator-workers 由中心模型動態分解任務並綜合結果，印證本次任務專屬的編排角色</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「這張圖是為了一次任務，還是長期共用？」；任務編排圖等於子任務、順序、依賴；知識圖等於實體、關係、可重用的結構化知識；看到「可互相取代」通常錯：資料結構相同不等於用途相同
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              標出題幹的生命週期線索
+              <span>解決方案圖僅供本次案件；知識圖長期保存、供各項任務查詢</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查知識圖通用定義
+              <span>Wikipedia：以圖結構表示實體、事件與關係的知識庫</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查任務分解文獻
+              <span>Plan-and-Solve：先擬計畫把任務拆成子任務再執行；Anthropic：orchestrator 動態分解任務</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>把兩者角色完全對調，與題幹矛盾</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(10) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(10)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分兩種圖的角色，但題幹已用「僅供本次案件」與「長期保存、供各項任務」給出明確線索；A 是對調、D 是絕對化，仍可用刪去法。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「一次性任務編排圖」與「長期共用知識圖」的角色與生命週期，並避免被「都是 Graph 所以可互換」的形式聯想誤導。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Solution Graph（解決方案圖）</span>
+            <span class="hash-tag">Knowledge Graph（知識圖）</span>
+            <span class="hash-tag">任務依賴</span>
+            <span class="hash-tag">暫時性／永久性</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>知識圖為圖結構知識庫</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>先計畫再拆解子任務</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>中心模型動態分解與綜合</strong><br>
+            一致
           </div>
         </div>
       </article>

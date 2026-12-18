@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(34) 題目解析與架構圖｜第 34 題</title>
+  <title>初級 115.4-2.第二科.(34) 題目解析與架構圖｜場景：新創 AI 客服，只有少量標準問答範例；要比較 **少樣本提示（f…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(34) 題目解析與架構圖：第 34 題</h1>
+      <h1>初級 115.4-2.第二科.(34) 題目解析與架構圖：場景：新創 AI 客服，只有少量標準問答範例；要比較 **少樣本提示（f…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某新創公司正在開發一套 AI 客服系統，由於產品剛上線，目前僅能蒐集到少量的標準問答範例。技術團隊希望在資料有限的情況下，仍能有效提升模型回應品質，並評估不同方法對開發成本與彈性的影響。請問下列對少樣本提示（Few-shot Prompting）與少樣本微調（Few-shot Fine-tuning）兩種方法的比較，何者最為正確？&#x27;]</li>
+              <li>場景：新創 AI 客服，只有少量標準問答範例；要比較 **少樣本提示（few-shot prompting）** 與 **少樣本微調（few-shot fine-tuning）** 在成本、彈性、資料有限下的差異。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">過擬合（overfitting）風險</span>
+              <span class="pill">無需額外訓練（no weight update）</span>
+              <span class="pill">in-context learning vs 權重更新</span>
+              <span class="pill">Brown et al. 2020</span>
+              <span class="pill">導入成本與彈性</span>
+              <span class="pill">絕對化字眼（必然／只能／皆無效益）是錯誤訊號</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某新創公司正在開發一套 AI 客服系統，由於產品剛上線，目前僅能蒐集到少量的標準問答範例。技術團隊希望在資料有限的情況下，仍能有效提升模型回應品質，並評估不同方法對開發成本與彈性的影響。請問下列對少樣本提示（Few-shot Prompting）與少樣本微調（Few-shot Fine-tuning）兩種方法的比較，何者最為正確？&#x27;]
+            <strong>題幹重點：</strong>某新創公司正在開發一套 AI 客服系統，由於產品剛上線，目前僅能蒐集到少量的標準問答範例。技術團隊希望在資料有限的情況下，仍能有效提升模型回應品質，並評估不同方法對開發成本與彈性的影響。請問下列對少樣本提示（Few-shot Prompting）與少樣本微調（Few-shot Fine-tuning）兩種方法的比較，何者最為正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「few-shot prompting vs fine-tuning 比較」→ 找「微調＝改權重→過擬合風險；提示＝不改權重→免訓練、彈性高」；出現「必然／只能／皆無效益」等絕對字眼，通常可排除；資料有限時，提示的成本與彈性優勢明顯；微調可行但需防過擬合，不可一刀切說不能用
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 極少樣本只能用 prompting，fine-tuning 必然過擬合而無法用) ❌ 錯誤</span>
+              「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並非「必然無法使用」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 微調需留意過擬合；提示無需額外訓練即可提升部分表現) **最正確**</span>
+              準確描述兩者本質差異：微調會更新權重，資料少時須防過擬合；few-shot prompting 只提供脈絡示範，不需訓練即可改善部分任務。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 兩者本質相同，差異僅在例子提供的時機) ❌ 錯誤</span>
+              本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）；成本、彈性、風險都不同。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 模型夠強後兩者皆無效益) ❌ 錯誤</span>
+              即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「few-shot prompting vs fine-tuning 比較」→ 找「微調＝改權重→過擬合風險；提示＝不改權重→免訓練、彈性高」；出現「必然／只能／皆無效益」等絕對字眼，通常可排除；資料有限時，提示的成本與彈性優勢明顯；微調可行但需防過擬合，不可一刀切說不能用
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Few-shot prompting</strong></td>
+                  <td>已查證</td>
+                  <td>以提示中的少量示範進行 in-context learning，不更新模型權重</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Few-shot fine-tuning 與過擬</strong></td>
+                  <td>已查證</td>
+                  <td>探討少量樣本下微調的過擬合風險，以及與 in-context learning 的成本／效益取捨</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>技術定義與使用情境</strong></td>
+                  <td>已查證</td>
+                  <td>few-shot prompting 適合資料有限、快速迭代；fine-tuning 適合灌輸新技能或固定行為</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>兩者比較研究</strong></td>
+                  <td>已查證</td>
+                  <td>實證比較微調與 few-shot prompting 的交互作用，顯示二者可互補而非二選一</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Few-shot prompting</strong>：以提示中的少量示範進行 in-context learning，不更新模型權重</li>
+              <li><strong>Few-shot fine-tuning 與過擬合</strong>：探討少量樣本下微調的過擬合風險，以及與 in-context learning 的成本／效益取捨</li>
+              <li><strong>技術定義與使用情境</strong>：few-shot prompting 適合資料有限、快速迭代；fine-tuning 適合灌輸新技能或固定行為</li>
+              <li><strong>兩者比較研究</strong>：實證比較微調與 few-shot prompting 的交互作用，顯示二者可互補而非二選一</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「few-shot prompting vs fine-tuning 比較」→ 找「微調＝改權重→過擬合風險；提示＝不改權重→免訓練、彈性高」；出現「必然／只能／皆無效益」等絕對字眼，通常可排除；資料有限時，提示的成本與彈性優勢明顯；微調可行但需防過擬合，不可一刀切說不能用
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              Prompting 不改權重、無需訓練
+              <span>Brown et al.（2020）；promptingguide.ai</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              Fine-tuning 更新權重，樣本少易過擬合
+              <span>OpenAI 社群；ACM PEARC 2025；arXiv:2508.04063</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              A「必然過擬合而無法使用」過度絕對
+              <span>可透過正則化、早停等緩解；與上述來源比對</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              C「本質相同」忽略權重更新與否
+              <span>與上述來源比對</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(34) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(34)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解兩種方法的本質差異與過擬合概念；三個錯項雖都偏絕對，但 A 的「必然過擬合」對初學者具有一定迷惑性。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「提示」與「微調」的本質差異（是否更新權重）、資料有限時的取捨（成本、彈性、過擬合），並能排除「必然／只能／皆無效益」等絕對化敘述。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">過擬合（overfitting）風險</span>
+            <span class="hash-tag">無需額外訓練（no weight update）</span>
+            <span class="hash-tag">in-context learning vs 權重更新</span>
+            <span class="hash-tag">Brown et al. 2020</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Few-shot prompting 定義與代表論文</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>少量樣本下微調的過擬合與取捨</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>兩者可互補</strong><br>
+            一致
           </div>
         </div>
       </article>

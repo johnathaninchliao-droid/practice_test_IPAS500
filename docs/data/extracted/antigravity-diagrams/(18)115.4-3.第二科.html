@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(18) 題目解析與架構圖｜第 18 題</title>
+  <title>初級 115.4-3.第二科.(18) 題目解析與架構圖｜場景：為了讓合約分析更準而提高思考預算，題目問「通常的權衡」。思考越久，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(18) 題目解析與架構圖：第 18 題</h1>
+      <h1>初級 115.4-3.第二科.(18) 題目解析與架構圖：場景：為了讓合約分析更準而提高思考預算，題目問「通常的權衡」。思考越久，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業讓 AI代理（AI Agent）處理複雜法律合約分析，為了提升分析品質與邏輯準確度，工程師決定提高模型可使用的思考預算（Thinking Budget）。此項調整通常會帶來下列何種權衡（Trade-off）？&#x27;]</li>
+              <li>場景：為了讓合約分析更準而提高思考預算，題目問「通常的權衡」。思考越久，token 用越多、回覆越慢，這是延遲與成本的取捨。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Thinking Budget（思考預算）</span>
+              <span class="pill">推理 token</span>
+              <span class="pill">延遲（Latency）</span>
+              <span class="pill">成本權衡</span>
+              <span class="pill">Reasoning effort</span>
+              <span class="pill">較高品質代價</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業讓 AI代理（AI Agent）處理複雜法律合約分析，為了提升分析品質與邏輯準確度，工程師決定提高模型可使用的思考預算（Thinking Budget）。此項調整通常會帶來下列何種權衡（Trade-off）？&#x27;]
+            <strong>題幹重點：</strong>某企業讓 AI代理（AI Agent）處理複雜法律合約分析，為了提升分析品質與邏輯準確度，工程師決定提高模型可使用的思考預算（Thinking Budget）。此項調整通常會帶來下列何種權衡（Trade-off）？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「提高思考預算／reasoning effort／extended thinking」→ 想「品質換延遲與成本」；延遲敏感場景選低 effort；複雜推理才選高 effort；別把溫度、上下文視窗、幻覺率的的效果混為一談
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 增加幻覺機率) ❌ 錯誤</span>
+              提高思考預算的目的正是改善推理品質，不是增加幻覺；官方文件反而說較高 effort 用來處理更難任務。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 縮減上下文視窗) ❌ 錯誤</span>
+              Thinking Budget 改變的是推理時可用 token，不是模型單次上下文視窗容量。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 降低創意與多樣性) ❌ 錯誤</span>
+              思考預算主要影響推理深度，不是用來壓抑創意；創意多樣性主要由溫度控制。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 增加延遲與推理成本) **最正確**</span>
+              OpenAI 指出 reasoning effort 越高，token 使用越多，且需 Extra latency and cost；Google 也把高 thinking level 描述為使用最多 token、可換取較高延遲。Anthropic 提到過度思考會膨脹 token 並拖慢回覆。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「提高思考預算／reasoning effort／extended thinking」→ 想「品質換延遲與成本」；延遲敏感場景選低 effort；複雜推理才選高 effort；別把溫度、上下文視窗、幻覺率的的效果混為一談
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>推理努力與成本</strong></td>
+                  <td>已查證</td>
+                  <td>說明高 effort 需額外延遲與成本，低 effort 偏速度與較少 token</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>思考層級與 token</strong></td>
+                  <td>已查證</td>
+                  <td>列出 low 最低延遲、xhigh 最多 token 且延遲較高</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>過度思考的代價</strong></td>
+                  <td>已查證</td>
+                  <td>指出過度思考會膨脹 thinking token 並拖慢回覆</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>推理努力與成本</strong>：說明高 effort 需額外延遲與成本，低 effort 偏速度與較少 token</li>
+              <li><strong>思考層級與 token</strong>：列出 low 最低延遲、xhigh 最多 token 且延遲較高</li>
+              <li><strong>過度思考的代價</strong>：指出過度思考會膨脹 thinking token 並拖慢回覆</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「提高思考預算／reasoning effort／extended thinking」→ 想「品質換延遲與成本」；延遲敏感場景選低 effort；複雜推理才選高 effort；別把溫度、上下文視窗、幻覺率的的效果混為一談
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              辨識調整項
+              <span>提高的是思考預算／推理 effort，不是溫度或視窗</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方說明
+              <span>OpenAI：高 effort 換品質但增加延遲與成本；Google：高 thinking level 用最多 toke</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>增厚思考是為了降低錯誤，不是增加幻覺</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>思考 token 不改變上下文視窗大小</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(18) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(18)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道思考預算的本質是更多推理 token；一旦掌握「多想＝慢又貴」，三個錯項都屬參數混淆。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解推理增強的代價是延遲與成本，而不是幻覺、上下文容量或創意；這是 AI 應用規劃中常見的資源權衡題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Thinking Budget（思考預算）</span>
+            <span class="hash-tag">推理 token</span>
+            <span class="hash-tag">延遲（Latency）</span>
+            <span class="hash-tag">成本權衡</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Reasoning effort 的延遲與成本</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Thinking level 與 token／延遲</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>過度思考膨脹 token 並拖慢回覆</strong><br>
+            一致
           </div>
         </div>
       </article>

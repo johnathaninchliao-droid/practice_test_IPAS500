@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第二科.(12) 題目解析與架構圖｜第 12 題</title>
+  <title>初級 115.4-4.第二科.(12) 題目解析與架構圖｜設備維修手冊 RAG；故障處理含『適用機型、故障現象、檢查條件、處理步驟…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第二科.(12) 題目解析與架構圖：第 12 題</h1>
+      <h1>初級 115.4-4.第二科.(12) 題目解析與架構圖：設備維修手冊 RAG；故障處理含『適用機型、故障現象、檢查條件、處理步驟…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某公司將設備維修手冊建立為 RAG 知識庫。手冊中的故障處理通常包含「適用機 型、故障現象、檢查條件、處理步驟」等連續內容。測試發現，系統常能找到包含 故障名稱的片段，卻漏掉緊接其後的重要處理條件。若主要問題來自文件切分方式， 下列調整何者最適當？&#x27;, &#x27;- (A) 依固定字數切成更短片段，使故障名稱更容易單獨被檢索到；&#x27;, &#x27;- (B) 依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文；&#x27;, &#x27;- (C) 將所有手冊合併成單一大型文件，每次完整提供給模型進行判斷；&#x27;, &#x27;- (D) 移除處理條件較多的段落，使每個片段只保留主要故障與處理方式&#x27;]</li>
+              <li>設備維修手冊 RAG；故障處理含『適用機型、故障現象、檢查條件、處理步驟』連續內容；找到故障名稱卻漏掉後續處理條件。問題在文件切分。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第二科</span>
+              <span class="pill">RAG</span>
+              <span class="pill">chunking</span>
+              <span class="pill">文件結構</span>
+              <span class="pill">語意單元</span>
+              <span class="pill">保留上下文</span>
+              <span class="pill">重疊</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某公司將設備維修手冊建立為 RAG 知識庫。手冊中的故障處理通常包含「適用機 型、故障現象、檢查條件、處理步驟」等連續內容。測試發現，系統常能找到包含 故障名稱的片段，卻漏掉緊接其後的重要處理條件。若主要問題來自文件切分方式， 下列調整何者最適當？&#x27;, &#x27;- (A) 依固定字數切成更短片段，使故障名稱更容易單獨被檢索到；&#x27;, &#x27;- (B) 依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文；&#x27;, &#x27;- (C) 將所有手冊合併成單一大型文件，每次完整提供給模型進行判斷；&#x27;, &#x27;- (D) 移除處理條件較多的段落，使每個片段只保留主要故障與處理方式&#x27;]
+            <strong>題幹重點：</strong>某公司將設備維修手冊建立為 RAG 知識庫。手冊中的故障處理通常包含「適用機 型、故障現象、檢查條件、處理步驟」等連續內容。測試發現，系統常能找到包含 故障名稱的片段，卻漏掉緊接其後的重要處理條件。若主要問題來自文件切分方式， 下列調整何者最適當？ - (A) 依固定字數切成更短片段，使故障名稱更容易單獨被檢索到； - (B) 依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文； - (C) 將所有手冊合併成單一大型文件，每次完整提供給模型進行判斷； - (D) 移除處理條件較多的段落，使每個片段只保留主要故障與處理方式
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              chunking 依結構/語意 + overlap 保留上下文
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A)) 錯誤</span>
+              固定字數切更短反而更易切斷連續條件。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B)) 正確</span>
+              依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C)) 錯誤</span>
+              合併單一大文件不利檢索且超 context。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">((D)) 錯誤</span>
+              移除處理條件丟失資訊。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              chunking 依結構/語意 + overlap 保留上下文
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：非參數記憶檢索；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Content preparation/chun</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：chunking、語意 ranking；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Automatic chunking</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：文件切分提升準確；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG</strong>：設計目的/依據：非參數記憶檢索；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
+              <li><strong>Content preparation/chunking</strong>：設計目的/依據：chunking、語意 ranking；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
+              <li><strong>Automatic chunking</strong>：設計目的/依據：文件切分提升準確；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            chunking 依結構/語意 + overlap 保留上下文
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第二科</span>
+              切分導致漏條件
+              <span>原始題幹</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              結構/語意切分+overlap
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +647,9 @@
         <header class="foot-head">初級 115.4-4.第二科.(12) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第二科.(12)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需理解切分對檢索影響</p>
+          <p><strong>評估理由：</strong>範圍評估：115.4-4.第二科 50 題中之第 12 題；本題為應用/推理題非單純記憶，評定如上（非人工核准）。</p>
         </div>
       </article>
 
@@ -662,7 +659,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗 RAG 切分策略。關鍵字：chunking、語意單元、上下文。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第二科</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">chunking</span>
+            <span class="hash-tag">文件結構</span>
+            <span class="hash-tag">語意單元</span>
           </div>
         </div>
       </article>
@@ -671,8 +671,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第二科
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
           </div>
         </div>
       </article>

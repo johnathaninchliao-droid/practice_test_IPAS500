@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-2.第二科.(25) 題目解析與架構圖｜場景：企業設計 AI Agent，評估是否採用 ReAct（Reason…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-2.第二科.(25) 題目解析與架構圖：場景：企業設計 AI Agent，評估是否採用 ReAct（Reason…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業在設計 AI 代理（AI Agent）時，需判斷是否採用 ReAct（Reason and Act）架構。下列哪一種情境最適合使用 ReAct 技術？&#x27;]</li>
+              <li>場景：企業設計 AI Agent，評估是否採用 ReAct（Reason and Act）；四情境分別是固定批次、規則判斷、既定流程查詢、需自行判斷資訊充分性並調整查詢方向。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">ReAct（Reason＋Act）</span>
+              <span class="pill">推理與行動交織</span>
+              <span class="pill">動態調整查詢</span>
+              <span class="pill">知識密集任務</span>
+              <span class="pill">固定流程／規則式對照</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業在設計 AI 代理（AI Agent）時，需判斷是否採用 ReAct（Reason and Act）架構。下列哪一種情境最適合使用 ReAct 技術？&#x27;]
+            <strong>題幹重點：</strong>某企業在設計 AI 代理（AI Agent）時，需判斷是否採用 ReAct（Reason and Act）架構。下列哪一種情境最適合使用 ReAct 技術？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 自行判斷資訊是否足夠並調整方向)</strong> ReAct 論文示範代理在推理與行動間切換，依觀察結果決定下一步；D 正是需要動態資訊蒐集與方向調整的知識密集任務。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不確定、需自行判斷、調整查詢方向、邊做邊想」，首選 ReAct；看到「固定、既定、規則明確」則用一般自動化即可
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 固定格式批次翻譯) ❌ 不適合</span>
+              流程明確且步驟固定，用一般自動化或批次處理即可，不需推理與行動交織。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 既有規則判斷退貨) ❌ 不適合</span>
+              規則式 if-then 判斷屬傳統自動化，非 ReAct 的優勢場景。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 依既定流程多步查詢) ⚠️ 次優</span>
+              雖有多步查詢，但「既定流程」意味路徑固定，未充分發揮 ReAct 的動態推理調整。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不確定、需自行判斷、調整查詢方向、邊做邊想」，首選 ReAct；看到「固定、既定、規則明確」則用一般自動化即可
             </div>
           </div>
 
@@ -548,24 +552,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>ReAct</strong></td>
+                  <td>已查證</td>
+                  <td>讓模型交織推理軌跡與行動，依外部回饋調整下一步</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>ReAct 官方介紹</strong></td>
+                  <td>已查證</td>
+                  <td>說明推理與行動協同，適用需要動態資訊取得與決策的任務</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +576,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>ReAct</strong>：讓模型交織推理軌跡與行動，依外部回饋調整下一步</li>
+              <li><strong>ReAct 官方介紹</strong>：說明推理與行動協同，適用需要動態資訊取得與決策的任務</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不確定、需自行判斷、調整查詢方向、邊做邊想」，首選 ReAct；看到「固定、既定、規則明確」則用一般自動化即可
           </div>
         </div>
       </article>
@@ -611,8 +606,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認題目
+              <span>問何種情境最適合 ReAct</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +615,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查代表論文
+              <span>Yao et al.（2022）：推理與行動交織，依觀察決定下一步</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +624,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照選項
+              <span>D 需自行判斷資訊是否足夠並調整方向，正符合動態推理與行動</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除其他
+              <span>A／B 固定流程或規則；C 既有流程，不需動態調整</span>
             </div>
           </div>
 
@@ -650,9 +654,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(25) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(25)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解 ReAct 的核心價值在於動態調整，且 (C) 與 (D) 相近，必須比較「既定流程」與「自行判斷」的差異。</p>
         </div>
       </article>
 
@@ -662,7 +666,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否掌握 ReAct 的適用邊界：適合需要「邊推理邊行動、依結果調整」的不確定任務，而非流程固定或規則明確的場景。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">ReAct（Reason＋Act）</span>
+            <span class="hash-tag">推理與行動交織</span>
+            <span class="hash-tag">動態調整查詢</span>
+            <span class="hash-tag">知識密集任務</span>
           </div>
         </div>
       </article>
@@ -671,8 +678,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>ReAct 推理與行動交織</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>ReAct 適用動態任務</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(18) 題目解析與架構圖｜第 18 題</title>
+  <title>初級 115.4-2.第一科.(18) 題目解析與架構圖｜場景：工業感測器溫度**時序資料**約 5% 遺漏，原因已確認是短暫失聯…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(18) 題目解析與架構圖：第 18 題</h1>
+      <h1>初級 115.4-2.第一科.(18) 題目解析與架構圖：場景：工業感測器溫度**時序資料**約 5% 遺漏，原因已確認是短暫失聯…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某工業感測器回傳溫度時序資料，約 5% 出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下列何種填補方式最為合適？&#x27;]</li>
+              <li>場景：工業感測器溫度**時序資料**約 5% 遺漏，原因已確認是短暫失聯、**不是設備異常**；補值時必須避免製造出「看似異常」的人造數值，並尊重資料隨時間連續變化的特性。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">時間連續性</span>
+              <span class="pill">線性插補（linear interpolation）</span>
+              <span class="pill">不引入虛假異常</span>
+              <span class="pill">短暫失聯</span>
+              <span class="pill">對照項：補 0（人為極端值）</span>
+              <span class="pill">平均值填補（抹平時序變化）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某工業感測器回傳溫度時序資料，約 5% 出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下列何種填補方式最為合適？&#x27;]
+            <strong>題幹重點：</strong>某工業感測器回傳溫度時序資料，約 5% 出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下列何種填補方式最為合適？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B 前後時間點線性插補)</strong> pandas 官方文件說明 `Series.interpolate()`／`DataFrame.interpolate()` 以多種插值方法填補 NA；線性插補取相鄰前後觀測值連成直線估計缺口，保留時間連續性與局部趨勢，不會憑空插入極端值。2025 年 PMC 的時序補值基準研究亦指出，線性插補在各種遺漏比例下表現最佳。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹出現「時序／時間連續性／前後時間點」→ 優先在「插值（interpolation）」類方法中找答案；題幹出現「不引入虛假異常／不可製造極端值」→ 排除補 0、補固定哨兵值（如 −999）；平均值／中位數填補適用於缺失機制與時間無關的情境；一旦強調時間依賴，就不是首選；刪除只有在缺失比例很低且分析不需連續時間軸時才勉強可行，本題的「需保留時間連續性」直接排除 D
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 全補 0) ❌ 不符合</span>
+              溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常」，此舉恰好製造虛假低溫異常。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 補整份平均值) ❌ 不符合</span>
+              平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值取代隨時間變動的觀測，可能掩蓋真實變化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 刪除含遺漏值時間點) ❌ 不符合</span>
+              直接刪除會讓時間軸出現斷點，破壞時序相鄰關係；本題遺漏率僅約 5%，刪除既損失資訊又不利後續時間序列分析。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹出現「時序／時間連續性／前後時間點」→ 優先在「插值（interpolation）」類方法中找答案；題幹出現「不引入虛假異常／不可製造極端值」→ 排除補 0、補固定哨兵值（如 −999）；平均值／中位數填補適用於缺失機制與時間無關的情境；一旦強調時間依賴，就不是首選；刪除只有在缺失比例很低且分析不需連續時間軸時才勉強可行，本題的「需保留時間連續性」直接排除 D
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>插值補值機制</strong></td>
+                  <td>已查證</td>
+                  <td>`interpolate()` 以線性等多種方法填補 NA；線性法利用相鄰已知點估計缺口</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>線性插補在時序補值中的表現</strong></td>
+                  <td>已查證</td>
+                  <td>實證指出線性插補在各遺漏比例下表現最佳，支撐 B 的優先性</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>其他常見方法對照</strong></td>
+                  <td>已查證</td>
+                  <td>說明平均值填補等方法在時序場景的排名較不穩定，用來排除 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>連續性需求</strong></td>
+                  <td>已查證</td>
+                  <td>時序資料強調時間順序與相鄰觀測的依賴關係，用來排除 D 的刪除造成斷點</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>插值補值機制</strong>：`interpolate()` 以線性等多種方法填補 NA；線性法利用相鄰已知點估計缺口</li>
+              <li><strong>線性插補在時序補值中的表現</strong>：實證指出線性插補在各遺漏比例下表現最佳，支撐 B 的優先性</li>
+              <li><strong>其他常見方法對照</strong>：說明平均值填補等方法在時序場景的排名較不穩定，用來排除 C</li>
+              <li><strong>連續性需求</strong>：時序資料強調時間順序與相鄰觀測的依賴關係，用來排除 D 的刪除造成斷點</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹出現「時序／時間連續性／前後時間點」→ 優先在「插值（interpolation）」類方法中找答案；題幹出現「不引入虛假異常／不可製造極端值」→ 排除補 0、補固定哨兵值（如 −999）；平均值／中位數填補適用於缺失機制與時間無關的情境；一旦強調時間依賴，就不是首選；刪除只有在缺失比例很低且分析不需連續時間軸時才勉強可行，本題的「需保留時間連續性」直接排除 D
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查插值定義
+              <span>pandas 官方文件：`DataFrame.interpolate()`／`Series.interpolate()`</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查實證比較
+              <span>PMC 2025 時序補值基準研究：Linear interpolation performed the best ac</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題幹「時間連續性」
+              <span>插值正是利用相鄰時間點的連續關係；平均值與補 0 都非隨時間變動</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              比對題幹「不引入虛假異常」
+              <span>補 0 會在人為低溫處製造極端值，直接違反此條件</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(18) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(18)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已提示「時間連續性」與「不引入虛假異常」兩個線索，線性插補是直觀答案；只需比較四種補值策略的基本性質，無需計算。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「補值方法要配合資料型態與缺失成因」；工業感測器資料的缺失常被誤判為設備異常，若補值方式不當反而製造假異常，因此考點在「時序連續性 → 插值」的對應。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">時間連續性</span>
+            <span class="hash-tag">線性插補（linear interpolation）</span>
+            <span class="hash-tag">不引入虛假異常</span>
+            <span class="hash-tag">短暫失聯</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>pandas interpolate() 以插值法填補 NA</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>線性插補在時序補值實證中表現最佳</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>平均值／眾數等替代方法在時序場景較不穩定</strong><br>
+            一致
           </div>
         </div>
       </article>

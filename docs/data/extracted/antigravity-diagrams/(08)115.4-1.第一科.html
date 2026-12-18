@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(08) 題目解析與架構圖｜第 08 題</title>
+  <title>初級 115.4-1.第一科.(08) 題目解析與架構圖｜場景：零售購買機率預測，同時有大量稀疏類別特徵與數值特徵；既要記住「已出…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(08) 題目解析與架構圖：第 08 題</h1>
+      <h1>初級 115.4-1.第一科.(08) 題目解析與架構圖：場景：零售購買機率預測，同時有大量稀疏類別特徵與數值特徵；既要記住「已出…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某零售企業在建置機器學習模型預測顧客購買機率時，資料同時包含大量稀疏類別特徵與數值型特徵。團隊希望模型既能學習過去已出現的特徵組合規律，也能對未出現的特徵組合做出合理預測。下列哪一種模型架構最適合此類需求？&#x27;]</li>
+              <li>場景：零售購買機率預測，同時有大量稀疏類別特徵與數值特徵；既要記住「已出現的組合規律」，又要對「未出現的組合」合理推測。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">稀疏類別特徵</span>
+              <span class="pill">數值型特徵</span>
+              <span class="pill">memorization（記憶）</span>
+              <span class="pill">generalization（泛化）</span>
+              <span class="pill">未出現的特徵組合</span>
+              <span class="pill">寬深模型（Wide and Deep）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某零售企業在建置機器學習模型預測顧客購買機率時，資料同時包含大量稀疏類別特徵與數值型特徵。團隊希望模型既能學習過去已出現的特徵組合規律，也能對未出現的特徵組合做出合理預測。下列哪一種模型架構最適合此類需求？&#x27;]
+            <strong>題幹重點：</strong>某零售企業在建置機器學習模型預測顧客購買機率時，資料同時包含大量稀疏類別特徵與數值型特徵。團隊希望模型既能學習過去已出現的特徵組合規律，也能對未出現的特徵組合做出合理預測。下列哪一種模型架構最適合此類需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 寬深模型)</strong> Cheng et al.（2016）提出 Wide &amp; Deep：wide 部分（線性＋交叉）負責 **memorization** 已出現的特徵組合，deep 部分（embedding＋DNN）負責 **generalization** 到未見組合；正是題幹兩項需求的對應。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「稀疏類別＋數值特徵、已出現組合＋未出現組合」→ Wide and Deep；看到「記住常見組合（memorization）」→ wide／線性部分；看到「推廣到未見組合（generalization）」→ deep／embedding 部分；看到單一模型且題目強調「兩者兼顧」→ 選結合架構，而非單一模型
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 線性迴歸) ❌ 不足</span>
+              線性模型善於 memorization（稀疏特徵的線性組合），但缺乏深層的非線性 generalization，無法對未見組合做合理推測。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 決策樹) ❌ 不足</span>
+              決策樹可學交互規則，但對高維稀疏類別特徵的記憶能力與泛化平衡不如 Wide &amp; Deep 的雙塔設計。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C SVM) ❌ 不足</span>
+              SVM 以核技巧分類，未專門針對「稀疏類別＋密集數值」的記憶／泛化雙需求設計。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「稀疏類別＋數值特徵、已出現組合＋未出現組合」→ Wide and Deep；看到「記住常見組合（memorization）」→ wide／線性部分；看到「推廣到未見組合（generalization）」→ deep／embedding 部分；看到單一模型且題目強調「兩者兼顧」→ 選結合架構，而非單一模型
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Wide &amp; Deep 原始論文</strong></td>
+                  <td>已查證</td>
+                  <td>結合wide（memorization）與deep（generalization），用於稀疏輸入的推薦／分類</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Google 官方技術說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明 wide 記住已出現特徵交互、deep 泛化到未見組合</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方 TensorFlow 教程</strong></td>
+                  <td>已查證</td>
+                  <td>示範以 categorical／sparse 特徵實作此架構</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Wide &amp; Deep 原始論文</strong>：結合wide（memorization）與deep（generalization），用於稀疏輸入的推薦／分類</li>
+              <li><strong>Google 官方技術說明</strong>：說明 wide 記住已出現特徵交互、deep 泛化到未見組合</li>
+              <li><strong>官方 TensorFlow 教程</strong>：示範以 categorical／sparse 特徵實作此架構</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「稀疏類別＋數值特徵、已出現組合＋未出現組合」→ Wide and Deep；看到「記住常見組合（memorization）」→ wide／線性部分；看到「推廣到未見組合（generalization）」→ deep／embedding 部分；看到單一模型且題目強調「兩者兼顧」→ 選結合架構，而非單一模型
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              查原始論文摘要
+              <span>Cheng et al. (2016)：wide 部分記憶稀疏特徵交互，deep 部分泛化到未見組合</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 Google 官方說明
+              <span>Wide 負責 memorization、Deep 負責 generalization，用於大規模稀疏輸入</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定題幹需求
+              <span>「已出現組合規律」= memorization；「未出現組合合理預測」= generalization → 剛好對應 W</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              判定 A/B/C
+              <span>單一模型，無同時 결합 memorize＋generalize 的雙塔設計 → 排除</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(08) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(08)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需知道 Wide &amp; Deep 的雙塔設計動機，但不能只靠「稀疏類別」關鍵詞（Q7 的 One-hot 也與類別有關）；屬概念理解題。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 Wide &amp; Deep 的設計動機（memorization＋generalization），而不是只把它當成某個「比較厲害的模型」名稱。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">稀疏類別特徵</span>
+            <span class="hash-tag">數值型特徵</span>
+            <span class="hash-tag">memorization（記憶）</span>
+            <span class="hash-tag">generalization（泛化）</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>Wide &amp; Deep 論文（2016）與雙塔動機</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>memorization／generalization 官方說明</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(31) 題目解析與架構圖｜RAG 檢索增強生成</title>
+  <title>初級 115.4-1.第二科.(31) 題目解析與架構圖｜場景：有機農場有**十年的私有病蟲害防治文件**（症狀描述、防治方法、效…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先 5 步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,113 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(31) 題目解析與架構圖：檢索增強生成（RAG）與向量資料庫</h1>
-      <span class="top-meta">Antigravity 試做版面｜套用 115.4-1.(08) 標準配置</span>
+      <h1>初級 115.4-1.第二科.(31) 題目解析與架構圖：場景：有機農場有**十年的私有病蟲害防治文件**（症狀描述、防治方法、效…</h1>
+      <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（有機農場十年私有文件問答）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>資料資產：</strong>某有機農場累積<mark class="kw-mark">十年病蟲害防治紀錄文件</mark>，涵蓋不同作物的<mark class="kw-mark">病害症狀描述</mark>、<mark class="kw-mark">防治方法</mark>與<mark class="kw-mark">效果評估</mark>。</li>
-              <li><strong>使用情境：</strong>農民在田間輸入作物異常症狀，AI 助手須<mark class="kw-mark">快速檢索</mark>相近歷史案例並給予可信防治建議。</li>
-              <li><strong>核心限制：</strong>資料屬<mark class="kw-mark-blue">農場私有專有知識</mark>，且十年檔案體積龐大、未來仍會持續累積新防治紀錄。</li>
+              <li>場景：有機農場有**十年的私有病蟲害防治文件**（症狀描述、防治方法、效果評估），希望農民描述症狀後，AI 助手能給出**防治建議並引用歷史案例**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">十年防治紀錄</span>
-              <span class="pill">私有知識庫</span>
-              <span class="pill">作物症狀比對</span>
-              <span class="pill">RAG 技術</span>
+              <span class="pill">私有／專屬文件</span>
+              <span class="pill">歷史案例</span>
+              <span class="pill">RAG</span>
               <span class="pill">向量資料庫</span>
+              <span class="pill">embeddings</span>
+              <span class="pill">大語言模型生成</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>技術選型命題：</strong>如何在「不遺漏十年私有病例」且「控制提示詞長度與幻覺風險」的前提下，讓 LLM 精準回答？
+            <strong>題幹重點：</strong>某有機農場累積了十年的病蟲害防治紀錄文件，包含不同作物的病害症狀描述、防治方法和效果評估。農場主人希望建立一個 AI 助手，能根據農民描述的作物症狀，快速提供相關的防治建議和歷史案例。下列哪一種技術最適合解決這個需求？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 C 項 vs 錯置選項 A/B/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(C) RAG＋向量資料庫結合 LLM</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>先將十年文件切分並轉為語意向量存入<mark class="kw-mark">向量資料庫</mark>；農民提問時先做<mark class="kw-mark">語意檢索</mark>抓出最相關病例，再交給 LLM 生成回覆。</li>
-              <li><strong>網路比對優勢：</strong>相較純預訓練模型（A）、全塞提示詞（B）與僅給 3–5 範例（D），RAG 兼具<strong>私有事實依據</strong>、<strong>低幻覺</strong>與<strong>可隨時增補新紀錄</strong>三大優勢。</li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹出現「累積多年內部文件 / 歷史案例庫 / 須依症狀或關鍵敘述查詢並生成建議」→ 鎖定 <strong>RAG＋向量資料庫</strong>！
+              題目出現專有／內部文件、歷史紀錄、會更新的資訊；要求引用來源或案例、而非只生成通用回答；選項出現「全部放進提示詞」→ 先想到 context window 限制而排除；選項只給 3–5 個範例 → 那是 few-shot，不是知識庫
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 直接使用 ChatGPT 預訓練知識：</span>
-              <mark class="kw-mark-red">通用參數記憶</mark>不含農場十年專有病蟲害紀錄與藥效實績，遇冷門或在地案例極易產生<mark class="kw-mark-red">事實幻覺</mark>。
+              <span class="opt-tag">(A 直接用 ChatGPT 預訓練知識) ❌ 錯誤</span>
+              預訓練知識是通用、靜態的參數記憶，不含該農場十年私有紀錄，也無法引用其歷史案例；RAG 的設計正是為了解決「知識密集型」與專有資料問題（ Lewis et al., 2020）。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (B) 將所有文件加入系統提示詞中：</span>
-              十年文件遠超一般經濟可控範圍，除 <mark class="kw-mark-red">Context Window 與 Token 成本</mark>暴增外，實證顯示長文會發生 <mark class="kw-mark-red">Lost in the Middle（中段遺漏）</mark>，檢索效果劣於 RAG。
+              <span class="opt-tag">(B 把**所有**文件加進系統提示詞) ❌ 錯誤</span>
+              模型有 **context window（token）上限**，OpenAI 官方指南明確提醒「Models can only handle so much data within the context」；整批文件塞入會超限、成本高且摻入大量無關雜訊。正確做法是按需檢索相關片段。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) Few-shot 提示提供 3–5 個病害案例：</span>
-              <mark class="kw-mark-red">少樣本學習</mark>主要用來示範「輸出格式或推理方式」，3–5 筆範例完全無法承載<mark class="kw-mark-red">十年多作物全量知識庫</mark>。
+              <span class="opt-tag">(C RAG：文件建向量資料庫＋LLM 生成) **最正確**</span>
+              RAG 由檢索器從非參數記憶（向量索引）找出相關文件，再與原提示拼接交給生成器產出答案；promptingguide 指出此做法「makes RAG adaptive for situations where facts could evolve over time」，正對應本題的專有紀錄與歷史案例。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D few-shot，提示詞給 3–5 個案例) ❌ 錯誤</span>
+              Few-shot 是在提示中放少數輸入／輸出範例，引導模型「學會模式與輸出格式」（OpenAI Prompt engineering guide）；3–5 個案例不等於可查詢的完整十年案例庫。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（RAG 雙記憶與四選項場景差異）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【RAG 雙記憶核心原理】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. 參數記憶（Parametric）：</strong>預訓練 LLM 負責語言理解、歸納與流暢回覆。<br>
-              <strong>2. 非參數記憶（Non-Parametric）：</strong>向量資料庫儲存農場文件向量，透過內積／餘弦相似度 <code>sim(q, p) = E_Q(q)ᵀ E_P(p)</code> 精準召回 Top-k 病例。
+              題目出現專有／內部文件、歷史紀錄、會更新的資訊；要求引用來源或案例、而非只生成通用回答；選項出現「全部放進提示詞」→ 先想到 context window 限制而排除；選項只給 3–5 個範例 → 那是 few-shot，不是知識庫
             </div>
           </div>
 
@@ -572,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>純預訓練知識</td>
-                  <td>只適合通用常識；缺私有資料</td>
+                  <td><strong>RAG 原始架構</strong></td>
+                  <td>已查證</td>
+                  <td>以 pretrained seq2seq 作為 parametric memory、dense vector index 作為 non-parametric m</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>全量塞入 Prompt</td>
-                  <td>資料一多即高延遲且中段遺漏</td>
+                  <td><strong>向量資料庫＋LLM 的檢索生成</strong></td>
+                  <td>已查證</td>
+                  <td>把文件轉成 embeddings 存入向量庫，查詢時取回相關片段注入提示，提升事實一致性、支援專有資料並降低幻覺</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td><strong>RAG＋向量庫</strong></td>
-                  <td><strong>海量私有案例精準檢索正解</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>Few-shot 範例</td>
-                  <td>僅教模型模仿格式，非知識檢索</td>
+                  <td><strong>上下文窗口限制</strong></td>
+                  <td>已查證</td>
+                  <td>說明模型單次 generation 可處理的 token 有限，因此不能把十年文件全數塞入系統提示</td>
                 </tr>
               </tbody>
             </table>
@@ -597,155 +577,128 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（農業 AI 助手落地架構）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>離線建庫（Indexing）：</strong>將十年 PDF / 紀錄依「作物別、病害名稱、年份、防治成效」做結構化切塊（Chunking）與中繼資料標記，轉成 Embedding 存入向量資料庫。</li>
-              <li><strong>線上檢索（Retrieval）：</strong>農民輸入田間症狀（如葉斑、蟲害特徵），先召回歷史高相似案例，必要時結合關鍵字（BM25）混合檢索。</li>
-              <li><strong>可追溯生成（Grounding）：</strong>提示詞要求 LLM 僅依檢索出的農場歷史案例與評估報告彙整建議，並標註來源年份與施作結果。</li>
-              <li><strong>持續維運：</strong>每次新防治施作完成後，直接增量新增該筆文件向量即可更新知識庫，無需重訓模型。</li>
+              <li><strong>RAG 原始架構</strong>：以 pretrained seq2seq 作為 parametric memory、dense vector index 作為 non-parametric memory，讓知識密集型任務不必重新訓練整個模型即可更新知識</li>
+              <li><strong>向量資料庫＋LLM 的檢索生成</strong>：把文件轉成 embeddings 存入向量庫，查詢時取回相關片段注入提示，提升事實一致性、支援專有資料並降低幻覺</li>
+              <li><strong>上下文窗口限制</strong>：說明模型單次 generation 可處理的 token 有限，因此不能把十年文件全數塞入系統提示</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            題目出現專有／內部文件、歷史紀錄、會更新的資訊；要求引用來源或案例、而非只生成通用回答；選項出現「全部放進提示詞」→ 先想到 context window 限制而排除；選項只給 3–5 個範例 → 那是 few-shot，不是知識庫
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先 5 步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（農場 RAG 建置 5 大步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 整理與切分十年防治紀錄
-              <span>保留作物、症狀、方法、成效欄位</span>
+              需求是「專有文件＋引用歷史案例」→ 屬知識密集型、需外部非參數記憶
+              <span>Lewis et al. (2020)：RAG 結合 pretrained generator 與 dense vect</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
                 <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-
             <div class="step-item">
-              Step 2 向量化並建立向量資料庫
-              <span>Embedding 編碼與索引建置</span>
+              向量庫存文件、檢索後拼接提示、由 LLM 生成 → 正是 C 的敘述
+              <span>promptingguide.ai RAG：retrieves relevant/supporting document</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
                 <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-
             <div class="step-item">
-              Step 3 依農民症狀進行語意檢索
-              <span>召回 Top-k 相似歷史病害案例</span>
+              B 的「全部文件進系統提示」不可行
+              <span>OpenAI Prompt engineering guide：模型 context window 有限，需規劃可容納的</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
                 <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-
             <div class="step-item">
-              Step 4 結合檢索案例生成防治建議
-              <span>LLM 整合歷史成效產出可追溯答案</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-
-            <div class="step-item">
-              Step 5 追蹤新防治效果並回寫知識庫
-              <span>持續增量更新向量資料庫</span>
+              A 的「預訓練知識」不含農場私有紀錄
+              <span>promptingguide.ai RAG：LLM 的 parametric knowledge 是 static，需靠</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG（Step 5 -> Step 1/2） -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 追蹤防治效果回寫更新 Step 1 與 Step 2 知識庫">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
-              <!-- 從 Step 5 連出、向上回到 Step 1/2 的虛線迴路 -->
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <!-- 箭頭指向 Step 1 -->
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- 垂直文字標籤 -->
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">效果回饋／增量更新</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(31) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(31)</p>
           <p><strong>官方答案對照：</strong>(C)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題聚焦於生成式 AI 導入實務中最基本的<strong>技術選型判斷</strong>——區分 RAG 知識庫檢索、直接預訓練問答、長系統提示詞與 Few-shot 提示工程四者的適用情境，未考驗向量索引演算法（如 HNSW）、分塊調參或微調數學推導，屬生成式 AI 應用規劃<strong>初級核心常識</strong>。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>屬生成式 AI 應用的基礎情境辨識題；關鍵字「十年文件＋歷史案例」直接指向檢索增強（RAG），不需推導演算法或比較模型內部架構，排除項也都在定義層次。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生面對「企業／農場累積大量私有歷史文件，且需依情境快速查詢並生成建議」時，是否能正確選用 <strong>RAG＋向量資料庫（C）</strong>，並能排除無私有資料的純預訓練模型（A）、低效且易超出脈絡上限的全量 Prompt（B），以及僅適合示範格式的 Few-shot（D）。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否分辨「模型既有（預訓練）知識」與「外部私有資料檢索」兩種知識來源，並識別「全部塞進提示詞」與「少量 few-shot 範例」這兩個初級常見誤解；三個錯項各自錯在知識來源、上下文容量、示例用途。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#RAG檢索增強生成</span>
-            <span class="hash-tag">#向量資料庫</span>
-            <span class="hash-tag">#私有知識庫</span>
-            <span class="hash-tag">#FewShot定位差異</span>
-            <span class="hash-tag">#長文本注意力衰退</span>
-            <span class="hash-tag">#初級第二科(31)</span>
+            <span class="hash-tag">私有／專屬文件</span>
+            <span class="hash-tag">歷史案例</span>
+            <span class="hash-tag">RAG</span>
+            <span class="hash-tag">向量資料庫</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. RAG 架構：Patrick Lewis et al. (2020, Facebook AI / UCL / NYU)</strong><br>
-            論文《Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks》(NeurIPS 2020) — <strong>設計目的：</strong>結合參數化 LLM 與非參數化向量檢索索引，使生成回答可追溯外部知識、降低幻覺並免重訓更新知識。<br>
-            <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv:2005.11401 ↗</a>（查核：2026-11-25）
+            <strong>RAG＝檢索器＋向量索引＋生成器</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. 向量檢索 DPR：Vladimir Karpukhin et al. (2020, Facebook AI)</strong><br>
-            論文《Dense Passage Retrieval》(EMNLP 2020) — <strong>設計目的：</strong>以雙編碼器與向量內積搜尋大量文本段落，支撐 RAG 高效語意召回。<br>
-            <a href="https://aclanthology.org/2020.emnlp-main.550/" target="_blank" rel="noopener">ACL Anthology ↗</a>（查核：2026-11-25）
+            <strong>向量資料庫搭配 LLM 的實作說明</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>3. 錯置對照佐證（Few-shot / 長上下文）：</strong>
-            Tom B. Brown et al. (2020, OpenAI) 確立 Few-shot 為提示示範機制（<a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">arXiv:2005.14165 ↗</a>）；Nelson F. Liu et al. (2023/2024 TACL) 揭示長 Prompt 具「Lost in the Middle」中段衰退問題（<a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">arXiv:2307.03172 ↗</a>）。
+            <strong>上下文窗口有限、RAG 為注入相關脈絡</strong><br>
+            一致
           </div>
         </div>
       </article>

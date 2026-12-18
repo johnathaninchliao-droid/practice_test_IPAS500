@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(20) 題目解析與架構圖｜第 20 題</title>
+  <title>初級 115.4-3.第二科.(20) 題目解析與架構圖｜場景：題目要找「自主代理能力」：不是自動化執行固定規則，而是agent自…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(20) 題目解析與架構圖：第 20 題</h1>
+      <h1>初級 115.4-3.第二科.(20) 題目解析與架構圖：場景：題目要找「自主代理能力」：不是自動化執行固定規則，而是agent自…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;下列何者最能展現 AI代理（AI Agent）相較於一般 AI工具所具備的自主代理能力（Autonomous Agency）特性？&#x27;]</li>
+              <li>場景：題目要找「自主代理能力」：不是自動化執行固定規則，而是agent自己決定查什麼、下一步做什麼、要不要呼叫工具，且不用人一步步下指令。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Autonomous Agency（自主代理）</span>
+              <span class="pill">動態自主決策</span>
+              <span class="pill">自行規劃與呼叫工具</span>
+              <span class="pill">.workflows vs agents</span>
+              <span class="pill">固定規則／單次生成／翻譯非自主</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;下列何者最能展現 AI代理（AI Agent）相較於一般 AI工具所具備的自主代理能力（Autonomous Agency）特性？&#x27;]
+            <strong>題幹重點：</strong>下列何者最能展現 AI代理（AI Agent）相較於一般 AI工具所具備的自主代理能力（Autonomous Agency）特性？
           </div>
         </div>
       </article>
@@ -489,29 +493,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              判斷自主代理的三問：它自己決定下一步嗎？它自己選工具嗎？它能在沒有人逐步指示下完成多步驟目標嗎？；「固定規則／關鍵字→固定答案」是 workflow，不是 autonomous agency；看到「偵測→查詢→判斷→通知→建單」這種動態鏈，就是 agent
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 固定關鍵字問答規則) ❌ 錯誤</span>
+              預先設定規則＋固定答案正是 Anthropic 所說的 workflow（predefined code paths），不是 agent 的自主決策。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 一次產生多行銷文案) ❌ 錯誤</span>
+              自動產生多個版本仍是單次生成任務，沒有自主規劃多步驟或決定工具使用。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 自主查詢、判斷、通知、建工單) **最正確**</span>
+              Anthropic 定義 agents 為「由 LLM 動態主導自己的流程與工具使用」；AWS 也列出自主性、目標導向與規劃模組。C 從偵測→查詢→判斷→通知→建工單，完整展現自主多步驟。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 英翻中並顯示結果) ❌ 錯誤</span>
+              翻譯是典型單次工具式任務，沒有目標導向的自主流程。
             </div>
           </section>
         </div>
@@ -530,9 +538,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              判斷自主代理的三問：它自己決定下一步嗎？它自己選工具嗎？它能在沒有人逐步指示下完成多步驟目標嗎？；「固定規則／關鍵字→固定答案」是 workflow，不是 autonomous agency；看到「偵測→查詢→判斷→通知→建單」這種動態鏈，就是 agent
             </div>
           </div>
 
@@ -548,24 +556,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Agents 與 workflows 的區分</strong></td>
+                  <td>已查證</td>
+                  <td>定義 agents 由 LLM 動態主導流程與工具使用，workflows 走預先定義路徑</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>自主性與規劃</strong></td>
+                  <td>已查證</td>
+                  <td>列出 autonomy、goal-oriented、planning module 等特徵</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>工具與-memory 增強</strong></td>
+                  <td>已查證</td>
+                  <td>說明模型可主動生成搜尋查詢並選擇合適工具</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +585,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Agents 與 workflows 的區分</strong>：定義 agents 由 LLM 動態主導流程與工具使用，workflows 走預先定義路徑</li>
+              <li><strong>自主性與規劃</strong>：列出 autonomy、goal-oriented、planning module 等特徵</li>
+              <li><strong>工具與-memory 增強</strong>：說明模型可主動生成搜尋查詢並選擇合適工具</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            判斷自主代理的三問：它自己決定下一步嗎？它自己選工具嗎？它能在沒有人逐步指示下完成多步驟目標嗎？；「固定規則／關鍵字→固定答案」是 workflow，不是 autonomous agency；看到「偵測→查詢→判斷→通知→建單」這種動態鏈，就是 agent
           </div>
         </div>
       </article>
@@ -611,8 +616,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              確立判準
+              <span>自主代理＝自己決定流程與工具、無須人工逐步指示</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方定義
+              <span>Anthropic：agents 動態主導流程與工具；AWS：autonomy、goal-oriented、planni</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +634,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 A
+              <span>固定規則與固定答案屬 workflow</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>單次產生文案版本，未見多步驟決策</span>
             </div>
           </div>
 
@@ -650,9 +664,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(20) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(20)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>C 的動作鏈非常具體且明顯需要自主判斷；A、B、D 都只做單一步驟或固定規則，容易排除。</p>
         </div>
       </article>
 
@@ -662,7 +676,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「自主代理」與「規則式自動化」「單次生成工具」分開，並以是否動態決定流程與工具作為判準。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Autonomous Agency（自主代理）</span>
+            <span class="hash-tag">動態自主決策</span>
+            <span class="hash-tag">自行規劃與呼叫工具</span>
+            <span class="hash-tag">.workflows vs agents</span>
           </div>
         </div>
       </article>
@@ -671,8 +688,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Agents 動態主導流程與工具</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>AWS 列出自主性與規劃模組</strong><br>
+            一致
           </div>
         </div>
       </article>

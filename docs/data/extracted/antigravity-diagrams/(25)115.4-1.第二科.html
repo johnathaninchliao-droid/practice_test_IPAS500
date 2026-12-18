@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-1.第二科.(25) 題目解析與架構圖｜場景：以 ChatGPT API 取代每月 600 則人工翻譯，評估 R…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-1.第二科.(25) 題目解析與架構圖：場景：以 ChatGPT API 取代每月 600 則人工翻譯，評估 R…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某機構計畫導入生成式 AI 旅遊資訊服務對話系統自動生成多語言對話。目前每月需人工翻譯 600 則訊息，每則成本 50 元；若改用 ChatGPT API，每則訊息需 2000 Tokens，而 Token 成本 0.8 元/1000 Tokens，但需額外投入系統整合費用 20 萬元。關於投資報酬率（Return on Investment, ROI）評估，下列何者最為正確？&#x27;]</li>
+              <li>場景：以 ChatGPT API 取代每月 600 則人工翻譯，評估 ROI 的每月節省額與整合成本回收期。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">ROI</span>
+              <span class="pill">每月節省成本</span>
+              <span class="pill">回收期（payback period）</span>
+              <span class="pill">人工成本 600×50</span>
+              <span class="pill">Token 成本 2000×600÷1000×0.8</span>
+              <span class="pill">系統整合費用 20 萬</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某機構計畫導入生成式 AI 旅遊資訊服務對話系統自動生成多語言對話。目前每月需人工翻譯 600 則訊息，每則成本 50 元；若改用 ChatGPT API，每則訊息需 2000 Tokens，而 Token 成本 0.8 元/1000 Tokens，但需額外投入系統整合費用 20 萬元。關於投資報酬率（Return on Investment, ROI）評估，下列何者最為正確？&#x27;]
+            <strong>題幹重點：</strong>某機構計畫導入生成式 AI 旅遊資訊服務對話系統自動生成多語言對話。目前每月需人工翻譯 600 則訊息，每則成本 50 元；若改用 ChatGPT API，每則訊息需 2000 Tokens，而 Token 成本 0.8 元/1000 Tokens，但需額外投入系統整合費用 20 萬元。關於投資報酬率（Return on Investment, ROI）評估，下列何者最為正確？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先算「原成本」（人工）；再算「新成本」（API：則數×每則 Token÷1000×單價）；每月節省＝原成本－新成本；回收期＝一次性投入÷每月節省，四捨五入
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 每月節省 29,040 元、約 7 個月回收) **最正確**</span>
+              人工 30,000 元－API 960 元＝29,040 元；200,000÷29,040≈6.89 個月≈7 個月。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 每月節省 30,000 元、約 7 個月回收) ❌ 錯誤</span>
+              30,000 元只是原人工成本，未扣除 API 費用 960 元，誇大節省額。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 每月節省 28,040 元、約 8 個月回收) ❌ 錯誤</span>
+              節省額與回收月數皆不符逐步驗算結果。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 每月節省 25,000 元、約 8 個月回收) ❌ 錯誤</span>
+              數字無對應的計算路徑。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先算「原成本」（人工）；再算「新成本」（API：則數×每則 Token÷1000×單價）；每月節省＝原成本－新成本；回收期＝一次性投入÷每月節省，四捨五入
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>ROI 公式</strong></td>
+                  <td>已查證</td>
+                  <td>ROI＝（投資現值－投資成本）÷投資成本，用來評估投資效率</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>回收期定義</strong></td>
+                  <td>已查證</td>
+                  <td>回收期為收回投資成本所需的時間；以_initial investment÷每月（或每年）現金流入_計算</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Token 計費方式</strong></td>
+                  <td>已查證</td>
+                  <td>說明 API 成本按 input／output token 數量計價，做為本題 API 成本估算依據</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>ROI 公式</strong>：ROI＝（投資現值－投資成本）÷投資成本，用來評估投資效率</li>
+              <li><strong>回收期定義</strong>：回收期為收回投資成本所需的時間；以_initial investment÷每月（或每年）現金流入_計算</li>
+              <li><strong>Token 計費方式</strong>：說明 API 成本按 input／output token 數量計價，做為本題 API 成本估算依據</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先算「原成本」（人工）；再算「新成本」（API：則數×每則 Token÷1000×單價）；每月節省＝原成本－新成本；回收期＝一次性投入÷每月節省，四捨五入
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              1. 原人工成本
+              <span>600 則 × 50 元/則 = **30,000 元/月** | 題幹給定；屬「被取代的原有成本」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 每月 API Token 總量
+              <span>600 則 × 2,000 Tokens/則 = **1,200,000 Tokens/月** | 題幹給定</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 每月 API 成本
+              <span>1,200,000 ÷ 1,000 × 0.8 元 = 1,200 × 0.8 = **960 元/月** | Toke</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 每月淨節省
+              <span>30,000 − 960 = **29,040 元/月** | ROI 定義中的 net benefit（ Invest</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(25)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>概念不難，但需完成多步算術（乘法、除法、單位換算、四捨五入），且干擾項 B 設計成「忘記扣 API 成本」的陷阱，比單純定義題稍難。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把 ROI 觀念落實到逐步計算，尤其避免「忘記扣掉 API 成本」的常見錯誤，並能把一次性整合費用換算成回收月數。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">ROI</span>
+            <span class="hash-tag">每月節省成本</span>
+            <span class="hash-tag">回收期（payback period）</span>
+            <span class="hash-tag">人工成本 600×50</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>ROI 定義與公式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>回收期定義與算法</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>token 為 API 計費單位</strong><br>
+            一致
           </div>
         </div>
       </article>

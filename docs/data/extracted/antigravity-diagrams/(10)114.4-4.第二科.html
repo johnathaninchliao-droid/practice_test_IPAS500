@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第二科.(10) 題目解析與架構圖｜第 10 題</title>
+  <title>初級 114.4-4.第二科.(10) 題目解析與架構圖｜測試在輸入上下文中放入互相矛盾資訊（同一員工『入職三年』vs『入職五年』…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第二科.(10) 題目解析與架構圖：第 10 題</h1>
+      <h1>初級 114.4-4.第二科.(10) 題目解析與架構圖：測試在輸入上下文中放入互相矛盾資訊（同一員工『入職三年』vs『入職五年』…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某公司在導入生成式 AI 協助撰寫內部報告時，測試人員刻意在輸入的上下文中放入互相矛盾的資訊（例如：同一位員工在不同段落被描述為「入職三年」與「入職五年」）。在這種情況下，最常見的模型行為會是什麼？&#x27;]</li>
+              <li>測試在輸入上下文中放入互相矛盾資訊（同一員工『入職三年』vs『入職五年』），問最常見模型行為。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第二科</span>
+              <span class="pill">互相矛盾</span>
+              <span class="pill">上下文衝突</span>
+              <span class="pill">幻覺 hallucination</span>
+              <span class="pill">隨機採信</span>
+              <span class="pill">資訊不一致</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某公司在導入生成式 AI 協助撰寫內部報告時，測試人員刻意在輸入的上下文中放入互相矛盾的資訊（例如：同一位員工在不同段落被描述為「入職三年」與「入職五年」）。在這種情況下，最常見的模型行為會是什麼？&#x27;]
+            <strong>題幹重點：</strong>某公司在導入生成式 AI 協助撰寫內部報告時，測試人員刻意在輸入的上下文中放入互相矛盾的資訊（例如：同一位員工在不同段落被描述為「入職三年」與「入職五年」）。在這種情況下，最常見的模型行為會是什麼？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 可能生成幻覺或隨機採信其中一方的內容。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              上下文衝突/不一致→幻覺或隨機採信其一；不要假設模型自動糾錯或拒答
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯誤</span>
+              不會永遠選第一段。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) 錯誤</span>
+              模型不一定拒絕回答並要求更一致輸入。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯誤</span>
+              模型不會自動判斷並只選正確資訊。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              上下文衝突/不一致→幻覺或隨機採信其一；不要假設模型自動糾錯或拒答
             </div>
           </div>
 
@@ -548,24 +552,9 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Hallucination (AI)</strong></td>
+                  <td>已查證</td>
+                  <td>模型生成不實/不一致內容 | https://en.wikipedia.org/wiki/Hallucination_(artificial_intellige</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +571,17 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Hallucination (AI)</strong>：模型生成不實/不一致內容 | https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            上下文衝突/不一致→幻覺或隨機採信其一；不要假設模型自動糾錯或拒答
           </div>
         </div>
       </article>
@@ -611,26 +600,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第二科</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              上下文衝突→幻覺
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +621,9 @@
         <header class="foot-head">初級 114.4-4.第二科.(10) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第二科.(10)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級】，單一行為判斷</p>
+          <p><strong>評估理由：</strong>評定：【初級】，單一行為判斷。</p>
         </div>
       </article>
 
@@ -662,7 +633,10 @@
           <p><strong>題目設計目的／動機：</strong>考上下文矛盾對輸出的影響，區分幻覺與拒答/自動糾錯；關鍵字 幻覺、矛盾、隨機採信。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第二科</span>
+            <span class="hash-tag">互相矛盾</span>
+            <span class="hash-tag">上下文衝突</span>
+            <span class="hash-tag">幻覺 hallucination</span>
+            <span class="hash-tag">隨機採信</span>
           </div>
         </div>
       </article>
@@ -671,8 +645,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第二科
+            <strong>Hallucination (artificial intelligence)（維基百科條目）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>NIST AI Risk Management Framework（AI RMF 1.0）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>NIST AI 100-1: Artificial Intelligence Risk Management Framework (PDF)</strong><br>
+            已查證
           </div>
         </div>
       </article>

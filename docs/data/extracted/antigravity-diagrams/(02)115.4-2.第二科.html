@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(02) 題目解析與架構圖｜第 02 題</title>
+  <title>初級 115.4-2.第二科.(02) 題目解析與架構圖｜場景：客服主管在 Low-Code 平台設計自動化流程，需同時判斷兩個條…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(02) 題目解析與架構圖：第 02 題</h1>
+      <h1>初級 115.4-2.第二科.(02) 題目解析與架構圖：場景：客服主管在 Low-Code 平台設計自動化流程，需同時判斷兩個條…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某客服主管希望在 Low-Code 平台中設定自動化流程：當客戶訊息被 AI 判定為「退費意圖」，且退費金額大於 10,000 元時，即自動發送緊急通知給主管。此需求最可能透過下列哪一種元件實現？&#x27;]</li>
+              <li>場景：客服主管在 Low-Code 平台設計自動化流程，需同時判斷兩個條件（AI 判定為退費意圖、金額大於 10,000 元），符合時才發送緊急通知給主管。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Low-Code 自動化</span>
+              <span class="pill">條件分支／Router</span>
+              <span class="pill">複合條件（AND）</span>
+              <span class="pill">IF 節點</span>
+              <span class="pill">通知觸發</span>
+              <span class="pill">Formatter／Iterator／Array Aggregator 的功能區辨</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某客服主管希望在 Low-Code 平台中設定自動化流程：當客戶訊息被 AI 判定為「退費意圖」，且退費金額大於 10,000 元時，即自動發送緊急通知給主管。此需求最可能透過下列哪一種元件實現？&#x27;]
+            <strong>題幹重點：</strong>某客服主管希望在 Low-Code 平台中設定自動化流程：當客戶訊息被 AI 判定為「退費意圖」，且退費金額大於 10,000 元時，即自動發送緊急通知給主管。此需求最可能透過下列哪一種元件實現？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 條件分支（Branching / Router）)</strong> n8n 的 IF 節點官方文件說明可依條件把資料分流到不同輸出；此題「意圖＋金額」雙條件正是分支判斷的典型應用。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「當 A 且 B 時，自動做 C」的敘述，先聯想 IF／條件分支／Router；看到「逐筆」「批次」「合併」才聯想迴圈與聚合器
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 資料格式化（Formatter）) ❌ 錯</span>
+              Formatter 處理的是資料型態與格式轉換（例如字串轉數字），不做流程走向判斷。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 迭代／迴圈（Iterator）) ❌ 錯</span>
+              Iterator 用於逐筆處理清單或多筆資料，題目只有單一訊息的條件判斷，沒有逐筆迴圈需求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 陣列聚合器（Array Aggregator）) ❌ 錯</span>
+              聚合器把多筆資料合併成一筆，與「是否發出通知」的條件分流無關。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「當 A 且 B 時，自動做 C」的敘述，先聯想 IF／條件分支／Router；看到「逐筆」「批次」「合併」才聯想迴圈與聚合器
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>條件分支（IF／Router）</strong></td>
+                  <td>已查證</td>
+                  <td>依設定條件將輸入分流至不同輸出，實現流程走向判斷</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>自動化流程建置</strong></td>
+                  <td>已查證</td>
+                  <td>以條件與動作組合建立自動化流程，供非深度程式人員使用</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>條件分支（IF／Router）</strong>：依設定條件將輸入分流至不同輸出，實現流程走向判斷</li>
+              <li><strong>自動化流程建置</strong>：以條件與動作組合建立自動化流程，供非深度程式人員使用</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「當 A 且 B 時，自動做 C」的敘述，先聯想 IF／條件分支／Router；看到「逐筆」「批次」「合併」才聯想迴圈與聚合器
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              拆解需求
+              <span>條件一：AI 判定為退費意圖；條件二：金額大於 10,000 元；符合時才發通知</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方文件
+              <span>n8n IF 節點依條件分流；Power Automate 以條件＋動作組成流程</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照功能
+              <span>Formatter 只改格式、Iterator 只逐筆執行、Aggregator 只合併資料，均無「流程走向判斷」功能</span>
             </div>
           </div>
 
@@ -652,7 +648,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(02)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>只要理解 IF／分支的定義即可作答，四個選項都是常見元件名稱，屬基礎元件辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否熟悉 Low-Code 自動化編排的基本元件分工，能把「複合條件判斷」正確對應到條件分支，而非被其他看似進階的元件名稱混淆。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Low-Code 自動化</span>
+            <span class="hash-tag">條件分支／Router</span>
+            <span class="hash-tag">複合條件（AND）</span>
+            <span class="hash-tag">IF 節點</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>IF 節點依條件分流</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>條件＋動作構成自動化流程</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(15) 題目解析與架構圖｜第 15 題</title>
+  <title>初級 115.4-4.第一科.(15) 題目解析與架構圖｜某科技公司提供用戶使用時長統計報表給合作夥伴。即使不提供個別用戶資料，合…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(15) 題目解析與架構圖：第 15 題</h1>
+      <h1>初級 115.4-4.第一科.(15) 題目解析與架構圖：某科技公司提供用戶使用時長統計報表給合作夥伴。即使不提供個別用戶資料，合…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某科技公司準備向合作夥伴提供用戶使用時長的統計報表。公司發現，即使不直接 提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差 異而推估特定用戶資訊。公司希望降低此類推估風險，同時維持統計結果的整體可 用性。下列何種技術最適合用於此情境？&#x27;]</li>
+              <li>某科技公司提供用戶使用時長統計報表給合作夥伴。即使不提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差異推估特定用戶（re-identification / 推論攻擊）。希望降低推估風險同時維持統計整體可用性。問哪種技術最適合。核心：Differential Privacy。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Differential Privacy</span>
+              <span class="pill">差分隱私</span>
+              <span class="pill">re-identification</span>
+              <span class="pill">推論攻擊</span>
+              <span class="pill">多次相近查詢</span>
+              <span class="pill">統計可用性</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某科技公司準備向合作夥伴提供用戶使用時長的統計報表。公司發現，即使不直接 提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差 異而推估特定用戶資訊。公司希望降低此類推估風險，同時維持統計結果的整體可 用性。下列何種技術最適合用於此情境？&#x27;]
+            <strong>題幹重點：</strong>某科技公司準備向合作夥伴提供用戶使用時長的統計報表。公司發現，即使不直接 提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差 異而推估特定用戶資訊。公司希望降低此類推估風險，同時維持統計結果的整體可 用性。下列何種技術最適合用於此情境？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((A) 差分隱私 Differential Privacy)</strong> 在統計輸出加入校準雜訊，使有/無任一個體的查詢結果分布幾乎不可分，降低多次相近查詢推估個體的風險，同時保留統計可用性。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              多次相近統計查詢/聚合仍可能推論個體→Differential Privacy；與其他手段搭配：Masking（去直接識別）、k-Anonymity（單表泛化）、Access Control（控誰查）；差分隱私具數學保證（ε-budget），重複查詢需累積隱私預算
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 資料遮罩 Data Masking) ✗ 錯誤</span>
+              遮蔽直接識別欄，但不解決多次統計查詢間的差異推估。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) k-匿名化 k-Anonymity) ✗ 錯誤</span>
+              對「單一釋出表」做泛化/抑制，不解決「多次相近統計查詢」的推論攻擊；亦無保證統計差分不可區分。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 存取權限控管 Access Control) ✗ 錯誤</span>
+              控管誰能查，不防已授權合作夥伴多次相近查詢推估。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              多次相近統計查詢/聚合仍可能推論個體→Differential Privacy；與其他手段搭配：Masking（去直接識別）、k-Anonymity（單表泛化）、Access Control（控誰查）；差分隱私具數學保證（ε-budget），重複查詢需累積隱私預算
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Differential privacy</strong></td>
+                  <td>已查證</td>
+                  <td>數學保證個體不可區分，保留統計效用</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>k-Anonymity</strong></td>
+                  <td>已查證</td>
+                  <td>單表泛化</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>NIST de-identification</strong></td>
+                  <td>已查證</td>
+                  <td>去識別指南</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Differential privacy</strong>：數學保證個體不可區分，保留統計效用</li>
+              <li><strong>k-Anonymity</strong>：單表泛化</li>
+              <li><strong>NIST de-identification</strong>：去識別指南</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            多次相近統計查詢/聚合仍可能推論個體→Differential Privacy；與其他手段搭配：Masking（去直接識別）、k-Anonymity（單表泛化）、Access Control（控誰查）；差分隱私具數學保證（ε-budget），重複查詢需累積隱私預算
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 攻擊=多次相近條件統計查詢比較差異推估個體
+              <span>題述；re-identification</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. Differential Privacy 數學保證個體不可區分+保留統計效用
+              <span>Dwork 2006；DP 定義</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 排除 B（masking 不防差異推論）
+              <span>—</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 C（k-anonymity 單表非多查詢）
+              <span>k-anonymity 邊界</span>
             </div>
           </div>
 
@@ -651,8 +662,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(15)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分隱私保護機制對不同攻擊的效果。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「多次相近統計查詢的推論攻擊」需差分隱私，而非僅去識別/泛化/存取控制。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Differential Privacy</span>
+            <span class="hash-tag">差分隱私</span>
+            <span class="hash-tag">re-identification</span>
+            <span class="hash-tag">推論攻擊</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Differential privacy（Dwork 2006）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>NIST 去識別指南</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>k-Anonymity（Sweeney 2002）</strong><br>
+            已查證
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(34) 題目解析與架構圖｜第 34 題</title>
+  <title>初級 115.4-3.第二科.(34) 題目解析與架構圖｜場景：四個銀行 AI 場景中找「最適合做**對抗性測試**」者：關鍵是*…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(34) 題目解析與架構圖：第 34 題</h1>
+      <h1>初級 115.4-3.第二科.(34) 題目解析與架構圖：場景：四個銀行 AI 場景中找「最適合做**對抗性測試**」者：關鍵是*…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;請問下列哪一個場景最適合進行對抗性測試（Adversarial Testing）？&#x27;]</li>
+              <li>場景：四個銀行 AI 場景中找「最適合做**對抗性測試**」者：關鍵是**故意製造對抗樣本／偽裝輸入，測試模型是否仍正確**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">對抗性測試</span>
+              <span class="pill">adversarial example</span>
+              <span class="pill">evasion attack</span>
+              <span class="pill">NIST AI 100-2</span>
+              <span class="pill">翻轉判斷</span>
+              <span class="pill">資料漂移監控</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;請問下列哪一個場景最適合進行對抗性測試（Adversarial Testing）？&#x27;]
+            <strong>題幹重點：</strong>請問下列哪一個場景最適合進行對抗性測試（Adversarial Testing）？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「刻意偽裝／稍作修改／模擬攻擊手法／對抗樣本」→ 想對抗性測試（evasion）；看到「監控分佈是否改變」→ 想資料漂移；看到「速度快慢」→ 效能測試；看到「不同族群通過率」→ 公平性；對抗性測試是主動攻擊模擬，不是被動觀察
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 銀行的 AI反詐騙系統上線後，維運團隊持續監控近三個月的交易資料分佈，確認是否與系統建置初期的資料分佈出現落差；) ❌ 錯誤（是漂移監控）</span>
+              監控資料分佈是否與初期不同，屬於資料漂移／模型監測，不是主動構造對抗樣本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 銀行的 AI反詐騙系統上線後，資安團隊模擬詐騙集團手法，刻意將可疑交易特徵稍作偽裝後送入系統，觀察系統是否仍能正確判斷為異常交易；) **最正確**</span>
+              NIST AI 100-2 對 evasion attack 的定義是：攻擊者在部署時修改測試樣本，產生對抗樣本，使分類結果被改為任意類別且對人眼保持隱蔽；B 刻意偽裝可疑交易特徵、觀察系統是否仍判為異常，正是典型的對抗性（規避）測試。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 銀行的 AI客服機器人上線後，測試團隊驗證機器人是否能快速回答用戶問題；) ❌ 錯誤（是效能測試）</span>
+              驗證回答速度是效能／延遲測試，與對抗性無關。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 銀行的 AI貸款審核系統上線後，稽核團隊定期比對不同族群客戶的核貸通過率，確認是否存在對特定族群的不公平差異) ❌ 錯誤（是公平性稽核）</span>
+              比對不同族群的核貸通過率是公平性（bias／fairness）稽核，不是對抗性測試。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「刻意偽裝／稍作修改／模擬攻擊手法／對抗樣本」→ 想對抗性測試（evasion）；看到「監控分佈是否改變」→ 想資料漂移；看到「速度快慢」→ 效能測試；看到「不同族群通過率」→ 公平性；對抗性測試是主動攻擊模擬，不是被動觀察
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>對抗式機器學習（NIST AI 100-2e20</strong></td>
+                  <td>已查證</td>
+                  <td>定義 evasion attack：部署時修改測試樣本製造 adversarial examples，使模型誤判；也涵蓋 poisoning、privacy、a</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>術語與做法</strong></td>
+                  <td>已查證</td>
+                  <td>對抗性測試以刻意設計的欺騙性輸入探測模型弱點，包含 evasion、prompt injection、jailbreak 等</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比</strong></td>
+                  <td>已查證</td>
+                  <td>用來排除 A／D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>對抗式機器學習（NIST AI 100-2e2025）</strong>：定義 evasion attack：部署時修改測試樣本製造 adversarial examples，使模型誤判；也涵蓋 poisoning、privacy、abuse</li>
+              <li><strong>術語與做法</strong>：對抗性測試以刻意設計的欺騙性輸入探測模型弱點，包含 evasion、prompt injection、jailbreak 等</li>
+              <li><strong>對比</strong>：用來排除 A／D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「刻意偽裝／稍作修改／模擬攻擊手法／對抗樣本」→ 想對抗性測試（evasion）；看到「監控分佈是否改變」→ 想資料漂移；看到「速度快慢」→ 效能測試；看到「不同族群通過率」→ 公平性；對抗性測試是主動攻擊模擬，不是被動觀察
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找關鍵動作：刻意偽裝可疑交易特徵、觀察是否仍正確判斷
+              <span>題幹 B</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              對抗性測試定義：故意構造 adversarial examples 探測模型弱點
+              <span>IBM；Exabeam 對抗性 AI 測試說明</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              NIST 將部署時修改測試樣本使模型誤判歸類為 evasion attack
+              <span>NIST AI 100-2e2025</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 是比較分佈→漂移監控；C 是速度→效能；D 是族群通過率→公平性
+              <span>Evidently AI；NIST AI RMF</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(34) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(34)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>B 的「模擬詐騙集團手法、刻意偽裝」是明顯線索；其餘三個選項分別可貼上漂移、效能、公平性標籤，排除容易。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「對抗性測試」與其他常見 AI 監測／稽核工作分開；四個選項都放在銀行場景，差別只在動作是「主動偽裝攻擊」「被動監看分佈」「測速度」「比族群」，辨別度設計清楚。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">對抗性測試</span>
+            <span class="hash-tag">adversarial example</span>
+            <span class="hash-tag">evasion attack</span>
+            <span class="hash-tag">NIST AI 100-2</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>NIST AI 100-2 定義 evasion attack 與 adversarial example</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>對抗性測試包含模擬 evasion／prompt injection／jailbreak 等攻擊</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>資料漂移與公平性為不同監測項目</strong><br>
+            一致
           </div>
         </div>
       </article>

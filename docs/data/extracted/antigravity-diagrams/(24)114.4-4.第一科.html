@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(24) 題目解析與架構圖｜第 24 題</title>
+  <title>初級 114.4-4.第一科.(24) 題目解析與架構圖｜保持 GPT-OSS 架構不變，參數量從 20億提升至 120億，訓練資…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(24) 題目解析與架構圖：第 24 題</h1>
+      <h1>初級 114.4-4.第一科.(24) 題目解析與架構圖：保持 GPT-OSS 架構不變，參數量從 20億提升至 120億，訓練資…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在保持 GPT-OSS模型架構不變的前提下，如果將模型參數量從 20億提升至 120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？&#x27;]</li>
+              <li>保持 GPT-OSS 架構不變，參數量從 20億提升至 120億，訓練資料充足</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">Scaling Laws</span>
+              <span class="pill">表達能力</span>
+              <span class="pill">訓練資料</span>
+              <span class="pill">非線性</span>
+              <span class="pill">記憶體</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在保持 GPT-OSS模型架構不變的前提下，如果將模型參數量從 20億提升至 120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？&#x27;]
+            <strong>題幹重點：</strong>在保持 GPT-OSS模型架構不變的前提下，如果將模型參數量從 20億提升至 120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> 較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              參數↑→表達/效能↑但需資料、非線性、記憶體↑、非更快
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯項</span>
+              參數越多不等於推理越快；計算/記憶體負擔通常增加，非「每層並行更多參數」就更快。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯項</span>
+              增加參數量會增加記憶體使用，也影響計算，非「不影響記憶體」。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              參數↑→表達/效能↑但需資料、非線性、記憶體↑、非更快
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Scaling Laws Kaplan et a</strong></td>
+                  <td>已查證</td>
+                  <td>參數/資料/算力縮放；需足夠訓練資料。</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>OpenAI gpt-oss</strong></td>
+                  <td>已查證</td>
+                  <td>真實 GPT-OSS 為 gpt-oss-20b(~21B total)/gpt-oss-120b(~117B total)；本題 20億/120億為假設。</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>gpt-oss arXiv:2508.10925</strong></td>
+                  <td>已查證</td>
+                  <td>模型卡。</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Scaling Laws Kaplan et al 2020 arXiv:2001.08361</strong>：參數/資料/算力縮放；需足夠訓練資料。</li>
+              <li><strong>OpenAI gpt-oss</strong>：真實 GPT-OSS 為 gpt-oss-20b(~21B total)/gpt-oss-120b(~117B total)；本題 20億/120億為假設。</li>
+              <li><strong>gpt-oss arXiv:2508.10925</strong>：模型卡。</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            參數↑→表達/效能↑但需資料、非線性、記憶體↑、非更快
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              C
+              <span>參數↑+足夠資料→效能↑、非線性。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              排除
+              <span>A/B/D。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              記錄
+              <span>真實 gpt-oss-20b~21B、gpt-oss-120b~117B vs 題目 20億/120億；不對自身模型聲明</span>
             </div>
           </div>
 
@@ -650,9 +651,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(24) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(24)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需 Scaling Laws 概念，屬初級偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +663,10 @@
           <p><strong>題目設計目的／動機：</strong>考查 Scaling Laws 與參數量/訓練資料關係；關鍵字：非線性、訓練資料、記憶體。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">Scaling Laws</span>
+            <span class="hash-tag">表達能力</span>
+            <span class="hash-tag">訓練資料</span>
+            <span class="hash-tag">非線性</span>
           </div>
         </div>
       </article>
@@ -671,8 +675,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>Scaling Laws</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>gpt-oss</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>gpt-oss model card</strong><br>
+            已查證
           </div>
         </div>
       </article>

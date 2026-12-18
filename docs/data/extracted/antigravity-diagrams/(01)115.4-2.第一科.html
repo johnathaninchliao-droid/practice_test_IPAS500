@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(01) 題目解析與架構圖｜第 01 題</title>
+  <title>初級 115.4-2.第一科.(01) 題目解析與架構圖｜場景：地方政府做選舉期間社群貼文的大規模輿情分析，目標是「了解選民對政策…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(01) 題目解析與架構圖：第 01 題</h1>
+      <h1>初級 115.4-2.第一科.(01) 題目解析與架構圖：場景：地方政府做選舉期間社群貼文的大規模輿情分析，目標是「了解選民對政策…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某地方政府委託資料科學團隊，針對選舉期間的社群媒體貼文進行大規模輿情分析，目標是了解選民對各政策議題的態度傾向。團隊規劃整合多種 AI 技術以提升分析涵蓋率。下列哪一種技術組合最符合上述需求，且不涉及對特定個人的身份辨識？&#x27;]</li>
+              <li>場景：地方政府做選舉期間社群貼文的大規模輿情分析，目標是「了解選民對政策議題的態度傾向」，且明確要求「不涉及對特定個人的身份辨識」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">輿情分析</span>
+              <span class="pill">情感分析（sentiment analysis／opinion mining）</span>
+              <span class="pill">關鍵詞提取</span>
+              <span class="pill">態度立場（正／負／中性）</span>
+              <span class="pill">高頻議題詞彙</span>
+              <span class="pill">人臉辨識（身分辨識）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某地方政府委託資料科學團隊，針對選舉期間的社群媒體貼文進行大規模輿情分析，目標是了解選民對各政策議題的態度傾向。團隊規劃整合多種 AI 技術以提升分析涵蓋率。下列哪一種技術組合最符合上述需求，且不涉及對特定個人的身份辨識？&#x27;]
+            <strong>題幹重點：</strong>某地方政府委託資料科學團隊，針對選舉期間的社群媒體貼文進行大規模輿情分析，目標是了解選民對各政策議題的態度傾向。團隊規劃整合多種 AI 技術以提升分析涵蓋率。下列哪一種技術組合最符合上述需求，且不涉及對特定個人的身份辨識？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 情感分析＋關鍵詞提取)</strong> 情感分析以自然語言處理系統性地辨識、擷取、量化主觀資訊與態度極性（Wikipedia：sentiment analysis is the use of NLP…to identify, extract, quantify, and study affective states and subjective information）；關鍵詞提取找出高頻議題詞彙。兩者都只處理「貼文內容」，不碰發文者身分，正好對應題幹需求。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先抓題幹的否定條件（本題為「不涉及對特定個人的身分辨識」），凡選項出現人臉辨識、針對個別使用者預測，先排除；看到「態度傾向、立場、正負評」→ 情感分析；看到「高頻詞彙、熱門議題」→ 關鍵詞提取；看到「影片轉文字、內容整理」→ 語音辨識／影像辨識，屬內容處理，不等同態度分析
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 文本分類＋人臉辨識) ❌ 不符合</span>
+              人臉辨識目的就是「辨識發文者身分」，直接違反題幹「不涉及對特定個人的身分辨識」此一硬約束；且政治立場由人臉推斷亦缺乏依據。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 語音辨識＋影像辨識) ❌ 不符合</span>
+              把造勢影片轉文字、整理主題，是內容彙整而不是「態度傾向／立場」分析；影像辨識亦可能涉及人臉，且不如 A 直接對應「了解態度傾向」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 推薦系統＋社群圖譜) ❌ 不符合</span>
+              「針對個別使用者預測其投票選擇」既是對特定個人的預測，也涉及高度敏感的的政治與個人資料，明顯違反題幹限制。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先抓題幹的否定條件（本題為「不涉及對特定個人的身分辨識」），凡選項出現人臉辨識、針對個別使用者預測，先排除；看到「態度傾向、立場、正負評」→ 情感分析；看到「高頻詞彙、熱門議題」→ 關鍵詞提取；看到「影片轉文字、內容整理」→ 語音辨識／影像辨識，屬內容處理，不等同態度分析
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Sentiment analysis 定義</strong></td>
+                  <td>已查證</td>
+                  <td>以 NLP 系統性地辨識、擷取、量化主觀資訊與情緒極性；廣泛應用於社群媒體與輿情</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>情感分析應用於社群與政治</strong></td>
+                  <td>已查證</td>
+                  <td>說明 Twitter 等社群貼文可作為政治態度的指標，對應題幹「選舉期間社群貼文」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>關鍵詞提取</strong></td>
+                  <td>已查證</td>
+                  <td>從文字中找出代表性詞彙，作為高頻議題詞彙的基礎</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>身分辨識對照項</strong></td>
+                  <td>已查證</td>
+                  <td>用來辨識 B、D 為何違反「不涉及個人身分」限制</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Sentiment analysis 定義</strong>：以 NLP 系統性地辨識、擷取、量化主觀資訊與情緒極性；廣泛應用於社群媒體與輿情</li>
+              <li><strong>情感分析應用於社群與政治</strong>：說明 Twitter 等社群貼文可作為政治態度的指標，對應題幹「選舉期間社群貼文」</li>
+              <li><strong>關鍵詞提取</strong>：從文字中找出代表性詞彙，作為高頻議題詞彙的基礎</li>
+              <li><strong>身分辨識對照項</strong>：用來辨識 B、D 為何違反「不涉及個人身分」限制</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先抓題幹的否定條件（本題為「不涉及對特定個人的身分辨識」），凡選項出現人臉辨識、針對個別使用者預測，先排除；看到「態度傾向、立場、正負評」→ 情感分析；看到「高頻詞彙、熱門議題」→ 關鍵詞提取；看到「影片轉文字、內容整理」→ 語音辨識／影像辨識，屬內容處理，不等同態度分析
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查情感分析定義
+              <span>Wikipedia：sentiment analysis 使用 NLP、文本分析與計算語言學，系統性地辨識、擷取、量化與</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對題幹「了解態度傾向」
+              <span>態度傾向即情感極性（正面／負面／中性），直接對應情感分析</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題幹「高頻議題詞彙」
+              <span>關鍵詞提取用於找出文字中的代表性與高頻詞彙</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              檢查否定條件「不涉及個人身分辨識」
+              <span>B 的人臉辨識、D 的針對個別使用者預測，都直接牴觸；C 的影像辨識亦可能涉及人臉且任務為轉錄</span>
             </div>
           </div>
 
@@ -652,7 +669,7 @@
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(01)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>情感分析與關鍵詞提取是常見初級觀念，且題幹「不涉及個人身分辨識」是明確排除條件，B、D  easily 排除，屬定義與限制條件的辨識題。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「內容導向的 NLP 技術」（情感分析、關鍵詞提取）與「個人識別導向的技術」（人臉辨識、個別使用者預測）分開，並在有多重限制的需求中選出最適合的組合。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">輿情分析</span>
+            <span class="hash-tag">情感分析（sentiment analysis／opinion mining）</span>
+            <span class="hash-tag">關鍵詞提取</span>
+            <span class="hash-tag">態度立場（正／負／中性）</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>情感分析定義與社群媒體應用</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>情感分析可作為政治態度指標</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>關鍵詞／詞彙表徵技術</strong><br>
+            一致
           </div>
         </div>
       </article>

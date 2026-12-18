@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第二科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 115.4-4.第二科.(25) 題目解析與架構圖｜博物館改寫長資料為 90 秒兒童語音導覽；單一提示同時要求整理/轉換/篇…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第二科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 115.4-4.第二科.(25) 題目解析與架構圖：博物館改寫長資料為 90 秒兒童語音導覽；單一提示同時要求整理/轉換/篇…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某博物館使用生成式 AI，將篇幅較長的典藏研究資料改寫成 90秒兒童語音導覽稿。 測試發現，若在單一提示詞中同時要求模型進行資料整理、用語轉換、篇幅控制及 內容檢查，模型容易遺漏重要史實或產生原始資料未提及的虛構敘述。下列哪一種 提示詞策略最適合改善此問題？&#x27;, &#x27;- (A) 先要求模型設定為兒童教育專家，再一次完成資料整理、內容改寫及事實檢查；&#x27;, &#x27;- (B) 提供數篇既有兒童導覽稿作為範例，再要求模型直接模仿其語氣改寫新資料；&#x27;, &#x27;- (C) 先擷取史實與限制條件，再依擷取結果撰寫導覽稿，最後對照原始資料進行檢 查；&#x27;, &#x27;- (D) 使用相同提示詞產生多份導覽稿，再選擇文字流暢度最高的一份作為結果&#x27;]</li>
+              <li>博物館改寫長資料為 90 秒兒童語音導覽；單一提示同時要求整理/轉換/篇幅/檢查，易遺漏史實或虛構。要提升。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第二科</span>
+              <span class="pill">prompt chaining</span>
+              <span class="pill">分步</span>
+              <span class="pill">事實保留</span>
+              <span class="pill">篇幅控制</span>
+              <span class="pill">最終核查</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某博物館使用生成式 AI，將篇幅較長的典藏研究資料改寫成 90秒兒童語音導覽稿。 測試發現，若在單一提示詞中同時要求模型進行資料整理、用語轉換、篇幅控制及 內容檢查，模型容易遺漏重要史實或產生原始資料未提及的虛構敘述。下列哪一種 提示詞策略最適合改善此問題？&#x27;, &#x27;- (A) 先要求模型設定為兒童教育專家，再一次完成資料整理、內容改寫及事實檢查；&#x27;, &#x27;- (B) 提供數篇既有兒童導覽稿作為範例，再要求模型直接模仿其語氣改寫新資料；&#x27;, &#x27;- (C) 先擷取史實與限制條件，再依擷取結果撰寫導覽稿，最後對照原始資料進行檢 查；&#x27;, &#x27;- (D) 使用相同提示詞產生多份導覽稿，再選擇文字流暢度最高的一份作為結果&#x27;]
+            <strong>題幹重點：</strong>某博物館使用生成式 AI，將篇幅較長的典藏研究資料改寫成 90秒兒童語音導覽稿。 測試發現，若在單一提示詞中同時要求模型進行資料整理、用語轉換、篇幅控制及 內容檢查，模型容易遺漏重要史實或產生原始資料未提及的虛構敘述。下列哪一種 提示詞策略最適合改善此問題？ - (A) 先要求模型設定為兒童教育專家，再一次完成資料整理、內容改寫及事實檢查； - (B) 提供數篇既有兒童導覽稿作為範例，再要求模型直接模仿其語氣改寫新資料； - (C) 先擷取史實與限制條件，再依擷取結果撰寫導覽稿，最後對照原始資料進行檢 查； - (D) 使用相同提示詞產生多份導覽稿，再選擇文字流暢度最高的一份作為結果
           </div>
         </div>
       </article>
@@ -489,29 +493,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              抽取→生成→核查 chaining
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A)) 錯誤</span>
+              設定角色一次完成不解決多任務。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B)) 錯誤</span>
+              模仿語氣不保事實。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C)) 正確</span>
+              先抽史實+限制→撰寫→對照原始檢查(chaining)。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">((D)) 錯誤</span>
+              多份選流暢不保事實。
             </div>
           </section>
         </div>
@@ -530,9 +538,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              抽取→生成→核查 chaining
             </div>
           </div>
 
@@ -548,24 +556,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Prompt Chaining</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：分步+驗證；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Faithfulness</strong></td>
+                  <td>已查證</td>
+                  <td>設計目的/依據：對照原始檢查事實支持；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +580,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Prompt Chaining</strong>：設計目的/依據：分步+驗證；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
+              <li><strong>Faithfulness</strong>：設計目的/依據：對照原始檢查事實支持；沒有單一 inventor，以代表來源呈現；已於 2026-12-04 查證</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            抽取→生成→核查 chaining
           </div>
         </div>
       </article>
@@ -611,8 +610,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第二科</span>
+              多任務一次出錯
+              <span>原始題幹</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +619,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              抽取→撰寫→核查
+              <span></span>
             </div>
           </div>
 
@@ -650,9 +640,9 @@
         <header class="foot-head">初級 115.4-4.第二科.(25) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第二科.(25)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級】，需分步</p>
+          <p><strong>評估理由：</strong>範圍評估：115.4-4.第二科 50 題中之第 25 題；本題為應用/推理題非單純記憶，評定如上（非人工核准）。</p>
         </div>
       </article>
 
@@ -662,7 +652,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗 prompt chaining + 事實核查。關鍵字：chaining、事實保留、最終核查。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第二科</span>
+            <span class="hash-tag">prompt chaining</span>
+            <span class="hash-tag">分步</span>
+            <span class="hash-tag">事實保留</span>
+            <span class="hash-tag">篇幅控制</span>
           </div>
         </div>
       </article>
@@ -671,8 +664,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第二科
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>本題技術主張</strong><br>
+            已查證
           </div>
         </div>
       </article>

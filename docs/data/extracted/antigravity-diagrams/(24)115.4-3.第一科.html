@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(24) 題目解析與架構圖｜第 24 題</title>
+  <title>初級 115.4-3.第一科.(24) 題目解析與架構圖｜場景：癌症篩檢 Precision 96%、Recall 71%，醫師希…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(24) 題目解析與架構圖：第 24 題</h1>
+      <h1>初級 115.4-3.第一科.(24) 題目解析與架構圖：場景：癌症篩檢 Precision 96%、Recall 71%，醫師希…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某醫院利用 AI 模型進行癌症篩檢，目前模型的精確率（Precision）為 96%，召回率（Recall）為 71%。醫師評估後認為，希望能讓更多真正罹癌的病患在初步篩檢時被及早發現，即使因此增加部分後續複檢人數也可以接受。分析師應優先採取何種策略？&#x27;]</li>
+              <li>場景：癌症篩檢 Precision 96%、Recall 71%，醫師希望多找出真正病患，可接受更多複檢，要選門檻策略。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">召回率優先</span>
+              <span class="pill">調低門檻</span>
+              <span class="pill">Precision–Recall 取捨</span>
+              <span class="pill">篩檢敏感度；對照：調高門檻</span>
+              <span class="pill">兩者同步提升</span>
+              <span class="pill">維持現況</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某醫院利用 AI 模型進行癌症篩檢，目前模型的精確率（Precision）為 96%，召回率（Recall）為 71%。醫師評估後認為，希望能讓更多真正罹癌的病患在初步篩檢時被及早發現，即使因此增加部分後續複檢人數也可以接受。分析師應優先採取何種策略？&#x27;]
+            <strong>題幹重點：</strong>某醫院利用 AI 模型進行癌症篩檢，目前模型的精確率（Precision）為 96%，召回率（Recall）為 71%。醫師評估後認為，希望能讓更多真正罹癌的病患在初步篩檢時被及早發現，即使因此增加部分後續複檢人數也可以接受。分析師應優先採取何種策略？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 調低門檻讓更多案例被判為陽性，Recall 上升；代價是假陽性增加、Precision 可能下降。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「不要漏掉、及早發現、可接受更多複檢」→ 提高 Recall → 調低門檻；看到「避免誤報、降低假陽性」→ 提高 Precision → 調高門檻；Precision 與 Recall 通常此消彼長，不能假設免費同步提升；先讀醫師／業務的容忍方向，再決定門檻
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) ❌ 錯誤</span>
+              調高門檻會提高精確率但降低召回率，與「讓更多真正罹癌者被篩出」的目的相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              Precision 與 Recall 通常存在取捨，不宜假設完全不調門檻就能同步提升。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              維持門檻就無法改善目前偏低的 71% 召回率，也忽略醫師已明確接受增加複檢。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「不要漏掉、及早發現、可接受更多複檢」→ 提高 Recall → 調低門檻；看到「避免誤報、降低假陽性」→ 提高 Precision → 調高門檻；Precision 與 Recall 通常此消彼長，不能假設免費同步提升；先讀醫師／業務的容忍方向，再決定門檻
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Precision 與 Recall 定義</strong></td>
+                  <td>已查證</td>
+                  <td>精確率衡量陽性判定的可信度，召回率衡量真正陽性被找出比例</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>門檻取捨</strong></td>
+                  <td>已查證</td>
+                  <td>以不同決策門檻畫出 Precision 與 Recall 的取捨曲線</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Precision 與 Recall 定義</strong>：精確率衡量陽性判定的可信度，召回率衡量真正陽性被找出比例</li>
+              <li><strong>門檻取捨</strong>：以不同決策門檻畫出 Precision 與 Recall 的取捨曲線</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「不要漏掉、及早發現、可接受更多複檢」→ 提高 Recall → 調低門檻；看到「避免誤報、降低假陽性」→ 提高 Precision → 調高門檻；Precision 與 Recall 通常此消彼長，不能假設免費同步提升；先讀醫師／業務的容忍方向，再決定門檻
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查指標定義
+              <span>Wikipedia：Recall 是真正陽性被檢出的比例，Precision 是判定陽性中真正為陽性的比例</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查門檻影響
+              <span>scikit-learn：降低門檻使更多樣本判為陽性，Recall 上升、Precision 通常下降</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>醫師希望更多罹癌者被篩出且接受複檢增加 → 優先 Recall</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A/C/D
+              <span>調高門檻降 Recall；同步提升不切實際；維持門檻無助改善</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(24) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(24)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解門檻變動對 Precision／Recall 的相反影響，並搭配題幹的風險偏好判斷。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把臨床需求翻譯成分類指標的取捨，並知道調低門檻可提高召回率、增加假陽性。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">召回率優先</span>
+            <span class="hash-tag">調低門檻</span>
+            <span class="hash-tag">Precision–Recall 取捨</span>
+            <span class="hash-tag">篩檢敏感度；對照：調高門檻</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>Precision 與 Recall 定義與取捨</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn precision_recall_curve 門檻曲線</strong><br>
+            一致
           </div>
         </div>
       </article>

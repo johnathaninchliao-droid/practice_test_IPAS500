@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(46) 題目解析與架構圖｜第 46 題</title>
+  <title>初級 115.4-4.第一科.(46) 題目解析與架構圖｜某電商用 LLM 分顧客留言（退貨/物流/付款）。未另建分類模型；每次輸…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(46) 題目解析與架構圖：第 46 題</h1>
+      <h1>初級 115.4-4.第一科.(46) 題目解析與架構圖：某電商用 LLM 分顧客留言（退貨/物流/付款）。未另建分類模型；每次輸…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。團隊未另外建立 分類模型，而是在每次輸入新留言時，同時提供數個已標示類別的留言範例；更換 提示中的範例後，模型的分類結果也可能隨之改變。上述作法最符合下列何種概 念？&#x27;]</li>
+              <li>某電商用 LLM 分顧客留言（退貨/物流/付款）。未另建分類模型；每次輸入新留言同時提供數個已標示類別範例；更換提示範例後結果可能改變。問最符合何概念。核心：In-Context Learning (ICL)；不更新參數；few-shot in-context；非 full-param fine-tune/continued pretraining/LoRA。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">In-Context Learning</span>
+              <span class="pill">ICL</span>
+              <span class="pill">few-shot</span>
+              <span class="pill">in-context examples</span>
+              <span class="pill">不更新參數</span>
+              <span class="pill">Full-Parameter Fine-Tuning</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。團隊未另外建立 分類模型，而是在每次輸入新留言時，同時提供數個已標示類別的留言範例；更換 提示中的範例後，模型的分類結果也可能隨之改變。上述作法最符合下列何種概 念？&#x27;]
+            <strong>題幹重點：</strong>某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。團隊未另外建立 分類模型，而是在每次輸入新留言時，同時提供數個已標示類別的留言範例；更換 提示中的範例後，模型的分類結果也可能隨之改變。上述作法最符合下列何種概 念？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 上下文學習 In-Context Learning，依當次輸入範例完成任務而不更新參數)</strong> few-shot in-context；改提示範例→結果變；無參數更新。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              提示內範例+不更新參數→In-Context Learning；更新全部→full-param fine-tune；延續預訓練→continued pre-training；凍結+訓練低秩→LoRA。ICL few-shot vs fine-tuning
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 全參數微調 Full-Parameter Fine-Tuning，更新全部參數) ✗ 錯誤</span>
+              未另建/未更新參數；用提示範例。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 持續預訓練 Continued Pre-training，領域資料延續預訓練) ✗ 錯誤</span>
+              非重新預訓練。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 低秩適應 LoRA，凍結原權重訓少量新增低秩參數) ✗ 錯誤</span>
+              LoRA 需訓練參數；本題無訓練、純提示。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              提示內範例+不更新參數→In-Context Learning；更新全部→full-param fine-tune；延續預訓練→continued pre-training；凍結+訓練低秩→LoRA。ICL few-shot vs fine-tuning
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>In-context learning</strong></td>
+                  <td>已查證</td>
+                  <td>不更新參數，用示例學任務</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Full-Parameter Fine-Tuni</strong></td>
+                  <td>已查證</td>
+                  <td>更新全部參數</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>LoRA</strong></td>
+                  <td>已查證</td>
+                  <td>凍結+低秩訓練</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Continued pre-training</strong></td>
+                  <td>已查證</td>
+                  <td>延續預訓練</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>In-context learning</strong>：不更新參數，用示例學任務</li>
+              <li><strong>Full-Parameter Fine-Tuning</strong>：更新全部參數</li>
+              <li><strong>LoRA</strong>：凍結+低秩訓練</li>
+              <li><strong>Continued pre-training</strong>：延續預訓練</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            提示內範例+不更新參數→In-Context Learning；更新全部→full-param fine-tune；延續預訓練→continued pre-training；凍結+訓練低秩→LoRA。ICL few-shot vs fine-tuning
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 不另建模型、每次輸入留言+提供範例
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 更換提示範例→結果變、不更新參數
+              <span>ICL</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. =In-Context Learning few-shot
+              <span>Brown 2020</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/C/D（皆涉參數/訓練）
+              <span>—</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(46) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(46)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需區分學習範式。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否能區分 ICL（不更新參數+提示示例）vs 各 fine-tuning。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">In-Context Learning</span>
+            <span class="hash-tag">ICL</span>
+            <span class="hash-tag">few-shot</span>
+            <span class="hash-tag">in-context examples</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>GPT-3 / In-context learning（Brown 2020）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>In-context learning</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Fine-tuning vs ICL</strong><br>
+            已查證
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(21) 題目解析與架構圖｜第 21 題</title>
+  <title>初級 115.4-1.第一科.(21) 題目解析與架構圖｜場景：服裝設計輔助系統要「根據設計師輸入的風格條件」生成草圖，驗收條件不…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(21) 題目解析與架構圖：第 21 題</h1>
+      <h1>初級 115.4-1.第一科.(21) 題目解析與架構圖：場景：服裝設計輔助系統要「根據設計師輸入的風格條件」生成草圖，驗收條件不…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某時尚品牌導入生成式 AI（Generative AI）技術，建立服裝設計輔助系統。系統需根據設計師輸入的風格條件，自動產生具有高度視覺品質、細節穩定且風格變化自然的服裝草圖。團隊特別重視生成結果的穩定性與多樣性控制能力。在此需求下，下列哪一種模型技術或方法較為適合？&#x27;]</li>
+              <li>場景：服裝設計輔助系統要「根據設計師輸入的風格條件」生成草圖，驗收條件不是「能不能生成」，而是**視覺品質高、細節穩定、風格變化自然，且能控制穩定性與多樣性**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">生成式 AI</span>
+              <span class="pill">條件式生成</span>
+              <span class="pill">服裝草圖</span>
+              <span class="pill">高視覺品質</span>
+              <span class="pill">細節穩定</span>
+              <span class="pill">多樣性控制</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某時尚品牌導入生成式 AI（Generative AI）技術，建立服裝設計輔助系統。系統需根據設計師輸入的風格條件，自動產生具有高度視覺品質、細節穩定且風格變化自然的服裝草圖。團隊特別重視生成結果的穩定性與多樣性控制能力。在此需求下，下列哪一種模型技術或方法較為適合？&#x27;]
+            <strong>題幹重點：</strong>某時尚品牌導入生成式 AI（Generative AI）技術，建立服裝設計輔助系統。系統需根據設計師輸入的風格條件，自動產生具有高度視覺品質、細節穩定且風格變化自然的服裝草圖。團隊特別重視生成結果的穩定性與多樣性控制能力。在此需求下，下列哪一種模型技術或方法較為適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「要不要生成新資料？」不要 → 排除 SVM／決策樹等判別模型；要生成且強調對抗訓練不穩、易坍塌、要多樣性覆蓋 → 選 diffusion，不選 GAN；若題目改為強調單步取樣速度快、即時生成，GAN 才可能較合適；本題沒有此條件
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 支援向量機（SVM）) ❌ 錯誤</span>
+              SVM 是**判別式**分類／迴歸器，以超平面分隔觀測值（NIST 定義），本身不是從噪訊或 latent code 合成新影像的生成模型，無法勝任「自動產生草圖」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 生成對抗網路（GAN）) ❌ 錯誤（易誤選）</span>
+              GAN 確實是生成模型且影像可很銳利，但 Goodfellow 等（2014）即指出 G／D 必須同步，否則 G 會把許多 z 摺疊到同一輸出（Helvetica scenario／mode collapse）；Google ML 文件亦將 mode collapse、不收斂列為 GAN 主要問題。與本題「穩定性與多樣性控制」需求相衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 決策樹（Decision Tree）) ❌ 錯誤</span>
+              決策樹是監督式判別模型，輸出為類別或數值規則，不是影像生成模型；亦不支援條件式草圖合成。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 擴散模型（Diffusion Model）) **最正確**</span>
+              Ho、Jain、Abbeel（2020，DDPM）以去噪擴散馬可夫鏈達成高品質影像合成；Dhariwal 與 Nichol（2021）進一步證明 diffusion 在樣本品質與 distribution coverage 上優於當時 SOTA GAN，並以 classifier guidance 提供「忠實度 vs. 多樣性」的可控取捨，正對應題目重視的穩定性與多樣性控制。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「要不要生成新資料？」不要 → 排除 SVM／決策樹等判別模型；要生成且強調對抗訓練不穩、易坍塌、要多樣性覆蓋 → 選 diffusion，不選 GAN；若題目改為強調單步取樣速度快、即時生成，GAN 才可能較合適；本題沒有此條件
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>擴散模型高品質生成</strong></td>
+                  <td>已查證</td>
+                  <td>以逐步加噪／反向去噪的馬可夫鏈產生高品質影像；CIFAR10 FID 3.17</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>品質與多樣性兼顧、可控</strong></td>
+                  <td>已查證</td>
+                  <td>classifier guidance 在 fidelity 與 diversity 間取捨，並維持較佳分布覆蓋 → 對應本題「穩定性與多樣性控制」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>GAN 不穩定的由來</strong></td>
+                  <td>已查證</td>
+                  <td>對抗訓練需 G／D 同步，易模式坍塌 → 對應本題為何不選 B</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>擴散模型高品質生成</strong>：以逐步加噪／反向去噪的馬可夫鏈產生高品質影像；CIFAR10 FID 3.17</li>
+              <li><strong>品質與多樣性兼顧、可控</strong>：classifier guidance 在 fidelity 與 diversity 間取捨，並維持較佳分布覆蓋 → 對應本題「穩定性與多樣性控制」</li>
+              <li><strong>GAN 不穩定的由來</strong>：對抗訓練需 G／D 同步，易模式坍塌 → 對應本題為何不選 B</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「要不要生成新資料？」不要 → 排除 SVM／決策樹等判別模型；要生成且強調對抗訓練不穩、易坍塌、要多樣性覆蓋 → 選 diffusion，不選 GAN；若題目改為強調單步取樣速度快、即時生成，GAN 才可能較合適；本題沒有此條件
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              題目要「自動產生草圖」→ 必須是生成模型
+              <span>DDPM、GAN 皆為生成模型；SVM／決策樹為判別模型（NIST SVM 定義為超平面分隔）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              題目額外要求「細節穩定、多樣性控制」→ 關鍵不在能否生成，而在訓練與取樣可控性
+              <span>Dhariwal &amp; Nichol 2021：classifier guidance 明確提供 diversity–fi</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              GAN 的已知弱點正命中題目排斥的性質
+              <span>Goodfellow et al. 2014 指出 G 需與 D 同步，否則摺疊輸出；Google ML GAN pro</span>
             </div>
           </div>
 
@@ -650,9 +656,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(21) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(21)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需兩層判斷（先生成 vs. 判別，再 diffusion vs. GAN），且要理解 mode collapse 與 guidance 的概念，比純名詞定義題多一步；但仍在初級生成模型常識範圍內，不需推導數學式。</p>
         </div>
       </article>
 
@@ -662,7 +668,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否只記得「GAN＝生成影像」，還是能辨識第三代生成模型（diffusion）在品質、穩定性與多樣性控制上的優勢；同時要求先分生成／判別，再分 GAN／Diffusion 兩層篩選。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">生成式 AI</span>
+            <span class="hash-tag">條件式生成</span>
+            <span class="hash-tag">服裝草圖</span>
+            <span class="hash-tag">高視覺品質</span>
           </div>
         </div>
       </article>
@@ -671,8 +680,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>DDPM 高品質影像合成、2020</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Diffusion 勝過 GAN、可調多樣性／忠實度、2021</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>GAN mode collapse／訓練不穩</strong><br>
+            一致
           </div>
         </div>
       </article>

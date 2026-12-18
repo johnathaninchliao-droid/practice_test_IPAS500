@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(38) 題目解析與架構圖｜第 38 題</title>
+  <title>初級 115.4-3.第一科.(38) 題目解析與架構圖｜場景：客服機器人對話變長，**未超過上下文上限**仍「忘記」先前內容、準…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(38) 題目解析與架構圖：第 38 題</h1>
+      <h1>初級 115.4-3.第一科.(38) 題目解析與架構圖：場景：客服機器人對話變長，**未超過上下文上限**仍「忘記」先前內容、準…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業建置長時間對話的客服機器人，發現當對話回合數持續增加、上下文變得很長時，即使對話內容仍未超過模型可支援的上下文長度上限，模型仍常「忘記」或答錯先前提及的內容，回覆準確度明顯下降。下列關於此現象的敘述，何者最正確？&#x27;]</li>
+              <li>場景：客服機器人對話變長，**未超過上下文上限**仍「忘記」先前內容、準確度下降。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">有效上下文小於名目上限</span>
+              <span class="pill">Lost in the Middle</span>
+              <span class="pill">context decay</span>
+              <span class="pill">關鍵資訊位置效應；對照關鍵字：自動索引</span>
+              <span class="pill">推論時改參數</span>
+              <span class="pill">未超限即不會出錯</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業建置長時間對話的客服機器人，發現當對話回合數持續增加、上下文變得很長時，即使對話內容仍未超過模型可支援的上下文長度上限，模型仍常「忘記」或答錯先前提及的內容，回覆準確度明顯下降。下列關於此現象的敘述，何者最正確？&#x27;]
+            <strong>題幹重點：</strong>某企業建置長時間對話的客服機器人，發現當對話回合數持續增加、上下文變得很長時，即使對話內容仍未超過模型可支援的上下文長度上限，模型仍常「忘記」或答錯先前提及的內容，回覆準確度明顯下降。下列關於此現象的敘述，何者最正確？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A 關鍵資訊擷取能力下降)</strong> Wikipedia《Context window》：模型可能無法有效使用很長的上下文（context decay），且「Lost in the Middle」研究發現相關資訊在中間時長上下文任務表現較差。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「還沒到上限但回答變差／忘記前面」→ 有效上下文衰減、 Lost in the Middle；記住：推論階段不更新模型參數；需要引用外部最新或長文件資訊時，應考慮 RAG 或摘要，而不是假設模型已自動索引；看到「只要沒超限就不會出錯」的絕對化說法，通常應排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 自動建立索引優先檢索較早內容) ❌ 不符合</span>
+              一般模型不會在推論時「自動建立索引並優先檢索較早內容」；此說法把外部檢索機制誤當成模型內建行為。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 推論時改變模型參數) ❌ 不符合</span>
+              推論（inference）不使用梯度更新參數；上下文變長不會改變權重。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 未超限就不會遺漏) ❌ 不符合</span>
+              與題幹觀察直接矛盾；文獻指出有效上下文長度可能小於宣稱上限。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「還沒到上限但回答變差／忘記前面」→ 有效上下文衰減、 Lost in the Middle；記住：推論階段不更新模型參數；需要引用外部最新或長文件資訊時，應考慮 RAG 或摘要，而不是假設模型已自動索引；看到「只要沒超限就不會出錯」的絕對化說法，通常應排除
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Lost in the Middle</strong></td>
+                  <td>已查證</td>
+                  <td>實證改變相關資訊在輸入中的位置會使長上下文任務表現明顯下降</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>上下文衰減</strong></td>
+                  <td>已查證</td>
+                  <td>說明名目上下文長度可能無法被有效使用，有效上下文長度才關鍵</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>推論不改變權重</strong></td>
+                  <td>已查證</td>
+                  <td>補充說明 C 為何不成立</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Lost in the Middle</strong>：實證改變相關資訊在輸入中的位置會使長上下文任務表現明顯下降</li>
+              <li><strong>上下文衰減</strong>：說明名目上下文長度可能無法被有效使用，有效上下文長度才關鍵</li>
+              <li><strong>推論不改變權重</strong>：補充說明 C 為何不成立</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「還沒到上限但回答變差／忘記前面」→ 有效上下文衰減、 Lost in the Middle；記住：推論階段不更新模型參數；需要引用外部最新或長文件資訊時，應考慮 RAG 或摘要，而不是假設模型已自動索引；看到「只要沒超限就不會出錯」的絕對化說法，通常應排除
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查論文摘要
+              <span>arXiv:2307.03172：分析多文件問答與 key-value 檢索，發現改變相關資訊位置時表現可能明顯下降</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查百科對照
+              <span>Wikipedia《Context window》：長上下文可能無法有效使用（context decay）； lost</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「未超過上限仍忘記先前內容」正對應有效上下文衰減</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B
+              <span>題幹與公開資料皆未提及模型推論時自動建立索引</span>
             </div>
           </div>
 
@@ -651,8 +662,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(38)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道「有效上下文」與名目上限不同；題幹已給「未超上限仍答錯」的關鍵情境，但三個錯項都寫得像技術說明，需仔細辨別。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否知道「上下文長度上限」不等於「能有效利用全部上下文」，並排除對推論機制的常見誤解。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">有效上下文小於名目上限</span>
+            <span class="hash-tag">Lost in the Middle</span>
+            <span class="hash-tag">context decay</span>
+            <span class="hash-tag">關鍵資訊位置效應；對照關鍵字：自動索引</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>相關資訊位置改變使長上下文表現下降</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>名目上下文長度可能無法有效使用</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Lost in the Middle 的發現摘要</strong><br>
+            一致
           </div>
         </div>
       </article>

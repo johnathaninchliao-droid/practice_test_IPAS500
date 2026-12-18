@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(27) 題目解析與架構圖｜第 27 題</title>
+  <title>初級 115.4-2.第二科.(27) 題目解析與架構圖｜場景：電信智慧客服採 **Encoder–Decoder** 架構，問「…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(27) 題目解析與架構圖：第 27 題</h1>
+      <h1>初級 115.4-2.第二科.(27) 題目解析與架構圖：場景：電信智慧客服採 **Encoder–Decoder** 架構，問「…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電信公司導入以 Encoder-Decoder 架構為基礎的智慧客服系統，用於自動回覆用戶的資費查詢與故障申訴。下列何者最能準確敘述該系統中解碼器（Decoder）的作用？&#x27;]</li>
+              <li>場景：電信智慧客服採 **Encoder–Decoder** 架構，問「解碼器（Decoder）的作用」；正確描述需同時包含「依編碼器語義表示」與「結合已生成內容、逐詞（autoregressive）產生」兩要素。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">Encoder–Decoder</span>
+              <span class="pill">cross-attention（解碼器讀取編碼器輸出）</span>
+              <span class="pill">masked self-attention（只看已生成位置）</span>
+              <span class="pill">自回歸逐詞生成（autoregressive token-by-token）</span>
+              <span class="pill">Vaswani et al. 2017</span>
+              <span class="pill">單次轉換／先生成後修正／多候選挑選皆非原始解碼器機制</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電信公司導入以 Encoder-Decoder 架構為基礎的智慧客服系統，用於自動回覆用戶的資費查詢與故障申訴。下列何者最能準確敘述該系統中解碼器（Decoder）的作用？&#x27;]
+            <strong>題幹重點：</strong>某電信公司導入以 Encoder-Decoder 架構為基礎的智慧客服系統，用於自動回覆用戶的資費查詢與故障申訴。下列何者最能準確敘述該系統中解碼器（Decoder）的作用？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 Encoder–Decoder 的「decoder 作用」→ 找 cross-attention 讀 encoder 表徵＋masked self-attention 看已生成內容＋逐詞生成；出現「一次完成」「先生成再修正」「多候選挑選」等描述，分別對應效率迷思、流程倒置、解碼策略混淆，應排除；記得「masked」是為了防止看到未來 token，這是逐詞生成的必要條件
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 一次轉換為完整句子) ❌ 錯誤</span>
+              解碼器不是「一次」輸出整句；它透過 masked self-attention 逐位置（逐詞）生成，並以 cross-attention 參考編碼器表徵。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 依編碼器語義表示＋先前已生成內容，逐詞產生) **最正確**</span>
+              Vaswani et al.（2017）：decoder 在 masked self-attention 中只能看已生成位置，經 cross-attention 取得 encoder 輸出（K、V 來自 encoder），逐位置自回歸生成，正對應 B。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 先生成整句再由編碼器修正) ❌ 錯誤</span>
+              順序顛倒； encoder 在生成前就處理完輸入並提供表徵，不會在解碼後「修正」句子。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 先產生多個候選再選一句) ❌ 錯誤</span>
+              那是 beam search／候選重排序等解碼策略，不是 Encoder–Decoder 中解碼器的本質作用；原始架構是單一路徑逐詞生成。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 Encoder–Decoder 的「decoder 作用」→ 找 cross-attention 讀 encoder 表徵＋masked self-attention 看已生成內容＋逐詞生成；出現「一次完成」「先生成再修正」「多候選挑選」等描述，分別對應效率迷思、流程倒置、解碼策略混淆，應排除；記得「masked」是為了防止看到未來 token，這是逐詞生成的必要條件
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Transformer（Encoder–Deco</strong></td>
+                  <td>已查證</td>
+                  <td>以純注意力取代遞迴與卷積；encoder 建立輸入表徵，decoder 逐位置生成輸出</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Decoder 的 masked self-at</strong></td>
+                  <td>已查證</td>
+                  <td>decoder 的 self-attention 遮罩未來位置；第二個 multi-head attention 的 K、V 來自 encoder 輸出，Q 來</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>逐位置（自回歸）生成</strong></td>
+                  <td>已查證</td>
+                  <td>說明因果解碼器一次產生一個 token，並以先前生成內容做為輸入</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Transformer（Encoder–Decoder）</strong>：以純注意力取代遞迴與卷積；encoder 建立輸入表徵，decoder 逐位置生成輸出</li>
+              <li><strong>Decoder 的 masked self-attention 與 cross-attention</strong>：decoder 的 self-attention 遮罩未來位置；第二個 multi-head attention 的 K、V 來自 encoder 輸出，Q 來自前一層 decoder</li>
+              <li><strong>逐位置（自回歸）生成</strong>：說明因果解碼器一次產生一個 token，並以先前生成內容做為輸入</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 Encoder–Decoder 的「decoder 作用」→ 找 cross-attention 讀 encoder 表徵＋masked self-attention 看已生成內容＋逐詞生成；出現「一次完成」「先生成再修正」「多候選挑選」等描述，分別對應效率迷思、流程倒置、解碼策略混淆，應排除；記得「masked」是為了防止看到未來 token，這是逐詞生成的必要條件
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              原始 Transformer 為 encoder-decoder 架構
+              <span>Vaswani et al.（2017）：dominant sequence transduction models 採</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              Decoder 經 cross-attention 讀取 encoder 輸出
+              <span>arXiv:1706.03762 第 3.1 節：第二個 multi-head attention 的 keys、val</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              Decoder 以 masked self-attention 只看已生成位置
+              <span>arXiv:1706.03762：modify self-attention sub-layer in decoder</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A「一次轉換」、C「先生成後修正」、D「多候選挑選」均與上述機制不符
+              <span>與上述來源比對；D 屬 beam search 策略而非 decoder 定義</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(27) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(27)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>屬架構定義題，不需計算；但需同時掌握 cross-attention 與 masked self-attention 兩個機制，且 A 與 D 都帶有「看似效率優化」的迷惑性，比單純背名稱稍難。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否真正理解 Transformer 解碼器的兩條資訊來源（encoder 表徵＋自身已生成內容）與逐詞生成機制，並排除「一次輸出」「順序倒置」「多候選挑選」三種典型誤解。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">Encoder–Decoder</span>
+            <span class="hash-tag">cross-attention（解碼器讀取編碼器輸出）</span>
+            <span class="hash-tag">masked self-attention（只看已生成位置）</span>
+            <span class="hash-tag">自回歸逐詞生成（autoregressive token-by-token）</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Transformer 原始論文為 encoder-decoder、作者與年份</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Decoder 的 masked self-attention 與 cross-attention</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>因果解碼器逐詞生成</strong><br>
+            一致
           </div>
         </div>
       </article>

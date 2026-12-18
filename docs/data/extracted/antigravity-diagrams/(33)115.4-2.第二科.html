@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(33) 題目解析與架構圖｜第 33 題</title>
+  <title>初級 115.4-2.第二科.(33) 題目解析與架構圖｜場景：AI 作文批改系統，工程師**在每次請求的提示中附上固定的三組已批…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(33) 題目解析與架構圖：第 33 題</h1>
+      <h1>初級 115.4-2.第二科.(33) 題目解析與架構圖：場景：AI 作文批改系統，工程師**在每次請求的提示中附上固定的三組已批…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某教育科技公司正在開發一套 AI 作文批改系統，希望模型能依照教師的評分邏輯給予回饋。負責的工程師在設計系統時，於每次送出批改請求前，在提示（Prompt）中附上固定的三組已由教師批改完成的學生作文範例，讓模型參考後再對新作文進行評分。請問工程師採用的是下列哪一種技術？&#x27;]</li>
+              <li>場景：AI 作文批改系統，工程師**在每次請求的提示中附上固定的三組已批改範例**，讓模型參考後評分；問採用何種技術。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">提示中提供少量示範範例（in-context demonstrations）</span>
+              <span class="pill">少樣本提示（Few-Shot Prompting）</span>
+              <span class="pill">Brown et al. 2020</span>
+              <span class="pill">零樣本＝無範例</span>
+              <span class="pill">微調＝改權重需訓練</span>
+              <span class="pill">RAG＝外部檢索動態文件；「固定三組</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某教育科技公司正在開發一套 AI 作文批改系統，希望模型能依照教師的評分邏輯給予回饋。負責的工程師在設計系統時，於每次送出批改請求前，在提示（Prompt）中附上固定的三組已由教師批改完成的學生作文範例，讓模型參考後再對新作文進行評分。請問工程師採用的是下列哪一種技術？&#x27;]
+            <strong>題幹重點：</strong>某教育科技公司正在開發一套 AI 作文批改系統，希望模型能依照教師的評分邏輯給予回饋。負責的工程師在設計系統時，於每次送出批改請求前，在提示（Prompt）中附上固定的三組已由教師批改完成的學生作文範例，讓模型參考後再對新作文進行評分。請問工程師採用的是下列哪一種技術？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「在提示中附上 N 組範例」→ 直接用 few-shot prompting（N 小且固定）；看到「沒有範例、只給指令」→ zero-shot；看到「重新訓練／更新權重」→ fine-tuning；看到「依問題動態查知識庫再生成」→ RAG
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 微調（Fine-Tuning）) ❌ 錯誤</span>
+              微調是以額外資料重新訓練、改變模型權重；題幹只「在提示中附上範例」，沒有訓練程序。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 零樣本提示（Zero-Shot Prompting）) ❌ 錯誤</span>
+              零樣本提示不提供任何範例，只給任務描述；本題明確給了三組範例，故非零樣本。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 少樣本提示（Few-Shot Prompting）) **最正確**</span>
+              在提示中放入少量（此處三組）示範範例，讓模型透過 in-context learning 模仿其評分邏輯，正是 few-shot prompting 的定義（Brown et al., 2020）。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 檢索增強生成（RAG）) ❌ 錯誤</span>
+              RAG 是從外部知識庫「檢索」相關文件再生成；題幹的範例是固定寫在提示中，不是依查詢動態檢索而來。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「在提示中附上 N 組範例」→ 直接用 few-shot prompting（N 小且固定）；看到「沒有範例、只給指令」→ zero-shot；看到「重新訓練／更新權重」→ fine-tuning；看到「依問題動態查知識庫再生成」→ RAG
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Few-Shot Prompting</strong></td>
+                  <td>已查證</td>
+                  <td>證明大型語言模型可僅憑提示中的少量示範，在未提供梯度更新下完成新任務（in-context learning）</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>技術定義</strong></td>
+                  <td>已查證</td>
+                  <td>在提示中提供 demonstrations 以引導模型行為，是 in-context learning 的具體做法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>與 fine-tuning 對照</strong></td>
+                  <td>已查證</td>
+                  <td>few-shot prompting 透過在輸入前串接範例操作，不涉及模型權重更新</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 對照</strong></td>
+                  <td>已查證</td>
+                  <td>RAG 以外部向量索引做非參數記憶，依查詢檢索文件，與固定提示範例不同</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Few-Shot Prompting</strong>：證明大型語言模型可僅憑提示中的少量示範，在未提供梯度更新下完成新任務（in-context learning）</li>
+              <li><strong>技術定義</strong>：在提示中提供 demonstrations 以引導模型行為，是 in-context learning 的具體做法</li>
+              <li><strong>與 fine-tuning 對照</strong>：few-shot prompting 透過在輸入前串接範例操作，不涉及模型權重更新</li>
+              <li><strong>RAG 對照</strong>：RAG 以外部向量索引做非參數記憶，依查詢檢索文件，與固定提示範例不同</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「在提示中附上 N 組範例」→ 直接用 few-shot prompting（N 小且固定）；看到「沒有範例、只給指令」→ zero-shot；看到「重新訓練／更新權重」→ fine-tuning；看到「依問題動態查知識庫再生成」→ RAG
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹明確「每次請求前在提示中附上固定三組範例」
+              <span>—</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              提示中放少量示範＝few-shot prompting
+              <span>Brown et al.（2020）；promptingguide.ai</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              零樣本不含任何範例，故 B 排除
+              <span>promptingguide.ai 定義</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              微調需訓練更新權重，題幹無此程序，故 A 排除
+              <span>Stanford CS224N 資料</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(33) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(33)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的「固定三組範例放在提示中」是非常明確的線索，只要知道 few-shot 的定義即可作答，干擾項也屬典型基礎混淆。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否由「提示中附固定三組範例」此一具體操作，正確對應到 few-shot prompting，並排除零樣本、微調、RAG 三種常見混淆；屬提示工程基礎辨識題。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">提示中提供少量示範範例（in-context demonstrations）</span>
+            <span class="hash-tag">少樣本提示（Few-Shot Prompting）</span>
+            <span class="hash-tag">Brown et al. 2020</span>
+            <span class="hash-tag">零樣本＝無範例</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Few-shot prompting 代表論文（Brown et al., 2020）</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Few-shot 以 demonstrations 進行 in-context learning</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>與 fine-tuning 的差異（不更新權重）</strong><br>
+            一致
           </div>
         </div>
       </article>

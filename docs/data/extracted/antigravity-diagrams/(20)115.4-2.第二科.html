@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(20) 題目解析與架構圖｜第 20 題</title>
+  <title>初級 115.4-2.第二科.(20) 題目解析與架構圖｜場景：AI 程式設計助手生成的 Python 資料處理程式呼叫舊版 AP…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(20) 題目解析與架構圖：第 20 題</h1>
+      <h1>初級 115.4-2.第二科.(20) 題目解析與架構圖：場景：AI 程式設計助手生成的 Python 資料處理程式呼叫舊版 AP…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某開發團隊在使用 AI 程式設計助手開發資料管線系統（Data Pipeline System）時，發現生成的 Python 資料處理套件呼叫方式已是舊版 API，與最新官方文件不符，導致部分功能執行失敗。請問應導入何種技術，使系統能在推理過程中即時存取並導入最新外部文件內容，以確保生成結果符合最新 API 規範？&#x27;]</li>
+              <li>場景：AI 程式設計助手生成的 Python 資料處理程式呼叫舊版 API；需要讓系統在推理時即時取得最新外部文件，以確保生成內容符合現行規範。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">MCP（Model Context Protocol）</span>
+              <span class="pill">推理時即時存取外部文件</span>
+              <span class="pill">工具整合</span>
+              <span class="pill">微調與知識更新</span>
+              <span class="pill">知識蒸餾</span>
+              <span class="pill">提示詞快取</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某開發團隊在使用 AI 程式設計助手開發資料管線系統（Data Pipeline System）時，發現生成的 Python 資料處理套件呼叫方式已是舊版 API，與最新官方文件不符，導致部分功能執行失敗。請問應導入何種技術，使系統能在推理過程中即時存取並導入最新外部文件內容，以確保生成結果符合最新 API 規範？&#x27;]
+            <strong>題幹重點：</strong>某開發團隊在使用 AI 程式設計助手開發資料管線系統（Data Pipeline System）時，發現生成的 Python 資料處理套件呼叫方式已是舊版 API，與最新官方文件不符，導致部分功能執行失敗。請問應導入何種技術，使系統能在推理過程中即時存取並導入最新外部文件內容，以確保生成結果符合最新 API 規範？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D MCP 工具整合)</strong> MCP 官方文件說明它讓模型透過工具連接外部資料來源與服務；在推理時取得最新文件正符合需求。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「推理時即時存取／工具整合／標準協定」，聯想 MCP；看到「寫入權重／壓縮模型／快取既有提示」要分辨其更新時效
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 模型微調) ❌ 錯</span>
+              微調把知識寫入權重，無法因應文件頻繁更新，且成本高、即時性差；題幹要求「推理時即時存取」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 知識蒸餾) ❌ 錯</span>
+              蒸餾是把大模型能力壓縮到小模型，不是即時取得外部最新文件。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 提示詞快取) ⚠️ 次優</span>
+              快取可重用既有提示、降低延遲，但內容是「既有」的，無法保證最新；與「即時存取外部文件」不同。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「推理時即時存取／工具整合／標準協定」，聯想 MCP；看到「寫入權重／壓縮模型／快取既有提示」要分辨其更新時效
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Model Context Protocol（M</strong></td>
+                  <td>已查證</td>
+                  <td>提出標準化方式讓模型連接外部工具與資料來源</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>MCP 官方說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明 MCP 做為模型與外部服務之間的通用連接協定</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Model Context Protocol（MCP）</strong>：提出標準化方式讓模型連接外部工具與資料來源</li>
+              <li><strong>MCP 官方說明</strong>：說明 MCP 做為模型與外部服務之間的通用連接協定</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「推理時即時存取／工具整合／標準協定」，聯想 MCP；看到「寫入權重／壓縮模型／快取既有提示」要分辨其更新時效
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認問題
+              <span>生成的 API 呼叫是舊版，需「推理時即時」取得最新文件</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方資料
+              <span>Anthropic 公告與 MCP 官方文件：以標準協定讓模型連接外部工具與資料</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照選項
+              <span>D 正向支援推理時存取外部文件；A／B 屬訓練階段；C 只快取既有內容</span>
             </div>
           </div>
 
@@ -650,9 +646,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(20) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(20)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需比較多種技術的更新時效，MCP 對初級考生是較新的名詞，略有門檻。</p>
         </div>
       </article>
 
@@ -662,7 +658,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「知識即時性」問題應靠推理階段的外部工具／資料存取（MCP）解決，而不是靠訓練階段改寫權重或提示快取。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">MCP（Model Context Protocol）</span>
+            <span class="hash-tag">推理時即時存取外部文件</span>
+            <span class="hash-tag">工具整合</span>
+            <span class="hash-tag">微調與知識更新</span>
           </div>
         </div>
       </article>
@@ -671,8 +670,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>MCP 提出與外部工具連接</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>MCP 官方定位說明</strong><br>
+            一致
           </div>
         </div>
       </article>

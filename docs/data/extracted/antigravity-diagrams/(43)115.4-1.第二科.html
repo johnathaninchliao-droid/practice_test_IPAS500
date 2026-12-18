@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(43) 題目解析與架構圖｜私有化部署與資料外洩風險控管</title>
+  <title>初級 115.4-1.第二科.(43) 題目解析與架構圖｜場景：金融服務公司因內部控制與治理要求，把 LLM 建置在公司可管理環境…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(43) 題目解析與架構圖：金融內控與私有環境部署：降低敏感資料傳輸外部風險</h1>
+      <h1>初級 115.4-1.第二科.(43) 題目解析與架構圖：場景：金融服務公司因內部控制與治理要求，把 LLM 建置在公司可管理環境…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（金融服務公司 LLM 部署模式評估）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>產業背景：</strong>某金融服務公司規劃導入生成式 AI，面臨嚴格的<mark class="kw-mark">內部控制與治理要求</mark>。</li>
-              <li><strong>部署抉擇：</strong>考慮將大型語言模型<mark class="kw-mark-blue">建置於公司可管理環境</mark>（私有化／地端／專有 VPC），而非直接呼叫外部雲端 API 服務。</li>
-              <li><strong>設問焦點：</strong>下列何者最能合理說明此部署決策的核心「<mark class="kw-mark">潛在優勢</mark>」？</li>
+              <li>場景：金融服務公司因內部控制與治理要求，把 LLM 建置在公司可管理環境（私有化／ VPC／on-prem），而非直接用外部雲端 API；要選出這個決策**真正能帶來的優勢**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">私有化部署</span>
-              <span class="pill">金融內控</span>
-              <span class="pill">敏感資料傳輸</span>
-              <span class="pill">外部雲端風險</span>
-              <span class="pill">資料主權</span>
+              <span class="pill">私有化部署（private deployment）</span>
+              <span class="pill">公司可管理環境</span>
+              <span class="pill">敏感資料</span>
+              <span class="pill">資料不外傳</span>
+              <span class="pill">外部雲端服務</span>
+              <span class="pill">內部控制與治理</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>部署架構優劣判別命題：</strong>自建／私有環境部署是「<strong>用較高的硬體與維運成本，換取資料不出境／不送外部第三方</strong>」的資料安全與治理主權！
+            <strong>題幹重點：</strong>某金融服務公司規劃導入生成式 AI，在評估模型部署方式時，基於內部控制與治理要求，企業考慮將大型語言模型建置於公司可管理環境，而非直接採用外部雲端服務。下列何者最能合理說明此部署決策的潛在優勢？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 可降低敏感資料需傳輸至外部服務的風險</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong>將模型推論與提示詞處理全數留在企業可控網域與防火牆內，客戶交易明細、財務報表與內部策略完全<mark class="kw-mark">不經公網送往外部模型供應商伺服器</mark>，大幅降低第三方外洩、日誌留存或跨境合規風險。</li>
-              <li><strong>網路比對優勢：</strong>OWASP Top 10 for LLM Applications 亦指出，向外部雲端傳送機敏上下文是「Sensitive Information Disclosure」主要途徑之一。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              題幹問「基於內控與治理，將模型建置於<strong>公司可管理環境（私有部署）而非外部雲端</strong>的優勢」→ 鎖定「<strong>降低敏感資料傳輸至外部服務的風險</strong>」，並剔除宣稱可省錢或消除幻覺的誇大選項！
+              題目出現「敏感資料／不得外洩／可管理環境／治理要求」→ 優先想資料不離開自有環境；看到「降低隨機性」「消除幻覺」「節省成本」等宣稱，要追問是否有對應的控制措施（調參、RAG、評測、規模經濟）；部署位置本身不提供這些效果
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 有助提升模型回覆穩定性並降低隨機性影響：</span>
-              回覆隨機性取決於 <mark class="kw-mark-red">Temperature / Top-p 等推論解碼參數與模型能力</mark>，跟模型架設在公司內部或外部雲端無關。
+              <span class="opt-tag">(A 有助提升模型回覆穩定性並降低隨機性影響) ❌ 錯誤</span>
+              回覆隨機性由解碼參數（temperature、top-p）與模型本身決定，部署位置不會自動降低；需另行評測與調參。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 可直接減少模型訓練與維運所需資源投入：</span>
-              完全相反！地端／私有化部署必須自行採購維護 GPU 算力、資安補丁與 MLOps 人力，反而會<mark class="kw-mark-red">大幅增加前期資本與維運投入</mark>。
+              <span class="opt-tag">(B 可降低敏感資料需傳輸至外部服務的風險) **最正確**</span>
+              Cohere 官方私有化部署文件：「The data never leaves your environment, and the model can be fully network-isolated」；Meta Llama 私有雲指南亦指出可「without exposing information to public cloud services or third-party APIs」。我國金管會《金融業運用 AI 指引》（2024）亦要求資料最小化、避免資料外洩風險。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 可避免模型輸出偏差與幻覺（Hallucination）問題：</span>
-              偏差與幻覺源於訓練資料分布與機率式生成本質；私有化部署同樣會發生幻覺，仍需靠 <mark class="kw-mark-red">RAG 與人工審查</mark>抑制。
+              <span class="opt-tag">(C 可直接減少模型訓練與維運所需資源投入) ❌ 錯誤</span>
+              自建／私有化需自備 GPU、服務與維運人力，通常**增加**資源投入；公有雲 API 反而較易擴充。Cohere 文件也把「Public cloud is fast and easily scalable」列為公有雲優點。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 可避免模型輸出偏差與幻覺（Hallucination）問題) ❌ 錯誤</span>
+              部署方式不能保證消除偏差或幻覺；NIST AI 600-1（2024）將 confabulation 列為生成式 AI 風險，需靠評測、RAG、人工審查等控制措施。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（外部雲端 API vs 私有環境部署多維度權衡）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【部署邊界與風險／成本取捨矩陣】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>外部雲端 SaaS API：</strong>啟動快、免 GPU 維運，但提示詞與資料須離開企業網路邊界。<br><strong>私有可控環境（On-Premises / Private Cloud）：</strong><strong>資料流全程不出網域</strong>（直接解決外部傳輸風險），代價是硬體與維運資源投入較高。
+              題目出現「敏感資料／不得外洩／可管理環境／治理要求」→ 優先想資料不離開自有環境；看到「降低隨機性」「消除幻覺」「節省成本」等宣稱，要追問是否有對應的控制措施（調參、RAG、評測、規模經濟）；部署位置本身不提供這些效果
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>降低隨機性</td>
-                  <td>誤把解碼參數效應歸因於部署位置</td>
+                  <td><strong>私有化部署定義與資料不外傳</strong></td>
+                  <td>已查證</td>
+                  <td>在 self-managed 或 VPC 環境運行模型，資料不離開企業環境、模型可網路隔離 → 對應本題 B</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>降低外部傳輸風險</strong></td>
-                  <td><strong>資料留存可控環境，符合金融內控核心目的</strong></td>
+                  <td><strong>安全生產部署最佳實務</strong></td>
+                  <td>已查證</td>
+                  <td>private-network-first 架構、網路分段與存取控管，降低資料外洩與未授權存取風險</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>減少訓練維運資源</td>
-                  <td>事實相反，自建通常需更高維運投入</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>消除偏差與幻覺</td>
-                  <td>跨界誇大；部署位置不消除生成式幻覺</td>
+                  <td><strong>金融業 AI 資料治理</strong></td>
+                  <td>已查證</td>
+                  <td>資料最小化、加密敏感資料、存取控管與定期安全監控審查，避免資料外洩</td>
                 </tr>
               </tbody>
             </table>
@@ -596,49 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（金融機構私有化部署落地實踐）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>網路與資料隔離：</strong>部署於企業內網或隔離專區，關閉對外網際網路存取並集中管理推論日誌。</li>
-              <li><strong>統一 API 閘道器：</strong>搭配身分驗證（SSO/RBAC）、請求速率限制與敏感字詞偵測。</li>
-              <li><strong>搭配 RAG 解決幻覺：</strong>私有部署僅保護傳輸與儲存邊界，內部仍須接軌企業經核准的知識庫以確保回覆正確性。</li>
+              <li><strong>私有化部署定義與資料不外傳</strong>：在 self-managed 或 VPC 環境運行模型，資料不離開企業環境、模型可網路隔離 → 對應本題 B</li>
+              <li><strong>安全生產部署最佳實務</strong>：private-network-first 架構、網路分段與存取控管，降低資料外洩與未授權存取風險</li>
+              <li><strong>金融業 AI 資料治理</strong>：資料最小化、加密敏感資料、存取控管與定期安全監控審查，避免資料外洩</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            題目出現「敏感資料／不得外洩／可管理環境／治理要求」→ 優先想資料不離開自有環境；看到「降低隨機性」「消除幻覺」「節省成本」等宣稱，要追問是否有對應的控制措施（調參、RAG、評測、規模經濟）；部署位置本身不提供這些效果
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（私有可控 LLM 部署 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點內控法規與資料機敏等級
-              <span>界定禁止外送雲端的資料類別</span>
+              私有化部署的核心效益是資料留在自有環境
+              <span>Cohere：on-prem gives full control over data and AI system；da</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -646,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建置內部受控算力與隔離網域
-              <span>部署開源或授權商用模型於私有環境</span>
+              金融／敏感情境特別強調不對外暴露
+              <span>Meta Llama private cloud guide：organizations handling sensit</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -655,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 設定存取權限與安全 API 閘道
-              <span>落實身分驗證、傳輸加密與調用限制</span>
+              我國主管機關指引要求避免資料外洩、資料最小化
+              <span>金管會 AI 指引（2024-06）：避免資料外洩風險、資料最小化；加密敏感資料、設定存取控管、定期安全監控及審查</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -664,72 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 串接內部知識庫與安全護欄
-              <span>抑止私有模型的幻覺與越權查詢</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 定期稽核推論日誌與模型資源效能
-              <span>檢視異常存取與 GPU 負載成本</span>
+              部署位置不等於隨機性降低或幻覺消失
+              <span>NIST AI 600-1（2024）：confabulation 屬生成式 AI 風險，需 TEVV 與緩解措施；部署</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 日誌稽核與負載監控回饋調整 Step 2 算力配置與 Step 3 存取控管政策">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">稽核回饋／調整控管與算力</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(43) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(43)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】能力檢定範疇</p>
-          <p><strong>評估理由：</strong>本題測驗企業導入生成式 AI 時最基本的「雲端服務 vs 私有部署」風險與成本認知，並排除常見技術迷思（不會降低成本、不會消滅幻覺），屬初級必考題。</p>
+          <p><strong>評定等級：</strong>初級</p>
+          <p><strong>評估理由：</strong>題幹已點明「內部控制與治理」「可管理環境」，正確答案是最直接的資料外傳風險降低；其餘三個選項屬常見的效果誇大或歸因錯誤。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生對「私有環境部署真正能解決什麼（資料外部傳輸風險）、不能解決什麼（幻覺、隨機性、反而增加維運負擔）」的務實判斷能力。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「部署方式」與「風險類型」正確配對；在金融情境中，外部 API 的資料傳輸風險是私有化／自建的核心動機，而其他選項把模型品質、成本、幻覺等不相干效益混進來。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#私有化部署</span>
-            <span class="hash-tag">#金融內控</span>
-            <span class="hash-tag">#資料不落地</span>
-            <span class="hash-tag">#OWASP_LLM</span>
-            <span class="hash-tag">#初級第二科(43)</span>
+            <span class="hash-tag">私有化部署（private deployment）</span>
+            <span class="hash-tag">公司可管理環境</span>
+            <span class="hash-tag">敏感資料</span>
+            <span class="hash-tag">資料不外傳</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. OWASP Top 10 for LLM Applications：OWASP Foundation</strong><br>
-            LLM 安全標準清單 — <strong>設計目的：</strong>點出「Sensitive Information Disclosure（敏感資訊外洩）」為 LLM 應用關鍵風險，強調需管控傳送至第三方模型服務之機敏資料邊界。<br><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">owasp.org/llm-top-10 ↗</a>（查核：2026-11-26）
+            <strong>私有化部署讓資料不離開企業環境</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. NIST AI RMF Govern & Manage：NIST AI 100-1 (2023)</strong><br>
-            NIST AI 風險管理框架 — <strong>設計目的：</strong>協助組織依據法遵與資料敏感度選擇可驗證控管之部署邊界。<br><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">nist.gov/itl/ai-rmf ↗</a>（查核：2026-11-26）
+            <strong>私有網路部署降低外洩與未授權存取風險</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>金融業 AI 指引的資料最小化與存取控管</strong><br>
+            一致
           </div>
         </div>
       </article>

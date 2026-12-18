@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 115.4-1.第二科.(29) 題目解析與架構圖｜場景：農業合作社要建立「照片回報→通知專家→建立案件→排程訪查」的自動化…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 115.4-1.第二科.(29) 題目解析與架構圖：場景：農業合作社要建立「照片回報→通知專家→建立案件→排程訪查」的自動化…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某農業合作社希望建立一套自動化工作流程，當農民透過手機 APP 回報田間病蟲害照片時，系統能自動通知相關專家、建立案件紀錄並排程現場訪查。該合作社 IT 資訊人力有限，僅有一位具備基礎程式概念的人員。下列哪一種開發方式最適合此需求？&#x27;]</li>
+              <li>場景：農業合作社要建立「照片回報→通知專家→建立案件→排程訪查」的自動化流程，IT 人力有限（僅一位具基礎程式概念者）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">Low-Code</span>
+              <span class="pill">No-Code</span>
+              <span class="pill">視覺化拖拉</span>
+              <span class="pill">少量程式碼</span>
+              <span class="pill">工作流自動化</span>
+              <span class="pill">citizen developer</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某農業合作社希望建立一套自動化工作流程，當農民透過手機 APP 回報田間病蟲害照片時，系統能自動通知相關專家、建立案件紀錄並排程現場訪查。該合作社 IT 資訊人力有限，僅有一位具備基礎程式概念的人員。下列哪一種開發方式最適合此需求？&#x27;]
+            <strong>題幹重點：</strong>某農業合作社希望建立一套自動化工作流程，當農民透過手機 APP 回報田間病蟲害照片時，系統能自動通知相關專家、建立案件紀錄並排程現場訪查。該合作社 IT 資訊人力有限，僅有一位具備基礎程式概念的人員。下列哪一種開發方式最適合此需求？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「拖拉介面＋少量程式」→ Low-Code；看到「完全不需要程式技能」→ No-Code；看到「人力有限但要客製流程」→ Low-Code 通常是平衡點
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 傳統程式從零開發) ❌ 錯誤</span>
+              人力有限且需求是工作流程串接，從零寫完整系統成本與時間過高。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 純 No-Code 完全不需程式技能) ❌ 錯誤</span>
+              IBM 明確區分：No-Code 讓使用者完全不寫程式；題幹說「有一位具基礎程式概念的人員」，且需自訂串接，Low-Code 更匹配。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C Low-Code：視覺化拖拉＋少量程式碼) **最正確**</span>
+              IBM：low-code 以最少手寫程式建立應用，使用 drag-and-drop、預建元件、工作流程與範本；Microsoft：少量程式碼即可快速建立應用程式與流程，正對應「有基礎程式概念＋要彈性客製」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 買現成農業管理 software 不客製) ❌ 錯誤</span>
+              題幹要求特定的通知、案件與排程流程，完全不客製難以符合；且與「自動化工作流程」的客製需求衝突。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「拖拉介面＋少量程式」→ Low-Code；看到「完全不需要程式技能」→ No-Code；看到「人力有限但要客製流程」→ Low-Code 通常是平衡點
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Low-Code 定義與拖拉</strong></td>
+                  <td>已查證</td>
+                  <td>以最少手寫程式建立應用，使用 drag-and-drop、預建元件、工作流程與範本；並明確對比 no-code</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>少量程式碼與快速交付</strong></td>
+                  <td>已查證</td>
+                  <td>以極少程式碼搭配視覺化模型建立網站、應用與流程，加速交付</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Low-Code 平台特性</strong></td>
+                  <td>已查證</td>
+                  <td>以 drag-and-drop 與視覺化指引簡化應用開發</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Low-Code 定義與拖拉</strong>：以最少手寫程式建立應用，使用 drag-and-drop、預建元件、工作流程與範本；並明確對比 no-code</li>
+              <li><strong>少量程式碼與快速交付</strong>：以極少程式碼搭配視覺化模型建立網站、應用與流程，加速交付</li>
+              <li><strong>Low-Code 平台特性</strong>：以 drag-and-drop 與視覺化指引簡化應用開發</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「拖拉介面＋少量程式」→ Low-Code；看到「完全不需要程式技能」→ No-Code；看到「人力有限但要客製流程」→ Low-Code 通常是平衡點
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查 Low-Code 定義
+              <span>IBM（2026）：minimal hand coding、drag-and-drop、prebuilt compone</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查與 No-Code 差異
+              <span>IBM：No-Code 完全不寫程式；題幹說有基礎程式概念者 → Low-Code</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查微軟官方說法
+              <span>Microsoft：low code 使用 minimal coding 與 drag-and-drop visual</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／D
+              <span>從零開發與完全不客製皆不符合人力與流程需求</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第二科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>「拖拉＋少量程式」是 Low-Code 的標準定義；題幹的「具基礎程式概念」是區分 No-Code 的明確提示，無需技術細節。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依「人力＋是否需要寫程式」區分 Low-Code 與 No-Code，並排除從零開發與完全不客製的極端選項。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">Low-Code</span>
+            <span class="hash-tag">No-Code</span>
+            <span class="hash-tag">視覺化拖拉</span>
+            <span class="hash-tag">少量程式碼</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>Low-Code 定義與拖拉</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>少量程式碼與快速交付</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>低代碼平台特性</strong><br>
+            一致
           </div>
         </div>
       </article>

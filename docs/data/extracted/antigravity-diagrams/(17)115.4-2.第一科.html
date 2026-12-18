@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(17) 題目解析與架構圖｜第 17 題</title>
+  <title>初級 115.4-2.第一科.(17) 題目解析與架構圖｜場景：交通局要把公車刷卡資料提供給學術機構做通勤模式研究；資料含卡號、上…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(17) 題目解析與架構圖：第 17 題</h1>
+      <h1>初級 115.4-2.第一科.(17) 題目解析與架構圖：場景：交通局要把公車刷卡資料提供給學術機構做通勤模式研究；資料含卡號、上…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某交通局計劃將公車乘客刷卡資料提供給學術機構進行通勤模式研究，該資料包含卡號、上下車時間、路線編號等欄位，且需保留跨時間追蹤同一乘客行為能力。為保護乘客隱私，下列哪種處理方式最符合個人資料保護法的去識別化要求？&#x27;]</li>
+              <li>場景：交通局要把公車刷卡資料提供給學術機構做通勤模式研究；資料含卡號、上下車時間、路線編號，且題幹**明確要求保留跨時間追蹤同一乘客行為的能力**。要在「可研究」與「不可回溯到特定個人」之間取捨。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">個人資料保護法去識別化</span>
+              <span class="pill">無從直接或間接識別特定當事人</span>
+              <span class="pill">隨機編號且無對應關係（匿名化）</span>
+              <span class="pill">假名化／保留對照表</span>
+              <span class="pill">MD5 雜湊可暴力破解</span>
+              <span class="pill">跨時間可連結性（同一代號）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某交通局計劃將公車乘客刷卡資料提供給學術機構進行通勤模式研究，該資料包含卡號、上下車時間、路線編號等欄位，且需保留跨時間追蹤同一乘客行為能力。為保護乘客隱私，下列哪種處理方式最符合個人資料保護法的去識別化要求？&#x27;]
+            <strong>題幹重點：</strong>某交通局計劃將公車乘客刷卡資料提供給學術機構進行通勤模式研究，該資料包含卡號、上下車時間、路線編號等欄位，且需保留跨時間追蹤同一乘客行為能力。為保護乘客隱私，下列哪種處理方式最符合個人資料保護法的去識別化要求？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 隨機編號且不保留對應關係)</strong> 以人工隨機識別碼取代卡號、且不留存任何可重新連結的對照資訊，使資料在合理方法下無從識別特定個人（符合施行細則第 17 條「以代碼、匿名、隱藏部分資料或其他方式，無從辨識該特定個人」）；同時同一卡號固定替換為同一隨機編號時，仍可跨時間追蹤同一乘客行為，兼顧研究目的。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先圈出題幹的雙重條件：「保護隱私（無從識別）」＋「保留跨時間追蹤同一對象」。只滿足其中一邊的答案都要淘汰；看到「保留對照表／可查詢／可還原」→ 假名化，不是匿名化，個資法仍適用；看到「全部刪除／彙總總數」→ 檢查是否破壞題幹要求的分析粒度；看到「雜湊（MD5／SHA）」→ 注意卡號這類高結構、有限空間的識別碼可被枚舉攻擊，不能單純當作匿名化
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 直接刪除卡號) ❌ 不符合</span>
+              雖然少了卡號，但題幹要求「保留跨時間追蹤同一乘客行為能力」；直接刪除後不同時間的搭乘紀錄無法串成同一人，研究目的受損。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B MD5 雜湊＋保留對照表) ❌ 不符合</span>
+              保留對照表即保留還原路徑，屬**假名化**而非匿名化。資策會科技法律研究所文章指出，若選擇適用重新識別，「則保留重新識別可能性，應回歸個資法規定保護個資」；法務部函釋也以「無從直接或間接識別」為非個資的門檻。此外 MD5 雜湊對有限的卡號空間可被彩虹表或暴力列舉還原，不是可靠匿名化。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 彙總每日路線總乘客數) ❌ 不符合</span>
+              總數統計雖隱私風險最低，但已把乘客層級紀錄壓縮掉，完全無法追蹤同一乘客的跨時間通勤模式，與題幹需求衝突。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先圈出題幹的雙重條件：「保護隱私（無從識別）」＋「保留跨時間追蹤同一對象」。只滿足其中一邊的答案都要淘汰；看到「保留對照表／可查詢／可還原」→ 假名化，不是匿名化，個資法仍適用；看到「全部刪除／彙總總數」→ 檢查是否破壞題幹要求的分析粒度；看到「雜湊（MD5／SHA）」→ 注意卡號這類高結構、有限空間的識別碼可被枚舉攻擊，不能單純當作匿名化
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>個資法施行細則第 17 條「無從識別特定當事人」</strong></td>
+                  <td>已查證</td>
+                  <td>界定去識別化的法規門檻，支撐 D 的「隨機編號且無對應關係」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>法務部 103 年函釋（法律字第 1030351</strong></td>
+                  <td>已查證</td>
+                  <td>說明「直接或間接」都不能識別，排除 B 的保留對照表</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>重新識別可能性回歸個資法</strong></td>
+                  <td>已查證</td>
+                  <td>明確保留還原機制者仍受個資法保護，用來判定 B 不合適</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>假名化與匿名化差異</strong></td>
+                  <td>已查證</td>
+                  <td>假名化以人工識別碼取代欄位但仍可還原；匿名化移除可識別資訊，對應 D 的分類</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>個資法施行細則第 17 條「無從識別特定當事人」</strong>：界定去識別化的法規門檻，支撐 D 的「隨機編號且無對應關係」</li>
+              <li><strong>法務部 103 年函釋（法律字第 10303513040 號）</strong>：說明「直接或間接」都不能識別，排除 B 的保留對照表</li>
+              <li><strong>重新識別可能性回歸個資法</strong>：明確保留還原機制者仍受個資法保護，用來判定 B 不合適</li>
+              <li><strong>假名化與匿名化差異</strong>：假名化以人工識別碼取代欄位但仍可還原；匿名化移除可識別資訊，對應 D 的分類</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先圈出題幹的雙重條件：「保護隱私（無從識別）」＋「保留跨時間追蹤同一對象」。只滿足其中一邊的答案都要淘汰；看到「保留對照表／可查詢／可還原」→ 假名化，不是匿名化，個資法仍適用；看到「全部刪除／彙總總數」→ 檢查是否破壞題幹要求的分析粒度；看到「雜湊（MD5／SHA）」→ 注意卡號這類高結構、有限空間的識別碼可被枚舉攻擊，不能單純當作匿名化
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查我國去識別化法規門檻
+              <span>資策會科法所文章引述施行細則第 17 條：以代碼、匿名、隱藏部分資料或其他方式，無從辨識該特定個人</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查「間接識別」的處理
+              <span>同文章引述法務部 103 年函釋：已無從直接或間接識別者，非屬個資；保留重新識別可能性者應回歸個資法保護</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對題幹雙重條件
+              <span>需保護隱私，且需保留跨時間追蹤同一乘客；因此不能刪除識別欄位或只留總數</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A、C
+              <span>刪除卡號／彙總總數都無法把不同時間的紀錄串成同一乘客，破壞研究目的</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(17) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(17)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需同時處理法規定義（可否間接識別）與資料實用性（追蹤粒度）兩個條件，且 B 的「雜湊＋對照表」具迷惑性；但只要掌握「保留對照表即仍屬個資」即可正確排除，故列為偏中級。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否真正理解去識別化的判斷標準是「能不能重新連結到特定個人」，而不是「有沒有把卡號換掉」；同時考驗能否兼顧題幹的資料實用性要求（跨時間追蹤），避免選過度壓縮資訊的選項。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">個人資料保護法去識別化</span>
+            <span class="hash-tag">無從直接或間接識別特定當事人</span>
+            <span class="hash-tag">隨機編號且無對應關係（匿名化）</span>
+            <span class="hash-tag">假名化／保留對照表</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>施行細則第 17 條「無從辨識該特定個人」含代碼、匿名等方式</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>法務部 103 年函釋：無從直接或間接識別即非個資</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>保留重新識別可能性仍受個資法保護</strong><br>
+            一致
           </div>
         </div>
       </article>

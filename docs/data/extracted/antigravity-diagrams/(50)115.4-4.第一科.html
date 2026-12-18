@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(50) 題目解析與架構圖｜第 50 題</title>
+  <title>初級 115.4-4.第一科.(50) 題目解析與架構圖｜某食品工廠影像分類檢查封口。「封口異常誤判為正常」（false nega…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(50) 題目解析與架構圖：第 50 題</h1>
+      <h1>初級 115.4-4.第一科.(50) 題目解析與架構圖：某食品工廠影像分類檢查封口。「封口異常誤判為正常」（false nega…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某食品工廠使用影像分類模型檢查產品封口，而封口異常誤判為正常的後果，遠比 將正常品誤判為異常嚴重。模型測試發現對多數產品判斷穩定，但少數邊界案例較 難區分。而工廠每日人力僅能複核部分產品，安排人工複核案件時，下列作法何者 最適當？&#x27;]</li>
+              <li>某食品工廠影像分類檢查封口。「封口異常誤判為正常」（false negative）後果遠比「正常誤判為異常」（false positive）嚴重。多數穩定、少數邊界案例難區分；每日人力僅能複核部分。安排人工複核案件。問最適作法。核心：cost-sensitive；優先高不確定+高漏掉代價（FN 高風險）+依可用人力；非最明確/均衡/時間序。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">人工複核 human-in-the-loop</span>
+              <span class="pill">false negative</span>
+              <span class="pill">false positive</span>
+              <span class="pill">漏判</span>
+              <span class="pill">誤判</span>
+              <span class="pill">成本敏感</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某食品工廠使用影像分類模型檢查產品封口，而封口異常誤判為正常的後果，遠比 將正常品誤判為異常嚴重。模型測試發現對多數產品判斷穩定，但少數邊界案例較 難區分。而工廠每日人力僅能複核部分產品，安排人工複核案件時，下列作法何者 最適當？&#x27;]
+            <strong>題幹重點：</strong>某食品工廠使用影像分類模型檢查產品封口，而封口異常誤判為正常的後果，遠比 將正常品誤判為異常嚴重。模型測試發現對多數產品判斷穩定，但少數邊界案例較 難區分。而工廠每日人力僅能複核部分產品，安排人工複核案件時，下列作法何者 最適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((D) 優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件)</strong> 不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              有限人力+不對稱成本→優先「不確定+高風險/漏判代價」；漏異常嚴重→抑 FN；非已明確/均衡/隨機/時間序；active learning；依可用人力。（與 Q49 per-slice 呼應。）
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 優先複核模型判定最明確的異常案例，以確認典型案例能力) ✗ 錯誤</span>
+              已確信案例人工價值低；應審不確定+漏判風險高（FN）。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 從正常/異常各抽取相同數量，使兩類相同比例) ✗ 錯誤</span>
+              無視 FN 代價更高與不確定性；均衡非最優。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 依進產線時間順序選取，使不受模型判斷影響) ✗ 錯誤</span>
+              隨機/時間序忽略風險+不確定；浪費有限人力。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              有限人力+不對稱成本→優先「不確定+高風險/漏判代價」；漏異常嚴重→抑 FN；非已明確/均衡/隨機/時間序；active learning；依可用人力。（與 Q49 per-slice 呼應。）
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Active learning</strong></td>
+                  <td>已查證</td>
+                  <td>不確定性採樣</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Cost-sensitive learning</strong></td>
+                  <td>已查證</td>
+                  <td>不對稱成本</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Confusion matrix FP/FN</strong></td>
+                  <td>已查證</td>
+                  <td>FN vs FP</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Human-in-the-loop</strong></td>
+                  <td>已查證</td>
+                  <td>人工複核</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Active learning</strong>：不確定性採樣</li>
+              <li><strong>Cost-sensitive learning</strong>：不對稱成本</li>
+              <li><strong>Confusion matrix FP/FN</strong>：FN vs FP</li>
+              <li><strong>Human-in-the-loop</strong>：人工複核</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            有限人力+不對稱成本→優先「不確定+高風險/漏判代價」；漏異常嚴重→抑 FN；非已明確/均衡/隨機/時間序；active learning；依可用人力。（與 Q49 per-slice 呼應。）
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 漏異常(FN)嚴重&gt;誤判正常(FP)
+              <span>題述不對稱成本</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 多數穩定+少數邊界難區分+不確定
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 人力有限→優先不確定+漏判風險高
+              <span>active learning；cost-sensitive</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/C
+              <span>逐項比對</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(50)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需綜合成本+不確定+資源。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否理解「不對稱成本(FN 高)+不確定+人力有限→優先審高風險不確定」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">人工複核 human-in-the-loop</span>
+            <span class="hash-tag">false negative</span>
+            <span class="hash-tag">false positive</span>
+            <span class="hash-tag">漏判</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Active learning（Settles）</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Uncertainty sampling</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Confusion matrix FP/FN</strong><br>
+            已查證
           </div>
         </div>
       </article>

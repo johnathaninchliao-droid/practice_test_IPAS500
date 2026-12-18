@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(38) 題目解析與架構圖｜第 38 題</title>
+  <title>初級 115.4-2.第二科.(38) 題目解析與架構圖｜場景：ChatGPT 輸出「具有固定語法規則的結構化文字（標記語言）」，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(38) 題目解析與架構圖：第 38 題</h1>
+      <h1>初級 115.4-2.第二科.(38) 題目解析與架構圖：場景：ChatGPT 輸出「具有固定語法規則的結構化文字（標記語言）」，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某使用者在操作 ChatGPT 時，要求系統「產生一張簡報架構圖」。模型隨即輸出一段具有固定語法規則的結構化文字（例如可用來描述流程或架構的標記語言），並可進一步渲染為圖表，而非僅生成文字描述。請問此能力最主要源自模型在預訓練階段大量接觸下列哪一類型的資料？&#x27;]</li>
+              <li>場景：ChatGPT 輸出「具有固定語法規則的結構化文字（標記語言）」，可渲染成簡報架構圖；問此能力主要來自預訓練接觸哪類資料。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">結構化標記語言（Mermaid／Graphviz／DOT 等）</span>
+              <span class="pill">程式碼語料</span>
+              <span class="pill">固定語法規則</span>
+              <span class="pill">可渲染為圖表</span>
+              <span class="pill">預訓練資料組成</span>
+              <span class="pill">自然語言文件（過於籠統）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某使用者在操作 ChatGPT 時，要求系統「產生一張簡報架構圖」。模型隨即輸出一段具有固定語法規則的結構化文字（例如可用來描述流程或架構的標記語言），並可進一步渲染為圖表，而非僅生成文字描述。請問此能力最主要源自模型在預訓練階段大量接觸下列哪一類型的資料？&#x27;]
+            <strong>題幹重點：</strong>某使用者在操作 ChatGPT 時，要求系統「產生一張簡報架構圖」。模型隨即輸出一段具有固定語法規則的結構化文字（例如可用來描述流程或架構的標記語言），並可進一步渲染為圖表，而非僅生成文字描述。請問此能力最主要源自模型在預訓練階段大量接觸下列哪一類型的資料？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「固定語法規則的結構化文字／標記語言／可渲染為圖表」→ 找程式碼＋結構化標記語言文本；常見例子：Mermaid、Graphviz/DOT；可聯想 LLM 生成 Mermaid 圖的相關研究與基準（MermaidSeqBench）；「可渲染成圖」不代表訓練資料是圖片；這是文字輸出再交由工具渲染
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 大量繪畫與平面設計作品) ❌ 錯誤</span>
+              那是影像生成模型的訓練素材；本題輸出的是「文字形式的標記語言」，不是直接生成圖片。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 大量文件與文章內容) ⚠️ 部分正確但過於籠統</span>
+              一般文件讓模型會寫文字，但無法解釋「固定語法、可渲染成圖」的結構化標記能力；相較 D 不夠精確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 大量表格與半結構化報表) ❌ 錯誤</span>
+              表格屬半結構化資料，能幫助表格輸出，但不是「具有固定語法規則的標記語言」的主要來源。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 大量程式碼與結構化標記語言文本) **最正確**</span>
+              Mermaid／Graphviz 等圖表描述語言本身就是結構化標記文本，大量出現在程式碼與技術文件中；模型在預訓練中接觸此類語料，才能輸出語法正確、可渲染的結構化描述。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「固定語法規則的結構化文字／標記語言／可渲染為圖表」→ 找程式碼＋結構化標記語言文本；常見例子：Mermaid、Graphviz/DOT；可聯想 LLM 生成 Mermaid 圖的相關研究與基準（MermaidSeqBench）；「可渲染成圖」不代表訓練資料是圖片；這是文字輸出再交由工具渲染
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Mermaid 標記語言</strong></td>
+                  <td>已查證</td>
+                  <td>以類似 Markdown 的結構化語法定義流程圖、架構圖，再由工具渲染</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>LLM 生成 Mermaid 圖</strong></td>
+                  <td>已查證</td>
+                  <td>說明 LLM 可依自然語言產出 Mermaid 程式碼，並以語法正確性等指標評估</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>結構化標記文本訓練</strong></td>
+                  <td>已查證</td>
+                  <td>以合成範例訓練模型從提示產生 Mermaid 圖，印證此能力來自結構化文字語料</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>程式語料與預訓練</strong></td>
+                  <td>已查證</td>
+                  <td>程式碼與標記語言提供固定語法、嚴格格式的統計規律</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Mermaid 標記語言</strong>：以類似 Markdown 的結構化語法定義流程圖、架構圖，再由工具渲染</li>
+              <li><strong>LLM 生成 Mermaid 圖</strong>：說明 LLM 可依自然語言產出 Mermaid 程式碼，並以語法正確性等指標評估</li>
+              <li><strong>結構化標記文本訓練</strong>：以合成範例訓練模型從提示產生 Mermaid 圖，印證此能力來自結構化文字語料</li>
+              <li><strong>程式語料與預訓練</strong>：程式碼與標記語言提供固定語法、嚴格格式的統計規律</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「固定語法規則的結構化文字／標記語言／可渲染為圖表」→ 找程式碼＋結構化標記語言文本；常見例子：Mermaid、Graphviz/DOT；可聯想 LLM 生成 Mermaid 圖的相關研究與基準（MermaidSeqBench）；「可渲染成圖」不代表訓練資料是圖片；這是文字輸出再交由工具渲染
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              題幹「固定語法規則的結構化文字、可渲染為圖表」
+              <span>與 Mermaid／Graphviz 等標記語言特性一致</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              LLM 能生成 Mermaid 等結構化圖表描述
+              <span>Mermaid 官方；MermaidSeqBench（arXiv:2511.14967）</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              此類能力由結構化文字語料（含程式碼／標記文本）而來
+              <span>Stanford CS224R 專題以結構化範例訓練 Mermaid 生成</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 屬影像生成語料，與文字標記輸出無關
+              <span>與上述來源比對</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(38) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(38)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需理解「標記語言是文字不是圖片」以及其語法規律來自程式／標記語料；B「文件文章」相當籠統，容易誤選，需比較精確度。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解「結構化輸出（如 Mermaid）」的本質是文字生成而非影像生成，並能辨識其能力來源是預訓練中的程式碼與標記語言語料；B、C 做為相近但不夠精確的干擾項。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">結構化標記語言（Mermaid／Graphviz／DOT 等）</span>
+            <span class="hash-tag">程式碼語料</span>
+            <span class="hash-tag">固定語法規則</span>
+            <span class="hash-tag">可渲染為圖表</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>Mermaid 為結構化標記語言、可渲染圖表</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>LLM 生成 Mermaid 圖的能力與評估</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>以結構化文字語料訓練圖表生成</strong><br>
+            一致
           </div>
         </div>
       </article>

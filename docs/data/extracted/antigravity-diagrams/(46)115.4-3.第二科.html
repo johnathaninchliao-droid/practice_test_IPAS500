@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(46) 題目解析與架構圖｜第 46 題</title>
+  <title>初級 115.4-3.第二科.(46) 題目解析與架構圖｜場景：自駕貨車把前方白色貨車車廂誤認成天空而未減速，撞車造成人員受傷；事…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(46) 題目解析與架構圖：第 46 題</h1>
+      <h1>初級 115.4-3.第二科.(46) 題目解析與架構圖：場景：自駕貨車把前方白色貨車車廂誤認成天空而未減速，撞車造成人員受傷；事…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司導入自動駕駛貨車進行道路測試。測試期間，自駕系統誤將前方白色貨車車廂辨識為天空，導致車輛未減速而發生碰撞事故，造成人員受傷。事故調查時，技術團隊與系統供應商皆無法說明模型當時做出該判斷的依據，因此難以釐清事故責任。此案例最主要反映 AI在高風險應用中的哪一項治理與責任挑戰？&#x27;]</li>
+              <li>場景：自駕貨車把前方白色貨車車廂誤認成天空而未減速，撞車造成人員受傷；事故調查時技術團隊與供應商都說不出模型當時的判斷依據，難以釐清責任；題目問高風險 AI 應用中的治理與責任挑戰。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">決策不透明</span>
+              <span class="pill">可解釋性</span>
+              <span class="pill">責任歸屬（accountability）</span>
+              <span class="pill">高風險 AI</span>
+              <span class="pill">NIST AI RMF</span>
+              <span class="pill">AI 治理</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司導入自動駕駛貨車進行道路測試。測試期間，自駕系統誤將前方白色貨車車廂辨識為天空，導致車輛未減速而發生碰撞事故，造成人員受傷。事故調查時，技術團隊與系統供應商皆無法說明模型當時做出該判斷的依據，因此難以釐清事故責任。此案例最主要反映 AI在高風險應用中的哪一項治理與責任挑戰？&#x27;]
+            <strong>題幹重點：</strong>某物流公司導入自動駕駛貨車進行道路測試。測試期間，自駕系統誤將前方白色貨車車廂辨識為天空，導致車輛未減速而發生碰撞事故，造成人員受傷。事故調查時，技術團隊與系統供應商皆無法說明模型當時做出該判斷的依據，因此難以釐清事故責任。此案例最主要反映 AI在高風險應用中的哪一項治理與責任挑戰？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「說不出依據／無法解釋／難以歸責」→ 決策不透明＋責任歸屬；看到「車牌／個資／資料外洩」→ 隱私保護；看到「訓練資料品質／辨識率下降」→ 模型效能；看到「道路資訊未更新／環境變化」→ 環境適應；先問題幹真正的痛點是什麼
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 自駕系統蒐集道路影像及車牌等資訊，若未妥善管理相關資料，可能涉及個人資料保護議題；) ❌ 錯誤（是隱私議題，但題幹未提個資）</span>
+              車牌與道路影像涉及個資保護是事實，但題幹完全沒有提到資料外洩或管理不當；本題痛點是「說不出判斷依據、難以釐清責任」，不是隱私。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 系統決策過程不透明，在發生交通事故時，難以釐清軟體商、車廠與測試人員之間的責任歸屬；) **最正確**</span>
+              題幹「皆無法說明模型當時做出該判斷的依據」直接對應決策過程不透明；「難以釐清事故責任」則對應責任歸屬。NIST AI RMF 與 IBM AI 治理文件都把透明度與問責列為高風險 AI 的核心要求，故 B 正確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 模型辨識效能可能因訓練資料品質不足而下降，需要重新蒐集及改善訓練資料；) ❌ 錯誤（是效能／資料品質）</span>
+              訓練資料品質不足確實可能降低辨識效能，但題幹沒有說資料有問題，而是說「無法說明判斷依據」；把不透明歸因成資料品質是原因錯置。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 自駕系統若未能即時更新道路資訊或交通標線，可能因環境變化而影響行駛決策) ❌ 錯誤（是環境更新）</span>
+              道路資訊或標線未即時更新會影響行駛決策，但題幹未提環境變化或地圖過時；同樣是真實議題卻非本案例的痛點。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「說不出依據／無法解釋／難以歸責」→ 決策不透明＋責任歸屬；看到「車牌／個資／資料外洩」→ 隱私保護；看到「訓練資料品質／辨識率下降」→ 模型效能；看到「道路資訊未更新／環境變化」→ 環境適應；先問題幹真正的痛點是什麼
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>透明與問責（NIST AI RMF，2023；I</strong></td>
+                  <td>已查證</td>
+                  <td>高風險系統需可追溯、可理解與可問責，事故發生時才能釐清責任</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>可解釋性（IBM《What is Explain</strong></td>
+                  <td>已查證</td>
+                  <td>讓使用者理解並追溯模型為何得出結果，對應「說不出判斷依據」的缺口</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：隱私與模型效能</strong></td>
+                  <td>已查證</td>
+                  <td>個資保護與訓練資料品質是不同治理面向，用來排除 A／C</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>透明與問責（NIST AI RMF，2023；IBM《What Is AI Governance?》，查核 2026-11-26）</strong>：高風險系統需可追溯、可理解與可問責，事故發生時才能釐清責任</li>
+              <li><strong>可解釋性（IBM《What is Explainable AI?》，查核 2026-11-26）</strong>：讓使用者理解並追溯模型為何得出結果，對應「說不出判斷依據」的缺口</li>
+              <li><strong>對比：隱私與模型效能</strong>：個資保護與訓練資料品質是不同治理面向，用來排除 A／C</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「說不出依據／無法解釋／難以歸責」→ 決策不透明＋責任歸屬；看到「車牌／個資／資料外洩」→ 隱私保護；看到「訓練資料品質／辨識率下降」→ 模型效能；看到「道路資訊未更新／環境變化」→ 環境適應；先問題幹真正的痛點是什麼
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出第一個證據：技術團隊與供應商皆無法說明判斷依據
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              找出第二個證據：難以釐清事故責任
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              透明度與問責是高風險 AI 治理核心
+              <span>NIST AI RMF；IBM AI governance</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              可解釋性讓決策可被追溯與理解
+              <span>IBM Explainable AI</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(46) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(46)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題幹線索清楚，但四個選項分別落在責任、隱私、效能、環境四個不同面向，需準確抓住「無法說明依據」這個核心。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「說不出判斷依據、難以釐清責任」對應到高風險 AI 的透明度與問責，而不是被同樣真實但非本題痛點的隱私、資料品質或環境變化議題帶走。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">決策不透明</span>
+            <span class="hash-tag">可解釋性</span>
+            <span class="hash-tag">責任歸屬（accountability）</span>
+            <span class="hash-tag">高風險 AI</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>高風險 AI 需透明與問責</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>可解釋性有助於追溯決策依據</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>隱私與模型效能為不同治理面向</strong><br>
+            一致
           </div>
         </div>
       </article>

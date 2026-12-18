@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(13) 題目解析與架構圖｜第 13 題</title>
+  <title>初級 115.4-3.第二科.(13) 題目解析與架構圖｜場景：溫室農場同時有兩類需求：從照片辨識害蟲種類（影像任務），以及依據自…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(13) 題目解析與架構圖：第 13 題</h1>
+      <h1>初級 115.4-3.第二科.(13) 題目解析與架構圖：場景：溫室農場同時有兩類需求：從照片辨識害蟲種類（影像任務），以及依據自…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某溫室農場已收集大量害蟲影像資料，並建立害蟲種類及對應防治方法的知識庫。農場希望建置一套 AI系統，除了能辨識害蟲種類，還能依據知識庫提供最新的防治建議，並能引用知識來源作為依據，以降低生成不實資訊的風險。下列何者為最適合的系統架構？&#x27;]</li>
+              <li>場景：溫室農場同時有兩類需求：從照片辨識害蟲種類（影像任務），以及依據自家知識庫給出「最新、可引用來源」的防治建議（知識接地任務）。關鍵是讓專業模型各司其職，再用檢索結果限制語言模型不要胡編。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">電腦視覺（CV）</span>
+              <span class="pill">影像分類</span>
+              <span class="pill">RAG（檢索增強生成）</span>
+              <span class="pill">知識庫</span>
+              <span class="pill">引用來源</span>
+              <span class="pill">降低幻覺</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某溫室農場已收集大量害蟲影像資料，並建立害蟲種類及對應防治方法的知識庫。農場希望建置一套 AI系統，除了能辨識害蟲種類，還能依據知識庫提供最新的防治建議，並能引用知識來源作為依據，以降低生成不實資訊的風險。下列何者為最適合的系統架構？&#x27;]
+            <strong>題幹重點：</strong>某溫室農場已收集大量害蟲影像資料，並建立害蟲種類及對應防治方法的知識庫。農場希望建置一套 AI系統，除了能辨識害蟲種類，還能依據知識庫提供最新的防治建議，並能引用知識來源作為依據，以降低生成不實資訊的風險。下列何者為最適合的系統架構？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先拆任務型態：影像辨識交給 CV／多模態，知識問答交給 RAG；看到「引用知識來源」「降低不實資訊」就優先想 grounding／RAG，而不是純生成或純微調；「一次完成」不等於最佳；要檢查是否能滿足可追溯與即時更新
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 多模態模型一次完成辨識與建議) ⚠️ 可行但不是最適合</span>
+              多模態模型確實能同時看圖與讀文字，但把大量知識是一次塞進提示詞，既沒有效率，也無法保證「最新」與「可追溯引用」；題目要求引用來源，RAG 的接地與來源連結更適合。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B CV 辨識＋RAG 檢索＋LLM 生成) **最正確**</span>
+              Hugging Face 的影像分類任務說明模型輸入影像、輸出類別；AWS 指出 RAG 會先參照訓練資料外的權威知識庫再生成，Google 亦說明 grounding 提供來源連結、降低幻覺。三者逐項對應題幹的「辨識→檢索→依據來源生成」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C CV 辨識＋LLM 預訓練知識) ❌ 錯誤</span>
+              只用預訓練知識會忽略農場自建知識庫，也無法提供最新防治建議與引用來源；與題幹直接矛盾。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 知識庫微調後不再檢索) ❌ 錯誤</span>
+              微調把知識寫入權重，但推論時不再檢索就無法引用本次來源，也難以跟上知識庫更新；AWS 指出重新訓練成本高，RAG 較能引入新資料。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先拆任務型態：影像辨識交給 CV／多模態，知識問答交給 RAG；看到「引用知識來源」「降低不實資訊」就優先想 grounding／RAG，而不是純生成或純微調；「一次完成」不等於最佳；要檢查是否能滿足可追溯與即時更新
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>影像分類的任務定義</strong></td>
+                  <td>已查證</td>
+                  <td>定義模型輸入影像、輸出類別，對應第一步辨識害蟲種類</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 參照外部權威知識</strong></td>
+                  <td>已查證</td>
+                  <td>指出生成前先交叉參照權威來源，引入新資料比重新訓練更符合成本效益</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>接地與來源可稽核</strong></td>
+                  <td>已查證</td>
+                  <td>說明 grounding 降低幻覺並提供來源連結，對應題幹「引用知識來源」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>影像分類的任務定義</strong>：定義模型輸入影像、輸出類別，對應第一步辨識害蟲種類</li>
+              <li><strong>RAG 參照外部權威知識</strong>：指出生成前先交叉參照權威來源，引入新資料比重新訓練更符合成本效益</li>
+              <li><strong>接地與來源可稽核</strong>：說明 grounding 降低幻覺並提供來源連結，對應題幹「引用知識來源」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先拆任務型態：影像辨識交給 CV／多模態，知識問答交給 RAG；看到「引用知識來源」「降低不實資訊」就優先想 grounding／RAG，而不是純生成或純微調；「一次完成」不等於最佳；要檢查是否能滿足可追溯與即時更新
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              拆出兩類任務
+              <span>害蟲影像辨識＝影像分類；防治建議與引用來源＝知識檢索與接地生成</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查影像分類定義
+              <span>Hugging Face：影像分類模型輸入影像、輸出所屬類別</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查 RAG 與 grounding
+              <span>AWS：生成前參照訓練資料外的權威知識庫；Google：grounding 降低幻覺並提供來源連結</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>多模態一次完成不利於最新知識與來源引用</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(13) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(13)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>題幹線索清楚（影像＋知識庫＋引用來源），但需在四個看似都「可行」的架構中選最適合者，需理解 RAG 相較微調的優勢。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把異質任務拆開：視覺辨識用 CV，知識依據用 RAG，而不是被「多模態一次完成」或「微調就學會」的直覺帶走；同時評測對幻覺與可追溯性的敏感度。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">電腦視覺（CV）</span>
+            <span class="hash-tag">影像分類</span>
+            <span class="hash-tag">RAG（檢索增強生成）</span>
+            <span class="hash-tag">知識庫</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>影像分類模型輸入影像並輸出類別</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 先參照外部權威來源再生成</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Grounding 降低幻覺並提供來源連結</strong><br>
+            一致
           </div>
         </div>
       </article>

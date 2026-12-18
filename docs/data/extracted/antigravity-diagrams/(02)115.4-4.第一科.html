@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(02) 題目解析與架構圖｜第 02 題</title>
+  <title>初級 115.4-4.第一科.(02) 題目解析與架構圖｜某保險公司在理賠流程導入四項 AI 功能，要求與「主要 AI 任務類型」…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(02) 題目解析與架構圖：第 02 題</h1>
+      <h1>初級 115.4-4.第一科.(02) 題目解析與架構圖：某保險公司在理賠流程導入四項 AI 功能，要求與「主要 AI 任務類型」…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某保險公司規劃在理賠流程導入四項 AI 應用功能：甲依車損影像判定案件應歸入 輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在 未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案 件內容自動產出理賠摘要。下列各功能與主要 AI 任務類型的配對，何者最適當？&#x27;]</li>
+              <li>某保險公司在理賠流程導入四項 AI 功能，要求與「主要 AI 任務類型」正確配對：甲 車損影像→判定輕微/中度/重大（分類）；乙 已結案案件→預測修復費用（迴歸，數值）；丙 未預設類型→依特徵找相似案件集合（分群）；丁 案件內容→自動產出理賠摘要（生成）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">分類 Classification</span>
+              <span class="pill">迴歸 Regression</span>
+              <span class="pill">分群 Clustering</span>
+              <span class="pill">生成 Generation</span>
+              <span class="pill">監督式學習</span>
+              <span class="pill">非監督式學習</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某保險公司規劃在理賠流程導入四項 AI 應用功能：甲依車損影像判定案件應歸入 輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在 未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案 件內容自動產出理賠摘要。下列各功能與主要 AI 任務類型的配對，何者最適當？&#x27;]
+            <strong>題幹重點：</strong>某保險公司規劃在理賠流程導入四項 AI 應用功能：甲依車損影像判定案件應歸入 輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在 未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案 件內容自動產出理賠摘要。下列各功能與主要 AI 任務類型的配對，何者最適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((B) 甲為分類、乙為迴歸、丙為分群、丁為生成)</strong> 甲→分類；乙→迴歸（預測數值費用）；丙→分群（無預設類別找相似）；丁→生成（產出摘要）。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              輸出為「既定離散類別」→ Classification；輸出為「連續數值」→ Regression；輸出為「未預設類別的相似群」→ Clustering（非監督）；輸出為「新內容/摘要」→ Generation
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 甲為分群、乙為分類、丙為迴歸、丁為生成) ✗ 錯誤</span>
+              甲錯：判定既定損害類別是分類非分群；乙錯：預測費用是迴歸非分類；丙錯：找相似集合是分群非迴歸。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((C) 甲為迴歸、乙為分群、丙為生成、丁為分類) ✗ 錯誤</span>
+              四項皆錯配：甲非迴歸、乙非分群、丙非生成、丁非分類。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 甲為分類、乙為生成、丙為迴歸、丁為分群) ✗ 錯誤</span>
+              甲對但乙、丙、丁錯：乙預測費用非生成；丙分群非迴歸；丁生成非分群。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              輸出為「既定離散類別」→ Classification；輸出為「連續數值」→ Regression；輸出為「未預設類別的相似群」→ Clustering（非監督）；輸出為「新內容/摘要」→ Generation
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Classification</strong></td>
+                  <td>已查證</td>
+                  <td>預測離散類別</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Regression</strong></td>
+                  <td>已查證</td>
+                  <td>預測連續數值</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Clustering</strong></td>
+                  <td>已查證</td>
+                  <td>未預設類別分群</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Generation</strong></td>
+                  <td>已查證</td>
+                  <td>產生新內容</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Classification</strong>：預測離散類別</li>
+              <li><strong>Regression</strong>：預測連續數值</li>
+              <li><strong>Clustering</strong>：未預設類別分群</li>
+              <li><strong>Generation</strong>：產生新內容</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            輸出為「既定離散類別」→ Classification；輸出為「連續數值」→ Regression；輸出為「未預設類別的相似群」→ Clustering（非監督）；輸出為「新內容/摘要」→ Generation
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 甲 車損影像→既定損害類別（輕微/中度/重大）= Classification
+              <span>scikit-learn 監督式分類；Statistical classification</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 乙 已結案案件→預測修復費用（數值）= Regression
+              <span>Regression analysis；scikit-learn 迴歸</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 丙 未預設類型→找相似案件集合= Clustering
+              <span>Cluster analysis；非監督式學習</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 丁 案件內容→自動產出摘要= Generation
+              <span>Generative AI 產生新內容</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(02) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(02)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念配對，需辨識四類任務；無複雜計算。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者能否將實際商業功能映射到四種核心任務類型，特別是分類 vs 分群 vs 迴歸 vs 生成的邊界，以及「未預先設定類型」=非監督分群。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">分類 Classification</span>
+            <span class="hash-tag">迴歸 Regression</span>
+            <span class="hash-tag">分群 Clustering</span>
+            <span class="hash-tag">生成 Generation</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Classification vs Regression vs Clustering</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>分群（非監督）定義</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Cluster analysis</strong><br>
+            已查證
           </div>
         </div>
       </article>

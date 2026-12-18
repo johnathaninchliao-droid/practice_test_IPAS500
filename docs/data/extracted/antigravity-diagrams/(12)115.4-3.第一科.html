@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(12) 題目解析與架構圖｜第 12 題</title>
+  <title>初級 115.4-3.第一科.(12) 題目解析與架構圖｜場景：10,000 筆評分，平均 72、中位數 85，平均數明顯小於中位…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(12) 題目解析與架構圖：第 12 題</h1>
+      <h1>初級 115.4-3.第一科.(12) 題目解析與架構圖：場景：10,000 筆評分，平均 72、中位數 85，平均數明顯小於中位…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商平台的客服部門統計了本月 10,000 筆顧客服務評分（滿分 100 分），發現平均分數為 72 分，中位數為 85 分，平均數顯著小於中位數。資料分析師欲初步判斷此評分資料的分配型態，下列敘述何者最合理？&#x27;]</li>
+              <li>場景：10,000 筆評分，平均 72、中位數 85，平均數明顯小於中位數，要判斷分配的偏態方向。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">平均數 &lt; 中位數</span>
+              <span class="pill">負偏態／左偏</span>
+              <span class="pill">左尾極端值</span>
+              <span class="pill">偏態方向判讀；對照：正偏</span>
+              <span class="pill">常態</span>
+              <span class="pill">均勻分配</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商平台的客服部門統計了本月 10,000 筆顧客服務評分（滿分 100 分），發現平均分數為 72 分，中位數為 85 分，平均數顯著小於中位數。資料分析師欲初步判斷此評分資料的分配型態，下列敘述何者最合理？&#x27;]
+            <strong>題幹重點：</strong>某電商平台的客服部門統計了本月 10,000 筆顧客服務評分（滿分 100 分），發現平均分數為 72 分，中位數為 85 分，平均數顯著小於中位數。資料分析師欲初步判斷此評分資料的分配型態，下列敘述何者最合理？
           </div>
         </div>
       </article>
@@ -491,27 +496,27 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A)</strong> 平均數 72 &lt; 中位數 85，代表左尾有少數極低分把平均拉低，屬負偏（左偏）。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              平均數 &lt; 中位數 → 負偏（左偏），左尾有極低值；平均數 &gt; 中位數 → 正偏（右偏），右尾有極高值；平均數約等於中位數 → 接近對稱或常態；看到「些微差異」先算差距；13 分在 100 分量表已不算些微
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) ❌ 錯誤</span>
+              右偏是平均數大於中位數，與題幹的 72 &lt; 85 正好相反。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) ❌ 錯誤</span>
+              兩者相差 13 分，不能稱「些微差異」；常態分配下平均數與中位數應大致相等。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) ❌ 錯誤</span>
+              均勻分配各區間機率相近，平均數與中位數會接近，不會有明顯落差。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              平均數 &lt; 中位數 → 負偏（左偏），左尾有極低值；平均數 &gt; 中位數 → 正偏（右偏），右尾有極高值；平均數約等於中位數 → 接近對稱或常態；看到「些微差異」先算差距；13 分在 100 分量表已不算些微
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>偏態方向</strong></td>
+                  <td>已查證</td>
+                  <td>以平均數、中位數與尾部方向判斷正偏或負偏</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>偏態與平均數位置</strong></td>
+                  <td>已查證</td>
+                  <td>說明左偏分佈平均數通常小於中位數</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>偏態方向</strong>：以平均數、中位數與尾部方向判斷正偏或負偏</li>
+              <li><strong>偏態與平均數位置</strong>：說明左偏分佈平均數通常小於中位數</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            平均數 &lt; 中位數 → 負偏（左偏），左尾有極低值；平均數 &gt; 中位數 → 正偏（右偏），右尾有極高值；平均數約等於中位數 → 接近對稱或常態；看到「些微差異」先算差距；13 分在 100 分量表已不算些微
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查偏態定義
+              <span>NIST／Wikipedia：左偏（負偏）分佈的平均數通常小於中位數</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              代入題幹數值
+              <span>平均數 72，中位數 85，72 &lt; 85，差距 13 分</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              判定方向
+              <span>平均數被左尾極低分拉低 → 負偏（左偏）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B/C/D
+              <span>正偏方向相反；常態與均勻皆不預期明顯落差</span>
             </div>
           </div>
 
@@ -652,7 +657,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(12)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>72 &lt; 85 的判讀直觀，屬統計基礎題；選項干擾集中在方向顛倒。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否用平均數與中位數的相對位置快速判讀偏態，不被「多數高分」直覺或「抽樣誤差」話術帶走。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">平均數 &lt; 中位數</span>
+            <span class="hash-tag">負偏態／左偏</span>
+            <span class="hash-tag">左尾極端值</span>
+            <span class="hash-tag">偏態方向判讀；對照：正偏</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>平均數小於中位數為負偏</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>NIST 統計手冊偏態說明</strong><br>
+            一致
           </div>
         </div>
       </article>

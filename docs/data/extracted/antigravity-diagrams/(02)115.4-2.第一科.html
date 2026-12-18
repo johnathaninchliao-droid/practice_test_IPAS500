@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(02) 題目解析與架構圖｜第 02 題</title>
+  <title>初級 115.4-2.第一科.(02) 題目解析與架構圖｜場景：物流公司在異常包裹偵測、路線規劃、倉儲揀貨三個任務上評估監督式／非…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(02) 題目解析與架構圖：第 02 題</h1>
+      <h1>初級 115.4-2.第一科.(02) 題目解析與架構圖：場景：物流公司在異常包裹偵測、路線規劃、倉儲揀貨三個任務上評估監督式／非…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司正在規劃導入 AI 系統以優化多項業務流程，包含異常包裹偵測、路線自動規劃與倉儲揀貨效率提升。技術團隊在評估過程中，針對不同任務的資料特性與學習目標，討論應採用哪種機器學習方式。請問下列對於各學習方式的敘述，何者有誤？&#x27;]</li>
+              <li>場景：物流公司在異常包裹偵測、路線規劃、倉儲揀貨三個任務上評估監督式／非監督式／強化學習，題目問「何者有誤」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">監督式學習（有標註）</span>
+              <span class="pill">非監督式學習（無標註</span>
+              <span class="pill">分群）</span>
+              <span class="pill">強化學習（環境回饋</span>
+              <span class="pill">反覆嘗試）</span>
+              <span class="pill">異常偵測</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司正在規劃導入 AI 系統以優化多項業務流程，包含異常包裹偵測、路線自動規劃與倉儲揀貨效率提升。技術團隊在評估過程中，針對不同任務的資料特性與學習目標，討論應採用哪種機器學習方式。請問下列對於各學習方式的敘述，何者有誤？&#x27;]
+            <strong>題幹重點：</strong>某物流公司正在規劃導入 AI 系統以優化多項業務流程，包含異常包裹偵測、路線自動規劃與倉儲揀貨效率提升。技術團隊在評估過程中，針對不同任務的資料特性與學習目標，討論應採用哪種機器學習方式。請問下列對於各學習方式的敘述，何者有誤？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 無標註也能「準確判斷屬於特定異常類別」)</strong> 非監督式異常偵測假設資料未標註，輸出的是**異常分數／偏離程度**，需再設閾值，且沒有「特定異常類別」的標籤可供對照；Wikipedia 明言 supervised 方法才需要「normal／abnormal」標註，unsupervised 方法因標註稀缺而最常用，但並不能「準確判斷屬於特定類別」。「準確判斷特定異常類別」是監督式分類的說法。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「有大量已標註正常／異常」→ 監督式分類；看到「未標註、找分群／離群」→ 非監督式；非監督式異常偵測的正確說法是「找出偏離正常分布的樣本／給出異常分數」，不是「判定所屬異常類別」；看到「反覆嘗試、環境回饋、最大化獎勵」→ 強化學習；遇到「何者有誤」，特別留意吸收了另一種方法能力的選項
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 監督式學習搭配大量標註) ✅ 敘述正確</span>
+              Wikipedia：supervised learning 以 labeled data 訓練，用於 classification 與 regression；有「正常／異常」標註時，異常偵測可視為監督式二元分類（anomaly detection 條目亦列 supervised anomaly detection）。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 非監督式學習做分群、不直接判斷對錯) ✅ 敘述正確</span>
+              Wikipedia：unsupervised learning 從 unlabeled data 學習 pattern，典型任務為 clustering；cluster analysis 只找共同性，不提供「對／錯」的監督訊號。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 強化學習做路線規劃) ✅ 敘述正確</span>
+              Wikipedia：reinforcement learning 讓 agent 在動態環境中採取行動以最大化 reward；反覆嘗試與環境回饋正適合找出最佳配送策略。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「有大量已標註正常／異常」→ 監督式分類；看到「未標註、找分群／離群」→ 非監督式；非監督式異常偵測的正確說法是「找出偏離正常分布的樣本／給出異常分數」，不是「判定所屬異常類別」；看到「反覆嘗試、環境回饋、最大化獎勵」→ 強化學習；遇到「何者有誤」，特別留意吸收了另一種方法能力的選項
             </div>
           </div>
 
@@ -548,24 +553,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Supervised learning 定義</strong></td>
+                  <td>已查證</td>
+                  <td>以標註資料建立輸入→輸出映射，用於分類與迴歸</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Unsupervised learning 與</strong></td>
+                  <td>已查證</td>
+                  <td>從未標註資料找結構；cluster analysis 分組但不提供對錯標籤</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Anomaly detection 三類技術</strong></td>
+                  <td>已查證</td>
+                  <td>說明 supervised 需 normal／abnormal 標註；unsupervised 最常用但輸出為分數而非類別</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Reinforcement learning 定</strong></td>
+                  <td>已查證</td>
+                  <td>agent 在動態環境中最大化 reward，對應「環境回饋」</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +587,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Supervised learning 定義</strong>：以標註資料建立輸入→輸出映射，用於分類與迴歸</li>
+              <li><strong>Unsupervised learning 與 clustering</strong>：從未標註資料找結構；cluster analysis 分組但不提供對錯標籤</li>
+              <li><strong>Anomaly detection 三類技術</strong>：說明 supervised 需 normal／abnormal 標註；unsupervised 最常用但輸出為分數而非類別</li>
+              <li><strong>Reinforcement learning 定義</strong>：agent 在動態環境中最大化 reward，對應「環境回饋」</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「有大量已標註正常／異常」→ 監督式分類；看到「未標註、找分群／離群」→ 非監督式；非監督式異常偵測的正確說法是「找出偏離正常分布的樣本／給出異常分數」，不是「判定所屬異常類別」；看到「反覆嘗試、環境回饋、最大化獎勵」→ 強化學習；遇到「何者有誤」，特別留意吸收了另一種方法能力的選項
           </div>
         </div>
       </article>
@@ -611,8 +619,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查三種學習典範定義
+              <span>Wikipedia：supervised 用 labeled data；unsupervised 從 unlabeled</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +628,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查異常偵測的技術分類
+              <span>Wikipedia：supervised 需標註 normal／abnormal；semi-supervised 假設部</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +637,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              檢視 D 的關鍵字
+              <span>「缺乏標註」與 unsupervised 相容，但「準確判斷屬於特定異常類別」需要類別標籤，是 supervised 的</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              交叉檢視 A／B／C
+              <span>三者分別與 supervised／unsupervised clustering／RL 的公開定義一致，無誤</span>
             </div>
           </div>
 
@@ -650,9 +667,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(02) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(02)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需分辨「找出異常」與「判定異常類別」的差異，不能只靠關鍵詞；但三個正確選項的定義都相當典型，細心考生可排除 D。</p>
         </div>
       </article>
 
@@ -662,7 +679,10 @@
           <p><strong>題目設計目的／動機：</strong>初級考生常把「異常偵測可用非監督式」誤記成「非監督式能精確分類異常種類」；本題用真實物流情境同時考三種學習方式的資料條件與能力邊界。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">監督式學習（有標註）</span>
+            <span class="hash-tag">非監督式學習（無標註</span>
+            <span class="hash-tag">分群）</span>
+            <span class="hash-tag">強化學習（環境回饋</span>
           </div>
         </div>
       </article>
@@ -671,8 +691,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>監督式學習以標註資料訓練</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>非監督式學習從未標註資料找結構、分群</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>異常偵測三類技術與「分數非類別」</strong><br>
+            一致
           </div>
         </div>
       </article>

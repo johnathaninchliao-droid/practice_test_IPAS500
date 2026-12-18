@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(18) 題目解析與架構圖｜第 18 題</title>
+  <title>初級 115.4-2.第二科.(18) 題目解析與架構圖｜場景：律師事務所導入 AI 合約審查，需快速檢視商業合約關鍵條款；題目問…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(18) 題目解析與架構圖：第 18 題</h1>
+      <h1>初級 115.4-2.第二科.(18) 題目解析與架構圖：場景：律師事務所導入 AI 合約審查，需快速檢視商業合約關鍵條款；題目問…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某律師事務所導入 AI 合約審查系統，協助律師快速檢視商業合約中的關鍵條款。系統架構師在設計上下文（Context）時最優先考量應為何？&#x27;]</li>
+              <li>場景：律師事務所導入 AI 合約審查，需快速檢視商業合約關鍵條款；題目問系統架構師設計 Context 時的最優先考量。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">合約審查</span>
+              <span class="pill">上下文設計（Context）</span>
+              <span class="pill">原文逐字精確</span>
+              <span class="pill">幻覺（hallucination）風險</span>
+              <span class="pill">Token 成本</span>
+              <span class="pill">回應速度的取捨</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某律師事務所導入 AI 合約審查系統，協助律師快速檢視商業合約中的關鍵條款。系統架構師在設計上下文（Context）時最優先考量應為何？&#x27;]
+            <strong>題幹重點：</strong>某律師事務所導入 AI 合約審查系統，協助律師快速檢視商業合約中的關鍵條款。系統架構師在設計上下文（Context）時最優先考量應為何？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 保留原文逐字精確性)</strong> IBM 指出幻覺會產生看似合理但不符合真實資料的內容；NIST AI RMF 強調可信與風險管理。合約條款一字之差即改變權利義務，故 Context 應優先保留原文精確性。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              法律／醫療／財務等高風險文件場景，Context 設計首選「保留原文、可追溯」，成本與速度是次要優化
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 強化創意生成) ❌ 錯</span>
+              合約審查要求忠於原文，不是創意寫作；生成式能力反而可能帶來幻覺。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 壓縮上下文降低成本) ⚠️ 次要考量</span>
+              Token 成本確實重要，但過度壓縮可能遺漏關鍵條款；在「最優先」的判斷上不能凌駕精確性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 優先提升回應速度) ⚠️ 次要考量</span>
+              速度影響體驗，但合約審查的正確性優先於延遲。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              法律／醫療／財務等高風險文件場景，Context 設計首選「保留原文、可追溯」，成本與速度是次要優化
             </div>
           </div>
 
@@ -548,24 +553,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>AI 幻覺風險</strong></td>
+                  <td>已查證</td>
+                  <td>說明模型可能產生看似合理但與真實資料不符的內容</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>可信 AI 與風險管理</strong></td>
+                  <td>已查證</td>
+                  <td>提供可信 AI 的風險管理框架，支持在關鍵文件場景優先確保正確性</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +577,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>AI 幻覺風險</strong>：說明模型可能產生看似合理但與真實資料不符的內容</li>
+              <li><strong>可信 AI 與風險管理</strong>：提供可信 AI 的風險管理框架，支持在關鍵文件場景優先確保正確性</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            法律／醫療／財務等高風險文件場景，Context 設計首選「保留原文、可追溯」，成本與速度是次要優化
           </div>
         </div>
       </article>
@@ -611,8 +607,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              確認場景
+              <span>商業合約關鍵條款審查，一字之差可能改變權利義務</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +616,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查公開資料
+              <span>IBM：幻覺會產生與真實資料不符的內容；NIST AI RMF：強調可信與風險管理</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +625,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              建立推論
+              <span>為降低幻覺與誤引，Context 應保留原文逐字精確，供模型依據</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排序其他
+              <span>成本與速度是優化目標，但不應凌駕正確性；創意生成更不適合</span>
             </div>
           </div>
 
@@ -650,9 +655,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(18) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(18)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需在高風險場景中排序「精確性／成本／速度」的優先順序，屬判斷題；查無直接公開條文，須間接推論。</p>
         </div>
       </article>
 
@@ -662,7 +667,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解高風險專業文件中「正確性優先於成本與速度」的設計原則，並能把幻覺風險轉化為 Context 設計的具體要求。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">合約審查</span>
+            <span class="hash-tag">上下文設計（Context）</span>
+            <span class="hash-tag">原文逐字精確</span>
+            <span class="hash-tag">幻覺（hallucination）風險</span>
           </div>
         </div>
       </article>
@@ -671,8 +679,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>AI 幻覺可能產生不實內容</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>可信 AI 風險管理框架</strong><br>
+            一致
           </div>
         </div>
       </article>

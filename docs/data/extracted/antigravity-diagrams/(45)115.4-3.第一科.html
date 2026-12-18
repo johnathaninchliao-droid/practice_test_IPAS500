@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(45) 題目解析與架構圖｜第 45 題</title>
+  <title>初級 115.4-3.第一科.(45) 題目解析與架構圖｜場景：銀行拒貸需向審查人員說明**單一客戶**原因，指定使用 **LIM…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(45) 題目解析與架構圖：第 45 題</h1>
+      <h1>初級 115.4-3.第一科.(45) 題目解析與架構圖：場景：銀行拒貸需向審查人員說明**單一客戶**原因，指定使用 **LIM…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某銀行導入 AI 模型進行貸款核准判斷，主管要求必須具備可解釋人工智慧（XAI）機制，以便在客戶被拒貸時，能向審查人員說明該客戶被判定拒貸的主要原因。下列何者最符合 LIME 的運作方式，以用於提供單一客戶預測結果解釋？&#x27;]</li>
+              <li>場景：銀行拒貸需向審查人員說明**單一客戶**原因，指定使用 **LIME**。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">局部解釋</span>
+              <span class="pill">在該樣本附近建立擾動／模擬樣本</span>
+              <span class="pill">用簡單可解釋模型近似；對照關鍵字：歷史案例</span>
+              <span class="pill">全局解釋</span>
+              <span class="pill">內部參數剖析</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某銀行導入 AI 模型進行貸款核准判斷，主管要求必須具備可解釋人工智慧（XAI）機制，以便在客戶被拒貸時，能向審查人員說明該客戶被判定拒貸的主要原因。下列何者最符合 LIME 的運作方式，以用於提供單一客戶預測結果解釋？&#x27;]
+            <strong>題幹重點：</strong>某銀行導入 AI 模型進行貸款核准判斷，主管要求必須具備可解釋人工智慧（XAI）機制，以便在客戶被拒貸時，能向審查人員說明該客戶被判定拒貸的主要原因。下列何者最符合 LIME 的運作方式，以用於提供單一客戶預測結果解釋？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(D 附近模擬樣本、分析特徵影響)</strong> LIME 論文：在該預測附近學習一個可解釋模型；Wikipedia：LIME 以較簡單模型局部近似模型輸出，即透過擾動樣本觀察特徵影響。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「單一預測／單一客戶／local」＋「附近有擾動樣本／近似」→ LIME；看到「所有資料的整體特徵重要性」→ 全局解釋（如排列重要性）；看到「打開模型看權重／結構」→ 內在可解釋或白箱分析，不是 LIME；LIME 不需重新訓練原模型，只圍繞單筆預測做局部近似
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 找相近歷史案例) ❌ 不符合</span>
+              這是案例式推理（case-based reasoning），不是 LIME 的「在 prediction 附近學一個局部代理模型」做法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 建立全局解釋) ❌ 不符合</span>
+              全局解釋涵蓋所有案件；題幹明確要求單一客戶的局部說明，LIME 的 local 正是其名稱由來。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 分析內部參數) ❌ 不符合</span>
+              LIME 是 model-agnostic 的事後方法，不打開模型內部；分析內部參數屬其他可解釋技術。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「單一預測／單一客戶／local」＋「附近有擾動樣本／近似」→ LIME；看到「所有資料的整體特徵重要性」→ 全局解釋（如排列重要性）；看到「打開模型看權重／結構」→ 內在可解釋或白箱分析，不是 LIME；LIME 不需重新訓練原模型，只圍繞單筆預測做局部近似
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>LIME 原始論文</strong></td>
+                  <td>已查證</td>
+                  <td>提出以局部可解釋模型忠實說明任意分類器的單筆預測</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>局部近似</strong></td>
+                  <td>已查證</td>
+                  <td>說明 LIME 在局部以較簡單、可解釋的模型近似原模型輸出</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>全局／局部對照</strong></td>
+                  <td>已查證</td>
+                  <td>對照「單一客戶為何被拒」屬局部解釋，不同於整體模型行為</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>LIME 原始論文</strong>：提出以局部可解釋模型忠實說明任意分類器的單筆預測</li>
+              <li><strong>局部近似</strong>：說明 LIME 在局部以較簡單、可解釋的模型近似原模型輸出</li>
+              <li><strong>全局／局部對照</strong>：對照「單一客戶為何被拒」屬局部解釋，不同於整體模型行為</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「單一預測／單一客戶／local」＋「附近有擾動樣本／近似」→ LIME；看到「所有資料的整體特徵重要性」→ 全局解釋（如排列重要性）；看到「打開模型看權重／結構」→ 內在可解釋或白箱分析，不是 LIME；LIME 不需重新訓練原模型，只圍繞單筆預測做局部近似
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 LIME 論文
+              <span>arXiv:1602.04938：LIME 以可解釋且 faithful 的方式，在預測附近學習可解釋模型來說明任意分類</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查百科說明
+              <span>Wikipedia XAI：LIME 用較簡單、可解釋的模型在局部近似模型輸出</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹
+              <span>「單一客戶」「附近建立模擬樣本」「分析特徵對此次預測的影響」逐項對應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A
+              <span>案例式檢索不是 LIME 的局部代理做法</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(45) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(45)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(D)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要知道 LIME 是局部事後解釋方法；「單一客戶」與「附近建立模擬樣本」是關鍵線索，但 B 的全局解釋很容易誤選。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否辨識 LIME 的「局部、擾動、代理模型」本質，並與全局解釋、案例式推理、白箱分析區隔。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">局部解釋</span>
+            <span class="hash-tag">在該樣本附近建立擾動／模擬樣本</span>
+            <span class="hash-tag">用簡單可解釋模型近似；對照關鍵字：歷史案例</span>
+            <span class="hash-tag">全局解釋</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>LIME 在預測附近學習可解釋模型</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>LIME 以簡單模型局部近似輸出</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>單一案例屬局部解釋</strong><br>
+            一致
           </div>
         </div>
       </article>

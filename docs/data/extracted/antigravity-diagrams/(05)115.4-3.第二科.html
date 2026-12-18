@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(05) 題目解析與架構圖｜第 05 題</title>
+  <title>初級 115.4-3.第二科.(05) 題目解析與架構圖｜場景：物流客服的貨態查詢流程必須先分別向倉儲系統與物流商取得兩筆資料，再…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(05) 題目解析與架構圖：第 05 題</h1>
+      <h1>初級 115.4-3.第二科.(05) 題目解析與架構圖：場景：物流客服的貨態查詢流程必須先分別向倉儲系統與物流商取得兩筆資料，再…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某物流公司客服主管希望於 Low-code 平台建立自動化流程：系統每次收到客戶的貨態查詢訊息時，需分別向倉儲系統及物流商查詢服務查詢訂單的「配送狀態」與「預計送達時間」，並整合兩項查詢結果後，再產生一則完整回覆訊息傳送給客戶。此需求最適合透過下列哪一種元件實現？&#x27;]</li>
+              <li>場景：物流客服的貨態查詢流程必須先分別向倉儲系統與物流商取得兩筆資料，再把兩筆結果「合併」成一則完整回覆。關鍵不是分流、過濾或逐一處理，而是「等多個來源都回來後結合成單一輸出」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Low-code 自動化流程</span>
+              <span class="pill">Aggregator（聚合器）</span>
+              <span class="pill">Scatter-Gather</span>
+              <span class="pill">多來源查詢</span>
+              <span class="pill">等待全部完成</span>
+              <span class="pill">合併為單一輸出</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某物流公司客服主管希望於 Low-code 平台建立自動化流程：系統每次收到客戶的貨態查詢訊息時，需分別向倉儲系統及物流商查詢服務查詢訂單的「配送狀態」與「預計送達時間」，並整合兩項查詢結果後，再產生一則完整回覆訊息傳送給客戶。此需求最適合透過下列哪一種元件實現？&#x27;]
+            <strong>題幹重點：</strong>某物流公司客服主管希望於 Low-code 平台建立自動化流程：系統每次收到客戶的貨態查詢訊息時，需分別向倉儲系統及物流商查詢服務查詢訂單的「配送狀態」與「預計送達時間」，並整合兩項查詢結果後，再產生一則完整回覆訊息傳送給客戶。此需求最適合透過下列哪一種元件實現？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先找題幹的動詞：「分別查詢→整合→單一回覆」等於 Aggregator；出現「依條件決定路線」才選 Router；出現「只讓符合條件者通過」才選 Filter；出現「逐筆重複處理」才選 Iterator；Low-code 元件題先把「輸入數／輸出數／是否等待」畫成小流程圖再選
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 聚合器等待多來源完成後合併為單一輸出) **最正確**</span>
+              Apache Camel 的 Aggregate EIP 定義正是「收集並儲存個別相關訊息，直到完整的一組都收到，再發布單一訊息」；MuleSoft Scatter-Gather 亦在所有路由完成後把結果合併為單一事件。與題幹「整合兩項查詢結果後產生一則回覆」完全一致。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 路由分流同時查詢再決定後續處理) ❌ 錯誤</span>
+              Router 負責依條件分流與選擇路徑，重點是「往哪裡走」，不是「把多筆結果合併成一筆」。題幹需要的是聚合而非分流。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 篩選器只讓符合條件資料通過) ❌ 錯誤</span>
+              Filter 只做條件式放行或丟棄，並不等待、也不合併不同來源的資料。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 迭代／迴圈逐一處理各來源資料) ❌ 錯誤</span>
+              Iterator 是逐一處理集合中每個元素；題幹要求的是把兩項不同來源的查詢結果整合成單一回覆，不是重複執行同一動作。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先找題幹的動詞：「分別查詢→整合→單一回覆」等於 Aggregator；出現「依條件決定路線」才選 Router；出現「只讓符合條件者通過」才選 Filter；出現「逐筆重複處理」才選 Iterator；Low-code 元件題先把「輸入數／輸出數／是否等待」畫成小流程圖再選
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>多來源訊息合併為單一輸出</strong></td>
+                  <td>已查證</td>
+                  <td>定義 Aggregator 收集相關訊息直到完整，再發布單一訊息，對應題幹整合兩筆查詢</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>平行路由後彙總</strong></td>
+                  <td>已查證</td>
+                  <td>說明所有路由完成後合併結果為單一事件，印證「等待＋合併」</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>程式化彙總模式</strong></td>
+                  <td>已查證</td>
+                  <td>指出平行化工作由程式彙總輸出，作為流程設計的通用依據</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>多來源訊息合併為單一輸出</strong>：定義 Aggregator 收集相關訊息直到完整，再發布單一訊息，對應題幹整合兩筆查詢</li>
+              <li><strong>平行路由後彙總</strong>：說明所有路由完成後合併結果為單一事件，印證「等待＋合併」</li>
+              <li><strong>程式化彙總模式</strong>：指出平行化工作由程式彙總輸出，作為流程設計的通用依據</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先找題幹的動詞：「分別查詢→整合→單一回覆」等於 Aggregator；出現「依條件決定路線」才選 Router；出現「只讓符合條件者通過」才選 Filter；出現「逐筆重複處理」才選 Iterator；Low-code 元件題先把「輸入數／輸出數／是否等待」畫成小流程圖再選
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              抓出題幹的動作序列
+              <span>分別向兩個系統查詢→兩筆結果整合→單一回覆，是典型的收集後合併</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 Aggregator 的定義
+              <span>Apache Camel Aggregate EIP：收集相關訊息直到完整集合再發布單一訊息；MuleSoft Scat</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B
+              <span>Router 只決定分流路徑，不負責合併輸出</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>Filter 僅依條件放行或停止，不等待其他來源</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(05)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>四個選項都是標準元件名稱，題幹的「整合兩項結果後產生一則回覆」直接指向聚合器；只要掌握各元件的核心功能即可選出。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從流程動詞辨識整合模式：題幹同時出現「分別查詢兩個系統」與「整合後單一回覆」，正確對應 Aggregator；並能與 Router、Filter、Iterator 三種常見元件區分。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Low-code 自動化流程</span>
+            <span class="hash-tag">Aggregator（聚合器）</span>
+            <span class="hash-tag">Scatter-Gather</span>
+            <span class="hash-tag">多來源查詢</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>Aggregator 收集相關訊息後發布單一訊息</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Scatter-Gather 合併所有路由結果</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>平行化輸出由程式彙總</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第一科.(50) 題目解析與架構圖｜第 50 題</title>
+  <title>初級 115.4-3.第一科.(50) 題目解析與架構圖｜場景：美股 AI 助理有兩項需求：**固定合規格式與口吻**（第一項）、…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第一科.(50) 題目解析與架構圖：第 50 題</h1>
+      <h1>初級 115.4-3.第一科.(50) 題目解析與架構圖：場景：美股 AI 助理有兩項需求：**固定合規格式與口吻**（第一項）、…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某金控公司計劃導入「美股即時分析 AI 助理」，該助理須同時滿足兩項需求：第一，回覆內容須遵循固定的合規格式與專業口吻；第二，能提供當日最新股價及財報等即時更新資訊。關於技術團隊對上述需求所提出的技術建議，下列何者最為正確？&#x27;]</li>
+              <li>場景：美股 AI 助理有兩項需求：**固定合規格式與口吻**（第一項）、**當日最新股價與財報**（第二項）。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第一科</span>
+              <span class="pill">格式／風格→微調</span>
+              <span class="pill">時效性與維護成本→RAG</span>
+              <span class="pill">知識更新不必寫入權重；對照關鍵字：用微調追每日資料</span>
+              <span class="pill">RAG 自然維持格式</span>
+              <span class="pill">微調不影響口吻</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某金控公司計劃導入「美股即時分析 AI 助理」，該助理須同時滿足兩項需求：第一，回覆內容須遵循固定的合規格式與專業口吻；第二，能提供當日最新股價及財報等即時更新資訊。關於技術團隊對上述需求所提出的技術建議，下列何者最為正確？&#x27;]
+            <strong>題幹重點：</strong>某金控公司計劃導入「美股即時分析 AI 助理」，該助理須同時滿足兩項需求：第一，回覆內容須遵循固定的合規格式與專業口吻；第二，能提供當日最新股價及財報等即時更新資訊。關於技術團隊對上述需求所提出的技術建議，下列何者最為正確？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C 第二項用 RAG 較合適)</strong> Wikipedia：RAG 讓模型檢索外部新資訊；IBM：RAG 即時連接外部資料，解決知識過時；避免每天微調的時效與成本問題。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「每日更新、即時數據、時效性與成本」→ RAG；看到「固定格式、專業口吻、風格」→ 微調（或提示工程）更直接；微調能影響輸出格式與語氣，因此 D 的說法不可信；RAG 適合補充知識，但不是用來保證固定格式的主要手段
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 第二項用微調更好) ❌ 不符合</span>
+              每日變化的股價反覆寫入權重成本高、時效差；IBM 指出 RAG 可即時連接外部資料納入最新資訊。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 第一項用 RAG 更合適) ❌ 不符合</span>
+              檢索合規文件可提供內容依據，但「固定格式與口吻」主要靠微調或提示約束；OpenAI 文件列出微調可用於產生正確的語調與風格。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D 微調無法影響格式與口吻) ❌ 不符合</span>
+              微調正可用於調整輸出格式與語氣；OpenAI 指南明確列出「right tone and style」為微調用途，故敘述本身即錯誤。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「每日更新、即時數據、時效性與成本」→ RAG；看到「固定格式、專業口吻、風格」→ 微調（或提示工程）更直接；微調能影響輸出格式與語氣，因此 D 的說法不可信；RAG 適合補充知識，但不是用來保證固定格式的主要手段
             </div>
           </div>
 
@@ -548,24 +552,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 即時外部資料</strong></td>
+                  <td>已查證</td>
+                  <td>說明 RAG 即時連接外部知識，將最新資訊納入生成回應</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>RAG 定義</strong></td>
+                  <td>已查證</td>
+                  <td>說明模型可檢索外部資料來源的新資訊來回答查詢</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>微調與語氣風格</strong></td>
+                  <td>已查證</td>
+                  <td>列出微調可用於產生合適語調與風格的回覆，反證 D</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 即時外部資料</strong>：說明 RAG 即時連接外部知識，將最新資訊納入生成回應</li>
+              <li><strong>RAG 定義</strong>：說明模型可檢索外部資料來源的新資訊來回答查詢</li>
+              <li><strong>微調與語氣風格</strong>：列出微調可用於產生合適語調與風格的回覆，反證 D</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「每日更新、即時數據、時效性與成本」→ RAG；看到「固定格式、專業口吻、風格」→ 微調（或提示工程）更直接；微調能影響輸出格式與語氣，因此 D 的說法不可信；RAG 適合補充知識，但不是用來保證固定格式的主要手段
           </div>
         </div>
       </article>
@@ -611,8 +612,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第一科</span>
+              查 RAG 時效性
+              <span>IBM：RAG 即時連接外部資料，納入 最新資訊；模型僅靠訓練資料會隨時間過時</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +621,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查 RAG 定義
+              <span>Wikipedia：RAG 讓模型檢索外部資料來源的新資訊後回答</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +630,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查微調用途
+              <span>OpenAI：fine-tuning 可用於調整回覆語調與風格，亦可讓模型學習特定格式</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              對照第一項需求
+              <span>固定合規格式與口吻 → 偏微調；B 說 RAG「自然維持固定格式」並不準確</span>
             </div>
           </div>
 
@@ -650,9 +660,9 @@
         <header class="foot-head">初級 115.4-3.第一科.(50) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第一科.(50)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需同時權衡兩個需求與兩種技術的對應；題干「每日更新」「固定格式」是關鍵，錯項又寫得似是而非。</p>
         </div>
       </article>
 
@@ -662,7 +672,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否依需求類型正確選擇 RAG 或微調：動態知識靠檢索，固定格式靠微調；並排除對微調能力的錯誤描述。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第一科</span>
+            <span class="hash-tag">格式／風格→微調</span>
+            <span class="hash-tag">時效性與維護成本→RAG</span>
+            <span class="hash-tag">知識更新不必寫入權重；對照關鍵字：用微調追每日資料</span>
+            <span class="hash-tag">RAG 自然維持格式</span>
           </div>
         </div>
       </article>
@@ -671,8 +684,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第一科
+            <strong>RAG 即時納入最新外部資訊</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>RAG 檢索外部新資訊回答</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>微調可用於語調與風格</strong><br>
+            一致
           </div>
         </div>
       </article>

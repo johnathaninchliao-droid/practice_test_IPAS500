@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(25) 題目解析與架構圖｜第 25 題</title>
+  <title>初級 114.4-4.第一科.(25) 題目解析與架構圖｜NLP 訓練語料偏見，「資料去偏 Data Debiasing」常見做法</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(25) 題目解析與架構圖：第 25 題</h1>
+      <h1>初級 114.4-4.第一科.(25) 題目解析與架構圖：NLP 訓練語料偏見，「資料去偏 Data Debiasing」常見做法</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,23 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在自然語言處理任務中，為了減少訓練語料中偏見對模型的影響，下列哪種資料處理策略屬於常見的「資料去偏（Data Debiasing）」做法？&#x27;]</li>
+              <li>NLP 訓練語料偏見，「資料去偏 Data Debiasing」常見做法</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">偏見</span>
+              <span class="pill">去偏</span>
+              <span class="pill">平衡</span>
+              <span class="pill">語料</span>
+              <span class="pill">群體比例</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在自然語言處理任務中，為了減少訓練語料中偏見對模型的影響，下列哪種資料處理策略屬於常見的「資料去偏（Data Debiasing）」做法？&#x27;]
+            <strong>題幹重點：</strong>在自然語言處理任務中，為了減少訓練語料中偏見對模型的影響，下列哪種資料處理策略屬於常見的「資料去偏（Data Debiasing）」做法？
           </div>
         </div>
       </article>
@@ -489,29 +493,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C)</strong> 調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              資料去偏→調整/擴充語料使群體平衡
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              隨機替換輸出抵消系統性偏差不是標準資料去偏。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B) 錯項</span>
+              增加參數量不會自動消除資料偏見。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯項</span>
+              僅加正則化/噪音降低對偏見敏感度不是標準資料去偏（與平衡語料不同）。
             </div>
           </section>
         </div>
@@ -530,9 +534,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              資料去偏→調整/擴充語料使群體平衡
             </div>
           </div>
 
@@ -548,24 +552,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>演算法偏見 (Algorithmic bias)</strong></td>
+                  <td>已查證</td>
+                  <td>資料偏見來源。</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>資料前處理 (Data preprocessin</strong></td>
+                  <td>已查證</td>
+                  <td>資料調整。</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +576,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>演算法偏見 (Algorithmic bias)</strong>：資料偏見來源。</li>
+              <li><strong>資料前處理 (Data preprocessing)</strong>：資料調整。</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            資料去偏→調整/擴充語料使群體平衡
           </div>
         </div>
       </article>
@@ -611,8 +606,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              C
+              <span>平衡語料→去偏。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +615,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除
+              <span>A/B/D。</span>
             </div>
           </div>
 
@@ -650,9 +636,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(25) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(25)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>方法辨別題，屬初級。</p>
         </div>
       </article>
 
@@ -662,7 +648,10 @@
           <p><strong>題目設計目的／動機：</strong>考查資料去偏方法；關鍵字：平衡、語料、群體。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">偏見</span>
+            <span class="hash-tag">去偏</span>
+            <span class="hash-tag">平衡</span>
+            <span class="hash-tag">語料</span>
           </div>
         </div>
       </article>
@@ -671,8 +660,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>Algorithmic bias</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Data preprocessing</strong><br>
+            已查證
           </div>
         </div>
       </article>

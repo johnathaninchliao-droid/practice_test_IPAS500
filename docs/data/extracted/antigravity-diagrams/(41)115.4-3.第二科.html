@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(41) 題目解析與架構圖｜第 41 題</title>
+  <title>初級 115.4-3.第二科.(41) 題目解析與架構圖｜場景：用藥諮詢 AI 每次都附引用文獻，主管誤以為「有引用＝一定正確」；…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(41) 題目解析與架構圖：第 41 題</h1>
+      <h1>初級 115.4-3.第二科.(41) 題目解析與架構圖：場景：用藥諮詢 AI 每次都附引用文獻，主管誤以為「有引用＝一定正確」；…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某醫療機構導入 AI用藥諮詢輔助系統，系統在提供用藥建議後，皆會附上其引用的醫學文獻來源。院方主管認為：「只要系統附有引用文獻，代表該次回覆內容一定完全正確。」資訊室主任則向院方說明這個看法並不完全正確。請問資訊室主任最可能提出下列何種說明？&#x27;]</li>
+              <li>場景：用藥諮詢 AI 每次都附引用文獻，主管誤以為「有引用＝一定正確」；題目問資訊室主任的正確說明，核心是「可追溯但不保證正確」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">可追溯性（traceability）</span>
+              <span class="pill">引用與正確性不同</span>
+              <span class="pill">RAG 出處／provenance</span>
+              <span class="pill">幻覺與誤引</span>
+              <span class="pill">人為查核</span>
+              <span class="pill">醫療 AI 風險</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某醫療機構導入 AI用藥諮詢輔助系統，系統在提供用藥建議後，皆會附上其引用的醫學文獻來源。院方主管認為：「只要系統附有引用文獻，代表該次回覆內容一定完全正確。」資訊室主任則向院方說明這個看法並不完全正確。請問資訊室主任最可能提出下列何種說明？&#x27;]
+            <strong>題幹重點：</strong>某醫療機構導入 AI用藥諮詢輔助系統，系統在提供用藥建議後，皆會附上其引用的醫學文獻來源。院方主管認為：「只要系統附有引用文獻，代表該次回覆內容一定完全正確。」資訊室主任則向院方說明這個看法並不完全正確。請問資訊室主任最可能提出下列何種說明？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「有引用／有出處」→ 想「可追溯性提高，但正確性仍需查核」；看到「一定完全正確／零錯誤」→ 絕對化干擾項；看到「引用會自動觸發重新訓練」→ 機制誤解；看到「引用等同專業審核」→ 權責混淆，尤其在高風險領域要特別小心
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 標註文獻來源的主要目的在於降低系統運算成本，因此是否提供來源與答案可信度無關；) ❌ 錯誤（與成本無關）</span>
+              標註來源的目的在於查核與問責，不是降低運算成本；「與可信度無關」也與題幹「有引用就以為正確」的誤解方向不符。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 標註來源僅能提高答案的可追溯性，讓醫護人員可自行查核依據，但無法保證 AI 在產生回覆時未誤解文獻內容或引用錯誤；) **最正確**</span>
+              RAG 論文把「提供決策出處（provenance）」列為開放問題之一；檢索到文獻後，生成模型仍可能誤解、斷章取義或引用錯誤。因此引用提高可追溯性，讓醫護人員查核，但不保證內容完全正確，B 正確。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 標註文獻來源可讓系統自動將這些文獻納入模型重新訓練，因此回覆內容會隨使用次數逐漸提升準確性；) ❌ 錯誤（引用不等於訓練）</span>
+              附上引用只是輸出的一部分，不會自動把文獻納入訓練；模型是否重新訓練是另外的流程，且「使用次數越多越準」並無保證。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 系統只要標註文獻來源，即表示該次回覆內容已完成院內專科醫師審核，可直接作為正式醫療處置建議) ❌ 錯誤（引用不等於審核）</span>
+              引用文獻不代表專科醫師已審核，更不能逕行作為正式醫療處置建議；這混淆了「自動附上出處」與「人工專業審核」。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「有引用／有出處」→ 想「可追溯性提高，但正確性仍需查核」；看到「一定完全正確／零錯誤」→ 絕對化干擾項；看到「引用會自動觸發重新訓練」→ 機制誤解；看到「引用等同專業審核」→ 權責混淆，尤其在高風險領域要特別小心
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>RAG 與出處（provenance）</strong></td>
+                  <td>已查證</td>
+                  <td>論文指出「為決策提供出處」與「更新世界知識」是待解決問題；RAG 讓知識可被檢視，但不保證生成完全無誤</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>幻覺與引用錯誤</strong></td>
+                  <td>已查證</td>
+                  <td>模型可能產生看似合理但不正確的內容，需人工查核依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>人為覆核</strong></td>
+                  <td>已查證</td>
+                  <td>高風險領域應保留人工審核，引用不能取代專業判斷</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>RAG 與出處（provenance）</strong>：論文指出「為決策提供出處」與「更新世界知識」是待解決問題；RAG 讓知識可被檢視，但不保證生成完全無誤</li>
+              <li><strong>幻覺與引用錯誤</strong>：模型可能產生看似合理但不正確的內容，需人工查核依據</li>
+              <li><strong>人為覆核</strong>：高風險領域應保留人工審核，引用不能取代專業判斷</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「有引用／有出處」→ 想「可追溯性提高，但正確性仍需查核」；看到「一定完全正確／零錯誤」→ 絕對化干擾項；看到「引用會自動觸發重新訓練」→ 機制誤解；看到「引用等同專業審核」→ 權責混淆，尤其在高風險領域要特別小心
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出主管誤解：「有引用＝一定完全正確」
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              RAG 論文把 provenance 列為待解決問題，檢索知識可供檢視但生成仍可能出錯
+              <span>NeurIPS 2020 RAG 論文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              引用提高可追溯性，讓醫護人員查核，但不保證未誤解或誤引
+              <span>與題幹對照</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 與成本無關；C 引用不觸發訓練；D 引用不等於醫師審核
+              <span>逐項排除</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(41) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(41)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已把誤解寫得很清楚（有引用就等於正確），B 直接點出「可追溯但不保證」；其餘選項都有明顯機制或權責錯置。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把「可追溯性」與「正確性」分開：這是 RAG 與醫療 AI 治理的關鍵觀念；干擾項分別誤把它當成成本工具、訓練機制或審核替代品。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">可追溯性（traceability）</span>
+            <span class="hash-tag">引用與正確性不同</span>
+            <span class="hash-tag">RAG 出處／provenance</span>
+            <span class="hash-tag">幻覺與誤引</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>RAG 提供出處但仍需查核，provenance 是公開研究問題</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>模型幻覺與人工查核</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>人為覆核不可被引用取代</strong><br>
+            一致
           </div>
         </div>
       </article>

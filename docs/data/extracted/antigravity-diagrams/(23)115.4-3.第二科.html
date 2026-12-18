@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(23) 題目解析與架構圖｜第 23 題</title>
+  <title>初級 115.4-3.第二科.(23) 題目解析與架構圖｜場景：模型遇到從沒看過的罕見專有名詞。現代子詞斷詞（subword to…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(23) 題目解析與架構圖：第 23 題</h1>
+      <h1>初級 115.4-3.第二科.(23) 題目解析與架構圖：場景：模型遇到從沒看過的罕見專有名詞。現代子詞斷詞（subword to…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;生成式 AI在處理文字前，會先進行斷詞（Tokenization），將文字拆解成多個 Token。當模型遇到訓練資料中從未看過的罕見專有名詞時，現代 AI技術最普遍的處理方式為何？&#x27;]</li>
+              <li>場景：模型遇到從沒看過的罕見專有名詞。現代子詞斷詞（subword tokenization）的設計，就是把它拆成已知的小片段來處理，而不是跳過或停機。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">Tokenization（斷詞）</span>
+              <span class="pill">Subword（子詞）</span>
+              <span class="pill">BPE</span>
+              <span class="pill">WordPiece</span>
+              <span class="pill">Unigram</span>
+              <span class="pill">罕見詞</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;生成式 AI在處理文字前，會先進行斷詞（Tokenization），將文字拆解成多個 Token。當模型遇到訓練資料中從未看過的罕見專有名詞時，現代 AI技術最普遍的處理方式為何？&#x27;]
+            <strong>題幹重點：</strong>生成式 AI在處理文字前，會先進行斷詞（Tokenization），將文字拆解成多個 Token。當模型遇到訓練資料中從未看過的罕見專有名詞時，現代 AI技術最普遍的處理方式為何？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「從未看過的字／罕見專有名詞」→ 想 subword tokenization；子詞演算法（BPE／WordPiece／Unigram）讓模型用已知片段組合出未知詞；「忽略刪除／中斷／手動改詞彙表」都不是常態做法
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 拆成較小已知片段) **最正確**</span>
+              Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切成 subtokens；Wikipedia 的 BPE 條目也說修改版 BPE 產生的 token 可從單一字元到完整單詞。罕見詞因此能被拆成已知片段。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 忽略並刪除) ❌ 錯誤</span>
+              忽略刪除會丟失使用者輸入語意，不是現代做法。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 判定錯誤並中斷) ❌ 錯誤</span>
+              罕見詞不是格式錯誤，不會造成對話中斷。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 手動新增 Token 並更新詞彙表) ❌ 錯誤</span>
+              手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「從未看過的字／罕見專有名詞」→ 想 subword tokenization；子詞演算法（BPE／WordPiece／Unigram）讓模型用已知片段組合出未知詞；「忽略刪除／中斷／手動改詞彙表」都不是常態做法
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>子詞斷詞流程</strong></td>
+                  <td>已查證</td>
+                  <td>說明正規化與預斷詞後再切成 subtokens，並介紹 BPE／WordPiece／Unigram</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>BPE 的彈性</strong></td>
+                  <td>已查證</td>
+                  <td>指出修改版 BPE 的 token 可從單一字元到完整詞，能覆蓋罕見詞</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>子詞斷詞流程</strong>：說明正規化與預斷詞後再切成 subtokens，並介紹 BPE／WordPiece／Unigram</li>
+              <li><strong>BPE 的彈性</strong>：指出修改版 BPE 的 token 可從單一字元到完整詞，能覆蓋罕見詞</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「從未看過的字／罕見專有名詞」→ 想 subword tokenization；子詞演算法（BPE／WordPiece／Unigram）讓模型用已知片段組合出未知詞；「忽略刪除／中斷／手動改詞彙表」都不是常態做法
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              定位問題
+              <span>罕見專有名詞不在訓練詞彙中，如何後續處理</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查子詞機制
+              <span>Hugging Face：BPE／WordPiece／Unigram 產生 subtokens；Wikipedia：BP</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除 B
+              <span>忽略刪除會丟失語意</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 C
+              <span>罕見詞不是格式錯誤</span>
             </div>
           </div>
 
@@ -652,7 +661,7 @@
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(23)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹已點出斷詞與罕見詞，A 是子詞機制的標準描述；三個錯項都帶有消極或極端語氣，易於排除。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解子詞斷詞如何解決未知詞問題，並排除「忽略、中斷、手動改詞彙表」三種不符合現代實作的想像。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">Tokenization（斷詞）</span>
+            <span class="hash-tag">Subword（子詞）</span>
+            <span class="hash-tag">BPE</span>
+            <span class="hash-tag">WordPiece</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>子詞斷詞與 BPE／WordPiece／Unigram</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>BPE token 可從字元到完整詞</strong><br>
+            一致
           </div>
         </div>
       </article>

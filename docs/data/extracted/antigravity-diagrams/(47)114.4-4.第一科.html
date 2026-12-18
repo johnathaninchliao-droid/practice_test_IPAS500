@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(47) 題目解析與架構圖｜第 47 題</title>
+  <title>初級 114.4-4.第一科.(47) 題目解析與架構圖｜訓練神經網路提升收斂速度+穩定性，避免梯度消失/爆炸</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(47) 題目解析與架構圖：第 47 題</h1>
+      <h1>初級 114.4-4.第一科.(47) 題目解析與架構圖：訓練神經網路提升收斂速度+穩定性，避免梯度消失/爆炸</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,21 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;在訓練神經網路時，為了提升模型收斂速度與穩定性，避免梯度消失或梯度爆炸，下列哪一種做法最常被使用？&#x27;]</li>
+              <li>訓練神經網路提升收斂速度+穩定性，避免梯度消失/爆炸</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">114.4-4.第一科</span>
+              <span class="pill">ReLU</span>
+              <span class="pill">啟動函數</span>
+              <span class="pill">梯度傳播</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;在訓練神經網路時，為了提升模型收斂速度與穩定性，避免梯度消失或梯度爆炸，下列哪一種做法最常被使用？&#x27;]
+            <strong>題幹重點：</strong>在訓練神經網路時，為了提升模型收斂速度與穩定性，避免梯度消失或梯度爆炸，下列哪一種做法最常被使用？
           </div>
         </div>
       </article>
@@ -489,29 +491,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B)</strong> 選 ReLU 或其變體作隱藏層啟動函數，緩解梯度消失、改善梯度傳播/收斂。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              避免梯度消失+收斂→ReLU/變體
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A) 錯項</span>
+              隨機翻轉增強資料多樣性，不直接解梯度。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C) 錯項</span>
+              減少樣本不解梯度，且傷學習。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(D) 錯項</span>
+              標準化有幫助但題目問最常用啟動函數；本題正解 ReLU。注意 D 也有部分效果但官方 B。
             </div>
           </section>
         </div>
@@ -530,9 +532,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              避免梯度消失+收斂→ReLU/變體
             </div>
           </div>
 
@@ -548,24 +550,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>ReLU (Rectifier)</strong></td>
+                  <td>已查證</td>
+                  <td>緩解梯度消失。</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>梯度消失</strong></td>
+                  <td>已查證</td>
+                  <td>對照。</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +574,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>ReLU (Rectifier)</strong>：緩解梯度消失。</li>
+              <li><strong>梯度消失</strong>：對照。</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            避免梯度消失+收斂→ReLU/變體
           </div>
         </div>
       </article>
@@ -611,8 +604,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>114.4-4.第一科</span>
+              B
+              <span>ReLU→改善梯度。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,17 +613,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除
+              <span>A/C/D。</span>
             </div>
           </div>
 
@@ -650,9 +634,9 @@
         <header class="foot-head">初級 114.4-4.第一科.(47) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 114.4-4.第一科.(47)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>概念題，屬初級。</p>
         </div>
       </article>
 
@@ -662,7 +646,9 @@
           <p><strong>題目設計目的／動機：</strong>考查啟動函數與梯度；關鍵字：ReLU、梯度傳播。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">114.4-4.第一科</span>
+            <span class="hash-tag">ReLU</span>
+            <span class="hash-tag">啟動函數</span>
+            <span class="hash-tag">梯度傳播</span>
           </div>
         </div>
       </article>
@@ -671,8 +657,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            114.4-4.第一科
+            <strong>ReLU</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Vanishing gradient</strong><br>
+            已查證
           </div>
         </div>
       </article>

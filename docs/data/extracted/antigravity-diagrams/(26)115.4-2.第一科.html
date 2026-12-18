@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(26) 題目解析與架構圖｜第 26 題</title>
+  <title>初級 115.4-2.第一科.(26) 題目解析與架構圖｜場景：生鮮損耗預測；120 萬筆紀錄中僅 8 萬筆有「正常銷售／損耗發生…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(26) 題目解析與架構圖：第 26 題</h1>
+      <h1>初級 115.4-2.第一科.(26) 題目解析與架構圖：場景：生鮮損耗預測；120 萬筆紀錄中僅 8 萬筆有「正常銷售／損耗發生…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某大型連鎖超市建置生鮮商品損耗預測模型，以減少報廢損失。資料庫中共有 120 萬筆銷售紀錄，但僅有約 8 萬筆資料標記為「正常銷售」或「損耗發生」，其餘資料均未標註。在標註資源有限的情況下，團隊希望提升模型預測表現。請問下列哪一種機器學習方式最適合此情境？&#x27;]</li>
+              <li>場景：生鮮損耗預測；120 萬筆紀錄中僅 8 萬筆有「正常銷售／損耗發生」標籤，標註資源有限但希望提升預測表現。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">少量標註＋大量未標註</span>
+              <span class="pill">分類邊界</span>
+              <span class="pill">資料整體分布</span>
+              <span class="pill">Semi-supervised Learning</span>
+              <span class="pill">Self-training</span>
+              <span class="pill">標註稀缺</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某大型連鎖超市建置生鮮商品損耗預測模型，以減少報廢損失。資料庫中共有 120 萬筆銷售紀錄，但僅有約 8 萬筆資料標記為「正常銷售」或「損耗發生」，其餘資料均未標註。在標註資源有限的情況下，團隊希望提升模型預測表現。請問下列哪一種機器學習方式最適合此情境？&#x27;]
+            <strong>題幹重點：</strong>某大型連鎖超市建置生鮮商品損耗預測模型，以減少報廢損失。資料庫中共有 120 萬筆銷售紀錄，但僅有約 8 萬筆資料標記為「正常銷售」或「損耗發生」，其餘資料均未標註。在標註資源有限的情況下，團隊希望提升模型預測表現。請問下列哪一種機器學習方式最適合此情境？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              題幹出現「少量標註、大量未標註」→ 優先半監督式；完全沒有標籤才想非監督式；有明確決策回饋才想強化學習
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 監督式，只用 8 萬筆) ❌ 錯誤</span>
+              監督式只吃有標籤資料，等於主動丟棄 112 萬筆（約 93.3%）資訊；在標註稀缺情境不是最適合的選擇。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 半監督式，標註＋未標註並用) **最正確**</span>
+              scikit-learn 官方文件明確指出：半監督估計器可利用額外未標註資料，更捕捉底層分布、對新樣本泛化更好；正好對應「少量已標註學邊界、大量未標註學分布」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 非監督式分群後專家事後確認) ❌ 錯誤</span>
+              分群只能在沒有任何標籤時找結構；本題已有「損耗／正常」二元標籤可作為監督訊號，且事後人工確認本質上又回到標註成本瓶頸。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 強化學習依回饋調整) ❌ 錯誤</span>
+              題幹是「預測是否損耗」的分類任務，不是連續決策／策略最佳化；實際損耗結果是事後標籤，不是即時 reward 回饋。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              題幹出現「少量標註、大量未標註」→ 優先半監督式；完全沒有標籤才想非監督式；有明確決策回饋才想強化學習
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>半監督式定義</strong></td>
+                  <td>已查證</td>
+                  <td>明確定義「部分樣本未標註」，並說明利用未標註資料可更好捕捉資料分布、改善泛化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Self-training 機制</strong></td>
+                  <td>已查證</td>
+                  <td>以高信心預測把未標註資料轉為訓練訊號，是「少量標註＋大量未標註」的典型做法</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>代表綜述</strong></td>
+                  <td>已查證</td>
+                  <td>整理半監督方法的假設與適用情境，可交叉確認定義</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>半監督式定義</strong>：明確定義「部分樣本未標註」，並說明利用未標註資料可更好捕捉資料分布、改善泛化</li>
+              <li><strong>Self-training 機制</strong>：以高信心預測把未標註資料轉為訓練訊號，是「少量標註＋大量未標註」的典型做法</li>
+              <li><strong>代表綜述</strong>：整理半監督方法的假設與適用情境，可交叉確認定義</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            題幹出現「少量標註、大量未標註」→ 優先半監督式；完全沒有標籤才想非監督式；有明確決策回饋才想強化學習
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先數資料比例：120 萬筆中 8 萬筆有標籤，未標註約 112 萬筆（120−8＝112 萬，佔約 93.3%）
+              <span>題幹數據；此步只確認「標註稀缺、未標註佔大多數」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查半監督式定義
+              <span>scikit-learn 1.14：部分樣本未標註，估計器利用額外未標註資料更捕捉底層分布、對新樣本泛化更好；NIST／</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              查自我訓練做法
+              <span>scikit-learn 1.14.1：self-training 以模型高信心預測把未標註樣本納入訓練，正符合本題情境</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／C／D
+              <span>A 捨棄資料、C 放棄既有標籤、D 把分類當成決策回饋，三者都不符合定義</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(26) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(26)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>8 萬／120 萬的強烈比例線索加上 B 選項直接寫出定義，辨識門檻低；三個錯項也分屬不同學習範類。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「標註比例極低」這個數據線索，正確區分半監督、非監督與強化學習，而不是被「大量資料」直覺帶向監督式或分群。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">少量標註＋大量未標註</span>
+            <span class="hash-tag">分類邊界</span>
+            <span class="hash-tag">資料整體分布</span>
+            <span class="hash-tag">Semi-supervised Learning</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>半監督式定義與未標註資料的用途</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Self-training 以未標註資料擴充訓練</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>半監督式代表綜述</strong><br>
+            一致
           </div>
         </div>
       </article>

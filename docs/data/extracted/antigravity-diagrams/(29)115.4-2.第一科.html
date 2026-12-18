@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(29) 題目解析與架構圖｜第 29 題</title>
+  <title>初級 115.4-2.第一科.(29) 題目解析與架構圖｜場景：以 GRPO 做 LLM 的強化學習後訓練，問最適合哪一類任務。</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(29) 題目解析與架構圖：第 29 題</h1>
+      <h1>初級 115.4-2.第一科.(29) 題目解析與架構圖：場景：以 GRPO 做 LLM 的強化學習後訓練，問最適合哪一類任務。</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某 AI 研究團隊採用 GRPO（Group Relative Policy Optimization）作為一種基於強化學習的模型優化方法，用於提升大型語言模型的表現。請問 GRPO 最適合用來強化模型在哪一類任務上的表現？&#x27;]</li>
+              <li>場景：以 GRPO 做 LLM 的強化學習後訓練，問最適合哪一類任務。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">GRPO</span>
+              <span class="pill">Group Relative</span>
+              <span class="pill">PPO 變體</span>
+              <span class="pill">DeepSeekMath（2024）</span>
+              <span class="pill">可驗證獎勵</span>
+              <span class="pill">數學推理／MATH</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某 AI 研究團隊採用 GRPO（Group Relative Policy Optimization）作為一種基於強化學習的模型優化方法，用於提升大型語言模型的表現。請問 GRPO 最適合用來強化模型在哪一類任務上的表現？&#x27;]
+            <strong>題幹重點：</strong>某 AI 研究團隊採用 GRPO（Group Relative Policy Optimization）作為一種基於強化學習的模型優化方法，用於提升大型語言模型的表現。請問 GRPO 最適合用來強化模型在哪一類任務上的表現？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到 GRPO → 直接聯想 DeepSeekMath／DeepSeek-R1／數學與邏輯推理、可驗證答案獎勵；看到「分類／轉錄／辨識」且沒有多步驟推導，先排除
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 客服留言情緒分類) ❌ 錯誤</span>
+              情緒三分類可用監督式微調即可；點對點標籤沒有「同一題多個完成、互相比較好壞」的群組結構，不是 GRPO 的主場。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 錄音轉文字) ❌ 錯誤</span>
+              語音辨識是序列到序列的轉錄任務，評量靠 WER 等，不是以可驗證獎勵驅動的推理策略學習。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 數學／邏輯逐步推導) **最正確**</span>
+              GRPO 由 DeepSeekMath 提出，論文標題即「Pushing the Limits of Mathematical Reasoning」；Hugging Face TRL 文件以 DeepMath-103K 與 accuracy_reward 示範，正是在數學題上生成多個完成、按群組相對優勢更新。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 商品圖片分類) ❌ 錯誤</span>
+              影像分類用 CNN／ViT 監督式訓練；不需要 RL 的探索與相對獎勵。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到 GRPO → 直接聯想 DeepSeekMath／DeepSeek-R1／數學與邏輯推理、可驗證答案獎勵；看到「分類／轉錄／辨識」且沒有多步驟推導，先排除
             </div>
           </div>
 
@@ -548,24 +557,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>GRPO 原始論文</strong></td>
+                  <td>已查證</td>
+                  <td>提出 GRPO 作為 PPO 變體：同一題取樣一組回答，用_group_ 內相對獎勵計算優勢，提升數學推理並降低 PPO 的記憶體開銷</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>官方工具文件</strong></td>
+                  <td>已查證</td>
+                  <td>以 DeepMath-103K + `accuracy_reward` 為快速上手範例；文件明列「產生完成→計算相對優勢→估計 KL→計算損失」四步驟</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +581,18 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>GRPO 原始論文</strong>：提出 GRPO 作為 PPO 變體：同一題取樣一組回答，用_group_ 內相對獎勵計算優勢，提升數學推理並降低 PPO 的記憶體開銷</li>
+              <li><strong>官方工具文件</strong>：以 DeepMath-103K + `accuracy_reward` 為快速上手範例；文件明列「產生完成→計算相對優勢→估計 KL→計算損失」四步驟</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到 GRPO → 直接聯想 DeepSeekMath／DeepSeek-R1／數學與邏輯推理、可驗證答案獎勵；看到「分類／轉錄／辨識」且沒有多步驟推導，先排除
           </div>
         </div>
       </article>
@@ -611,8 +611,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              先查 GRPO 是什麼
+              <span>DeepSeekMath（2024）摘要：GRPO 是 PPO 的變體，提升數學推理能力並同時優化 PPO 記憶體使用</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +620,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查官方實作範例
+              <span>HF TRL GRPO Trainer：以 Qwen2.5 + DeepMath-103K + `accuracy_re</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +629,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              比對選項
+              <span>只有 C 是「逐步推導出正確解答」且可由答案正確性給獎勵的任務</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 A／B／D
+              <span>三者分別是分類、轉錄、影像辨識，皆非可驗證多步驟推理</span>
             </div>
           </div>
 
@@ -650,9 +659,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(29) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(29)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>GRPO 是較新的名詞，但若知道它出自 DeepSeekMath，答案幾乎直接寫在論文標題；對初級考生仍屬需要時事記憶的題目。</p>
         </div>
       </article>
 
@@ -662,7 +671,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否把新興 RL 優化法（GRPO）與其代表應用（數學／邏輯推理）配對，而不是泛化成「任何 LLM 任務都適用」。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">GRPO</span>
+            <span class="hash-tag">Group Relative</span>
+            <span class="hash-tag">PPO 變體</span>
+            <span class="hash-tag">DeepSeekMath（2024）</span>
           </div>
         </div>
       </article>
@@ -671,8 +683,12 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>GRPO 由 DeepSeekMath 提出，用於數學推理</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>GRPO 訓練流程與數學獎勵範例</strong><br>
+            一致
           </div>
         </div>
       </article>

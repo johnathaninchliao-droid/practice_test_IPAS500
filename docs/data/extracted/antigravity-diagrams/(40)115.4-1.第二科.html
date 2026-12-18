@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(40) 題目解析與架構圖｜Reinforcement Fine-tuning（RFT）行為對齊</title>
+  <title>初級 115.4-1.第二科.(40) 題目解析與架構圖｜場景：已完成 **Fine-Tuning**（學標準問答），但**行為偏…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -49,7 +49,6 @@
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* 頂部深藍標題橫幅（對齊 115.4-1.(08)） */
     .top-banner {
       background: linear-gradient(95deg, var(--navy), var(--navy-2));
       color: #ffffff;
@@ -79,7 +78,6 @@
       white-space: nowrap;
     }
 
-    /* 5 欄主流程網格（欄間放精準 SVG 箭頭） */
     .main-grid {
       display: grid;
       grid-template-columns:
@@ -129,7 +127,6 @@
     .head-green { background: var(--green); }
     .head-amber { background: #f59e0b; color: #ffffff; }
 
-    /* 欄 1、3、4 單一高框 */
     .tall-card {
       flex: 1 1 auto;
       background: var(--slate-bg);
@@ -144,7 +141,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 2：上下分割綠紅框（嚴格套用 115.4-1.(08)） */
     .col2-split {
       flex: 1 1 auto;
       display: flex;
@@ -173,7 +169,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 欄 5：最優先步驟 + 右側垂直反饋迴路 */
     .steps-card {
       flex: 1 1 auto;
       background: var(--amber-bg);
@@ -348,7 +343,6 @@
       font-size: 11.3px;
     }
 
-    /* 下方三欄（左下：難度評估、中下：題目目的與關鍵字、右下：發明者與來源依據） */
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,112 +444,104 @@
 </head>
 <body>
   <main class="board">
-    <!-- 頂部橫幅 -->
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(40) 題目解析與架構圖：SFT 後續優化：Reinforcement Fine-tuning（RFT）調整行為偏好</h1>
+      <h1>初級 115.4-1.第二科.(40) 題目解析與架構圖：場景：已完成 **Fine-Tuning**（學標準問答），但**行為偏…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
-    <!-- 五欄主體 -->
     <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-
-      <!-- 階段 1：場景與需求 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 1：場景與需求</h2>
-          <p>（已微調客服模型的進階對齊需求）</p>
+          <p>（核心情境與關鍵字）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li><strong>現況基礎：</strong>企業已透過一般 <mark class="kw-mark">Fine-Tuning（監督式微調 SFT）</mark>，讓 LLM 學會企業標準問答範例。</li>
-              <li><strong>實務落差：</strong>上線後仍發現「<mark class="kw-mark-red">回應策略未符合服務優先順序</mark>」及「<mark class="kw-mark-red">語氣與品牌風格不一致</mark>」。</li>
-              <li><strong>導入方案：</strong>技術團隊建議再導入 <mark class="kw-mark-blue">Reinforcement Fine-tuning（RFT）</mark>機制進行優化，其主要目的為何？</li>
+              <li>場景：已完成 **Fine-Tuning**（學標準問答），但**行為偏好**仍不對——回應順序不符服務優先、語氣不符品牌；因此要再加 **RFT**。題目問 RFT 的主要目的。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">RFT 強化微調</span>
-              <span class="pill">Reward 訊號</span>
+              <span class="pill">Reinforcement Fine-tuning（RFT）</span>
+              <span class="pill">reward 訊號／評分（grader）</span>
+              <span class="pill">RLHF</span>
               <span class="pill">行為偏好對齊</span>
-              <span class="pill">SFT 限制</span>
-              <span class="pill">服務策略</span>
+              <span class="pill">回應策略</span>
+              <span class="pill">監督式微調（SFT）vs 強化式微調</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>SFT vs RFT 演進命題：</strong>SFT 擅長教模型「<strong>標準答案長什麼樣</strong>」；RFT 則透過獎勵評分（Reward/Grader）教模型「<strong>在多種合法回覆中，哪一種策略與風格更受偏好</strong>」。
+            <strong>題幹重點：</strong>某企業導入大型語言模型（LLM）進行客服自動化，並已透過 Fine-Tuning 學習企業標準問答範例，但在實務運作中仍出現回應策略未符合服務優先順序及語氣與品牌風格不一致的情況，因此技術團隊建議再導入 Reinforcement Fine-tuning（RFT）機制進行優化，其主要目的為何？
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 1 -> 2 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 2：機制與選型（Col 2 上下綠紅框） -->
       <article class="stage-col">
         <header class="stage-head head-green">
           <h2>階段 2：機制與選型</h2>
-          <p>（正解 B 項 vs 錯置選項 A/C/D）</p>
+          <p>（選項對比與錯因）</p>
         </header>
         <div class="col2-split">
-          <!-- 上綠框：正解 + 網路比對說明 + 未來選答規則 -->
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：(B) 透過 reward 訊號調整模型回應策略與行為偏好</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>核心機制：</strong><mark class="kw-mark">RFT（強化式微調）</mark>利用人類偏好或自動化評分器（Reward Model / Grader）提供的<mark class="kw-mark">正負向 reward 訊號</mark>，驅動強化學習更新策略，使模型學會服務優先序判斷與品牌口吻。</li>
-              <li><strong>網路比對優勢：</strong>對照 OpenAI InstructGPT（RLHF）與 2024 RFT 實務，強化式微調專門解決 SFT「只模仿樣本卻未內化價值優先序與決策偏好」的對齊瓶頸。</li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              看到「已完成 Fine-tuning 但策略／語氣／優先順序仍未對齊，改導入 <strong>Reinforcement Fine-tuning（RFT）</strong>」→ 鎖定「<strong>透過 reward 訊號調整回應策略與行為偏好</strong>」！
+              看到 RFT／RLHF／reward／grader／人類回饋 → 想行為偏好對齊、策略調整；看到「補知識／記憶／最新資訊」→ 想 RAG 或預訓練，不是 RFT；看到「速度／延遲／成本」→ 想推論服務優化，不是微調方法；看到「取代訓練流程」→ 通常是干擾項，因為 RFT 本身就是訓練
             </div>
           </section>
 
-          <!-- 下紅框：錯置選項剖析（標示關鍵字） -->
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (A) 擴展模型的知識涵蓋範圍與資料記憶能力：</span>
-              知識擴充主要靠<mark class="kw-mark-red">大規模預訓練（Pre-training）或 RAG 外部檢索</mark>，RFT 重點在對齊策略與推理行為，非灌入新百科知識。
+              <span class="opt-tag">(A 擴展知識涵蓋與記憶) ❌ 錯誤</span>
+              補充／更新知識是 RAG 或預訓練／持續預訓練的工作；把事實知識寫進參數既不適合頻繁更新，也不是 RFT 的目的。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (C) 提升模型推論速度與降低回應延遲：</span>
-              RFT 不縮減參數量或改變架構；推論加速須依賴<mark class="kw-mark-red">模型量化、蒸餾、剪枝或 KV Cache 優化</mark>。
+              <span class="opt-tag">(B 以 reward 訊號調整回應策略與行為偏好) **最正確**</span>
+              RFT 的核心是「以任務特定的評分（grader）產生 reward 訊號，再據此優化模型行為」（OpenAI RFT 公告）；其學術基礎 RLHF／InstructGPT 則是「以人類回饋排序訓練獎勵模型，再用強化學習微調，使模型對齊使用者意圖」（Ouyang et al., 2022）。正對應本題「策略不符合優先順序、語氣不符品牌」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">[錯] (D) 降低 prompt 設計複雜度並取代訓練流程：</span>
-              RFT 本身就是一種<mark class="kw-mark-red">後訓練微調（Post-training）流程</mark>，並不能「取代訓練流程」。
+              <span class="opt-tag">(C 提升推論速度、降低延遲) ❌ 錯誤</span>
+              速度與延遲屬推論服務優化（如量化、快取、硬體），不是 RFT 的訓練目標。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 降低 prompt 複雜度並取代訓練流程) ❌ 錯誤</span>
+              RFT 本身就是一種**訓練流程**，不會「取代訓練流程」；它調整的是模型行為，也不是用來消除 prompt 設計。
             </div>
           </section>
         </div>
       </article>
 
-      <!-- 箭頭 2 -> 3 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 3：推論與原理 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 3：推論與原理</h2>
-          <p>（SFT 與 RFT 訓練訊號差異）</p>
+          <p>（網路查證與四選項比較）</p>
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【模仿學習（SFT）vs 獎勵優化（RFT）】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              <strong>1. SFT（Cross-Entropy Loss）：</strong>逐字模仿標準問答範例，難針對「多個都通順但優先序不同」的回覆給出差異化懲罰。<br><strong>2. RFT（Reward-driven RL）：</strong>依服務規範與語氣評分器給出 <code>R(x, y)</code> 獎勵訊號，強化高分策略並抑制不合規輸出。
+              看到 RFT／RLHF／reward／grader／人類回饋 → 想行為偏好對齊、策略調整；看到「補知識／記憶／最新資訊」→ 想 RAG 或預訓練，不是 RFT；看到「速度／延遲／成本」→ 想推論服務優化，不是微調方法；看到「取代訓練流程」→ 通常是干擾項，因為 RFT 本身就是訓練
             </div>
           </div>
 
@@ -571,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>擴展知識記憶</td>
-                  <td>屬 Pre-training / RAG 職責，非 RFT 核心</td>
+                  <td><strong>RLHF／InstructGPT</strong></td>
+                  <td>已查證</td>
+                  <td>先以人類回饋排序訓練獎勵模型，再用**強化學習從人類回饋**微調，讓模型對齊使用者意圖；說明「以回饋訊號調整行為」的機制</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td><strong>Reward 行為對齊</strong></td>
-                  <td><strong>精準以獎勵訊號校正服務優先序與風格偏好</strong></td>
+                  <td><strong>RFT 官方說明</strong></td>
+                  <td>已查證</td>
+                  <td>RFT 以 chain-of-thought 與**任務特定評分（task-specific grading）**改善特定領域表現；API 的 grader 回</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>推論速度優化</td>
-                  <td>混淆模型對齊訓練與推論部署加速技術</td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>取代訓練流程</td>
-                  <td>RFT 本身即為進階訓練流程，敘述矛盾</td>
+                  <td><strong>微調路線對照</strong></td>
+                  <td>已查證</td>
+                  <td>提示工程與監督式微調解決「怎麼做、照範例做」，RLHF／RFT 解決「做得更符合偏好與策略」</td>
                 </tr>
               </tbody>
             </table>
@@ -596,50 +577,48 @@
         </div>
       </article>
 
-      <!-- 箭頭 3 -> 4 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 階段 4：營運與交付 -->
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（客服 RFT 導入與獎勵設計實踐）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li><strong>定義服務優先序評分標準（Grader）：</strong>將「先確認緊急資安／退款請求、再推薦方案、語氣溫和專業」轉為可量化評分準則。</li>
-              <li><strong>建構比較與獎勵資料集：</strong>蒐集實際客服對話中的好壞回覆對照或專家打分作為 Reward 訊號來源。</li>
-              <li><strong>加入 KL 散度懲罰限制：</strong>避免模型為了衝高獎勵而過度偏離基礎語言能力（Reward Hacking）。</li>
-              <li><strong>A/B 測試與人工抽檢：</strong>驗證服務解決率與品牌語氣一致性確實提升後再灰度上線。</li>
+              <li><strong>RLHF／InstructGPT</strong>：先以人類回饋排序訓練獎勵模型，再用**強化學習從人類回饋**微調，讓模型對齊使用者意圖；說明「以回饋訊號調整行為」的機制</li>
+              <li><strong>RFT 官方說明</strong>：RFT 以 chain-of-thought 與**任務特定評分（task-specific grading）**改善特定領域表現；API 的 grader 回傳 `reward`，作為優化訊號</li>
+              <li><strong>微調路線對照</strong>：提示工程與監督式微調解決「怎麼做、照範例做」，RLHF／RFT 解決「做得更符合偏好與策略」</li>
             </ul>
+          </div>
+          <div class="formula-box">
+            看到 RFT／RLHF／reward／grader／人類回饋 → 想行為偏好對齊、策略調整；看到「補知識／記憶／最新資訊」→ 想 RAG 或預訓練，不是 RFT；看到「速度／延遲／成本」→ 想推論服務優化，不是微調方法；看到「取代訓練流程」→ 通常是干擾項，因為 RFT 本身就是訓練
           </div>
         </div>
       </article>
 
-      <!-- 箭頭 4 -> 5 -->
       <div class="col-arrow" aria-hidden="true">
         <svg width="22" height="24" viewBox="0 0 22 24">
           <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
 
-      <!-- 第 5 欄：最優先步驟 + 右側垂直回饋迴路 -->
       <article class="stage-col">
         <header class="stage-head head-amber">
           <h2>★ 最優先步驟</h2>
-          <p>（RFT 行為對齊優化 5 步驟）</p>
+          <p>（解題步驟與回饋迴路）</p>
         </header>
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              Step 1 盤點 SFT 後的策略與語氣落差
-              <span>整理未符服務優先序的實際對話</span>
+              痛點是「策略不符優先順序、語氣不符品牌」→ 屬行為偏好問題
+              <span>Ouyang et al. (2022)：模型對齊使用者意圖，透過 fine-tuning with human fee</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -647,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 2 建立品牌與服務規範 Reward 標準
-              <span>設計人類偏好標註或自動 Grader</span>
+              RFT 以 reward／評分做優化
+              <span>OpenAI RFT 公告：task-specific grading 改善表現；API 指南：grader 回傳 `r</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -656,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 3 執行 Reinforcement Fine-tuning
-              <span>以 reward 訊號引導策略梯度更新</span>
+              RLHF 的機制是「回饋排序 → 獎勵模型 → 強化學習微調」
+              <span>Ouyang et al. (2022) 摘要：collect rankings ... further fine-tu</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -665,73 +644,61 @@
               </svg>
             </div>
             <div class="step-item">
-              Step 4 驗證策略一致性與防獎勵作弊
-              <span>確保既有問答準確率不退化</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              Step 5 灰度發布並收集真實顧客回饋
-              <span>持續擴充高分與低分邊界案例</span>
+              知識補充是 RAG／預訓練，不是 RFT → 排除 A
+              <span>與第 31、37 題同源的 RAG 定義對照</span>
             </div>
           </div>
 
-          <!-- 右側垂直反饋迴路 SVG -->
-          <div class="loop-rail" role="img" aria-label="動態回饋迴路：由 Step 5 真實客服回饋案例回流至 Step 2 更新 Reward 評分資料與繼續 RFT 調優">
+          <div class="loop-rail" role="img" aria-label="情境 → 判斷 → 驗證">
             <svg width="34" height="360" viewBox="0 0 34 360">
               <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
               <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">客服回饋／迭代獎勵模型</text>
+              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">情境 → 判斷 → 驗證</text>
             </svg>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 下方三欄（左下／中下／右下） -->
     <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <!-- 左下角：題號與初級/適中級範圍評估 -->
       <article class="foot-card">
         <header class="foot-head">初級 115.4-1.第二科.(40) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(40)</p>
           <p><strong>官方答案對照：</strong>(B)</p>
-          <p><strong>評定等級：</strong>【初級】（含適中級模型對齊觀念）</p>
-          <p><strong>評估理由：</strong>題幹清楚描述「Fine-tuning 後策略與語氣仍不一致」的情境，要求辨識 RFT 的核心目的（Reward 調整偏好），不考 RL 數學推導（如 PPO/GRPO），屬初級應用規劃延伸概念。</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>RFT 是較新的名詞，需把「reward 調整行為」與「知識補充／效能優化／流程取代」分開；但題幹已給出「策略與語氣不符」的明確線索，且 B 的 reward 關鍵字直接對應，屬辨識題而非推導題。</p>
         </div>
       </article>
 
-      <!-- 中下角：題目設計目的或動機說明與關鍵字 -->
       <article class="foot-card">
         <header class="foot-head">題目設計目的說明與確定關鍵字</header>
         <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 SFT 與 Reinforcement Fine-tuning（RFT）的分工差異，認識強化式微調如何透過 reward 訊號解決「策略優先序與品牌偏好對齊」問題。</p>
+          <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「知識（A）」「行為偏好（B）」「效能（C）」「流程（D）」四種不同目標，並把題幹的「策略不符合優先順序、語氣不符品牌」正確對應到 RFT 的 reward 對齊用途；三個錯項都是看似合理的 AI 優化口號，但層次不同。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">#RFT</span>
-            <span class="hash-tag">#RLHF</span>
-            <span class="hash-tag">#Reward訊號</span>
-            <span class="hash-tag">#行為對齊</span>
-            <span class="hash-tag">#客服語氣</span>
-            <span class="hash-tag">#初級第二科(40)</span>
+            <span class="hash-tag">Reinforcement Fine-tuning（RFT）</span>
+            <span class="hash-tag">reward 訊號／評分（grader）</span>
+            <span class="hash-tag">RLHF</span>
+            <span class="hash-tag">行為偏好對齊</span>
           </div>
         </div>
       </article>
 
-      <!-- 右下角：來源依據（發明者／論文作者、年份、設計目的） -->
       <article class="foot-card">
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>1. RLHF 指令對齊典範：Long Ouyang et al. (2022, OpenAI)</strong><br>
-            論文《Training language models to follow instructions with human feedback》(InstructGPT, NeurIPS 2022) — <strong>設計目的：</strong>在 SFT 之後透過 Reward Model 與強化學習，使 LLM 回應對齊人類意圖、安全與風格偏好。<br>依據：OpenAI InstructGPT 論文（查核：2026-11-26）
+            <strong>RLHF 以人類回饋微調、對齊使用者意圖</strong><br>
+            一致
           </div>
           <div class="src-item">
-            <strong>2. Reinforcement Fine-Tuning (RFT)：OpenAI (2024)</strong><br>
-            OpenAI 2024 推出之 RFT 機制 — <strong>設計目的：</strong>允許開發者以領域特定評分器（Graders / Reward 訊號）微調模型決策與推理策略，而非僅模仿固定文本。<br>依據：OpenAI RFT 官方發布說明（查核：2026-11-26）
+            <strong>RFT 以任務特定評分／reward 優化</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>補知識應走 RAG，不是微調</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第二科.(32) 題目解析與架構圖｜第 32 題</title>
+  <title>初級 115.4-2.第二科.(32) 題目解析與架構圖｜場景：市政府交通局公車到站預測系統，團隊想導入 **AI 程式設計助手（…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第二科.(32) 題目解析與架構圖：第 32 題</h1>
+      <h1>初級 115.4-2.第二科.(32) 題目解析與架構圖：場景：市政府交通局公車到站預測系統，團隊想導入 **AI 程式設計助手（…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某市政府交通局委託系統商開發公車到站預測系統，開發團隊想導入 AI 程式設計助手（如 GitHub Copilot、Cursor）來加速開發進度。下列關於 AI 程式設計助手的敘述，何者最正確？&#x27;]</li>
+              <li>場景：市政府交通局公車到站預測系統，團隊想導入 **AI 程式設計助手（GitHub Copilot、Cursor）**加速開發；問「何者最正確」。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第二科</span>
+              <span class="pill">上下文與註解的智慧化建議</span>
+              <span class="pill">人工審查與測試</span>
+              <span class="pill">GitHub Copilot 官方《Review AI-generated code》</span>
+              <span class="pill">human oversight</span>
+              <span class="pill">B 低估能力（不只是語法片段）</span>
+              <span class="pill">A 過度自動化</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某市政府交通局委託系統商開發公車到站預測系統，開發團隊想導入 AI 程式設計助手（如 GitHub Copilot、Cursor）來加速開發進度。下列關於 AI 程式設計助手的敘述，何者最正確？&#x27;]
+            <strong>題幹重點：</strong>某市政府交通局委託系統商開發公車到站預測系統，開發團隊想導入 AI 程式設計助手（如 GitHub Copilot、Cursor）來加速開發進度。下列關於 AI 程式設計助手的敘述，何者最正確？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「AI 程式設計助手最正確敘述」→ 找「上下文驅動建議＋仍需人為審查測試」的雙面描述；「不用人工調整即可上線」→ 絕對排除；「只提供語法片段」「依賴雲端」→ 屬部分正確但不完整，與含人為把關的選項相比應退居其次；官方文件名稱《Review AI-generated code》可直接做為作答依據
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 自動產生完整系統、免調整即上線) ❌ 錯誤</span>
+              過度誇大能力；官方指引要求審查 AI 生成程式碼、做功能檢查與測試，不可能免人工調整即上線。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 只提供語法與片段建議，跨模組理解有限) ⚠️ 部分正確但低估</span>
+              當代 Copilot／Cursor 已能處理跨檔案、多步驟任務與 agentic 流程（GitHub Copilot 從 issue 到 PR 審查），「只提供語法片段」是舊版印象，不足以做為「最正確」敘述。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 依上下文與註解提供智慧建議，生成內容需審查與測試) **最正確**</span>
+              官方文件：Copilot 以程式碼上下文與註解產生建議；《Review AI-generated code》要求功能檢查、審查與測試後才採用；同時掌握「能力」與「人為把關」兩面。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 通常依賴雲端模型，受限環境部署受限) ⚠️ 部分正確但非核心</span>
+              雲端依賴在多數產品屬實，但這是部署限制，不是題目問的「程式設計助手核心敘述」；相較之下 C 更完整且貼近官方定位。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「AI 程式設計助手最正確敘述」→ 找「上下文驅動建議＋仍需人為審查測試」的雙面描述；「不用人工調整即可上線」→ 絕對排除；「只提供語法片段」「依賴雲端」→ 屬部分正確但不完整，與含人為把關的選項相比應退居其次；官方文件名稱《Review AI-generated code》可直接做為作答依據
             </div>
           </div>
 
@@ -548,24 +557,24 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>審查 AI 生成程式碼</strong></td>
+                  <td>已查證</td>
+                  <td>指導開發者對 Copilot 生成內容做功能檢查、安全與品質審查</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>上下文與註解驅動建議</strong></td>
+                  <td>已查證</td>
+                  <td>Copilot 以自然語言與公開程式碼訓練，依編輯器內上下文與註解給出建議</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>覆蓋開發流程</strong></td>
+                  <td>已查證</td>
+                  <td>從 open issue 到審查、合併 PR 皆可利用 Copilot，支援跨步驟流程</td>
                 </tr>
                 <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>人為把關</strong></td>
+                  <td>已查證</td>
+                  <td>使用者須遵循授權規則並審查 AI 生成內容的偏見，不可盲從</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +591,20 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>審查 AI 生成程式碼</strong>：指導開發者對 Copilot 生成內容做功能檢查、安全與品質審查</li>
+              <li><strong>上下文與註解驅動建議</strong>：Copilot 以自然語言與公開程式碼訓練，依編輯器內上下文與註解給出建議</li>
+              <li><strong>覆蓋開發流程</strong>：從 open issue 到審查、合併 PR 皆可利用 Copilot，支援跨步驟流程</li>
+              <li><strong>人為把關</strong>：使用者須遵循授權規則並審查 AI 生成內容的偏見，不可盲從</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「AI 程式設計助手最正確敘述」→ 找「上下文驅動建議＋仍需人為審查測試」的雙面描述；「不用人工調整即可上線」→ 絕對排除；「只提供語法片段」「依賴雲端」→ 屬部分正確但不完整，與含人為把關的選項相比應退居其次；官方文件名稱《Review AI-generated code》可直接做為作答依據
           </div>
         </div>
       </article>
@@ -611,8 +623,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第二科</span>
+              Copilot 依上下文與註解提供建議
+              <span>GitHub Copilot 產品頁與使用指引</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +632,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              生成內容須審查與測試
+              <span>GitHub Docs《Review AI-generated code》：先做功能檢查，再審查品質與安全</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +641,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              A「免調整即上線」違反官方指引
+              <span>與上述來源比對</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              B「只提供語法片段」低估當代能力
+              <span>GitHub：Copilot 覆蓋 issue 到 PR 審查的多步驟流程</span>
             </div>
           </div>
 
@@ -650,9 +671,9 @@
         <header class="foot-head">初級 115.4-2.第二科.(32) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第二科.(32)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>A 明顯錯誤，但 B、D 都帶有部分正確成分，需比較「哪個最完整正確」，比單純定義題多一層判斷。</p>
         </div>
       </article>
 
@@ -662,7 +683,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生對 AI 程式設計助手的正確定位——既認識其上下文驅動的實用性，也牢記「生成結果仍需審查與測試」的治理要求；B 與 D 做為「部分正確但不精確」的干擾項，提高鑑別度。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第二科</span>
+            <span class="hash-tag">上下文與註解的智慧化建議</span>
+            <span class="hash-tag">人工審查與測試</span>
+            <span class="hash-tag">GitHub Copilot 官方《Review AI-generated code》</span>
+            <span class="hash-tag">human oversight</span>
           </div>
         </div>
       </article>
@@ -671,8 +695,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第二科
+            <strong>審查 AI 生成程式碼的官方指引</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Copilot 覆蓋開發流程與 agentic 能力</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>以自然語言與公開程式碼訓練、依上下文建議</strong><br>
+            一致
           </div>
         </div>
       </article>

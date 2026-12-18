@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第一科.(22) 題目解析與架構圖｜第 22 題</title>
+  <title>初級 115.4-1.第一科.(22) 題目解析與架構圖｜場景：製造業設備感測（溫度／震動／壓力）預警；**缺乏完整異常標註**，…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第一科.(22) 題目解析與架構圖：第 22 題</h1>
+      <h1>初級 115.4-1.第一科.(22) 題目解析與架構圖：場景：製造業設備感測（溫度／震動／壓力）預警；**缺乏完整異常標註**，…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某製造業工廠規劃導入 AI 監控系統，持續分析設備感測數據（如溫度、震動與壓力）。系統需能在缺乏完整異常標註資料的情況下，辨識與一般運作型態顯著不同的狀態，並發出預警。在此需求下，下列何種技術較為適合？&#x27;]</li>
+              <li>場景：製造業設備感測（溫度／震動／壓力）預警；**缺乏完整異常標註**，但正常運作資料充足，要找出「與一般型態顯著不同」的狀態。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第一科</span>
+              <span class="pill">異常偵測</span>
+              <span class="pill">缺乏異常標籤</span>
+              <span class="pill">只學正常資料分佈</span>
+              <span class="pill">重建機率</span>
+              <span class="pill">Variational Autoencoder</span>
+              <span class="pill">one-class／semi-supervised anomaly detection</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某製造業工廠規劃導入 AI 監控系統，持續分析設備感測數據（如溫度、震動與壓力）。系統需能在缺乏完整異常標註資料的情況下，辨識與一般運作型態顯著不同的狀態，並發出預警。在此需求下，下列何種技術較為適合？&#x27;]
+            <strong>題幹重點：</strong>某製造業工廠規劃導入 AI 監控系統，持續分析設備感測數據（如溫度、震動與壓力）。系統需能在缺乏完整異常標註資料的情況下，辨識與一般運作型態顯著不同的狀態，並發出預警。在此需求下，下列何種技術較為適合？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              先問「有沒有異常標籤？」有 → 監督式分類（SVM／樹）；沒有 → 走 one-class／重建式；沒有標籤且要「學正常分佈再比對偏差」→ .autoencoder／VAE，優先用 VAE 的重建機率；看到 GAN＋「直接預測標籤」要警惕：GAN 是生成框架，不是直接分類器
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A SVM 建立異常分類模型) ❌ 錯誤（情境不符）</span>
+              監督式分類需要兩類標註（正常／異常）才能學決策邊界；題目明言「缺乏完整異常標註資料」。若是 one-class SVM 雖可用正常資料，但選項寫的是「異常分類模型」，仍不如 VAE 直接對應「學習正常資料分佈」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 決策樹學習異常類型判斷規則) ❌ 錯誤</span>
+              決策樹規則同樣需要已標註的異常類型作為訓練目標；沒有異常標籤就無從歸納規則，且「異常類型」暗示多類標註，與題幹矛盾。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C VAE 學習正常資料分佈) **最正確**</span>
+              An 與 Cho（2015）明確以 VAE 的**重建機率（reconstruction probability）**作為異常分數，訓練時**只使用正常樣本**；正常資料重建機率高，異常資料重建機率低，正對應「缺乏異常標註＋找出偏離一般型態」。Kingma 與 Welling（2013）提供 VAE 的變分推斷基礎。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D GAN 直接預測異常標籤) ❌ 錯誤</span>
+              GAN 是生成模型（G 與 D 對抗），本質不是「直接預測標籤」的分類器；把 GAN 拿來輸出異常標籤混淆了生成與判別任務（Goodfellow et al. 2014）。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              先問「有沒有異常標籤？」有 → 監督式分類（SVM／樹）；沒有 → 走 one-class／重建式；沒有標籤且要「學正常分佈再比對偏差」→ .autoencoder／VAE，優先用 VAE 的重建機率；看到 GAN＋「直接預測標籤」要警惕：GAN 是生成框架，不是直接分類器
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>VAE 基礎</strong></td>
+                  <td>已查證</td>
+                  <td>以變分推斷與重參數技巧有效率地學 latent 分布，為 VAE 奠定基礎</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>VAE 異常偵測</strong></td>
+                  <td>已查證</td>
+                  <td>只用正常樣本訓練，以重建機率當異常分數 → 對應本題 C</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>後續驗證</strong></td>
+                  <td>已查證</td>
+                  <td>重申 VAE 以分布變異與重建機率處理無標籤異常偵測</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>VAE 基礎</strong>：以變分推斷與重參數技巧有效率地學 latent 分布，為 VAE 奠定基礎</li>
+              <li><strong>VAE 異常偵測</strong>：只用正常樣本訓練，以重建機率當異常分數 → 對應本題 C</li>
+              <li><strong>後續驗證</strong>：重申 VAE 以分布變異與重建機率處理無標籤異常偵測</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            先問「有沒有異常標籤？」有 → 監督式分類（SVM／樹）；沒有 → 走 one-class／重建式；沒有標籤且要「學正常分佈再比對偏差」→ .autoencoder／VAE，優先用 VAE 的重建機率；看到 GAN＋「直接預測標籤」要警惕：GAN 是生成框架，不是直接分類器
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第一科</span>
+              題幹限制：異常標註不完整 → 不適合需要兩類標籤的監督式分類
+              <span>Chen et al. 2018 AML 回顧：supervised 從 labeled examples 學，unsu</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              要「與一般運作型態顯著不同」→ 建立正常分布再量偏差
+              <span>An &amp; Cho 2015：以 VAE 重建機率當異常分數，訓練只用 normal instances；高重建機率＝正常</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              VAE 具備分布學習能力
+              <span>Kingma &amp; Welling 2013：ELBO 與 latent 分布；2022／2024 後續研究延續重建機率作</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A／B 需標籤、D 混淆生成與分類 → C 唯一相符
+              <span>上述交叉比對</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-1.第一科.(22) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-1.第一科.(22)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需要把「缺乏標註」轉譯成 one-class／重建思維，並知道 VAE 可學正常分布；比單純辨認 VAE 全名多一層情境對應，但仍不需公式推導。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否從「標註不足」反推要用只學正常資料的生成式方法，而不是反射性地選分類器；同時區別 VAE 與 GAN 的任務角色。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第一科</span>
+            <span class="hash-tag">異常偵測</span>
+            <span class="hash-tag">缺乏異常標籤</span>
+            <span class="hash-tag">只學正常資料分佈</span>
+            <span class="hash-tag">重建機率</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第一科
+            <strong>VAE 異常偵測只用正常資料、重建機率為分數、2015</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>VAE 原始論文、2013</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>VAE 異常偵測後續研究與 unsupervised 設定</strong><br>
+            一致
           </div>
         </div>
       </article>

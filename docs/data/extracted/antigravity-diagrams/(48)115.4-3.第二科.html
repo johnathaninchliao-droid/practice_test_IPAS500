@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(48) 題目解析與架構圖｜第 48 題</title>
+  <title>初級 115.4-3.第二科.(48) 題目解析與架構圖｜場景：企業想從「員工實際使用 AI助理的情形」找出最常重複的工作流程，並…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(48) 題目解析與架構圖：第 48 題</h1>
+      <h1>初級 115.4-3.第二科.(48) 題目解析與架構圖：場景：企業想從「員工實際使用 AI助理的情形」找出最常重複的工作流程，並…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某企業導入 AI助理一段時間後，計劃推動日常作業自動化，希望分析員工實際使用 AI助理的情形，找出最常重複執行的工作流程，並建立為標準化的自動化流程。在確保資訊安全及個人資料保護的前提下，下列哪一項資料最適合作為識別常用工作流程的主要分析依據？&#x27;]</li>
+              <li>場景：企業想從「員工實際使用 AI助理的情形」找出最常重複的工作流程，並在資安與個資保護前提下建立自動化；題目問主要分析依據。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">實際使用行為</span>
+              <span class="pill">互動紀錄</span>
+              <span class="pill">工具呼叫紀錄（Tool Calls）</span>
+              <span class="pill">系統日誌（Logs）</span>
+              <span class="pill">流程挖掘（process mining）</span>
+              <span class="pill">事件日誌（event log）</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某企業導入 AI助理一段時間後，計劃推動日常作業自動化，希望分析員工實際使用 AI助理的情形，找出最常重複執行的工作流程，並建立為標準化的自動化流程。在確保資訊安全及個人資料保護的前提下，下列哪一項資料最適合作為識別常用工作流程的主要分析依據？&#x27;]
+            <strong>題幹重點：</strong>某企業導入 AI助理一段時間後，計劃推動日常作業自動化，希望分析員工實際使用 AI助理的情形，找出最常重複執行的工作流程，並建立為標準化的自動化流程。在確保資訊安全及個人資料保護的前提下，下列哪一項資料最適合作為識別常用工作流程的主要分析依據？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「實際使用情形／最常重複／找出真實流程」→ 找事件日誌、互動紀錄、工具呼叫紀錄；看到「SOP／流程圖／設計文件」→ 標準與理想流程，非實際；看到「Benchmark／模型規格」→ 模型能力評測；題目提到資安與個資時，要補上去識別化與存取控管，但不是因此放棄使用日誌
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A AI助理的互動紀錄、工具呼叫紀錄（Tool Calls）及系統操作日誌（Logs）；) **最正確**</span>
+              互動紀錄、工具呼叫紀錄與系統日誌記錄了員工實際做了什麼，正是流程挖掘所需的事件日誌來源；在去識別化與權限控管下，可用於找出高頻流程，同時兼顧題幹的資安與個資前提。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 企業既有的標準作業程序（SOP）文件及教育訓練教材；) ❌ 錯誤（是標準，不是實際）</span>
+              SOP 與教育訓練教材描述「應該怎麼做」，是標準流程而非員工實際行為；若實際使用偏離 SOP，就找不到真正常被重複的流程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 企業資訊系統的流程設計文件與工作流程圖（Workflow Diagram）；) ❌ 錯誤（是設計，不是實際）</span>
+              流程設計文件與工作流程圖同樣是理想的系統設計，不是實際使用紀錄；題幹要的是「實際使用情形」。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 大型語言模型（LLM）的基準測試（Benchmark）評估報告與模型規格文件) ❌ 錯誤（是模型評測）</span>
+              基準測試與模型規格文件衡量的是模型能力，與員工工作流程的出現頻率無關。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「實際使用情形／最常重複／找出真實流程」→ 找事件日誌、互動紀錄、工具呼叫紀錄；看到「SOP／流程圖／設計文件」→ 標準與理想流程，非實際；看到「Benchmark／模型規格」→ 模型能力評測；題目提到資安與個資時，要補上去識別化與存取控管，但不是因此放棄使用日誌
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>流程挖掘（processmining.org；I</strong></td>
+                  <td>已查證</td>
+                  <td>從事件日誌發現、監控與改善實際流程，對應「找出最常重複的工作流程」</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>日誌與工具呼叫追蹤（IBM／公開觀測性文件，查核</strong></td>
+                  <td>已查證</td>
+                  <td>記錄實際操作與服務間呼叫，作為行為分析依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>個資與資安前提（NIST AI RMF，查核 2</strong></td>
+                  <td>已查證</td>
+                  <td>分析日誌時需去識別化與存取控管，回應題幹前提</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>流程挖掘（processmining.org；IBM《What is process mining?》，2024-12，查核 2026-11-26）</strong>：從事件日誌發現、監控與改善實際流程，對應「找出最常重複的工作流程」</li>
+              <li><strong>日誌與工具呼叫追蹤（IBM／公開觀測性文件，查核 2026-11-26）</strong>：記錄實際操作與服務間呼叫，作為行為分析依據</li>
+              <li><strong>個資與資安前提（NIST AI RMF，查核 2026-11-26）</strong>：分析日誌時需去識別化與存取控管，回應題幹前提</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「實際使用情形／最常重複／找出真實流程」→ 找事件日誌、互動紀錄、工具呼叫紀錄；看到「SOP／流程圖／設計文件」→ 標準與理想流程，非實際；看到「Benchmark／模型規格」→ 模型能力評測；題目提到資安與個資時，要補上去識別化與存取控管，但不是因此放棄使用日誌
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出題幹關鍵：實際使用情形、最常重複的工作流程
+              <span>題幹原文</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              流程挖掘從事件日誌找出實際流程與高頻路徑
+              <span>processmining.org；IBM process mining</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              互動紀錄、Tool Calls、Logs 正是事件日誌的來源
+              <span>同上</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              SOP／流程圖是標準與設計，Benchmark 是模型評測
+              <span>與題幹「實際」對照；逐項排除</span>
             </div>
           </div>
 
@@ -651,8 +666,8 @@
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(48)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>「實際使用情形」是明確線索，但 B、C 都是看似合理的文件資料，需理解「應然與實然」之別才能穩選 A。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否區分「實際行為資料」與「標準／設計文件」，並在資安與個資前提下選出真正能找出高頻工作流程的依據。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">實際使用行為</span>
+            <span class="hash-tag">互動紀錄</span>
+            <span class="hash-tag">工具呼叫紀錄（Tool Calls）</span>
+            <span class="hash-tag">系統日誌（Logs）</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>流程挖掘以事件日誌分析實際流程</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>日誌與工具呼叫紀錄可作為行為分析依據</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>個資保護需去識別化與存取控管</strong><br>
+            一致
           </div>
         </div>
       </article>

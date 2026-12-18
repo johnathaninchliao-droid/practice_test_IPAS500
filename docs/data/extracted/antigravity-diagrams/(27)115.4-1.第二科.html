@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-1.第二科.(27) 題目解析與架構圖｜第 27 題</title>
+  <title>初級 115.4-1.第二科.(27) 題目解析與架構圖｜場景：布料瑕疵 detection 後要自動「拍照存檔＋通知品管」，公司…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-1.第二科.(27) 題目解析與架構圖：第 27 題</h1>
+      <h1>初級 115.4-1.第二科.(27) 題目解析與架構圖：場景：布料瑕疵 detection 後要自動「拍照存檔＋通知品管」，公司…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某紡織公司希望建立自動化品質檢測流程，既有的 AI 系統檢測到布料瑕疵時，需自動拍照存檔、發送通知給品管人員。該公司具有一定開發人力，希望快速建置此工作流程，並保有彈性調整空間，下列哪一種解決方案最適合？&#x27;]</li>
+              <li>場景：布料瑕疵 detection 後要自動「拍照存檔＋通知品管」，公司有開發人力、要快速建置且保留調整彈性。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-1.第二科</span>
+              <span class="pill">n8n</span>
+              <span class="pill">工作流自動化（workflow automation）</span>
+              <span class="pill">AI 檢測 API</span>
+              <span class="pill">檔案系統</span>
+              <span class="pill">通訊軟體通知</span>
+              <span class="pill">節點串接</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某紡織公司希望建立自動化品質檢測流程，既有的 AI 系統檢測到布料瑕疵時，需自動拍照存檔、發送通知給品管人員。該公司具有一定開發人力，希望快速建置此工作流程，並保有彈性調整空間，下列哪一種解決方案最適合？&#x27;]
+            <strong>題幹重點：</strong>某紡織公司希望建立自動化品質檢測流程，既有的 AI 系統檢測到布料瑕疵時，需自動拍照存檔、發送通知給品管人員。該公司具有一定開發人力，希望快速建置此工作流程，並保有彈性調整空間，下列哪一種解決方案最適合？
           </div>
         </div>
       </article>
@@ -491,27 +496,31 @@
           <section class="box-green">
             <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(A) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「跨系統串接（API＋檔案＋通知）＋快速建置＋可調整」→ 工作流工具（n8n）；看到「完全客製、委外」→ 通常較慢較貴，非快速首選；看到「人工作業」→ 與自動化需求矛盾
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A n8n 工作流整合 API／檔案／通訊) **最正確**</span>
+              n8n 官方文件定位為 fair-code 工作流程自動化工具，結合 AI 功能與業務流程自動化，提供節點、流程邏輯與大量整合（HTTP Request、檔案、Discord／Slack 等），恰好串接「檢測 API→存檔→通知」。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 委外客製化程式) ❌ 錯誤</span>
+              公司已有開發人力且要求快速建置；委外成本高、迭代慢，與「保有彈性調整」衝突。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 採購現成品管軟體直接導入) ❌ 錯誤</span>
+              現成軟體不易彈性串接自有 AI 檢測 API 與自訂通知邏輯；題目強調快速且可調整的工作流。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D Excel 巨集＋人工作業) ❌ 錯誤</span>
+              依賴人工、自動化程度低，且難以穩定整合 API 與即時通知。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「跨系統串接（API＋檔案＋通知）＋快速建置＋可調整」→ 工作流工具（n8n）；看到「完全客製、委外」→ 通常較慢較貴，非快速首選；看到「人工作業」→ 與自動化需求矛盾
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>n8n 產品定位</strong></td>
+                  <td>已查證</td>
+                  <td>fair-code 授權的工作流程自動化工具，結合 AI 功能與業務流程自動化</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>節點串接與 API 整合</strong></td>
+                  <td>已查證</td>
+                  <td>以 HTTP Request、IF、Set、Discord 等節點示範「觸發→API→條件→通知」的串接方式</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>工作流程範例</strong></td>
+                  <td>已查證</td>
+                  <td>提供 AI agent chat、API endpoint、網頁擷取與摘要等可重用自動化範本</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>n8n 產品定位</strong>：fair-code 授權的工作流程自動化工具，結合 AI 功能與業務流程自動化</li>
+              <li><strong>節點串接與 API 整合</strong>：以 HTTP Request、IF、Set、Discord 等節點示範「觸發→API→條件→通知」的串接方式</li>
+              <li><strong>工作流程範例</strong>：提供 AI agent chat、API endpoint、網頁擷取與摘要等可重用自動化範本</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「跨系統串接（API＋檔案＋通知）＋快速建置＋可調整」→ 工作流工具（n8n）；看到「完全客製、委外」→ 通常較慢較貴，非快速首選；看到「人工作業」→ 與自動化需求矛盾
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-1.第二科</span>
+              查 n8n 官方定位
+              <span>docs.n8n.io：fair-code workflow automation tool，結合 AI 與業務流程自動</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              查是否可串接 API 與通知
+              <span>官方 workflow JSON 範例含 HTTP Request、檔案／Airtable、Discord 節點與連線定</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              對照題幹三動作
+              <span>檢測 API（HTTP Request）→拍照存檔（檔案節點）→通知（通訊節點）</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              排除 B／C／D
+              <span>委外慢、套裝彈性低、Excel＋人工不符自動化</span>
             </div>
           </div>
 
@@ -652,7 +667,7 @@
           <p><strong>考題編號：</strong>初級 115.4-1.第二科.(27)</p>
           <p><strong>官方答案對照：</strong>(A)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹的動作鏈明確指向工作流工具；n8n 是選項中唯一這類工具，其餘皆為明顯權衡劣勢，無需實作細節。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「事件觸發→API 呼叫→檔案存檔→訊息通知」識別為工作流自動化的典型場景，並比較委外、套裝軟體與人工處理的取捨。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-1.第二科</span>
+            <span class="hash-tag">n8n</span>
+            <span class="hash-tag">工作流自動化（workflow automation）</span>
+            <span class="hash-tag">AI 檢測 API</span>
+            <span class="hash-tag">檔案系統</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-1.第二科
+            <strong>n8n 為工作流程自動化工具</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>節點串接 API 與通訊通知</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>可重用作業流程範例</strong><br>
+            一致
           </div>
         </div>
       </article>

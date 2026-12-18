@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-2.第一科.(43) 題目解析與架構圖｜第 43 題</title>
+  <title>初級 115.4-2.第一科.(43) 題目解析與架構圖｜場景：特定申請人被評高風險，要拆出每個輸入特徵對這次分數的正負貢獻。</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-2.第一科.(43) 題目解析與架構圖：第 43 題</h1>
+      <h1>初級 115.4-2.第一科.(43) 題目解析與架構圖：場景：特定申請人被評高風險，要拆出每個輸入特徵對這次分數的正負貢獻。</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某信用評分公司導入 SHAP（SHapley Additive exPlanations）框架分析機器學習模型的輸出行為。分析師希望了解：「對於某位特定申請人被評為高風險的信用評分，各項輸入特徵分別對這個評分結果貢獻了多少」。下列哪一項最能正確說明 SHAP Shapley 值在此情境中所提供的資訊？&#x27;]</li>
+              <li>場景：特定申請人被評高風險，要拆出每個輸入特徵對這次分數的正負貢獻。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-2.第一科</span>
+              <span class="pill">SHAP</span>
+              <span class="pill">Shapley values</span>
+              <span class="pill">local explanation</span>
+              <span class="pill">feature contribution</span>
+              <span class="pill">credit scoring</span>
+              <span class="pill">加總歸因</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某信用評分公司導入 SHAP（SHapley Additive exPlanations）框架分析機器學習模型的輸出行為。分析師希望了解：「對於某位特定申請人被評為高風險的信用評分，各項輸入特徵分別對這個評分結果貢獻了多少」。下列哪一項最能正確說明 SHAP Shapley 值在此情境中所提供的資訊？&#x27;]
+            <strong>題幹重點：</strong>某信用評分公司導入 SHAP（SHapley Additive exPlanations）框架分析機器學習模型的輸出行為。分析師希望了解：「對於某位特定申請人被評為高風險的信用評分，各項輸入特徵分別對這個評分結果貢獻了多少」。下列哪一項最能正確說明 SHAP Shapley 值在此情境中所提供的資訊？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (B)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(B) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              SHAP＝Shapley values＋additive：把單筆 prediction 拆成各特徵正負貢獻；全域重要性要另做聚合
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 訓練穩定性) ❌ 錯誤</span>
+              Shapley 值不是用來衡量訓練過程的穩定性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 個案特徵正負貢獻) **最正確**</span>
+              SHAP 把單次預測拆解為各特徵的 Shapley 值，能指出每項特讓分數上升或下降。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 全體客戶準確度影響) ❌ 錯誤</span>
+              那是全域特徵重要性或消融分析，不是此申請人的局部 Shapley 值。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 使用頻率) ❌ 錯誤</span>
+              特徵被使用多少次不是 Shapley 值定義。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              SHAP＝Shapley values＋additive：把單筆 prediction 拆成各特徵正負貢獻；全域重要性要另做聚合
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>SHAP 原始框架</strong></td>
+                  <td>已查證</td>
+                  <td>以 Shapley values 提供局部、可加的模型解釋；沒有單一 inventor，以代表論文呈現</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>SHAP 套件文件</strong></td>
+                  <td>已查證</td>
+                  <td>說明 SHAP values 解釋個別預測中各特徵的貢獻分配</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>專書說明</strong></td>
+                  <td>已查證</td>
+                  <td>說明 Shapley 值把一次預測的 payout 分配給各特徵</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>SHAP 原始框架</strong>：以 Shapley values 提供局部、可加的模型解釋；沒有單一 inventor，以代表論文呈現</li>
+              <li><strong>SHAP 套件文件</strong>：說明 SHAP values 解釋個別預測中各特徵的貢獻分配</li>
+              <li><strong>專書說明</strong>：說明 Shapley 值把一次預測的 payout 分配給各特徵</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            SHAP＝Shapley values＋additive：把單筆 prediction 拆成各特徵正負貢獻；全域重要性要另做聚合
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-2.第一科</span>
+              查 SHAP 定義
+              <span>官方文件與 NeurIPS 論文說明 SHAP 用 Shapley 值做局部解釋與貢獻分配。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              比對題目
+              <span>特定申請人、各特徵對該次分數的影響，正是局部 Shapley 值。</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,8 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              排除他項
+              <span>訓練穩定性、全體準確度、使用頻率都不是 Shapley 值。</span>
             </div>
           </div>
 
@@ -650,9 +656,9 @@
         <header class="foot-head">初級 115.4-2.第一科.(43) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-2.第一科.(43)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(B)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需辨識局部 Shapley 值與全域特徵重要性的差異。</p>
         </div>
       </article>
 
@@ -662,7 +668,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生是否理解 SHAP 的局部歸因本質，而不是把它誤當訓練Stability或全域重要性。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-2.第一科</span>
+            <span class="hash-tag">SHAP</span>
+            <span class="hash-tag">Shapley values</span>
+            <span class="hash-tag">local explanation</span>
+            <span class="hash-tag">feature contribution</span>
           </div>
         </div>
       </article>
@@ -671,8 +680,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-2.第一科
+            <strong>SHAP 以 Shapley 值做局部解釋</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>Shapley 值分配單次預測貢獻</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>SHAP 專書章節</strong><br>
+            一致
           </div>
         </div>
       </article>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-4.第一科.(23) 題目解析與架構圖｜第 23 題</title>
+  <title>初級 115.4-4.第一科.(23) 題目解析與架構圖｜某零售商歷史銷售+促銷+通路建需求預測。近期新增外送後部分商品購買時段/…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-4.第一科.(23) 題目解析與架構圖：第 23 題</h1>
+      <h1>初級 115.4-4.第一科.(23) 題目解析與架構圖：某零售商歷史銷售+促銷+通路建需求預測。近期新增外送後部分商品購買時段/…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某零售商利用歷史銷售、促銷活動及通路資料建立商品需求預測模型。近期新增外 送服務後，部分商品的購買時段與通路占比明顯改變；但實體門市仍占相當比例， 原有購買模式也持續存在。公司每月都會取得新的銷售資料，且累積歷史資料量遠 多於近期資料。若希望更新模型以適應目前的需求型態，下列作法何者最適當？&#x27;]</li>
+              <li>某零售商歷史銷售+促銷+通路建需求預測。近期新增外送後部分商品購買時段/通路占比改變（concept drift）；但實體門市仍占相當比例、原有模式持續存在；每月新資料；歷史量遠多於近期。問更新模型適應目前需求型態。核心：混合近期+代表性歷史、不丟舊模式、檢查不同型態表現。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-4.第一科</span>
+              <span class="pill">Concept drift</span>
+              <span class="pill">分布偏移</span>
+              <span class="pill">近期資料</span>
+              <span class="pill">代表性歷史</span>
+              <span class="pill">實體門市</span>
+              <span class="pill">外送</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某零售商利用歷史銷售、促銷活動及通路資料建立商品需求預測模型。近期新增外 送服務後，部分商品的購買時段與通路占比明顯改變；但實體門市仍占相當比例， 原有購買模式也持續存在。公司每月都會取得新的銷售資料，且累積歷史資料量遠 多於近期資料。若希望更新模型以適應目前的需求型態，下列作法何者最適當？&#x27;]
+            <strong>題幹重點：</strong>某零售商利用歷史銷售、促銷活動及通路資料建立商品需求預測模型。近期新增外 送服務後，部分商品的購買時段與通路占比明顯改變；但實體門市仍占相當比例， 原有購買模式也持續存在。公司每月都會取得新的銷售資料，且累積歷史資料量遠 多於近期資料。若希望更新模型以適應目前的需求型態，下列作法何者最適當？
           </div>
         </div>
       </article>
@@ -489,29 +494,29 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>((C) 混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現)</strong> 兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。</li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              部分分布改變但舊模式仍存→混合近期+代表性歷史；不丟舊主流；不維持壓倒性舊比例；重訓後分型態驗證；不只調預測平均
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">((A) 以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現) ✗ 錯誤</span>
+              只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">((B) 合併全部歷史與近期資料，維持原有資料比例重新訓練並檢查預測表現) ✗ 錯誤</span>
+              歷史量遠多於近期、維持原比例→新型態被稀釋，不適應目前需求。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">((D) 保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果) ✗ 錯誤</span>
+              不重訓；僅調平均非適應結構性分布改變。
             </div>
           </section>
         </div>
@@ -530,9 +535,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              部分分布改變但舊模式仍存→混合近期+代表性歷史；不丟舊主流；不維持壓倒性舊比例；重訓後分型態驗證；不只調預測平均
             </div>
           </div>
 
@@ -548,24 +553,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>Concept drift</strong></td>
+                  <td>已查證</td>
+                  <td>分布隨時間改變</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>Online learning / 持續更新</strong></td>
+                  <td>已查證</td>
+                  <td>適應新資料</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>抽樣代表性</strong></td>
+                  <td>已查證</td>
+                  <td>檢查不同型態</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +582,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>Concept drift</strong>：分布隨時間改變</li>
+              <li><strong>Online learning / 持續更新</strong>：適應新資料</li>
+              <li><strong>抽樣代表性</strong>：檢查不同型態</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            部分分布改變但舊模式仍存→混合近期+代表性歷史；不丟舊主流；不維持壓倒性舊比例；重訓後分型態驗證；不只調預測平均
           </div>
         </div>
       </article>
@@ -611,8 +613,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-4.第一科</span>
+              1. 部分型態改變+舊模式仍存→非單純丟舊
+              <span>題述</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +622,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              2. 歷史量遠多於近期→維持原比例稀釋新
+              <span>sampling</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +631,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              3. 混合近期+代表性歷史+分型態驗證
+              <span>concept drift 處理</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              4. 排除 A/B/D
+              <span>逐項比對</span>
             </div>
           </div>
 
@@ -650,9 +661,9 @@
         <header class="foot-head">初級 115.4-4.第一科.(23) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-4.第一科.(23)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
-          <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>初級偏中級</p>
+          <p><strong>評估理由：</strong>需綜合多重條件。</p>
         </div>
       </article>
 
@@ -662,7 +673,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗受試者是否能處理「部分概念漂移+舊模式仍存+資料量失衡」選混合更新並分型態驗證。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-4.第一科</span>
+            <span class="hash-tag">Concept drift</span>
+            <span class="hash-tag">分布偏移</span>
+            <span class="hash-tag">近期資料</span>
+            <span class="hash-tag">代表性歷史</span>
           </div>
         </div>
       </article>
@@ -671,8 +685,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-4.第一科
+            <strong>Concept drift</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>Online learning</strong><br>
+            已查證
+          </div>
+          <div class="src-item">
+            <strong>scikit-learn Cross-validation</strong><br>
+            已查證
           </div>
         </div>
       </article>

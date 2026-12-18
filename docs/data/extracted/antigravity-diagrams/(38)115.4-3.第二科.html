@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 115.4-3.第二科.(38) 題目解析與架構圖｜第 38 題</title>
+  <title>初級 115.4-3.第二科.(38) 題目解析與架構圖｜場景：AI 客服對「不滿／焦慮／抱怨」語氣仍用一般問答流程回覆，滿意度下…</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -445,7 +445,7 @@
 <body>
   <main class="board">
     <header class="top-banner">
-      <h1>初級 115.4-3.第二科.(38) 題目解析與架構圖：第 38 題</h1>
+      <h1>初級 115.4-3.第二科.(38) 題目解析與架構圖：場景：AI 客服對「不滿／焦慮／抱怨」語氣仍用一般問答流程回覆，滿意度下…</h1>
       <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
     </header>
 
@@ -459,19 +459,24 @@
           <div>
             <h3 class="sec-title">【業務場景與痛點】</h3>
             <ul class="clean">
-              <li>[&#x27;某電商企業導入 AI客服機器人處理客服詢問。上線後，客服案件分析結果顯示，當客戶語氣帶有明顯不滿、焦慮或抱怨（例如：「我已經等了三天還沒收到退款，這太誇張了！」）時，AI 客服機器人仍持續以一般問答流程回覆，未依客戶情緒適時調整應對方式或轉由真人客服介入，導致客戶滿意度下降。針對此問題，下列何者最適合作為改善方案？&#x27;]</li>
+              <li>場景：AI 客服對「不滿／焦慮／抱怨」語氣仍用一般問答流程回覆，滿意度下降；題目問最適合的改善方案，關鍵是即時情緒偵測＋適時轉真人。</li>
             </ul>
           </div>
 
           <div>
             <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
             <div class="kw-pills">
-              <span class="pill">115.4-3.第二科</span>
+              <span class="pill">情緒分析（Sentiment Analysis）</span>
+              <span class="pill">負面情緒閾值</span>
+              <span class="pill">自動轉接真人客服</span>
+              <span class="pill">客戶滿意度</span>
+              <span class="pill">關鍵字規則的限制</span>
+              <span class="pill">模型規模與覆蓋不足</span>
             </div>
           </div>
 
           <div class="formula-box">
-            <strong>題幹重點：</strong>[&#x27;某電商企業導入 AI客服機器人處理客服詢問。上線後，客服案件分析結果顯示，當客戶語氣帶有明顯不滿、焦慮或抱怨（例如：「我已經等了三天還沒收到退款，這太誇張了！」）時，AI 客服機器人仍持續以一般問答流程回覆，未依客戶情緒適時調整應對方式或轉由真人客服介入，導致客戶滿意度下降。針對此問題，下列何者最適合作為改善方案？&#x27;]
+            <strong>題幹重點：</strong>某電商企業導入 AI客服機器人處理客服詢問。上線後，客服案件分析結果顯示，當客戶語氣帶有明顯不滿、焦慮或抱怨（例如：「我已經等了三天還沒收到退款，這太誇張了！」）時，AI 客服機器人仍持續以一般問答流程回覆，未依客戶情緒適時調整應對方式或轉由真人客服介入，導致客戶滿意度下降。針對此問題，下列何者最適合作為改善方案？
           </div>
         </div>
       </article>
@@ -489,29 +494,33 @@
         </header>
         <div class="col2-split">
           <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (A)</h3>
+            <h3 class="sec-title">★ 最適正解：正解 (C)</h3>
             <ul class="clean">
-              <li><strong>(A) </strong></li>
+              <li><strong>(C) 正確選項</strong></li>
             </ul>
             <div class="rule-callout">
               <strong>未來如何秒選正解？</strong><br>
-              依題幹情境與關鍵字排除干擾項。
+              看到「依情緒／語氣調整回覆或轉接」→ 找情緒分析＋轉接規則；看到「只加模型規模／更多資料」而沒有流程設計→ 通常不是最佳；看到「全面改人工」→ 注意是否過度矯正、放棄原有自動化目標；看到「關鍵字規則」→ 檢查是否會漏掉同義與語氣線索
             </div>
           </section>
 
           <section class="box-red">
             <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
             <div class="opt-block">
-              <span class="opt-tag">(B)</span>
-              非本題正確選項。
+              <span class="opt-tag">(A 持續增加 AI客服機器人的模型參數規模及客服對話訓練資料，希望提升模型辨識情緒語句的能力，而不另外設計情緒偵測或轉接流程；) ❌ 錯誤（只加規模，未設計流程）</span>
+              單純放大模型與增加訓練資料，並不保證能辨識情緒，更完全沒有設計「依情緒調整應對或轉接」的流程；題目痛點正是缺少這條流程。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(C)</span>
-              非本題正確選項。
+              <span class="opt-tag">(B 將涉及退款、申訴及抱怨等高風險客服情境全面改由真人客服處理，不再由 AI客服機器人回覆；) ⚠️ 可行但過度且不精確</span>
+              把高風險情境全部改由真人處理，確實可避免誤判，但放棄 AI 客服的自動化效益，不是「最適合」的精準改善；C 以閾值為條件，兼顧自動化與例外處理。此處如實記錄其部分可行性。
             </div>
             <div class="opt-block">
-              <span class="opt-tag">(D)</span>
-              非本題正確選項。
+              <span class="opt-tag">(C 在客服對話流程中導入情緒分析（Sentiment Analysis）模組，即時偵測客戶負面情緒，當情緒分數超過預設門檻時，自動轉接真人客服；) **最正確**</span>
+              情緒分析模組可即時判斷負面情緒，搭配預設門檻自動轉接真人，直接補上題幹缺少的「依情緒調整應對／真人介入」機制，是最契合的改善方案。
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">(D 建立客服關鍵字規則，只要偵測到「退款」、「不滿」或「投訴」等字詞，即直接提供真人客服聯絡方式，由客戶自行決定是否改由人工服務) ❌ 錯誤（規則過於粗糙）</span>
+              只靠「退款／不滿／投訴」關鍵字會漏掉語氣中帶情緒但未出現這些詞的訊息，也可能誤傷單純詢問退款流程的客戶；且「由客戶自行決定」不是即時介入。
             </div>
           </section>
         </div>
@@ -530,9 +539,9 @@
         </header>
         <div class="tall-card">
           <div>
-            <h3 class="sec-title">【查證重點】</h3>
+            <h3 class="sec-title">【選答規則】</h3>
             <div class="formula-box">
-              對照公開技術文件與官方定義。
+              看到「依情緒／語氣調整回覆或轉接」→ 找情緒分析＋轉接規則；看到「只加模型規模／更多資料」而沒有流程設計→ 通常不是最佳；看到「全面改人工」→ 注意是否過度矯正、放棄原有自動化目標；看到「關鍵字規則」→ 檢查是否會漏掉同義與語氣線索
             </div>
           </div>
 
@@ -548,24 +557,19 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>(A)</strong></td>
-                  <td>正解</td>
-                  <td></td>
+                  <td><strong>情緒分析</strong></td>
+                  <td>已查證</td>
+                  <td>以自然語言處理辨識文字中的情緒傾向（正面／負面／中性），可作為客服路由依據</td>
                 </tr>
                 <tr>
-                  <td><strong>(B)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>客服流程與升級機制</strong></td>
+                  <td>已查證</td>
+                  <td>將負面情緒或高風險案件轉接真人，是常見的對話流程設計</td>
                 </tr>
                 <tr>
-                  <td><strong>(C)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td><strong>(D)</strong></td>
-                  <td>干擾項</td>
-                  <td></td>
+                  <td><strong>對比：關鍵字規則</strong></td>
+                  <td>已查證</td>
+                  <td>規則只覆蓋明確字詞，無法掌握語氣與同義表達</td>
                 </tr>
               </tbody>
             </table>
@@ -582,17 +586,19 @@
       <article class="stage-col">
         <header class="stage-head head-navy">
           <h2>階段 4：營運與交付</h2>
-          <p>（考點與選答口訣）</p>
+          <p>（考點與查證結論）</p>
         </header>
         <div class="tall-card">
           <div>
             <h3 class="sec-title">【系統資料流與落地實踐】</h3>
             <ul class="clean">
-              <li>依題幹情境與關鍵字對應正確概念。</li>
+              <li><strong>情緒分析</strong>：以自然語言處理辨識文字中的情緒傾向（正面／負面／中性），可作為客服路由依據</li>
+              <li><strong>客服流程與升級機制</strong>：將負面情緒或高風險案件轉接真人，是常見的對話流程設計</li>
+              <li><strong>對比：關鍵字規則</strong>：規則只覆蓋明確字詞，無法掌握語氣與同義表達</li>
             </ul>
           </div>
           <div class="formula-box">
-            官方答案對照：(A)
+            看到「依情緒／語氣調整回覆或轉接」→ 找情緒分析＋轉接規則；看到「只加模型規模／更多資料」而沒有流程設計→ 通常不是最佳；看到「全面改人工」→ 注意是否過度矯正、放棄原有自動化目標；看到「關鍵字規則」→ 檢查是否會漏掉同義與語氣線索
           </div>
         </div>
       </article>
@@ -611,8 +617,8 @@
         <div class="steps-card">
           <div class="steps-stack">
             <div class="step-item">
-              1. 辨識情境
-              <span>115.4-3.第二科</span>
+              找出痛點：客戶有明顯情緒時，AI 仍走一般問答流程
+              <span>題幹「未依客戶情緒適時調整應對方式或轉由真人客服介入」</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -620,8 +626,8 @@
               </svg>
             </div>
             <div class="step-item">
-              2. 對照選項
-              <span>鎖定 (A)</span>
+              情緒分析可即時偵測負面情緒並輸出分數
+              <span>IBM／AWS 官方定義</span>
             </div>
             <div class="step-down" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16">
@@ -629,8 +635,17 @@
               </svg>
             </div>
             <div class="step-item">
-              3. 驗證答案
-              <span>初級</span>
+              以預設門檻自動轉接真人，補上缺少的介入機制
+              <span>與題幹需求對應</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="step-item">
+              A 未設計流程，D 只靠關鍵字且把選擇權給客戶
+              <span>與來源對照</span>
             </div>
           </div>
 
@@ -650,9 +665,9 @@
         <header class="foot-head">初級 115.4-3.第二科.(38) 能力範疇評估</header>
         <div class="foot-body">
           <p><strong>考題編號：</strong>初級 115.4-3.第二科.(38)</p>
-          <p><strong>官方答案對照：</strong>(A)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
           <p><strong>評定等級：</strong>初級</p>
-          <p><strong>評估理由：</strong>官方答案對照：(A)</p>
+          <p><strong>評估理由：</strong>題幹直接指出缺少「依情緒調整／真人介入」，C 的流程描述完整且直觀；B 的部分可行性已如實記錄，但不影響正解判斷。</p>
         </div>
       </article>
 
@@ -662,7 +677,10 @@
           <p><strong>題目設計目的／動機：</strong>檢驗考生能否把「客戶情緒」轉成可操作的技術方案：不是隻加大模型，也不是全盤放棄自動化，而是導入情緒偵測並設定轉接閾值；干擾項故意放在「規模、全面人工、關鍵字」三種常見誤解上。</p>
           <p><strong>確定關鍵字：</strong></p>
           <div class="tag-row">
-            <span class="hash-tag">115.4-3.第二科</span>
+            <span class="hash-tag">情緒分析（Sentiment Analysis）</span>
+            <span class="hash-tag">負面情緒閾值</span>
+            <span class="hash-tag">自動轉接真人客服</span>
+            <span class="hash-tag">客戶滿意度</span>
           </div>
         </div>
       </article>
@@ -671,8 +689,16 @@
         <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
         <div class="foot-body">
           <div class="src-item">
-            <strong>官方試題與公開技術文件</strong><br>
-            115.4-3.第二科
+            <strong>情緒分析可辨識文字中的情緒傾向</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>客服場景可依情緒分數路由至真人</strong><br>
+            一致
+          </div>
+          <div class="src-item">
+            <strong>規則式關鍵字比對的覆蓋限制</strong><br>
+            一致
           </div>
         </div>
       </article>
