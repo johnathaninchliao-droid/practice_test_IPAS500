@@ -88,6 +88,8 @@ const questionSearch = document.querySelector("#question-search");
 const practiceYear = document.querySelector("#practice-year");
 const practiceSubject = document.querySelector("#practice-subject");
 const practiceScenario = document.querySelector("#practice-scenario");
+const practicePaper = document.querySelector("#practice-paper");
+const shuffleButton = document.querySelector("#shuffle-question");
 const startPracticeButton = document.querySelector("#start-practice");
 const practiceEmpty = document.querySelector("#practice-empty");
 const quizCard = document.querySelector("#quiz-card");
@@ -492,6 +494,7 @@ function getFilteredQuestions() {
   const selectedYear = practiceYear.value;
   const selectedSubject = practiceSubject.value;
   const selectedScenario = practiceScenario.value;
+  const selectedPaper = practicePaper ? practicePaper.value : "";
 
   return questions.filter((question) => {
     const searchableText = [
@@ -507,6 +510,9 @@ function getFilteredQuestions() {
       (!searchTerm || searchableText.includes(searchTerm)) &&
       (!selectedYear || question.year === selectedYear) &&
       (!selectedSubject || question.subject === selectedSubject) &&
+      (!selectedPaper ||
+        selectedPaper ===
+          `${question.year}|${question.session}|${question.subject}`) &&
       (!selectedScenario ||
         (selectedScenario === "unreviewed"
           ? !question.scenario_reviewed
@@ -517,6 +523,17 @@ function getFilteredQuestions() {
     );
   });
 }
+
+function populatePaperOptions() {
+  if (!practicePaper) return;
+  for (const paper of papers) {
+    const option = document.createElement("option");
+    option.value = `${paper.year}|${paper.session}|${paper.subject}`;
+    option.textContent = `${paper.year} 年 ${paper.session}｜${paper.subject === "first" ? "第一科" : "第二科"}`;
+    practicePaper.append(option);
+  }
+}
+populatePaperOptions();
 
 function updateQuestionCount() {
   if (!questionBank || !Array.isArray(questionBank.questions)) {
@@ -834,6 +851,16 @@ questionSearch.addEventListener("input", updateQuestionCount);
 practiceYear.addEventListener("change", updateQuestionCount);
 practiceSubject.addEventListener("change", updateQuestionCount);
 practiceScenario.addEventListener("change", updateQuestionCount);
+if (practicePaper) practicePaper.addEventListener("change", updateQuestionCount);
+if (shuffleButton) shuffleButton.addEventListener("click", () => {
+  if (practiceQuestions.length < 2) return;
+  let next = currentQuestionIndex;
+  while (next === currentQuestionIndex) {
+    next = Math.floor(Math.random() * practiceQuestions.length);
+  }
+  currentQuestionIndex = next;
+  renderQuestion();
+});
 practiceForm.addEventListener("submit", startPractice);
 checkButton.addEventListener("click", checkAnswer);
 previousButton.addEventListener("click", () => {
