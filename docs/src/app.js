@@ -102,8 +102,6 @@ const feedbackText = document.querySelector("#feedback-text");
 const sourceLink = document.querySelector("#source-link");
 const answerActions = document.querySelector("#answer-actions");
 const explanationLinks = document.querySelector("#explanation-links");
-const frameworkContainer = document.querySelector("#framework-container");
-const frameworkTarget = document.querySelector("#framework-target");
 const previousButton = document.querySelector("#previous-question");
 const checkButton = document.querySelector("#check-answer");
 const nextButton = document.querySelector("#next-question");
@@ -615,10 +613,6 @@ function renderQuestion() {
     sourceLink.hidden = true;
     answerActions.replaceChildren();
     explanationLinks.replaceChildren();
-    if (frameworkContainer && frameworkTarget) {
-      frameworkTarget.replaceChildren();
-      frameworkContainer.hidden = true;
-    }
   }
 
   previousButton.disabled = currentQuestionIndex === 0;
@@ -765,20 +759,6 @@ function showAnswerFeedback(question) {
     link.textContent = `查看 Antigravity 詳解圖（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   }
-
-  if (frameworkContainer && frameworkTarget) {
-    if (
-      typeof window.renderAnswerFramework === "function" &&
-      window.EXPLANATION_ANSWERS &&
-      window.EXPLANATION_ANSWERS[question.id]
-    ) {
-      window.renderAnswerFramework(question.id, frameworkTarget);
-      frameworkContainer.hidden = false;
-    } else {
-      frameworkTarget.replaceChildren();
-      frameworkContainer.hidden = true;
-    }
-  }
 }
 
 function startPractice(event) {
@@ -812,10 +792,6 @@ function checkAnswer() {
     sourceLink.hidden = true;
     answerActions.replaceChildren();
     explanationLinks.replaceChildren();
-    if (frameworkContainer && frameworkTarget) {
-      frameworkTarget.replaceChildren();
-      frameworkContainer.hidden = true;
-    }
     feedback.hidden = false;
     return;
   }
