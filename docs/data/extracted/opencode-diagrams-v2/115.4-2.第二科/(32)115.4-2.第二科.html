@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>初級 115.4-2.第二科.(32) 題目解析與架構圖：某市政府交通局委託系統商開發公車到站預測系統</title>
+  <style>
+:root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --navy: #173464;
+      --navy-2: #1e4280;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --green: #047857;
+      --green-bright: #16a34a;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --slate-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .board {
+      max-width: 1560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-banner {
+      background: linear-gradient(95deg, var(--navy), var(--navy-2));
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-banner h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .top-meta {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) 22px
+        minmax(0, 1.08fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(240px, 1.02fr);
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .col-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 44px;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stage-head {
+      border-radius: 7px 7px 0 0;
+      padding: 8px 10px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .stage-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .stage-head p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .head-navy { background: var(--navy); }
+    .head-green { background: var(--green); }
+    .head-amber { background: #f59e0b; color: #ffffff; }
+
+    .tall-card {
+      flex: 1 1 auto;
+      background: var(--slate-bg);
+      border: 1.8px solid var(--navy);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .col2-split {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .box-green {
+      flex: 0.95 1 auto;
+      background: var(--green-bg);
+      border: 2px solid var(--green-bright);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .box-red {
+      flex: 1.15 1 auto;
+      background: var(--red-bg);
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 11.8px;
+      overflow-wrap: anywhere;
+    }
+
+    .steps-card {
+      flex: 1 1 auto;
+      background: var(--amber-bg);
+      border: 1.8px solid var(--amber-border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .step-item {
+      background: #fef3c7;
+      border: 1.3px solid #d97706;
+      border-radius: 6px;
+      padding: 8px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      text-align: center;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    .step-item span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    .step-down {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 16px;
+    }
+
+    .loop-rail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loop-note {
+      display: none;
+    }
+
+    .sec-title {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .box-green .sec-title { color: #065f46; }
+    .box-red .sec-title { color: #991b1b; }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    ul.clean li {
+      margin-bottom: 5px;
+    }
+
+    .kw-mark {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-blue {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-mark-red {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
+    .rule-callout {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px dashed #16a34a;
+      font-size: 11.5px;
+      color: #064e3b;
+    }
+
+    .opt-block {
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #fca5a5;
+    }
+
+    .opt-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .opt-tag {
+      font-weight: 800;
+      color: #991b1b;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .mini-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .mini-table th:first-child,
+    .mini-table td:first-child {
+      width: 44%;
+    }
+
+    .mini-table td:first-child strong {
+      font-size: 10.6px;
+    }
+
+    .mini-table .en {
+      display: block;
+      margin-top: 1px;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .formula-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--navy);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 11.3px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .foot-card {
+      background: var(--slate-bg);
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 11.8px;
+    }
+
+    .foot-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .foot-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .foot-body p {
+      margin: 0;
+    }
+
+    .src-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .src-item a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .src-item a:hover {
+      text-decoration: underline;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .hash-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1240px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .col-arrow {
+        padding-top: 0;
+        transform: rotate(90deg);
+        height: 24px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-banner h1 {
+        font-size: 17px;
+      }
+      .top-meta {
+        white-space: normal;
+      }
+      .steps-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .loop-rail {
+        display: none;
+      }
+      .loop-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        padding: 9px 10px;
+        border: 1.5px dashed #b45309;
+        border-radius: 6px;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.45;
+        text-align: left;
+      }
+      .loop-note svg {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .board {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+
+    /* ---------- 2026-12-18 step labels & feedback loop redesign ---------- */
+    .steps-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .answer-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      white-space: nowrap;
+    }
+
+    .step-item {
+      text-align: left;
+      padding: 9px 10px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.35;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-item .step-detail {
+      display: block;
+      margin: 4px 0 0 27px;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .step-down {
+      gap: 4px;
+      height: 18px;
+      color: #b45309;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .loop-panel {
+      margin: 0 0 16px;
+      padding: 13px 15px 14px;
+      background: #fffbeb;
+      border: 1.8px solid #f59e0b;
+      border-radius: 10px;
+    }
+
+    .loop-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .loop-panel-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #78350f;
+    }
+
+    .loop-panel-head p {
+      margin: 0;
+      font-size: 11.5px;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .loop-track {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr) 46px minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .loop-node {
+      background: #ffffff;
+      border: 1.5px solid #d97706;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #78350f;
+      overflow-wrap: anywhere;
+    }
+
+    .loop-node strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .loop-node .loop-node-tag {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #fde68a;
+      color: #78350f;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .loop-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #b45309;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .loop-arrow svg {
+      display: block;
+    }
+
+    .loop-return {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 8px 11px;
+      border: 1.5px dashed #b45309;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .loop-return svg {
+      flex: 0 0 auto;
+    }
+
+    .loop-return span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .s3-notes {
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #fca5a5;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    .s3-notes .reason-list {
+      margin-top: 3px;
+    }
+
+    .src-note {
+      margin: 0;
+      padding: 7px 9px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1240px) {
+      .loop-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .loop-arrow {
+        flex-direction: row;
+        padding: 5px 0;
+      }
+      .loop-arrow svg {
+        transform: rotate(90deg);
+      }
+      .step-item .step-detail {
+        margin-left: 0;
+        margin-top: 3px;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="top-banner">
+      <h1>初級 115.4-2.第二科.(32) 題目解析與架構圖：某市政府交通局委託系統商開發公車到站預測系統</h1>
+      <div class="top-badges">
+        <span class="answer-badge">正解標竿：(C)</span>
+        <span class="top-meta">OpenCode 圖解產線（依文字確認自動編排）｜非人工核准</span>
+      </div>
+    </header>
+
+    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 1：輸入（Input）場景與題幹</h2>
+          <p>（考卷 PDF 第 9 頁）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【業務場景與痛點】</h3>
+            <ul class="clean">
+              <li>場景：市政府交通局公車到站預測系統，團隊想導入 <strong>AI 程式設計助手（GitHub Copilot、Cursor）</strong>加速開發；問「何者最正確」。</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題幹重點】</h3>
+            <p class="stem-quote">某市政府交通局委託系統商開發公車到站預測系統，開發團隊想導入 AI 程式設計助手（如 GitHub Copilot、Cursor）來加速開發進度。下列關於 AI 程式設計助手的敘述，何者最正確？</p>
+          </div>
+          <div>
+            <h3 class="sec-title">【四個選項】</h3>
+            <ul class="clean"><li>(A) AI 程式設計助手可依需求文件自動產生完整系統架構與程式碼，不用再進行人工調整即可上線；</li><li>(B) AI 程式設計助手主要提供語法與片段建議，對於跨模組邏輯與系統設計的理解仍有限；</li><li>(C) AI 程式設計助手能根據程式碼上下文與註解提供智慧化建議，但生成內容仍需開發者審查與測試後採用；</li><li>(D) AI 程式設計助手通常依賴雲端模型運作，在部分受限環境中部署可能受限</li></ul>
+          </div>
+          <div>
+            <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
+            <div class="kw-pills">
+              <span class="pill">上下文與註解的智慧化建議</span>
+              <span class="pill">人工審查與測試</span>
+              <span class="pill">GitHub Copilot 官方《Review AI-generated code》</span>
+              <span class="pill">human oversight</span>
+              <span class="pill">B 低估能力（不只是語法片段）</span>
+              <span class="pill">A 過度自動化</span>
+              <span class="pill">D 部署限制（部分正確但非核心）</span>
+            </div>
+          </div>
+          <div class="formula-box">
+            <strong>核心診斷命題：</strong>先確認題幹要求的判準（上下文與註解的智慧化建議、人工審查與測試），再逐項比對四個選項。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-green">
+          <h2>階段 2：機制（Mechanism）選項解析</h2>
+          <p>（正解 vs 錯置選項）</p>
+        </header>
+        <div class="col2-split">
+          <section class="box-green">
+            <h3 class="sec-title">★ 最適正解：(C)</h3>
+            <ul class="clean">
+              <li><strong>正解 C 依上下文與註解提供智慧建議，生成內容需審查與測試（最正確）：</strong>官方文件：Copilot 以程式碼上下文與註解產生建議；《Review AI-generated code》要求功能檢查、審查與測試後才採用；同時掌握「能力」與「人為把關」兩面。</li>
+            </ul>
+            <div class="rule-callout">
+              <strong>未來如何秒選正解？</strong>
+              <ol class="rule-list"><li>看到「AI 程式設計助手最正確敘述」→ 找「上下文驅動建議＋仍需人為審查測試」的雙面描述</li><li>「不用人工調整即可上線」→ 絕對排除</li><li>「只提供語法片段」「依賴雲端」→ 屬部分正確但不完整，與含人為把關的選項相比應退居其次</li><li>官方文件名稱《Review AI-generated code》可直接做為作答依據</li></ol>
+            </div>
+          </section>
+
+          <section class="box-red">
+            <h3 class="sec-title">【為何其他選項不是正解？（標示關鍵字）】</h3>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] A 自動產生完整系統、免調整即上線（錯誤）：</span>
+              過度誇大能力；官方指引要求審查 AI 生成程式碼、做功能檢查與測試，不可能免人工調整即上線。
+              
+              <span class="opt-type">錯置類型：過度自動化迷思｜把助手當成可取代整體設計與上線審查的全自動工具。</span>
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] B 只提供語法與片段建議，跨模組理解有限（⚠️ 部分正確但低估）：</span>
+              當代 Copilot／Cursor 已能處理跨檔案、多步驟任務與 agentic 流程（GitHub Copilot 從 issue 到 PR 審查），「只提供語法片段」是舊版印象，不足以做為「最正確」敘述。
+              
+              <span class="opt-type">錯置類型：能力低估｜仍停留在「語法補全」的舊印象，忽略跨模組／agentic 能力；非明顯錯誤但不夠精確。</span>
+            </div>
+            <div class="opt-block">
+              <span class="opt-tag">[非正解] D 通常依賴雲端模型，受限環境部署受限（⚠️ 部分正確但非核心）：</span>
+              雲端依賴在多數產品屬實，但這是部署限制，不是題目問的「程式設計助手核心敘述」；相較之下 C 更完整且貼近官方定位。
+              
+              <span class="opt-type">錯置類型：面向偏移｜講部署限制，不是助手的核心功能描述。</span>
+            </div>
+
+          </section>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 3：推論（Inference）原理與依據</h2>
+          <p>（公開依據逐步核對）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【推論步驟與公開依據】</h3>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>推論步驟</th>
+                  <th>公開依據</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Copilot 依上下文與註解提供建議</td>
+                  <td>GitHub Copilot 產品頁與使用指引</td>
+                </tr>
+                <tr>
+                  <td>生成內容須審查與測試</td>
+                  <td>GitHub Docs《Review AI-generated code》：先做功能檢查，再審查品質與安全</td>
+                </tr>
+                <tr>
+                  <td>A「免調整即上線」違反官方指引</td>
+                  <td>與上述來源比對</td>
+                </tr>
+                <tr>
+                  <td>B「只提供語法片段」低估當代能力</td>
+                  <td>GitHub：Copilot 覆蓋 issue 到 PR 審查的多步驟流程</td>
+                </tr>
+                <tr>
+                  <td>D「依賴雲端」是部署限制，非核心敘述</td>
+                  <td>與題目「最正確」要求相較，C 更完整</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <strong>差異總結：</strong>故 C 正確
+          </div>
+          <div class="formula-box">
+            <strong>易錯點：</strong>把「A 自動產生完整系統、免調整即上線」誤判為正解（實為過度自動化迷思）。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-navy">
+          <h2>階段 4：對照（Comparison）驗證與來源</h2>
+          <p>（查證來源與查核日期）</p>
+        </header>
+        <div class="tall-card">
+          <div>
+            <h3 class="sec-title">【查證來源（點擊可開）】</h3>
+            <ul class="src-mini">
+              <li><strong>審查 AI 生成程式碼的官方指引</strong>：<a href="https://docs.github.com/en/copilot/tutorials/review-ai-generated-code" target="_blank" rel="noopener">docs.github.com</a>（一致）</li>
+              <li><strong>Copilot 覆蓋開發流程與 agentic 能力</strong>：<a href="https://github.com/features/copilot" target="_blank" rel="noopener">github.com +1</a>（一致）</li>
+              <li><strong>以自然語言與公開程式碼訓練、依上下文建議</strong>：<a href="https://www.coursera.org/articles/how-to-use-github-copilot" target="_blank" rel="noopener">coursera.org</a>（一致）</li>
+              <li><strong>使用者須審查 AI 生成內容</strong>：<a href="https://github.com/orgs/community/discussions/151118" target="_blank" rel="noopener">github.com</a>（一致）</li>
+            </ul>
+          </div>
+          <div class="formula-box">
+            <strong>交付結論：</strong>本題應選 (C)；官方文件：Copilot 以程式碼上下文與註解產生建議；《Review AI-generated code》要求功能檢查、審查與測試後才採用；同時掌握「能力」與「人為把關」兩面。
+          </div>
+          <div class="formula-box">
+            <strong>對照提醒：</strong>官方答案 C 僅供對照；來源查核日期 2026-11-26。
+          </div>
+        </div>
+      </article>
+
+      <div class="col-arrow" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <article class="stage-col">
+        <header class="stage-head head-amber">
+          <h2>階段 5：執行（Execution）作答 SOP</h2>
+          <p>（五步作答順序）</p>
+        </header>
+        <div class="steps-card">
+          <div class="steps-stack">
+            <div class="step-item">
+              <div class="step-head"><span class="step-num">1</span><strong>圈出題幹判準</strong></div>
+              <span class="step-detail">題幹要求：上下文與註解的智慧化建議、人工審查與測試；先分辨正向選最適或負向選「不屬於／有誤」。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>下一步</span>
+            </div>
+            <div class="step-item">
+              <div class="step-head"><span class="step-num">2</span><strong>先寫下正解定義</strong></div>
+              <span class="step-detail">(C) 官方文件：Copilot 以程式碼上下文與註解產生建議；《Review AI-generated code》要求功能檢查、審查與測試後才採用；同時掌握「能力…</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>下一步</span>
+            </div>
+            <div class="step-item">
+              <div class="step-head"><span class="step-num">3</span><strong>逐一刪去錯項</strong></div>
+              <span class="step-detail">錯項：A 過度自動化迷思、B 能力低估、D 面向偏移；理由見階段 2 紅框。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>下一步</span>
+            </div>
+            <div class="step-item">
+              <div class="step-head"><span class="step-num">4</span><strong>核對公開依據</strong></div>
+              <span class="step-detail">查核 docs.github.com、github.com、visualstudio.microsoft.com 的公開定義，確認推論與來源一致。</span>
+            </div>
+            <div class="step-down" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>下一步</span>
+            </div>
+            <div class="step-item">
+              <div class="step-head"><span class="step-num">5</span><strong>選定正解並記易錯點</strong></div>
+              <span class="step-detail">正解 (C)；易錯點：把「A 自動產生完整系統、免調整即上線」誤判為正解（實為過度自動化迷思）。</span>
+            </div>
+
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="loop-panel" id="feedback-loop" aria-label="反饋迴路圖：查證結果回到下一題的判準">
+      <div class="loop-panel-head">
+        <h2>反饋迴路圖：作答後如何修正下一次判準</h2>
+        <p>階段 5 作答 → 查證對照 → 回到階段 1 重新讀題</p>
+      </div>
+      <div class="loop-track">
+        <div class="loop-node"><strong><span class="loop-node-tag">步驟 A</span>作答（階段 5）</strong>依五步 SOP 選定正解 (C)：官方文件：Copilot 以程式碼上下文與註解產生建議；《Review AI-generated code》要求功能檢查、審查與測試後才採用；同…</div>
+        <div class="loop-arrow"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><path d="M2 9 H24 M18 3 L26 9 L18 15" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>查證</span></div>
+        <div class="loop-node"><strong><span class="loop-node-tag">步驟 B</span>對照公開依據（階段 3–4）</strong>查核 docs.github.com、github.com、visualstudio.microsoft.com 的定義與來源，確認結論「故 C 正確」。</div>
+        <div class="loop-arrow"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><path d="M2 9 H24 M18 3 L26 9 L18 15" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>檢討</span></div>
+        <div class="loop-node"><strong><span class="loop-node-tag">步驟 C</span>修正判準（回到階段 1）</strong>記下易錯點「把「A 自動產生完整系統、免調整即上線」誤判為正解（實為過度自動化迷思）」與關鍵字「上下文與註解的智慧化建議、人工審查與測試」，下一題先排除同類干擾。</div>
+      </div>
+      <div class="loop-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>↺ 回饋迴路：查證結果 → 修正判準 → 回到階段 1（Step 1），下一次作答更快鎖定正解。</span></div>
+    </section>
+
+
+    <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
+      <article class="foot-card">
+        <header class="foot-head">初級 115.4-2.第二科.(32) 能力範疇評估</header>
+        <div class="foot-body">
+          <p><strong>考題編號：</strong>初級 115.4-2.第二科.(32)</p>
+          <p><strong>官方答案對照：</strong>(C)</p>
+          <p><strong>評定等級：</strong>【初級偏中級】</p>
+          <p><strong>評估理由：</strong>A 明顯錯誤，但 B、D 都帶有部分正確成分，需比較「哪個最完整正確」，比單純定義題多一層判斷。</p>
+          <p><strong>詳細理由說明：</strong></p>
+<ol class="reason-list"><li>概念定義與辨識：A 明顯錯誤，但 B、D 都帶有部分正確成分，需比較「哪個最完整正確」，比單純定義題多一層判斷</li><li>解題程序與推演：本題只需逐項比對定義與知識來源，不涉及公式計算或程式實作。</li><li>AI 應用規劃能力：核心判準為「上下文與註解的智慧化建議、人工審查與測試、GitHub Copilot 官方《Review AI-generated code》」，屬初級偏中級範圍的技術選型判斷。</li></ol>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">題目設計目的說明與確定關鍵字</header>
+        <div class="foot-body">
+          <p><strong>題目設計目的／動機：</strong>檢驗考生對 AI 程式設計助手的正確定位——既認識其上下文驅動的實用性，也牢記「生成結果仍需審查與測試」的治理要求；B 與 D 做為「部分正確但不精確」的干擾項，提高鑑別度。</p>
+          <p><strong>確定關鍵字：</strong></p>
+          <div class="tag-row">
+            <span class="hash-tag">#AI程式設計助手</span>
+            <span class="hash-tag">#GitHubCopilot</span>
+            <span class="hash-tag">#Cursor</span>
+            <span class="hash-tag">#人為審查</span>
+            <span class="hash-tag">#上下文建議</span>
+            <span class="hash-tag">#ReviewAIGeneratedCode</span>
+            <span class="hash-tag">#初級第二科</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="foot-card">
+        <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
+        <div class="foot-body">
+          <p class="src-note">誠實標註：AI 程式設計助手沒有單一 inventor；此處以 GitHub／Microsoft 官方文件做為代表來源，不把任何個人寫成唯一發明人。</p>
+          <div class="src-item">
+            <strong>審查 AI 生成程式碼</strong><br>
+            GitHub Docs《Review AI-generated code》（查核 2026-11-26）<br>
+            <em>設計目的：</em>指導開發者對 Copilot 生成內容做功能檢查、安全與品質審查
+          </div>
+          <div class="src-item">
+            <strong>上下文與註解驅動建議</strong><br>
+            GitHub《GitHub Copilot》產品頁；Coursera《How to Use GitHub Copilot》（查核 2026-11-26）<br>
+            <em>設計目的：</em>Copilot 以自然語言與公開程式碼訓練，依編輯器內上下文與註解給出建議
+          </div>
+          <div class="src-item">
+            <strong>覆蓋開發流程</strong><br>
+            GitHub《Copilot：AI coding agent》（查核 2026-11-26）<br>
+            <em>設計目的：</em>從 open issue 到審查、合併 PR 皆可利用 Copilot，支援跨步驟流程
+          </div>
+          <div class="src-item">
+            <strong>人為把關</strong><br>
+            GitHub 社群指引（查核 2026-11-26）<br>
+            <em>設計目的：</em>使用者須遵循授權規則並審查 AI 生成內容的偏見，不可盲從
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
