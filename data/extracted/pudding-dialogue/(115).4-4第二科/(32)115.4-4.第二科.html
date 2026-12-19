@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第二科 第32題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第二科 第32題<br>AI防護工具權限</h1>
+<div class="q"><b>題目：</b>某醫療院所的AI助理僅需查詢衛教資料，但後端同時開放了病歷查詢與修改工具。院方雖在系統提示（System Prompt）中規定不得修改病歷，測試人員仍能在使用者提示詞中，以不同說法要求AI修改病歷，使系統呼叫修改工具。若要以AI防護機制（AI guardrails）直接降低此風險，下列哪一項設計最適當？<br>(A) 增加禁止修改病歷的提示與拒答範例，但保留查詢及修改工具的完整權限；<br>(B) 在工具權限層停用病歷修改功能，只允許AI助理呼叫病歷查詢工具；<br>(C) 在病歷修改工具呼叫前增加第二層模型檢查，判斷使用者要求是否符合系統提示規範；<br>(D) 降低模型回覆的隨機性與長度，但維持查詢及修改工具的原有權限<br><span class="ans">正解：(B) 在工具權限層停用病歷修改功能，只允許AI助理呼叫病歷查詢工具；</span></div>
+<div class="chat">
+<div class="s">系統提示寫了不准改病歷，為什麼還被繞過？</div>
+<div class="p"><b>布丁：</b>提示是軟約束，會被不同說法繞過。正解 <b>B</b>：在<b>工具權限層停用修改功能</b>，只允許查詢。門鎖起來比貼告示可靠。</div>
+<div class="s">A、C、D呢？</div>
+<div class="p"><b>布丁：</b>A加更多提示範例，權限還在就有風險；C第二層模型檢查仍可能被繞過，不如直接不給權限；D調隨機性與長度，與權限無關。</div>
+<div class="s">原則？</div>
+<div class="p"><b>布丁：</b><b>最小權限原則</b>：用不到的工具就不要開放。Guardrails最硬的一層是權限控制。</div>
+</div>
+<div class="mnemonic">口訣：口訣：不用提示擋，用權限直接關。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 32 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 10 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(31)115.4-4.第二科.html">← 上一題</a><a href="(33)115.4-4.第二科.html">下一題 →</a></div>
+</div></body></html>

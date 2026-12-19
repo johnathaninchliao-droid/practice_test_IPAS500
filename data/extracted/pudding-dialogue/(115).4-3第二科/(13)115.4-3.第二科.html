@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-3次 第二科 第13題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-3次 第二科 第13題<br>視覺+RAG架構</h1>
+<div class="q"><b>題目：</b>某溫室農場已收集大量害蟲影像資料，並建立害蟲種類及對應防治方法的知識庫。農場希望建置一套AI系統，除了能辨識害蟲種類，還能依據知識庫提供最新的防治建議，並能引用知識來源作為依據，以降低生成不實資訊的風險。下列何者為最適合的系統架構？<br>(A) 採用具備影像理解能力的多模態大型語言模型，將害蟲影像及相關知識內容一併提供給模型，由模型一次完成辨識與防治建議；<br>(B) 以電腦視覺模型辨識害蟲種類，再透過檢索增強生成（RAG）檢索知識庫，最後由大型語言模型根據檢索內容產生防治建議；<br>(C) 以電腦視覺模型辨識害蟲種類，再交由大型語言模型依預訓練知識直接產生防治建議，不再查詢農場知識庫；<br>(D) 將農場知識庫用於微調（Fine-tuning）大型語言模型，使模型直接學習防治知識，推論時不再檢索知識庫<br><span class="ans">正解：(B) 以電腦視覺模型辨識害蟲種類，再透過檢索增強生成（RAG）檢索知識庫，最後由大型語言模型根據檢索內容產生防治建議；</span></div>
+<div class="chat">
+<div class="s">辨識害蟲又要依知識庫給最新防治建議、還要引用來源，怎麼組？</div>
+<div class="p"><b>布丁：</b>眼睛負責看、圖書館負責查、嘴巴負責講。<b>正解 B</b>：電腦視覺辨識種類，RAG 檢索知識庫，LLM 依檢索內容生成建議並引用來源。</div>
+<div class="s">直接把影像和知識都丟給多模態模型不行嗎？</div>
+<div class="p"><b>布丁：</b>A 一次全包，知識更新與引用依據都不可靠；C 不查知識庫、靠預訓練知識，易過時又幻覺；D 微調把知識烙進權重，更新慢且無法引用出處。題目要「最新＋引用」，就是 RAG 的主場。</div>
+<div class="s">看到引用來源就想到？</div>
+<div class="p"><b>布丁：</b>RAG。能查、能引、能更新。</div>
+</div>
+<div class="mnemonic">口訣：辨識靠視覺，最新建議靠 RAG 引用。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-3 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 13 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 4 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(12)115.4-3.第二科.html">← 上一題</a><a href="(14)115.4-3.第二科.html">下一題 →</a></div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-3次 第二科 第24題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-3次 第二科 第24題<br>Reranker重排序</h1>
+<div class="q"><b>題目：</b>某企業「人資AI助理」採檢索增強生成（RAG）技術，系統會先檢索前10筆相關規章，再由其中排序最前面的3筆文件提供大型語言模型（LLM）作為回答依據。員工查詢「留職停薪規定」時，AI遺漏了所屬部門最新補充規定。技術團隊確認該規定已成功檢索，但排序第8名，因此未被優先提供給大型語言模型作為回答依據。在不重新訓練模型、不重新建立向量資料庫的前提下，應優先導入下列何種元件改善此問題？<br>(A) 查詢擴展器（Query Expansion），自動加入同義詞或相關關鍵字擴展查詢內容，以提高相關文件被檢索到的機率；<br>(B) 文本切分器（Text Splitter），將長篇規章拆分成較小段落，以利建立文件索引；<br>(C) 重排序器（Reranker），重新評估初步檢索結果的相關性，將最相關的文件優先提供大型語言模型（LLM）參考；<br>(D) 語意快取器（Semantic Cache），儲存常見查詢與AI回覆，遇到語意相近的問題時直接回傳先前結果，以降低運算成本與回應時間<br><span class="ans">正解：(C) 重排序器（Reranker），重新評估初步檢索結果的相關性，將最相關的文件優先提供大型語言模型（LLM）參考；</span></div>
+<div class="chat">
+<div class="s">正確文件檢索到了卻排第8名，沒被送給LLM，怎麼改善？</div>
+<div class="p"><b>布丁：</b>初選入圍十名，再請評審重新排名，把最好的推到前面。<b>正解 C</b>：重排序器 Reranker 重新評估相關性，讓最相關文件優先提供給 LLM。</div>
+<div class="s">查詢擴展不是也能提高檢索率嗎？</div>
+<div class="p"><b>布丁：</b>A 解決「找不到」，但本題已經找到了、是排序問題；B 文本切分是建索引階段的事；D 語意快取省成本，不改善排序。先診斷：找不到還是排太後？</div>
+<div class="s">所以RAG問題要先分階段？</div>
+<div class="p"><b>布丁：</b>對，檢索、排序、生成，哪段出問題補哪段。</div>
+</div>
+<div class="mnemonic">口訣：找到卻排太後，請 Reranker 重排。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-3 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 24 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 8 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(23)115.4-3.第二科.html">← 上一題</a><a href="(25)115.4-3.第二科.html">下一題 →</a></div>
+</div></body></html>

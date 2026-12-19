@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第15題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第15題<br>KNN多數決</h1>
+<div class="q"><b>題目：</b>某模型使用K-近鄰演算法（KNN）進行分類，K設為3。一筆新的測試資料輸入後，與其最接近的3筆資料的類別如下：鄰近樣本1：類別A；鄰近樣本2：類別B；鄰近樣本3：類別A。請問模型會將這筆資料預測為哪一類別？<br>(A) 類別A；<br>(B) 類別B；<br>(C) 類別A與B各一半，無法分類；<br>(D) 類別A或B，視距離遠近加權而定<br><span class="ans">正解：(A) 類別A；</span></div>
+<div class="chat">
+<div class="s">K=3，鄰居是 A、B、A，選誰？</div>
+<div class="p"><b>布丁：</b>KNN 就是找最近鄰居投票，3 票裡 A 有 2 票、B 有 1 票。</div>
+<div class="s">類別 A，選 A？</div>
+<div class="p"><b>布丁：</b><b>正解 A 類別 A。</b>B 只有 1 票；C 說各一半錯，2 比 1 不是平手；D 說視距離加權，題目沒給加權設定，基本 KNN 用多數決。A 勝出。</div>
+<div class="s">K 為什麼常設奇數？</div>
+<div class="p"><b>布丁：</b>二分類時避免平手。變形題若給距離權重，才需要加權計算。</div>
+</div>
+<div class="mnemonic">口訣：口訣：KNN 鄰居投票，多數贏。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 15 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 3 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (A)。</div>
+<div class="nav"><a href="(14)114.4-4.第一科.html">← 上一題</a><a href="(16)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

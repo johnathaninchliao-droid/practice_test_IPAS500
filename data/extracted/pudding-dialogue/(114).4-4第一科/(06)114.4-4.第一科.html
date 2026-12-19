@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第6題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第6題<br>Lasso稀疏解</h1>
+<div class="q"><b>題目：</b>在Lasso模型中，L1正則化（Regularization）導致參數收斂為零的原因為何？<br>(A) L1正則化忽略目標變數；<br>(B) L1對梯度有平滑作用；<br>(C) L1對大係數懲罰較強，促使稀疏解；<br>(D) L1會轉換損失函數為非凸形<br><span class="ans">正解：(C) L1對大係數懲罰較強，促使稀疏解；</span></div>
+<div class="chat">
+<div class="s">Lasso 為什麼能把參數變成零？</div>
+<div class="p"><b>布丁：</b>L1 懲罰是權重<b>絕對值</b>，在零點有尖角，優化時很容易正好落在零，不重要的特徵就被淘汰，形成稀疏解。哪個選項最接近？</div>
+<div class="s">C，對大係數懲罰較強、促使稀疏？</div>
+<div class="p"><b>布丁：</b><b>正解 C。</b>A 錯，L1 沒忽略目標變數，仍在最小化預測誤差；B 錯，L1 在零點不可微、不是平滑作用，平滑較像 L2；D 錯，L1 懲罰本身是凸的，不會把問題變非凸。依題庫，C 的懲罰促使稀疏解。</div>
+<div class="s">那 L2 為什麼很少剛好零？</div>
+<div class="p"><b>布丁：</b>L2 用平方，越接近零懲罰梯度越小，像煞車放鬆；L1 像固定力道推到零。變形題問特徵選擇選 Lasso。</div>
+</div>
+<div class="mnemonic">口訣：口訣：L1 尖角卡零點，稀疏自然來。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 6 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 1 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(05)114.4-4.第一科.html">← 上一題</a><a href="(07)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

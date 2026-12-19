@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第33題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第33題<br>異常偵測自編碼器</h1>
+<div class="q"><b>題目：</b>在工業物聯網架構中，進行設備預測性維護（Predictive Maintenance）時，若面對異常事件發生頻率極低、樣本高度不平衡的時間序列資料，下列哪一種方法最能兼顧模型穩定性與異常偵測效能？<br>(A) 將每筆異常事件資料複製多次以提升模型對異常的辨識敏感度，搭配全序列訓練模型（如LSTM）；<br>(B) 對時間序列進行差分與標準化後，使用傳統監督式學習模型（如SVM）進行分類訓練；<br>(C) 使用經過時間序列特化的SMOTE技術生成異常樣本，以平衡異常與正常資料比例；<br>(D) 採用基於重建誤差的自編碼器模型（Sequence-to-Sequence Autoencoder）進行異常偵測，並僅使用正常資料進行訓練<br><span class="ans">正解：(D) 採用基於重建誤差的自編碼器模型（Sequence-to-Sequence Autoencoder）進行異常偵測，並僅使用正常資料進行訓練</span></div>
+<div class="chat">
+<div class="s">異常極少、樣本不平衡，預測維護用什麼？</div>
+<div class="p"><b>布丁：</b>異常太少學不穩，不如只學<b>正常長什麼樣</b>；重建誤差大，就是異常。像只記正常心跳，怪節奏立刻發現。</div>
+<div class="s">D 自編碼器只用正常資料訓練、看重建誤差？</div>
+<div class="p"><b>布丁：</b><b>正解 D。</b>A 複製異常易過擬合且不穩；B 傳統 SVM 分類受不平衡與時序特性限制；C SMOTE 生成時序異常易失真。D 以正常資料建模最穩健。</div>
+<div class="s">為什麼不用複製異常湊平衡？</div>
+<div class="p"><b>布丁：</b>複製同一異常模型會背答案，泛化差。變形題看到異常極稀少，想正常建模/重建誤差。</div>
+</div>
+<div class="mnemonic">口訣：口訣：異常太少學正常，重建誤差抓異常。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 33 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 8 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (D)。</div>
+<div class="nav"><a href="(32)114.4-4.第一科.html">← 上一題</a><a href="(34)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

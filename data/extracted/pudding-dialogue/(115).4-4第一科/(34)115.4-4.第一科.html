@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第一科 第34題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第一科 第34題<br>遞迴語言模型RLM</h1>
+<div class="q"><b>題目：</b>某金融機構需運用大型語言模型分析長度遠超過上下文視窗（Context Window）的多年年報，評估採用遞迴語言模型（Recursive Language Models, RLM）推論策略。下列何者最能說明其處理長篇內容的方式？<br>(A) 將長篇內容存放於模型外部，由模型撰寫程式檢視並切分所需片段，將子任務依序處理，最後整合結果；<br>(B) 將長篇內容建立向量索引，依語意相似度檢索相關段落，再由模型直接產生最終答案；<br>(C) 調整模型的注意力機制與位置編碼，擴大模型單次推論可直接讀取的上下文視窗；<br>(D) 使用長篇內容重新訓練模型，將文件知識寫入模型參數後，再由模型回答相關問題<br><span class="ans">正解：(A) 將長篇內容存放於模型外部，由模型撰寫程式檢視並切分所需片段，將子任務依序處理，最後整合結果；</span></div>
+<div class="chat">
+<div class="s">文件遠超上下文視窗，RLM怎麼處理長篇年報？</div>
+<div class="p"><b>布丁：</b>RLM像把整套書放在桌外，模型<b>寫程式去翻、切分、派子任務</b>，處理完再整合，不硬塞進一次閱讀。</div>
+<div class="s">所以A外部存放、程式檢視切分、子任務依序處理再整合？</div>
+<div class="p"><b>布丁：</b>正解<b>A</b>。B向量索引語意檢索是RAG的做法；C改注意力擴大視窗是架構改造，不是RLM策略。</div>
+<div class="s">D用長文重訓把知識寫進參數？</div>
+<div class="p"><b>布丁：</b>D是訓練，不是推論策略，還慢又貴。分清：<b>RAG先檢索，RLM程式化分解遞迴處理</b>。</div>
+</div>
+<div class="mnemonic">口訣：RLM放外部、寫程式、拆子題。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 34 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 9 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (A)。</div>
+<div class="nav"><a href="(33)115.4-4.第一科.html">← 上一題</a><a href="(35)115.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

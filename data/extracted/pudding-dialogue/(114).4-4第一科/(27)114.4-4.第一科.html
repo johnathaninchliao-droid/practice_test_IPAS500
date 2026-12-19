@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第27題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第27題<br>模型剪枝</h1>
+<div class="q"><b>題目：</b>在大型Transformer模型的效能優化過程中，常見的方法之一是「剪枝（Pruning）」。下列哪一項最符合該方法的核心概念？<br>(A) 將模型中所有權重按比例縮小，使其值更接近零，以降低計算量；<br>(B) 移除模型中影響較小或冗餘的部分權重參數，以減少模型大小並提升推理效率；<br>(C) 在訓練時僅更新部分權重而將其他權重凍結，從而減少需要調整的參數數量；<br>(D) 根據注意力分數動態跳過處理部分輸入Token，以減少每次前向傳播的計算<br><span class="ans">正解：(B) 移除模型中影響較小或冗餘的部分權重參數，以減少模型大小並提升推理效率；</span></div>
+<div class="chat">
+<div class="s">剪枝是在剪什麼？</div>
+<div class="p"><b>布丁：</b>像修剪盆栽，剪掉不重要枝葉，樹還活著但更輕。模型移除冗餘權重，變小變快。</div>
+<div class="s">B 移除影響小或冗餘權重？</div>
+<div class="p"><b>布丁：</b><b>正解 B。</b>A 把所有權重按比例縮小較像量化/縮放概念，不是剪枝；C 凍結部分權重是微調策略；D 跳過 Token 是動態推理/稀疏注意力方向。B 才是移除冗餘參數。</div>
+<div class="s">剪枝和量化差在哪？</div>
+<div class="p"><b>布丁：</b>剪枝是<b>拿掉</b>參數，量化是把數值精度變低。變形題看到移除冗餘就選剪枝。</div>
+</div>
+<div class="mnemonic">口訣：口訣：剪枝剪冗餘，模型輕又快。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 27 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 6 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(26)114.4-4.第一科.html">← 上一題</a><a href="(28)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

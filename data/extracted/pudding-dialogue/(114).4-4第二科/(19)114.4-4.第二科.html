@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第二科 第19題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第二科 第19題<br>意圖分類錯誤診斷</h1>
+<div class="q"><b>題目：</b>某醫院導入了一套智慧系統，由三個模組構成：語音辨識（ASR） →語言模型生成（LLM） →查詢醫療資料庫API。近期發現部分查詢結果錯誤，例如醫師詢問「術後復健流程」時，系統卻誤判為要查詢「術前注意事項」，因此查詢到錯誤的文件。經檢查已排除語音辨識的錯誤，下列何者最可能是造成查詢錯誤的來源？<br>(A) 醫療資料庫API對應規則設計不清，造成意圖映射模糊；<br>(B) LLM的Prompt缺乏明確指示，導致語意分類判斷錯誤；<br>(C) 查詢API回傳速度過慢，影響系統處理正確性；<br>(D) LLM未經醫療領域微調，難以正確理解專業性詞彙<br><span class="ans">正解：(B) LLM的Prompt缺乏明確指示，導致語意分類判斷錯誤；</span></div>
+<div class="chat">
+<div class="s">ASR 沒錯，醫師問術後復健卻查到術前注意，錯在哪一環？</div>
+<div class="p"><b>布丁：</b>流程是聽懂→理解意圖→查資料。聽沒錯，查到錯文件，代表<b>理解意圖那步分錯類</b>，多半是 Prompt 沒講清分類邊界。</div>
+<div class="s">B：Prompt 缺明確指示、語意分類錯誤？</div>
+<div class="p"><b>布丁：</b><b>正解 B</b>。A API 對應規則不清是次選，但題幹指向 LLM 誤判意圖；C 回傳速度慢影響快慢不影響對錯；D 未經醫療微調是泛用理由，術前術後是基本語意區分，提示寫清即可。</div>
+<div class="s">診斷題怎麼下手？</div>
+<div class="p"><b>布丁：</b>沿管線逐段排除：已排除 ASR，就看<b>LLM 意圖判斷</b>，別跳去怪速度。</div>
+</div>
+<div class="mnemonic">口訣：聽對查錯，意圖先查 Prompt。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 19 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃(當次試題公告114_20251226000507.pdf，第 5 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(18)114.4-4.第二科.html">← 上一題</a><a href="(20)114.4-4.第二科.html">下一題 →</a></div>
+</div></body></html>

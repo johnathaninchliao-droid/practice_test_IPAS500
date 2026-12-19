@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第34題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第34題<br>欄位語義合併</h1>
+<div class="q"><b>題目：</b>在零售業進行客戶行為分析時，資料倉儲中發現多個欄位儲存相同的購買金額資訊（例如：amount_usd、total_price、transaction_value），但其單位、命名慣例及格式不一致，進而導致特徵工程階段混淆模型輸入。針對此種跨欄位語義重疊與結構冗餘問題，下列哪一種資料處理策略最合適且具實務可行性？<br>(A) 利用資料探勘技術自動選擇資料集中對目標變數最敏感的欄位，其他欄位捨棄即可，避免過度清理干擾原始結構；<br>(B) 保留所有相似欄位，交由高階模型（如Gradient Boosting或Deep Learning）自動學習特徵關聯，無需手動處理；<br>(C) 建立欄位命名標準，統一金額單位與格式，進行欄位正規化與語義合併，減少重複資訊影響特徵重要性估計；<br>(D) 將重複欄位視為類別欄位，進行One-hot編碼（One -hot encoding）後輸入模型，以避免數值誤導模型學習過程<br><span class="ans">正解：(C) 建立欄位命名標準，統一金額單位與格式，進行欄位正規化與語義合併，減少重複資訊影響特徵重要性估計；</span></div>
+<div class="chat">
+<div class="s">金額欄位三個名字、單位格式不一，怎麼辦？</div>
+<div class="p"><b>布丁：</b>先統一字典：同一個意思只留一套命名、單位、格式，模型才不會把同一筆錢看成三種東西。</div>
+<div class="s">C 建立命名標準、統一單位格式、語義合併？</div>
+<div class="p"><b>布丁：</b><b>正解 C。</b>A 只挑最敏感欄位捨棄其他，未解決語義與單位問題；B 全保留交模型自動學，冗餘會干擾重要性估計；D 把金額當類別 One-hot 會失去數值意義。C 是實務正解。</div>
+<div class="s">這屬於什麼問題？</div>
+<div class="p"><b>布丁：</b>資料治理與欄位正規化。變形題看到同義欄位、格式不一致，先統一標準。</div>
+</div>
+<div class="mnemonic">口訣：口訣：同義欄位先合併，單位格式要統一。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 34 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 8 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(33)114.4-4.第一科.html">← 上一題</a><a href="(35)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

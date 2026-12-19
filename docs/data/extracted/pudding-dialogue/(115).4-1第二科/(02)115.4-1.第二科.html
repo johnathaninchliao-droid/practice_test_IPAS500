@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-1次 第二科 第2題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-1次 第二科 第2題<br>LoRA 與 PEFT</h1>
+<div class="q"><b>題目：</b>在進行大型語言模型(LLM)企業專屬知識的Fine-tuning時，若內部GPU運算資源與記憶體嚴重受限，下列哪一種參數高效微調（PEFT, Parameter Efficient Fine-Tuning）技術最能在維持模型效能的前提下，顯著降低需更新的參數數量？<br>(A) 知識蒸餾（Knowledge Distillation）；<br>(B) 提示詞工程（Prompt Engineering）；<br>(C) 梯度凍結（Gradient Freezing）；<br>(D) 低秩適配（Low-Rank Adaptation）<br><span class="ans">正解：(D) 低秩適配（Low-Rank Adaptation）</span></div>
+<div class="chat">
+<div class="s">GPU 和記憶體都很少，Fine-tuning 怎麼還做得下去？</div>
+<div class="p"><b>布丁：</b>像不重蓋整棟房子，只加一層可拆的隔間。<b>正解是 D，低秩適配 LoRA</b>：凍結大部分原模型，只訓練少量低秩參數，是典型的<b>參數高效微調 PEFT</b>。</div>
+<div class="s">那其他三個選項為什麼錯？考試時我常被它們騙。</div>
+<div class="p"><b>布丁：</b>A 知識蒸餾是讓小模型學大模型，不是 PEFT 微調法；B Prompt Engineering 不更新參數，談不上降低需更新參數；C 梯度凍結只是不更新某些部分，不是題目要的代表性 PEFT 技術。</div>
+<div class="s">這題的陷阱在哪？我下次怎麼秒判？</div>
+<div class="p"><b>布丁：</b>看到「資源受限＋降低需更新參數＋維持效能」，直接聯想 <b>LoRA</b>。</div>
+<div class="s">如果題目換個問法，我要怎麼應變？</div>
+<div class="p"><b>布丁：</b>變形題若問把大模型壓成小模型上線，才是蒸餾；問少量參數微調，就是 LoRA。 最後記住：<b>口訣：資源少、參數少，LoRA 貼一小片就好。</b></div>
+</div>
+<div class="mnemonic">口訣：口訣：資源少、參數少，LoRA 貼一小片就好。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-1 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 2 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 1 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (D)。</div>
+<div class="nav"><a href="(01)115.4-1.第二科.html">← 上一題</a><a href="(03)115.4-1.第二科.html">下一題 →</a></div>
+</div></body></html>

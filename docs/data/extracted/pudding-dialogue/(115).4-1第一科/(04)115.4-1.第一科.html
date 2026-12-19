@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-1次 第一科 第4題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-1次 第一科 第4題<br>離群值處理</h1>
+<div class="q"><b>題目：</b>某保險公司建立AI理賠金額預測模型。歷史理賠資料經檢定後呈近似常態分佈，但仍存在少數極端高額案件。資料科學團隊在不破壞整體分佈特性的前提下，規劃進行離群值處理。下列何者最不適當？<br>(A) 依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值；<br>(B) 採用截尾（Trimming）處理極端值，以提升模型穩定性；<br>(C) 使用One-hot編碼（One-hot Encoding）將離群值轉換為類別特徵以改善數值穩定性；<br>(D) 結合領域知識評估其合理性，再決定保留或修正<br><span class="ans">正解：(C) 使用One-hot編碼（One-hot Encoding）將離群值轉換為類別特徵以改善數值穩定性；</span></div>
+<div class="chat">
+<div class="s">理賠金額有少數極端高額，One-hot為什麼最不適當？</div>
+<div class="p"><b>布丁：</b>離群值是數值太極端，像班上一個身高特別高的人，要先判斷是真高還是量錯。正解 <b>C</b>：One-hot是把類別變成0/1欄位，不能處理連續金額的極端值穩定性。</div>
+<div class="s">截尾把極端值切掉，不會破壞分佈嗎？</div>
+<div class="p"><b>布丁：</b>題目說不破壞整體特性前提下規劃，B截尾是常見作法之一；A先用Z-score或IQR評估再決定，合理；D結合領域知識判斷高額理賠是否真實，也合理。只有C用錯工具：類別編碼治不了數值極端。</div>
+<div class="s">如果欄位是「理賠類型」這種類別呢？</div>
+<div class="p"><b>布丁：</b>那One-hot就上場了。先分清欄位是數值還是類別，再選工具。</div>
+</div>
+<div class="mnemonic">口訣：口訣：數值極端先評估，類別編碼用One-hot。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-1 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 4 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 1 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(03)115.4-1.第一科.html">← 上一題</a><a href="(05)115.4-1.第一科.html">下一題 →</a></div>
+</div></body></html>

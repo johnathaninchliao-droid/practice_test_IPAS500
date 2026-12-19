@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第一科 第7題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第一科 第7題<br>結構化資料設計</h1>
+<div class="q"><b>題目：</b>某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？<br>(A) 每筆資料固定記錄設備編號與時間，各感測器的量測結果則以「類型：數值」格式集中存於同一文字欄位；<br>(B) 每筆資料固定記錄設備編號、時間、感測器類型與量測值，不同設備皆使用相同欄位定義；<br>(C) 每筆資料固定記錄設備編號、時間及完整JSON內容，由各設備自行決定其中的感測器名稱與資料層級；<br>(D) 每筆紀錄保存設備編號與時間，實際量測結果則以不同設備產生的紀錄檔附件保存<br><span class="ans">正解：(B) 每筆資料固定記錄設備編號、時間、感測器類型與量測值，不同設備皆使用相同欄位定義；</span></div>
+<div class="chat">
+<div class="s">設備資料要直接依編號、時間、感測器類型篩選和算平均，哪種設計最好？</div>
+<div class="p"><b>布丁：</b>想像Excel每一欄只放一種東西：編號一欄、時間一欄、類型一欄、數值一欄，篩選加總都直接。</div>
+<div class="s">所以B，每筆固定欄位、定義一致？</div>
+<div class="p"><b>布丁：</b>正解<b>B</b>。A把類型和數值塞同一文字欄，還要再解析；C的JSON各設備自訂名稱層級，欄位不統一。</div>
+<div class="s">D用附件保存紀錄檔，不也保存完整？</div>
+<div class="p"><b>布丁：</b>D錯在附件還要打開解析，不能直接查詢統計。題目關鍵「不需再解析欄位內容」，就選<b>標準化結構欄位</b>。</div>
+</div>
+<div class="mnemonic">口訣：一欄一義、格式統一，查詢才直接。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 7 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 2 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(06)115.4-4.第一科.html">← 上一題</a><a href="(08)115.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>
