@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第37題<br>時間序列抽樣</h1>
 <div class="q"><b>題目：</b>某金融科技公司在利用歷史交易資料建立風險控管模型時，嘗試推估整體詐騙交易比例。近期發現，樣本間存在明顯的時間序列相關性，導致模型在實際偵測新交易時誤判率升高。若希望同時改善詐騙比例推估的準確性並提升模型的穩健性，下列哪一種做法最為合適？<br>(A) 擴充樣本數量，以涵蓋更多潛在的詐騙型態，但維持既有的隨機抽樣方式不變；<br>(B) 採取時間序列敏感的抽樣策略，例如依據交易時間區間進行分層，以保存原始的時間結構特性；<br>(C) 將資料完全隨機打散，以降低序列相關性對模型訓練造成的影響；<br>(D) 在模型評估時，針對相鄰時間區段進行誤差合併，以便用整體估計方式修正詐騙比例<br><span class="ans">正解：(B) 採取時間序列敏感的抽樣策略，例如依據交易時間區間進行分層，以保存原始的時間結構特性；</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">為什麼隨機打散危險？</div>
 <div class="p"><b>布丁：</b>未來資料可能混進訓練，評估太樂觀。變形題看到時間序列，記得依時間切分。</div>
 </div>
-<div class="mnemonic">口訣：口訣：時間資料不洗牌，依時分層保結構。</div>
+<div class="mnemonic">口訣：時間資料不洗牌，依時分層保結構。</div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 37 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 9 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

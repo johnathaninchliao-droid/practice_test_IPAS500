@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第一科 第38題<br>上下文腐化</h1>
 <div class="q"><b>題目：</b>某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，期間多次更換目標客群、主題與文案限制。隨著舊版及新版要求持續累積，模型後續產出的企劃開始混用不同版本的設定，且遵循最新要求的能力下降。上述情形最適合以何種概念說明？<br>(A) 知識截止（Knowledge Cutoff），模型缺少訓練完成後的新資訊；<br>(B) 模型崩潰（Model Collapse），模型反覆使用合成資料進行訓練；<br>(C) 上下文腐化（Context Rot），累積的過時或衝突資訊干擾當前任務；<br>(D) 災難性遺忘（Catastrophic Forgetting），模型學習新任務後失去舊知識<br><span class="ans">正解：(C) 上下文腐化（Context Rot），累積的過時或衝突資訊干擾當前任務；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>D是微調學新任務忘舊知識，發生在訓練階段。本題沒重訓，只是<b>上下文累積過時衝突資訊</b>。解法是開新對話或整理摘要。</div>
 </div>
 <div class="mnemonic">口訣：舊指令堆滿桌，上下文腐化。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：上下文腐化（Context Rot），累積的過時或衝突資訊干擾當前任務；<br><b>網路查證另一說：</b>Context rot原定義是輸入token數增加時準確率/回憶力下降（Chroma 2025報告、Anthropic工程指南採用）；本題重點還包括過時/衝突指令干擾，亦可歸為context poisoning/指令衝突，非純長度效應。<br><b>差異說明：</b>官方C是四選項中唯一對應「上下文累積干擾」者，選答無誤；爭議在術語定義邊界與題幹情境不完全重合，且屬2025年後新詞、教材未定型。<br><b>布丁考場建議：</b>考場選C；區分：同對話累積干擾→context rot，學新任務忘舊知識→catastrophic forgetting，合成資料訓練退化→model collapse。<br><b>爭議程度：</b>低（新術語、定義邊界未定）<br><b>來源：</b><br>【術語彙編/教學網站】<a href="https://theaiengineering.com/glossary/context-rot" target="_blank" rel="noopener">https://theaiengineering.com/glossary/context-rot</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 38 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 10 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

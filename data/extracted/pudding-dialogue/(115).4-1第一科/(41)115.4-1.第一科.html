@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-1次 第一科 第41題<br>Flash Attention</h1>
 <div class="q"><b>題目：</b>在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率。關於Flash Attention的主要效益，下列敘述何者最正確？<br>(A) 透過忽略影響較小的注意力權重，減少模型需要計算的關聯數量，以降低運算成本；<br>(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改善速度與資源使用效率；<br>(C) 透過增加注意力計算的並行程度，使模型可同時處理更多注意力頭部；<br>(D) 透過將注意力結果暫存於高速快取記憶體，以避免重複計算造成延遲<br><span class="ans">正解：(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改善速度與資源使用效率；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">陷阱在哪？</div>
 <div class="p"><b>布丁：</b>名字有Flash就以為是快取或加速並行，記住關鍵是減少中間結果儲存。</div>
 </div>
-<div class="mnemonic">口訣：口訣：Flash Attention少搬中間結果，不是少算。</div>
+<div class="mnemonic">口訣：Flash Attention少搬中間結果，不是少算。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>B：透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改善速度與資源使用效率<br><b>網路查證另一說：</b>D 暫存高速快取避免重複計算（措辭接近但機制相反）<br><b>差異說明：</b>FlashAttention以tiling減少HBM讀寫、不物化N×N矩陣，反向甚至重算；D說暫存避免重複計算與實際重算策略不符。B正確。<br><b>布丁考場建議：</b>選減少中間結果儲存/記憶體讀寫；不選忽略權重（那是稀疏近似）。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【學術論文（arXiv）】<a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">https://arxiv.org/abs/2205.14135</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-1 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 41 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 10 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

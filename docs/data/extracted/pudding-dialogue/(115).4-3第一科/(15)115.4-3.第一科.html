@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-3次 第一科 第15題<br>k-匿名化</h1>
 <div class="q"><b>題目：</b>企業在公開去識別化的消費資料集前，為避免他人透過郵遞區號、性別等間接識別資訊交叉比對後重新識別特定個人身分，同時保留資料的分析價值，最適合採用下列哪一種隱私保護技術？<br>(A) 差分隱私（Differential Privacy）技術；<br>(B) 隨機抽樣（Random Sampling）技術；<br>(C) k-匿名化（k-Anonymity）技術；<br>(D) 密碼雜湊（Hashing）技術<br><span class="ans">正解：(C) k-匿名化（k-Anonymity）技術；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>對，<b>準識別符交叉比對 → k-匿名</b>；加雜訊防查詢推論 → 差分隱私，兩題常互為陷阱。</div>
 </div>
 <div class="mnemonic">口訣：藏進 k 人群，交叉也認不出。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C<br><b>網路查證另一說：</b>A 差分隱私在現代實務亦可主張，且 k-匿名有同質性/背景知識攻擊弱點<br><b>差異說明：</b>題幹準識別符交叉比對是 k-匿名教科書情境。但 k-匿名不防同質性攻擊（同組敏感值相同）與背景知識攻擊，無形式化保證；公開釋出統計/資料集時差分隱私常被視為更強標準。差別在釋出的是明細資料集（k-匿名）或查詢統計（差分隱私），題目未明言。<br><b>布丁考場建議：</b>選 C。看到郵遞區號＋性別等準識別符，iPAS 預期 k-匿名；差分隱私留給多次查詢加噪題。<br><b>爭議程度：</b>中（技術選型爭議）<br><b>來源：</b><br>【大學課程教材】<a href="https://web.cs.dal.ca/~rudzicz/Teaching/CSCI1109/2026/mod/1109-M59.html" target="_blank" rel="noopener">https://web.cs.dal.ca/~rudzicz/Teaching/CSCI1109/2026/mod/1109-M59.html</a><br>【百科/參考】<a href="https://en.wikipedia.org/wiki/K-anonymity" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/K-anonymity</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-3 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 15 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 5 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

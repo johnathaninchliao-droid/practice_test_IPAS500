@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第19題<br>召回率優先</h1>
 <div class="q"><b>題目：</b>某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲，但誤判了20張正常葉片為有害蟲，同時漏檢了10隻實際存在的害蟲。對於害蟲檢測這個關鍵任務，下列哪個評估指標最需要優先關注？<br>(A) 召回率（Recall）；<br>(B) 精確率（Precision）；<br>(C) 準確率（Accuracy）；<br>(D) F1分數（F1-Score）<br><span class="ans">正解：(A) 召回率（Recall）；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是誤判 20 張也很醒目；題幹說關鍵任務，先想漏檢代價。變形題若誤報成本極高，才優先精確率。</div>
 </div>
 <div class="mnemonic">口訣：怕漏抓看召回，怕誤報看精確。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>A：召回率（Recall）；<br><b>網路查證另一說：</b>優先Recall的前提是漏檢代價&gt;誤報代價，題幹未述；若誤噴農藥/誤判成本高則應重Precision，兩者兼重則F1（本題P=80%、R≈88.9%、F1≈84.2%）。指標優先序是業務代價問題，非由數字本身決定。<br><b>差異說明：</b>官方A預設「漏檢害蟲最嚴重」的常識情境，但題幹只給計數、未給代價，嚴格而言資訊不足以唯一決定，F1亦可辯護。<br><b>布丁考場建議：</b>考場選A：農業/醫療/安全情境預設漏檢代價高→Recall；除非題幹明說誤報代價高或兩者平衡，才改選Precision/F1。<br><b>爭議程度：</b>中（未給錯誤代價即定優先指標）<br><b>來源：</b><br>【教學網站】<a href="https://www.calibreos.com/learn/ml-evaluation" target="_blank" rel="noopener">https://www.calibreos.com/learn/ml-evaluation</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 19 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 5 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

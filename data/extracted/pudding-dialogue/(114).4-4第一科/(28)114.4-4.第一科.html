@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第28題<br>Transformer注意力瓶頸</h1>
 <div class="q"><b>題目：</b>對非常長的輸入序列進行推理（Inference）， Transformer模型推理的主要計算瓶頸通常是什麼？<br>(A) 模型輸出層產生文本的過程，因為每生成一個詞都必須重新訓練整個模型一次；<br>(B) 詞嵌入（Embedding）查找操作，因為其時間複雜度隨詞彙表大小指數級增長；<br>(C) Softmax函數的計算，因為對每個Token都需要執行繁重的運算；<br>(D) 自注意力層的計算和其記憶體使用，因為注意力矩陣的大小隨序列長度呈平方級增長<br><span class="ans">正解：(D) 自注意力層的計算和其記憶體使用，因為注意力矩陣的大小隨序列長度呈平方級增長</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">為什麼大家研究長上下文優化？</div>
 <div class="p"><b>布丁：</b>就是要降注意力成本。變形題看到序列長度平方，先選自注意力。</div>
 </div>
-<div class="mnemonic">口訣：口訣：注意力兩兩看，長度平方爆。</div>
+<div class="mnemonic">口訣：注意力兩兩看，長度平方爆。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D：自注意力層的計算和其記憶體使用，因為注意力矩陣的大小隨序列長度呈平方級增長<br><b>網路查證另一說：</b>須分prefill與decode：prefill自注意力計算量隨長度平方成長；逐字decode時每步只對KV cache做線性注意力，瓶頸常是讀取權重與KV cache的記憶體頻寬。且FlashAttention不把N×N注意力矩陣寫入HBM，記憶體可為線性。<br><b>差異說明：</b>官方D對prefill/標準實作大致正確，但把「注意力矩陣記憶體平方成長」講成推論通則，忽略KV cache與FlashAttention的現代實作。<br><b>布丁考場建議：</b>考場選D（平方成長是出題關鍵字）；實務/詳解補註prefill vs decode之分。<br><b>爭議程度：</b>中（推論階段未區分）<br><b>來源：</b><br>【技術文章】<a href="http://topicspectrum.com/research/Articles/research-inference-math/read/01_attention-and-kv-cache.html" target="_blank" rel="noopener">http://topicspectrum.com/research/Articles/research-inference-math/read/01_attention-and-kv-cache.html</a><br>【學術論文（NeurIPS 2022，NSF典藏）】<a href="https://par.nsf.gov/servlets/purl/10427604" target="_blank" rel="noopener">https://par.nsf.gov/servlets/purl/10427604</a></p><p><b>官方答案：</b>D：自注意力層的計算和其記憶體使用，因為注意力矩陣的大小隨序列長度呈平方級增長<br><b>網路查證另一說：</b>實務decode階段常受KV cache記憶體頻寬限制<br><b>差異說明：</b>官方D指prefill自注意力O(n²)；逐token decode時每步對KV cache為O(n)，瓶頸常轉為記憶體頻寬。題目未分prefill/decode，屬簡化。<br><b>布丁考場建議：</b>考場選自注意力平方級；詳解宜補prefill/decode區別，勿寫成所有推理皆平方。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【學術論文（arXiv）】<a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">https://arxiv.org/abs/2205.14135</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 28 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 6 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

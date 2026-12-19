@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-3次 第二科 第43題<br>越獄Jailbreak</h1>
 <div class="q"><b>題目：</b>某線上教育平台的AI助教系統，其系統提示詞（System Prompt）規定AI僅能回答課程相關問題，不得提供與課程無關的內容。某學生透過多次追問、情境設計與誘導式提問，使AI逐漸偏離原設定，開始回答與課程完全無關的問題。整個過程中，學生僅透過與AI的對話內容進行互動，未利用任何外部文件、網頁或第三方內容夾帶指令。請問此案例最符合下列何種情況？<br>(A) 少樣本提示（Few-Shot Prompting）；<br>(B) AI幻覺（Hallucination）；<br>(C) 資料外洩（Data Leakage）；<br>(D) 越獄（Jailbreak）<br><span class="ans">正解：(D) 越獄（Jailbreak）</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>系統提示強化、護欄監控與輸出檢查一起上。</div>
 </div>
 <div class="mnemonic">口訣：對話誘導叫越獄，文件夾帶叫注入。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D：越獄（Jailbreak）<br><b>網路查證另一說：</b>廣義亦可稱direct prompt injection<br><b>差異說明：</b>官方D jailbreak；與Q36對照，考題以『使用者對話誘導、無外部夾帶』區分。但依OWASP，jailbreak本為injection子集，邊界非絕對。<br><b>布丁考場建議：</b>無外部夾帶+誘導繞限制選jailbreak；有外部夾帶選間接injection。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【教學文件（二手，引OWASP/NIST）】<a href="https://lsquarem.com/docs/learn/security/prompt-injection-vs-jailbreak" target="_blank" rel="noopener">https://lsquarem.com/docs/learn/security/prompt-injection-vs-jailbreak</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-3 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 43 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 13 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

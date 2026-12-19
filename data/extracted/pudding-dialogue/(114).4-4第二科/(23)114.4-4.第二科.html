@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第二科 第23題<br>Zero-Shot 失敗情境</h1>
 <div class="q"><b>題目：</b>在應用零樣本提示（Zero-Shot Prompting）時，下列哪一種情境最可能因缺乏示範而失敗，出現語意錯誤或結構錯誤的輸出？<br>(A) 要求模型判斷一段影評文字的情感傾向；<br>(B) 要求模型將一段新聞摘要濃縮為一句話；<br>(C) 要求模型將一段繁體中文翻譯成英文；<br>(D) 要求模型從表格中擷取所有城市的最高氣溫<br><span class="ans">正解：(D) 要求模型從表格中擷取所有城市的最高氣溫</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>任務越<b>需要自訂格式與精確對齊</b>，零樣本越危險。</div>
 </div>
 <div class="mnemonic">口訣：格式越講究，越需要範例。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D：要求模型從表格中擷取所有城市的最高氣溫<br><b>網路查證另一說：</b>實務上加schema/structured output後表格擷取可很穩<br><b>差異說明：</b>相對情感/摘要/翻譯，表格擷取需精確欄位對應與格式，缺示範較易結構錯誤；但現代模型零樣本擷取並非必然失敗，屬相對比較。<br><b>布丁考場建議：</b>選最需精確結構對應者；勿把詳解寫成零樣本不能做擷取。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【學術論文（Nature Communications）】<a href="https://www.nature.com/articles/s41467-024-45914-8" target="_blank" rel="noopener">https://www.nature.com/articles/s41467-024-45914-8</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 23 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃(當次試題公告114_20251226000507.pdf，第 6 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

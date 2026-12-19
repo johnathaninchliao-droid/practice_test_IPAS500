@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第47題<br>ReLU啟動函數</h1>
 <div class="q"><b>題目：</b>在訓練神經網路時，為了提升模型收斂速度與穩定性，避免梯度消失或梯度爆炸，下列哪一種做法最常被使用？<br>(A) 對輸入資料進行隨機旋轉或水平翻轉，以增加資料多樣性；<br>(B) 選用ReLU或其變體作為隱藏層的啟動函數，以改善梯度傳播；<br>(C) 減少樣本量提升訓練速度；<br>(D) 對目標變數或特徵進行標準化<br><span class="ans">正解：(B) 選用ReLU或其變體作為隱藏層的啟動函數，以改善梯度傳播；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">ReLU 有缺點嗎？</div>
 <div class="p"><b>布丁：</b>負區間梯度為零可能神經元死亡，有 Leaky ReLU 等變體。變形題看到梯度消失，先想 ReLU。</div>
 </div>
-<div class="mnemonic">口訣：口訣：梯度怕消失，ReLU 來開路。</div>
+<div class="mnemonic">口訣：梯度怕消失，ReLU 來開路。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>B：選用ReLU或其變體作為隱藏層的啟動函數，以改善梯度傳播；<br><b>網路查證另一說：</b>ReLU主要治梯度消失（正區間導數=1），不治梯度爆炸，甚至因無上界可能放大；爆炸的標準解是gradient clipping，兩者兼顧靠權重初始化與normalization層。<br><b>差異說明：</b>官方B是四選項中最接近者，但題幹把消失與爆炸綁在一起，暗示ReLU同時解決兩者，與網路分工說法不一致。<br><b>布丁考場建議：</b>考場選B；記憶分工：消失→ReLU/殘差，爆炸→clipping，兩者→初始化+normalization。<br><b>爭議程度：</b>中（ReLU功效過度宣稱）<br><b>來源：</b><br>【個人技術筆記】<a href="https://notes.josephmisiti.com/vanishing-exploding-gradients" target="_blank" rel="noopener">https://notes.josephmisiti.com/vanishing-exploding-gradients</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 47 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 12 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

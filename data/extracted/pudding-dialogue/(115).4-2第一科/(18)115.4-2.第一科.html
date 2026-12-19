@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第18題<br>時序遺漏值填補</h1>
 <div class="q"><b>題目：</b>某工業感測器回傳溫度時序資料，約5%出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下列何種填補方式最為合適？<br>(A) 將遺漏值全數填補為0；<br>(B) 以前後時間點的觀測值進行線性插補；<br>(C) 填補整份資料的平均值；<br>(D) 直接刪除包含遺漏值的時間點<br><span class="ans">正解：(B) 以前後時間點的觀測值進行線性插補；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是平均值很常見，但時序資料重視前後關係。變形題若遺漏很長或設備真的異常，不能硬插補掩蓋。</div>
 </div>
 <div class="mnemonic">口訣：時序缺口前後連，別填零造假。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>B：以前後時間點的觀測值進行線性插補<br><b>網路查證另一說：</b>前向填補（選項未列）亦常用於即時系統<br><b>差異說明：</b>離線且短暫失聯、具連續性，線性插補最佳；但即時預測不能用未來值插補，須用forward fill，題目未分離線/即時。<br><b>布丁考場建議：</b>考場選線性插補；實務即時系統禁用未來資訊。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【教學文件（二手，缺失值原則）】<a href="https://vizlearn.in/sklearn/missing_values.html" target="_blank" rel="noopener">https://vizlearn.in/sklearn/missing_values.html</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 18 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 5 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

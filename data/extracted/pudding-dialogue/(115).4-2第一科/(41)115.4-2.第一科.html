@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第41題<br>SVM 特性</h1>
 <div class="q"><b>題目：</b>某資安公司正在評估導入機器學習模型來偵測網路流量中的異常連線行為。技術團隊在比較各種演算法時，其中一位工程師建議採用支援向量機（SVM）。請問下列何者最正確敘述支援向量機的特性？<br>(A) 擅長處理大規模非結構化資料，且模型訓練完成後可自動適應新進資料而無需重新建模；<br>(B) 透過多個模型的集體決策來提升預測穩定性，在資料量不足時仍能維持一定的準確率；<br>(C) 在高維度且樣本數相對有限的情境下表現良好，但當訓練資料量龐大時運算成本會顯著上升；<br>(D) 具備強大的特徵自動萃取能力，特別適合影像與語音等需要逐層抽象化處理的複雜任務<br><span class="ans">正解：(C) 在高維度且樣本數相對有限的情境下表現良好，但當訓練資料量龐大時運算成本會顯著上升；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是每個選項都在描述別的模型。變形題問集成投票，選隨機森林；問影像特徵萃取，選 CNN。</div>
 </div>
 <div class="mnemonic">口訣：SVM 高維小樣本強，資料大成本高。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：在高維度且樣本數相對有限的情境下表現良好，但當訓練資料量龐大時運算成本會顯著上升；<br><b>網路查證另一說：</b>「資料量龐大時運算成本顯著上升」主要指kernel SVM（Gram矩陣n×n、約O(n²)以上）；linear SVM可用primal/SGD在大規模資料上有效訓練，未必昂貴。<br><b>差異說明：</b>官方C對kernel SVM正確且為四選項最佳；爭議僅在未限定kernel類型時敘述過度概括。<br><b>布丁考場建議：</b>考場選C；記：高維小樣本→SVM強，大樣本昂貴指的是kernel版。<br><b>爭議程度：</b>低（未區分kernel/linear SVM）<br><b>來源：</b><br>【教學網站】<a href="https://www.machinoai.in/concepts/forward-deployed-engineering/explain-svms-and-the-kernel-trick-what-is-the-margin-when-do-kernels-actually-help-and-why-did-svms-fade-for-large-datasets" target="_blank" rel="noopener">https://www.machinoai.in/concepts/forward-deployed-engineering/explain-svms-and-the-kernel-trick-what-is-the-margin-when-do-kernels-actually-help-and-why-did-svms-fade-for-large-datasets</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 41 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 11 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第17題<br>去識別化與追蹤</h1>
 <div class="q"><b>題目：</b>某交通局計劃將公車乘客刷卡資料提供給學術機構進行通勤模式研究，該資料包含卡號、上下車時間、路線編號等欄位，且需保留跨時間追蹤同一乘客行為能力。為保護乘客隱私，下列哪種處理方式最符合個人資料保護法的去識別化要求？<br>(A) 將卡號欄位全部刪除，僅保留上下車時間與路線編號；<br>(B) 對卡號進行MD5雜湊處理，並保留對照表供查詢；<br>(C) 將資料彙總為每日各路線總乘客數統計；<br>(D) 將卡號替換為隨機編號，且不保留任何對應關係<br><span class="ans">正解：(D) 將卡號替換為隨機編號，且不保留任何對應關係</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是 B 聽起來加密，但對照表是後門。變形題若不需追蹤，刪除或彙總會更保護隱私。</div>
 </div>
 <div class="mnemonic">口訣：隨機編號斷對照，追蹤不認人。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D<br><b>網路查證另一說：</b>嚴格說 D 僅假名化，軌跡本身仍可再識別；C 彙總統計才較接近匿名化但喪失追蹤需求<br><b>差異說明：</b>隨機編號＋上下車時間/路線的縱貫軌跡具高度唯一性，可與其他資料對照間接識別。依個資法第2條及憲法法庭111年憲判字第13號意旨，客觀上仍可還原識別者仍屬個資。D 是四選項中兼顧追蹤與保護的最佳者，但不保證已脫離個資法。<br><b>布丁考場建議：</b>選 D。題幹明示需保留跨時間追蹤，排除 A/C；B 保留對照表更差。<br><b>爭議程度：</b>中（概念爭議）<br><b>來源：</b><br>【官方法規】<a href="https://legal.judicial.gov.tw/FLAW/hisdata.aspx?lsid=FL010627&amp;ldate=20230531&amp;lser=001" target="_blank" rel="noopener">https://legal.judicial.gov.tw/FLAW/hisdata.aspx?lsid=FL010627&amp;ldate=20230531&amp;lser=001</a><br>【部落格/法律評論】<a href="https://vocus.cc/article/6b1e0e91fd897800018a5099" target="_blank" rel="noopener">https://vocus.cc/article/6b1e0e91fd897800018a5099</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 17 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 5 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
