@@ -4,20 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=1280, initial-scale=1">
     <meta name="theme-color" content="#f5f7fb">
-    <title>OpenCode 文字確認｜AI 應用規劃師</title>
-    <link rel="stylesheet" href="./styles.css">
+    <title>OpenCode 詳解（文字確認＋圖解）｜AI 應用規劃師</title>
+    <link rel="stylesheet" href="./styles.css?v=20261219c">
     <script src="./view_mode.js" defer></script>
     <script src="../data/extracted/antigravity_diagram_index.js?v=500" defer></script>
+    <script src="../data/extracted/opencode_diagram_index.js?v=20261219" defer></script>
     <script src="../data/extracted/opencode_text_confirmation_index.js?v=500" defer></script>
     <script src="../data/extracted/opencode_text_confirmation_data.js?v=500" defer></script>
-    <script src="./opencode_text_confirmation.js" defer></script>
+    <script src="./opencode_text_confirmation.js?v=20261219" defer></script>
   </head>
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">OPENCODE TEXT VERIFICATION</p>
-        <h1>OpenCode<br><span>文字確認</span></h1>
-        <p class="intro">瀏覽 114.4-4 與 115.4-1 至 115.4-4 共十個題組的 500 題文字追認、選項推論與公開來源。</p>
+        <p class="eyebrow">OPENCODE VERIFIED EXPLANATIONS &amp; DIAGRAM</p>
+        <h1>OpenCode<br><span>文字確認＋圖解</span></h1>
+        <p class="intro">瀏覽 114.4-4 與 115.4-1 至 115.4-4 共十個題組的 500 題文字追認、選項推論、公開來源與同一題的詳解圖解。</p>
         <button class="view-mode-toggle" type="button" data-view-mode-toggle>
           切換為手機版
         </button>
@@ -28,7 +29,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">VERIFIED EXPLANATIONS</p>
-            <h2 id="confirmation-title">文字確認資料庫</h2>
+            <h2 id="confirmation-title">文字確認＋圖解資料庫</h2>
           </div>
           <p class="result-count" id="confirmation-count" aria-live="polite"></p>
         </div>
@@ -46,7 +47,7 @@
 
         <p class="data-error" id="confirmation-error" role="alert" hidden></p>
         <p class="empty-state" id="confirmation-empty" hidden>找不到符合條件的題目，請調整搜尋內容。</p>
-        <p class="confirmation-note">文字確認整理公開來源與推論，官方答案僅作對照；來源查核日期與題目頁碼保留於各題內容中。</p>
+        <p class="confirmation-note">同一頁並列文字確認與詳解圖解：文字確認整理公開來源與推論，官方答案僅供對照；來源查核日期與題目頁碼保留於各題內容中。</p>
 
         <article class="opencode-confirmation" id="confirmation-article" hidden>
           <header class="confirmation-header">
@@ -54,6 +55,13 @@
             <p id="confirmation-source-page"></p>
             <a class="confirmation-diagram-link" id="confirmation-diagram-link" hidden target="_blank" rel="noopener">查看 Antigravity 圖解 ↗</a>
           </header>
+          <section class="confirmation-diagram" id="confirmation-diagram-section" hidden aria-label="OpenCode 詳解圖解">
+            <div class="confirmation-diagram-head">
+              <h4>OpenCode 詳解圖解</h4>
+              <a class="confirmation-diagram-link" id="confirmation-opencode-diagram-link" target="_blank" rel="noopener">另開詳解圖解 ↗</a>
+            </div>
+            <iframe id="confirmation-diagram-frame" title="OpenCode 詳解圖解" loading="lazy"></iframe>
+          </section>
           <div class="confirmation-content" id="confirmation-content"></div>
         </article>
       </section>

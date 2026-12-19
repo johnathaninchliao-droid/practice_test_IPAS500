@@ -12,6 +12,11 @@
   const title = document.getElementById("confirmation-record-title");
   const sourcePage = document.getElementById("confirmation-source-page");
   const diagramLink = document.getElementById("confirmation-diagram-link");
+  const diagramSection = document.getElementById("confirmation-diagram-section");
+  const diagramFrame = document.getElementById("confirmation-diagram-frame");
+  const opencodeDiagramLink = document.getElementById(
+    "confirmation-opencode-diagram-link"
+  );
   const content = document.getElementById("confirmation-content");
 
   function appendInline(parent, text) {
@@ -204,6 +209,26 @@
       diagramLink.removeAttribute("href");
       diagramLink.hidden = true;
     }
+
+    const opencodeDiagramPath =
+      window.OPENCODE_DIAGRAMS && window.OPENCODE_DIAGRAMS[id];
+    if (opencodeDiagramPath && diagramSection && diagramFrame && opencodeDiagramLink) {
+      const diagramUrl = new URL(
+        `../${opencodeDiagramPath
+          .split("/")
+          .map((part) => encodeURIComponent(part))
+          .join("/")}`,
+        document.baseURI
+      ).href;
+      diagramFrame.src = diagramUrl;
+      opencodeDiagramLink.href = diagramUrl;
+      diagramSection.hidden = false;
+    } else if (diagramSection && diagramFrame && opencodeDiagramLink) {
+      diagramFrame.removeAttribute("src");
+      opencodeDiagramLink.removeAttribute("href");
+      diagramSection.hidden = true;
+    }
+
     content.replaceChildren();
     renderMarkdown(record.markdown, content);
     article.hidden = false;

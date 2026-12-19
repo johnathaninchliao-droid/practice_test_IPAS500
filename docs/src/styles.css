@@ -464,7 +464,8 @@ h2 {
   margin-top: 0;
 }
 
-.feedback .opencode-diagram-link {
+.feedback .opencode-diagram-link,
+.feedback .opencode-merged-link {
   display: inline-flex;
   align-items: center;
   padding: 8px 14px;
@@ -477,7 +478,9 @@ h2 {
 }
 
 .feedback .opencode-diagram-link:hover,
-.feedback .opencode-diagram-link:focus-visible {
+.feedback .opencode-diagram-link:focus-visible,
+.feedback .opencode-merged-link:hover,
+.feedback .opencode-merged-link:focus-visible {
   border-color: #065f46;
   background: #065f46;
 }
@@ -653,6 +656,44 @@ h2 {
 .confirmation-diagram-link:focus-visible {
   border-color: #818cf8;
   background: #e0e7ff;
+}
+
+.confirmation-diagram {
+  border-bottom: 1px solid var(--line);
+  background: #0b1220;
+}
+
+.confirmation-diagram[hidden] {
+  display: none;
+}
+
+.confirmation-diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 14px 24px;
+  background: #111a2e;
+  color: #ffffff;
+}
+
+.confirmation-diagram-head h4 {
+  margin: 0;
+  color: #9fd8ff;
+  font-size: 1rem;
+}
+
+.confirmation-diagram-head .confirmation-diagram-link {
+  margin-top: 0;
+}
+
+.confirmation-diagram iframe {
+  display: block;
+  width: 100%;
+  height: clamp(900px, 150vh, 1600px);
+  border: 0;
+  background: #0b1220;
 }
 
 .confirmation-content {

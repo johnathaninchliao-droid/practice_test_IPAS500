@@ -638,7 +638,7 @@ function updateQuizProgress() {
 function clearAntigravityDiagramLink() {
   feedback
     .querySelectorAll(
-      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-diagram-link, .pudding-dialogue-link"
+      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-merged-link, .opencode-diagram-link, .pudding-dialogue-link"
     )
     .forEach((link) => link.remove());
 }
@@ -701,9 +701,27 @@ function showAnswerFeedback(question) {
 
   addGeminiDesktopExplanations(question);
 
+  const textConfirmationIndex =
+    window.OPENCODE_TEXT_CONFIRMATIONS_INDEX || [];
+  const hasTextConfirmation = textConfirmationIndex.some(
+    (entry) => entry.id === question.id
+  );
   const opencodeDiagramPath =
     window.OPENCODE_DIAGRAMS && window.OPENCODE_DIAGRAMS[question.id];
-  if (opencodeDiagramPath) {
+
+  if (hasTextConfirmation) {
+    const link = document.createElement("a");
+    link.className = "opencode-merged-link";
+    const url = new URL("./opencode_text_confirmation.html", document.baseURI);
+    url.searchParams.set("id", question.id);
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = opencodeDiagramPath
+      ? `查看 OpenCode 詳解（文字確認＋圖解）（第 ${question.number} 題） ↗`
+      : `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
+    answerActions.append(link);
+  } else if (opencodeDiagramPath) {
     const link = document.createElement("a");
     link.className = "opencode-diagram-link";
     link.href = new URL(
@@ -716,20 +734,6 @@ function showAnswerFeedback(question) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = `查看 OpenCode 詳解圖（第 ${question.number} 題） ↗`;
-    answerActions.append(link);
-  }
-
-  const textConfirmationIndex =
-    window.OPENCODE_TEXT_CONFIRMATIONS_INDEX || [];
-  if (textConfirmationIndex.some((entry) => entry.id === question.id)) {
-    const link = document.createElement("a");
-    link.className = "opencode-confirmation-link";
-    const url = new URL("./opencode_text_confirmation.html", document.baseURI);
-    url.searchParams.set("id", question.id);
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   }
 
