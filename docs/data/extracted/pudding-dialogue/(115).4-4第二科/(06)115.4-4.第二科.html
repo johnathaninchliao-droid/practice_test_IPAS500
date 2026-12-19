@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第二科 第6題<br>RAG版本篩選</h1>
 <div class="q"><b>題目：</b>某保險公司建立AI理賠規章查詢系統，並採用檢索增強生成（Retrieval-Augmented Generation，RAG）架構。知識庫保留歷次修訂版本，且每份文件均已標記適用險種、生效日期及失效日期。測試發現，新舊規章內容相近時，系統有時會引用不適用於案件發生日期的版本。在保留歷史版本的前提下，為降低上述情形，應如何調整檢索流程？<br>(A) 先依案件條件篩選適用版本，再從篩選結果中進行語意檢索；<br>(B) 先對所有版本進行語意檢索，再優先採用上傳時間較新的文件；<br>(C) 先將案件日期加入查詢文字，再由模型比較各版本內容後決定；<br>(D) 先依語意相似程度重排所有版本，再選擇修訂日期最近的文件<br><span class="ans">正解：(A) 先依案件條件篩選適用版本，再從篩選結果中進行語意檢索；</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">陷阱提醒？</div>
 <div class="p"><b>布丁：</b><b>先篩選、後檢索</b>。變形題換成產品型號、地區、權限，也都是先用條件過濾，再比語意。</div>
 </div>
-<div class="mnemonic">口訣：口訣：版本先篩適用，再比語意像不像。</div>
+<div class="mnemonic">口訣：版本先篩適用，再比語意像不像。</div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 6 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 2 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

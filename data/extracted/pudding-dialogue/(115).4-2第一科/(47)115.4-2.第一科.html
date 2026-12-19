@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第47題<br>模式崩潰</h1>
 <div class="q"><b>題目：</b>某大型語言模型（LLM）在訓練過程中，研究人員發現模型在生成文本時，長期集中產生少數幾種相似的回應形式，缺乏多樣性。下列何者最能說明此現象及其可能原因？<br>(A) 過度擬合（Overfitting）；<br>(B) 模式崩潰（Mode Collapse）；<br>(C) 梯度消失（Vanishing Gradient）；<br>(D) 模型收斂速度（Convergence Rate）<br><span class="ans">正解：(B) 模式崩潰（Mode Collapse）；</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是 A 也會表現差，但關鍵字是少數相似、缺乏多樣性。變形題問訓練好測試差，才是過擬合。</div>
 </div>
 <div class="mnemonic">口訣：只剩少數樣子，模式崩潰了。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>B：模式崩潰（Mode Collapse）；<br><b>網路查證另一說：</b>Mode collapse原指GAN生成器只覆蓋少數模式；用於LLM是借用，文獻中多指微調/RLHF後多樣性下降，用法較鬆散，亦有人主張應稱mode dropping，並須與model collapse（反覆用合成資料訓練而退化）區分。<br><b>差異說明：</b>官方B在四選項中最貼切，方向無誤；爭議在術語定義未如GAN場景嚴謹，題幹亦未交代是訓練、微調或解碼造成。<br><b>布丁考場建議：</b>考場選B：看到「多樣性消失、只剩少數模式」即mode collapse；與model collapse（合成資料回饋退化）分開記。<br><b>爭議程度：</b>低-中（術語跨領域借用未定型）<br><b>來源：</b><br>【百科（Wikipedia）】<a href="https://en.wikipedia.org/wiki/Mode_collapse" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Mode_collapse</a><br>【個人技術筆記】<a href="https://notes.dsebastien.net/30+Areas/33+Permanent+notes/33.02+Content/Mode+Collapse" target="_blank" rel="noopener">https://notes.dsebastien.net/30+Areas/33+Permanent+notes/33.02+Content/Mode+Collapse</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 47 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 12 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

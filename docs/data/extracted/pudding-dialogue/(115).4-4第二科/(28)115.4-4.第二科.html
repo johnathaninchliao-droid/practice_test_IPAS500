@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第二科 第28題<br>Temperature判讀</h1>
 <div class="q"><b>題目：</b>某候選人的競選團隊依據候選人正式公布的政見、政府機關公開的預算資料及統計資料，以相同大型語言模型與提示多次產生政見說明草稿，兩組測試僅有模型Temperature設定不同。甲組各次草稿的訴求角度與用語差異較大；乙組則多次出現相近的段落結構與措辭。然而，兩組偶爾都會加入資料未記載的政見內容，需經人工確認。下列對測試結果的判讀何者最適當？<br>(A) 甲組可能採較高Temperature，乙組可能採較低Temperature；若需維持政見表述一致可採乙組設定，但仍須另行查核政見內容；<br>(B) 甲組可能採較高Temperature，乙組可能採較低Temperature；甲組具有較多訴求角度，因此較能避免加入資料未記載的政見內容；<br>(C) 甲組可能採較低Temperature，乙組可能採較高Temperature；乙組措辭較為集中，表示提高Temperature可使模型優先採用固定表達；<br>(D) 甲組可能採較低Temperature，乙組可能採較高Temperature；兩組皆加入資料未記載的政見內容，表示Temperature與模型是否產生幻覺（Hallucination）無關<br><span class="ans">正解：(A) 甲組可能採較高Temperature，乙組可能採較低Temperature；若需維持政見表述一致可採乙組設定，但仍須另行查核政見內容；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">陷阱？</div>
 <div class="p"><b>布丁：</b><b>低溫不等於正確</b>，只是一致。政見、法規這類內容，無論溫度都要查核來源。</div>
 </div>
-<div class="mnemonic">口訣：口訣：高溫多變化，低溫較一致，但都要查核。</div>
+<div class="mnemonic">口訣：高溫多變化，低溫較一致，但都要查核。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>A：甲組可能採較高Temperature，乙組可能採較低Temperature；若需維持政見表述一致可採乙組設定，但仍須另行查核政見內容<br><b>網路查證另一說：</b>D後半『Temperature與幻覺無關』過絕對<br><b>差異說明：</b>官方A正確：高溫多樣、低溫一致，兩者都需查核。惟溫度會影響幻覺出現機率/多樣性，只是低溫不保證真實；D錯在『無關』絕對化。<br><b>布丁考場建議：</b>低溫=一致非正確；事實查核另做。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【實測部落格（二手）】<a href="https://patrickgawron.com/articles/temperature-does-not-stop-hallucinations/" target="_blank" rel="noopener">https://patrickgawron.com/articles/temperature-does-not-stop-hallucinations/</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 28 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 9 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

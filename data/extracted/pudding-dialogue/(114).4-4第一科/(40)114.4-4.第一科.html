@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第40題<br>監督與非監督敘述</h1>
 <div class="q"><b>題目：</b>關於監督式學習（Supervised Learning）與非監督式學習（Unsupervised Learning）的目標，下列敘述何者錯誤？ 1.非監督式學習的核心在於發掘資料內在結構，例如分群、關聯規則與降維，而不依賴外部標籤。 2.監督式學習的典型應用為分類與迴歸，通常不適合應用於異常偵測任務。 3.非監督式學習若搭配少量標註資料，即會完全轉化為監督式學習。 4.監督式學習仰賴已標註的資料集，透過最小化輸出與真實標籤之間的差距，學習輸入與目標之間的對應函數。 5.所有監督式學習任務都必須要有大量完整標註資料，否則無法進行任何有效的模型訓練。 6.非監督式學習不需要目標變數，僅透過輸入資料本身的特徵分布進行模式學習。<br>(A) 3、5、6；<br>(B) 1、4、6；<br>(C) 2、4、6；<br>(D) 2、3、5<br><span class="ans">正解：(D) 2、3、5</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">這種組合題怎麼解？</div>
 <div class="p"><b>布丁：</b>先判每條真假，再對組合，別被選項牽著走。變形題關鍵字「完全、所有、必須」常是錯誤訊號。</div>
 </div>
-<div class="mnemonic">口訣：口訣：絕對詞先懷疑，逐條判真假。</div>
+<div class="mnemonic">口訣：絕對詞先懷疑，逐條判真假。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D：2、3、5<br><b>網路查證另一說：</b>監督式異常偵測是成熟路線：正常與異常皆有標籤時即不平衡二元分類，對已知異常類型效果最佳；只是異常標籤稀少、難抓新型異常，才常改用半/非監督。<br><b>差異說明：</b>官方D把敘述2「監督式通常不適合異常偵測」列為錯誤，方向可接受；但「通常不適合」本身有實務依據（標籤稀缺），嚴格而言敘述2是條件式成立而非全錯，爭議在措辭強度。<br><b>布丁考場建議：</b>考場選D：3（少量標註≠完全變監督式，應為半監督）、5（必須大量完整標註）是明確錯誤，連帶2一起選。<br><b>爭議程度：</b>中（敘述2過度概括）<br><b>來源：</b><br>【廠商技術手冊/部落格】<a href="https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-3/index.html" target="_blank" rel="noopener">https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-3/index.html</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 40 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 10 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

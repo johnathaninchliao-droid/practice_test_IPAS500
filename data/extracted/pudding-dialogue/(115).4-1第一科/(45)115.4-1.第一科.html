@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-1次 第一科 第45題<br>梯度消失</h1>
 <div class="q"><b>題目：</b>某團隊訓練深層神經網路模型時，發現訓練誤差長時間幾乎未下降，模型參數更新幅度極小，呈現學習停滯現象。若研判問題與梯度傳遞效率有關，下列何者最適合的改善策略？<br>(A) 延長模型訓練時間，使模型有更多機會調整參數；<br>(B) 增加訓練樣本數量，以提升模型學習能力；<br>(C) 調整模型中的啟動函數設定，以改善訓練過程的穩定性；<br>(D) 簡化模型結構，以降低模型過度擬合的可能性<br><span class="ans">正解：(C) 調整模型中的啟動函數設定，以改善訓練過程的穩定性；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">訓練誤差低、測試誤差高呢？</div>
 <div class="p"><b>布丁：</b>那才是過擬合，治法完全不同。先分清學不動還是背太熟。</div>
 </div>
-<div class="mnemonic">口訣：口訣：誤差不降梯度弱，換啟動函數通梯度。</div>
+<div class="mnemonic">口訣：誤差不降梯度弱，換啟動函數通梯度。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：調整模型中的啟動函數設定，以改善訓練過程的穩定性；<br><b>網路查證另一說：</b>除換非飽和啟動函數外，減少層數/簡化結構也能縮短梯度連乘鏈、緩解消失；更標準的解法還包括殘差連接、BatchNorm、He/Xavier初始化與學習率調整（皆不在選項中）。<br><b>差異說明：</b>官方C為教科書首選；D的理由寫成「降低過度擬合」與題幹症狀不對症，但「簡化結構」本身對梯度消失確有幫助，屬次佳而非全錯。<br><b>布丁考場建議：</b>考場選C；判準：症狀是訓練誤差不降（欠擬合/梯度問題）而非過擬合，凡以過擬合為由的選項先排除。<br><b>爭議程度：</b>低（C、D皆可緩解）<br><b>來源：</b><br>【技術部落格】<a href="https://www.quantumeducation.cn/blog/ai-research/vanishing-exploding-gradients-explained" target="_blank" rel="noopener">https://www.quantumeducation.cn/blog/ai-research/vanishing-exploding-gradients-explained</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-1 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 45 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 11 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

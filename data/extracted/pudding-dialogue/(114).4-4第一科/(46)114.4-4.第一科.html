@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第46題<br>監督式特徵選擇</h1>
 <div class="q"><b>題目：</b>某電商公司想預測用戶是否會購買特定商品，資料中包含多種用戶屬性與行為特徵。分析師希望選出對購買結果最有預測價值的特徵，以提升模型效能。下列哪一種描述最符合監督式特徵選擇（Supervised Feature Selection）的概念？<br>(A) 根據特徵的整體分布、變異度或資訊量進行篩選，而不直接參考目標變數；<br>(B) 評估每個特徵與目標變數之間的相關性，選擇對預測結果貢獻最大的特徵；<br>(C) 使用模型評估特徵對預測結果的重要性，並保留對目標變數影響較大的欄位；<br>(D) 將特徵透過降維方法（如PCA）轉換為新特徵，再用於模型訓練<br><span class="ans">正解：(B) 評估每個特徵與目標變數之間的相關性，選擇對預測結果貢獻最大的特徵；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">特徵選擇跟降維差在哪？</div>
 <div class="p"><b>布丁：</b>選擇是挑原欄位，降維是造新欄位。變形題看到 PCA 就排除特徵選擇。</div>
 </div>
-<div class="mnemonic">口訣：口訣：看目標挑特徵，監督式選擇。</div>
+<div class="mnemonic">口訣：看目標挑特徵，監督式選擇。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>B：評估每個特徵與目標變數之間的相關性，選擇對預測結果貢獻最大的特徵；<br><b>網路查證另一說：</b>C「用模型評估特徵重要性、保留影響較大欄位」是wrapper/embedded式監督特徵選擇（如RFE、SelectFromModel、樹模型重要性），同樣以目標變數為準；B是filter式（相關性/統計量）。兩者皆屬監督式特徵選擇。<br><b>差異說明：</b>題幹未限定filter法，B與C都成立，官方只給B，屬雙解爭議。<br><b>布丁考場建議：</b>考場選B（出題者預設filter定義：特徵與目標相關性）；詳解應註明C亦為監督式方法、僅屬不同家族。<br><b>爭議程度：</b>高（B、C雙解）<br><b>來源：</b><br>【教學網站】<a href="https://ml.learnbypoc.com/learn/ml-feature-selection-techniques-filter" target="_blank" rel="noopener">https://ml.learnbypoc.com/learn/ml-feature-selection-techniques-filter</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 46 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 12 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

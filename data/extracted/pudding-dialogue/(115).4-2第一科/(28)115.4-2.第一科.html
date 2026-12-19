@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第一科 第28題<br>Batch Normalization</h1>
 <div class="q"><b>題目：</b>某AI團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善此問題，團隊在各隱藏層加入Batch Normalization機制。請問此調整在訓練階段最主要的作用為何？<br>(A) 將輸入影像標準化，使不同類別的特徵分布更加一致；<br>(B) 自動調整模型權重初始化方式，以避免訓練初期震盪；<br>(C) 增加模型隱藏層的非線性能力，以提升分類精度上限；<br>(D) 降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定<br><span class="ans">正解：(D) 降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定</span></div>
 <div class="chat">
@@ -22,6 +24,7 @@
 <div class="p"><b>布丁：</b>陷阱是 A 有標準化三個字，但位置與目的不完整。變形題問訓練震盪、內部共變量偏移，選 BN。</div>
 </div>
 <div class="mnemonic">口訣：BN 校準每批，梯度不亂跳。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>D：降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定<br><b>網路查證另一說：</b>NeurIPS 2018研究指出，BN效果與降低internal covariate shift（層輸入分布變動）關係薄弱，甚至未必降低ICS；主因是使最佳化地形更平滑、梯度更可預測。<br><b>差異說明：</b>官方D採用BN原論文的ICS解釋，是教科書主流說法；但學界已有實證反駁，屬「官方答案符合教材、機制本身有爭議」。<br><b>布丁考場建議：</b>考場選D（分布穩定→梯度穩定是出題預設）；詳解可加註現代研究認為平滑最佳化地形才是主因。<br><b>爭議程度：</b>中（機制解釋有學術爭議）<br><b>來源：</b><br>【學術論文（NeurIPS 2018）】<a href="http://papers.neurips.cc/paper/7515-how-does-batch-normalization-help-optimization.pdf" target="_blank" rel="noopener">http://papers.neurips.cc/paper/7515-how-does-batch-normalization-help-optimization.pdf</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 28 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 8 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第二科 第28題<br>提示注入多層防禦</h1>
 <div class="q"><b>題目：</b>某金融機構部署一套對外服務的AI理財問答機器人。於滲透測試中，安全團隊發現攻擊者可透過精心設計的自然語言輸入，繞過系統限制並誘導AI洩漏內部評分規則。為有效降低此類提示詞注入攻擊（Prompt Injection）的整體風險，下列何者為最適當的防護策略？<br>(A) 僅在輸入端部署關鍵字黑名單過濾機制，封鎖常見攻擊詞彙的請求；<br>(B) 放寬輸入限制以提升使用體驗，並改由人工定期審查AI輸出內容是否異常；<br>(C) 在系統初始化時設定嚴格的系統提示並限制敏感資訊回應，但未搭配其他輸入與輸出層防護機制；<br>(D) 採用多層防禦架構，整合輸入驗證、輸出行為監控、系統提示保護與最小權限控管機制<br><span class="ans">正解：(D) 採用多層防禦架構，整合輸入驗證、輸出行為監控、系統提示保護與最小權限控管機制</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">資安題通則？</div>
 <div class="p"><b>布丁：</b>看到<b>多層、最小權限、輸入輸出都管</b>通常是正解。</div>
 </div>
-<div class="mnemonic">口訣：口訣：防注入靠多層，不靠黑名單一招。</div>
+<div class="mnemonic">口訣：防注入靠多層，不靠黑名單一招。</div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 28 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260604212719.pdf，第 8 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

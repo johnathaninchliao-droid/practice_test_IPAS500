@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-2次 第二科 第4題<br>Token計費與上限</h1>
 <div class="q"><b>題目：</b>在使用API串接生成式AI服務時，Token會影響模型的計費。請問下列何者最正確敘述Token在LLM應用中的意義？<br>(A) Token是模型將文字切分後的基本單位，通常與字詞或子詞對應，文件長度與Token數量具有一定關聯性；<br>(B) Token是模型用來表示整段文字語意的向量單位，用於理解輸入內容的語意結構；<br>(C) Token的數量會影響模型的輸入輸出長度與計費，而上下文長度受限於模型可處理的最大Token數量；<br>(D) Token只影響模型的運算速度，不影響API的使用成本<br><span class="ans">正解：(C) Token的數量會影響模型的輸入輸出長度與計費，而上下文長度受限於模型可處理的最大Token數量；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">陷阱在哪？</div>
 <div class="p"><b>布丁：</b>看到『最正確』要選涵蓋<b>長度＋計費＋上限</b>的 C，別被半對的 A 勾走。</div>
 </div>
-<div class="mnemonic">口訣：口訣：Token 跳表，長度費用上限一起算。</div>
+<div class="mnemonic">口訣：Token 跳表，長度費用上限一起算。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：Token的數量會影響模型的輸入輸出長度與計費，而上下文長度受限於模型可處理的最大Token數量<br><b>網路查證另一說：</b>A Token是切分後基本單位、與字詞/子詞對應<br><b>差異說明：</b>A與C皆為真：A是定義、C是計費/上下文後果。官方因題幹前句『會影響計費』選C；若只問『意義』，A同樣成立，屬雙解風險最高一題。網路解析亦以題幹聚焦計費合理化C。<br><b>布丁考場建議：</b>題幹提計費/長度限制選C；純問定義選A。詳解應明示A亦正確、靠題幹線索判C。<br><b>爭議程度：</b>partial_or_dual_answer_risk<br><b>來源：</b><br>【考題解析站（二手）】<a href="https://school.enhydralab.ai/exams/junior-115-2-genai-planning/" target="_blank" rel="noopener">https://school.enhydralab.ai/exams/junior-115-2-genai-planning/</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-2 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 4 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260604212719.pdf，第 1 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

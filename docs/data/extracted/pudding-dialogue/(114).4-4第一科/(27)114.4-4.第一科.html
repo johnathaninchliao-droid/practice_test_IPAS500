@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第27題<br>模型剪枝</h1>
 <div class="q"><b>題目：</b>在大型Transformer模型的效能優化過程中，常見的方法之一是「剪枝（Pruning）」。下列哪一項最符合該方法的核心概念？<br>(A) 將模型中所有權重按比例縮小，使其值更接近零，以降低計算量；<br>(B) 移除模型中影響較小或冗餘的部分權重參數，以減少模型大小並提升推理效率；<br>(C) 在訓練時僅更新部分權重而將其他權重凍結，從而減少需要調整的參數數量；<br>(D) 根據注意力分數動態跳過處理部分輸入Token，以減少每次前向傳播的計算<br><span class="ans">正解：(B) 移除模型中影響較小或冗餘的部分權重參數，以減少模型大小並提升推理效率；</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">剪枝和量化差在哪？</div>
 <div class="p"><b>布丁：</b>剪枝是<b>拿掉</b>參數，量化是把數值精度變低。變形題看到移除冗餘就選剪枝。</div>
 </div>
-<div class="mnemonic">口訣：口訣：剪枝剪冗餘，模型輕又快。</div>
+<div class="mnemonic">口訣：剪枝剪冗餘，模型輕又快。</div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 27 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 6 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

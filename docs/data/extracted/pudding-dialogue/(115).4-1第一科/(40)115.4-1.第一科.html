@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-1次 第一科 第40題<br>F1-score</h1>
 <div class="q"><b>題目：</b>某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品。模型測試時發現，即使模型多數預測為正常品，仍可獲得很高的整體準確率。在此情境下，若希望更有效衡量模型對瑕疵品的辨識能力，下列何者較適合作為主要評估指標？<br>(A) F1-score；<br>(B) 均方誤差（Root Mean Squared Error, RMSE）；<br>(C) 準確率（Accuracy）；<br>(D) 判定係數（R², Coefficient of Determination）<br><span class="ans">正解：(A) F1-score；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">和第5題SMOTE怎麼連？</div>
 <div class="p"><b>布丁：</b>SMOTE治訓練資料失衡，F1治評估指標失真，一頭一尾。</div>
 </div>
-<div class="mnemonic">口訣：口訣：類別失衡看F1，準確率會騙人。</div>
+<div class="mnemonic">口訣：類別失衡看F1，準確率會騙人。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>A：F1-score；<br><b>網路查證另一說：</b>若漏檢瑕疵代價高，應優先Recall（或F2）；若要跨門檻比較不平衡分類，PR-AUC常比單一門檻的F1更完整。F1預設Precision與Recall同等重要，題幹未給代價比。<br><b>差異說明：</b>在既有四選項（無Recall/PR-AUC）中官方A F1確為最佳，爭議僅在題幹未述錯誤代價、F1的等權假設未必符合產線需求。<br><b>布丁考場建議：</b>考場選A；看到「不平衡+高Accuracy假象」先排除Accuracy/RMSE/R²。實務再依漏檢/誤報代價選Recall、Fβ或PR-AUC。<br><b>爭議程度：</b>低（指標選擇有條件）<br><b>來源：</b><br>【教學網站】<a href="https://www.calibreos.com/learn/ml-evaluation" target="_blank" rel="noopener">https://www.calibreos.com/learn/ml-evaluation</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-1 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 40 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 9 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

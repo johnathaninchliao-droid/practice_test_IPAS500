@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第二科 第31題<br>Token成本優化</h1>
 <div class="q"><b>題目：</b>某企業透過生成式AI API建立客服系統，供應商依輸入與輸出的Token用量計費。使用紀錄顯示，輸入Token占整體用量的大部分，主要是系統在每次請求中附上完整對話紀錄及多段參考文件，其中部分內容與當次問題無關。若企業希望降低Token用量，同時盡可能保留回答所需的對話脈絡與資料依據，下列哪一項調整最為適當？<br>(A) 保留完整對話與全部參考文件，僅調低模型產生內容時的隨機性；<br>(B) 移除對話紀錄與參考文件，僅依模型既有知識產生簡短回答；<br>(C) 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度；<br>(D) 保留完整對話與全部參考文件，僅大幅限制模型產生的回覆長度<br><span class="ans">正解：(C) 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度；</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">判準？</div>
 <div class="p"><b>布丁：</b>先看成本結構：輸入占大宗就砍輸入。變形題先找<b>用量大頭</b>再下手。</div>
 </div>
-<div class="mnemonic">口訣：口訣：摘要舊對話，只帶相關文件。</div>
+<div class="mnemonic">口訣：摘要舊對話，只帶相關文件。</div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 31 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 10 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

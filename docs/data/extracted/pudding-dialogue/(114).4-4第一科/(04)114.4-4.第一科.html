@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜114 第4-4次 第一科 第4題<br>L1與L2正則化</h1>
 <div class="q"><b>題目：</b>關於資料正則化（Regularization）L1、L2方法，下列敘述何者正確？<br>(A) L1權重個數愈多，愈可以提升模型的正確率；<br>(B) L2稱為Lasso正則化；<br>(C) L1運用減少權重的絕對值來控制模型的複雜度；<br>(D) L2較L1正則化方法會將特徵權重趨近於零<br><span class="ans">正解：(C) L1運用減少權重的絕對值來控制模型的複雜度；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">考試最愛怎麼騙？</div>
 <div class="p"><b>布丁：</b>把 L1/L2 名字與「歸零」互換。變形題問稀疏、特徵選擇，選 L1；問平滑縮小，選 L2。</div>
 </div>
-<div class="mnemonic">口訣：口訣：L1 Lasso 砍到零，L2 Ridge 壓小不歸零。</div>
+<div class="mnemonic">口訣：L1 Lasso 砍到零，L2 Ridge 壓小不歸零。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：L1運用減少權重的絕對值來控制模型的複雜度；<br><b>網路查證另一說：</b>正則化是對模型參數/權重加懲罰，不是「資料」正則化；且D「L2較L1會將權重趨近於零」若解作L2使權重向零收縮（但不歸零）亦為真，須解作「比L1更易歸零」才為假。<br><b>差異說明：</b>官方C本身正確（L1以絕對值懲罰控制複雜度），爭議在題幹術語與D的比較措辭含糊，嚴格讀法下D也可成立。<br><b>布丁考場建議：</b>考場選C；記口訣：L1歸零做特徵選擇、L2收縮不歸零。遇「趨近於零」先判斷是否在比歸零能力。<br><b>爭議程度：</b>低（用語/選項措辭）<br><b>來源：</b><br>【網路教學文章】<a href="https://unseel.com/cs/regularization" target="_blank" rel="noopener">https://unseel.com/cs/regularization</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 4 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 1 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第二科 第19題<br>即時資料工具呼叫</h1>
 <div class="q"><b>題目：</b>某旅遊平台的AI客服需查詢最新天氣、航班座位及即時票價等持續變動的資訊，且這些資料分散於不同外部系統。若希望AI能依使用者問題取得當下正確的系統資料，下列哪一種系統設計最適合？<br>(A) 採用模型微調（Fine-tuning），定期以最新資料重新訓練模型後直接回答；<br>(B) 採用上下文輸入，將各系統的完整資料放入提示（Prompt）中供模型尋找答案；<br>(C) 採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果；<br>(D) 採用檢索增強生成（Retrieval-Augmented Generation, RAG），將各系統定期匯出的資料建立知識庫，再檢索相關內容產生回答<br><span class="ans">正解：(C) 採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果；</span></div>
 <div class="chat">
@@ -21,7 +23,8 @@
 <div class="s">判準？</div>
 <div class="p"><b>布丁：</b><b>即時變動＋分散外部系統＝工具呼叫</b>；相對穩定的文件問答才用RAG。</div>
 </div>
-<div class="mnemonic">口訣：口訣：即時資料用工具呼叫，穩定文件用RAG。</div>
+<div class="mnemonic">口訣：即時資料用工具呼叫，穩定文件用RAG。</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2><p>作答判定維持官方答案；以下網路說法供理解差異，來源類型一併標明，請自行判斷可信度。</p><p><b>官方答案：</b>C：採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果<br><b>網路查證另一說：</b>D RAG定期匯出建知識庫<br><b>差異說明：</b>持續變動且分散外部系統，tool calling即時查源系統最佳；RAG索引必有同步延遲，適合文件知識。<br><b>布丁考場建議：</b>即時狀態/API=Tool Calling；文件知識=RAG。<br><b>爭議程度：</b>consistent_with_caveat<br><b>來源：</b><br>【教學文件（二手）】<a href="https://notes.kodekloud.com/docs/LangChain/Using-Tools/Understanding-and-Using-tools/page" target="_blank" rel="noopener">https://notes.kodekloud.com/docs/LangChain/Using-Tools/Understanding-and-Using-tools/page</a></p></div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 19 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 6 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>

@@ -10,7 +10,9 @@
 .p b{color:#d8b4fe}
 .mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
 .source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
-.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:12px;padding:16px;margin-top:16px;line-height:1.75}
+.check h2{color:#fbbf24;font-size:19px;margin:0 0 8px}.check a{color:#7cc4ff;word-break:break-all}</style></head><body><div class="wrap">
 <h1>布丁家教時間｜115 第4-4次 第二科 第23題<br>共用MCP Server</h1>
 <div class="q"><b>題目：</b>某研究機構目前使用三套不同的AI助理，分別協助研究進度整理、程式碼分析與專案管理。三套AI助理在執行任務時，都可能需要查詢同一套研究計畫管理系統中的計畫期限、經費狀態與申請文件。機構準備導入模型上下文協定（Model Context Protocol, MCP），未來也可能增加其他AI助理。下列哪一種架構設計最適當？<br>(A) 依三套AI助理的用途分別建立MCP Server，各Server僅提供該AI助理目前所需的研究計畫查詢能力；<br>(B) 將研究計畫管理系統的資料定期匯出為文件，分別上傳至各AI助理作為參考資料；<br>(C) 建立共用MCP Server銜接研究計畫管理系統，將共同需要的系統能力集中提供給不同支援MCP的AI助理使用；<br>(D) 建立共用MCP Server，並依三套AI助理的名稱分別撰寫專屬查詢功能，新增助理時再另行開發<br><span class="ans">正解：(C) 建立共用MCP Server銜接研究計畫管理系統，將共同需要的系統能力集中提供給不同支援MCP的AI助理使用；</span></div>
 <div class="chat">
@@ -21,7 +23,7 @@
 <div class="s">MCP的價值？</div>
 <div class="p"><b>布丁：</b><b>一次串接、多處重用</b>，像USB標準介面。看到多個AI共用同一系統，選共用Server。</div>
 </div>
-<div class="mnemonic">口訣：口訣：MCP一次串接，多個助理共用。</div>
+<div class="mnemonic">口訣：MCP一次串接，多個助理共用。</div>
 <div class="source"><b>來源</b><br>
 題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 23 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 7 頁。<br>
 概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
