@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-3次 第一科 第10題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-3次 第一科 第10題<br>Z-Score 標準化</h1>
+<div class="q"><b>題目：</b>某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異較大，可能影響部分機器學習模型的訓練效果，因此決定採用Z-Score標準化（Standardization）進行特徵縮放。已知該平台全體會員的「年消費總額」平均值為30,000元，標準差為5,000元。若某位VIP會員的年消費總額為40,000元，下列敘述何者正確？<br>(A) 經過Z-Score轉換後，該會員的年消費總額特徵值將被限制於0至1的範圍內，以利模型訓練；<br>(B) 計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個標準差，可反映其消費金額相對於整體會員的高低程度；<br>(C) 不論原始消費資料的分布為何，只要經過Z-Score轉換，整組資料一定會轉換為標準常態分配；<br>(D) 即使完成Z-Score轉換，由於「月到訪次數」與「年消費總額」原始計量單位不同，兩項特徵仍不適合同時作為機器學習模型的輸入<br><span class="ans">正解：(B) 計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個標準差，可反映其消費金額相對於整體會員的高低程度；</span></div>
+<div class="chat">
+<div class="s">平均三萬、標準差五千，花四萬的 Z 是多少？</div>
+<div class="p"><b>布丁：</b>公式是（數值－平均）÷標準差＝（40000－30000）÷5000＝<b>2</b>，代表高於平均兩個標準差，正解 <b>B</b>。</div>
+<div class="s">A 說限制在 0 到 1，那是什麼？</div>
+<div class="p"><b>布丁：</b>那是 Min-Max 正規化的範圍，Z-Score 可正可負、不限 0 到 1，所以 A 錯。C 錯在標準化只改平均與尺度，不會把任意分布變成常態。D 錯在標準化正是讓不同單位可一起進模型。</div>
+<div class="s">記公式就好？</div>
+<div class="p"><b>布丁：</b>再記一句：<b>Z 是離平均幾個標準差</b>。變形題給低於平均的數，Z 就會是負的。</div>
+</div>
+<div class="mnemonic">口訣：減平均除標準差，Z 值不鎖零到一。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-3 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 10 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 3 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(09)115.4-3.第一科.html">← 上一題</a><a href="(11)115.4-3.第一科.html">下一題 →</a></div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-3次 第二科 第8題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-3次 第二科 第8題<br>提示詞指令過載</h1>
+<div class="q"><b>題目：</b>某企業開發客服郵件自動回覆AI助理，在單一提示詞中同時加入角色設定、回覆格式、語氣限制、安全規範及多項工作流程要求，並要求模型完成多步驟任務後再產生回覆。測試時發現模型偶爾忽略部分限制條件，或未能一致遵循所有指令。從提示工程（Prompt Engineering）的角度來看，最可能的原因為何？<br>(A) 外部RAG系統檢索延遲過高，導致模型在生成時忽略了提示詞內容；<br>(B) 模型部署環境的運算資源不足，導致部分推理請求失敗或回應逾時；<br>(C) 單一提示詞包含過多不同層級且彼此競爭的指令，降低模型同時遵循所有要求的一致性；<br>(D) 溫度參數（Temperature）設定過高，增加模型輸出變異性，使回覆較難維持一致格式<br><span class="ans">正解：(C) 單一提示詞包含過多不同層級且彼此競爭的指令，降低模型同時遵循所有要求的一致性；</span></div>
+<div class="chat">
+<div class="s">一個提示塞角色、格式、語氣、安全、流程，模型老是漏掉幾條，為什麼？</div>
+<div class="p"><b>布丁：</b>像同時對員工下十道命令，他難免漏聽。<b>正解 C</b>：單一提示包含過多不同層級、彼此競爭的指令，降低模型同時遵循的一致性，這叫指令過載。</div>
+<div class="s">是不是溫度太高害的？</div>
+<div class="p"><b>布丁：</b>D 溫度高會增加變異，但題幹強調的是指令太多太雜；A RAG 延遲不會讓模型忽略提示；B 運算資源不足會逾時失敗，不是選擇性漏指令。</div>
+<div class="s">那解法是拆成提示鏈嗎？</div>
+<div class="p"><b>布丁：</b>對，拆步驟、分層級，讓每步只專心一件事。</div>
+</div>
+<div class="mnemonic">口訣：指令塞太滿，模型就會漏聽。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-3 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 8 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 3 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(07)115.4-3.第二科.html">← 上一題</a><a href="(09)115.4-3.第二科.html">下一題 →</a></div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第二科 第26題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第二科 第26題<br>RAG加微調分工</h1>
+<div class="q"><b>題目：</b>某觀光機構長期保存數百組景點原始資料，以及由專業編輯依統一規範審定的對應介紹文稿。近期機構採用檢索增強生成（Retrieval-Augmented Generation, RAG）架構生成多語景點介紹，系統已能正確取得開放時間、交通方式及歷史資料，但即使在提示詞中規定三段式結構並提供範例，段落安排與編輯語氣仍不穩定。下列改善方式何者最適當？<br>(A) 提高每次檢索的文件涵蓋範圍，讓模型取得更多景點背景資料，再依提示詞重新組織內容；<br>(B) 保留RAG提供景點資料，並利用既有的成對資料進行模型微調，使其學習指定的段落結構與編輯語氣；<br>(C) 利用既有的成對資料進行模型微調（Fine-tuning），並由微調後的模型直接提供各景點的最新旅遊資訊；<br>(D) 重新調整知識庫的文件切分長度（Chunk Size），使檢索結果包含較完整的景點資訊與上下文<br><span class="ans">正解：(B) 保留RAG提供景點資料，並利用既有的成對資料進行模型微調，使其學習指定的段落結構與編輯語氣；</span></div>
+<div class="chat">
+<div class="s">RAG資料都對，但段落和語氣不穩，怎麼辦？</div>
+<div class="p"><b>布丁：</b>資料靠RAG，<b>風格靠微調</b>。正解 <b>B</b>：保留RAG給景點資料，用既有成對文稿微調，讓模型學三段式結構與編輯語氣。</div>
+<div class="s">A、C、D呢？</div>
+<div class="p"><b>布丁：</b>A給更多資料，治不了語氣；C微調後直接提供最新資訊，微調學的是風格不是即時資料，會過期；D改切分長度，資料本來就正確，問題不在檢索。</div>
+<div class="s">判準？</div>
+<div class="p"><b>布丁：</b>先分清病灶：<b>內容錯找RAG，格式語氣錯找微調</b>。有大量成對範例時微調特別划算。</div>
+</div>
+<div class="mnemonic">口訣：口訣：RAG管內容，微調管風格。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 26 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 8 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(25)115.4-4.第二科.html">← 上一題</a><a href="(27)115.4-4.第二科.html">下一題 →</a></div>
+</div></body></html>

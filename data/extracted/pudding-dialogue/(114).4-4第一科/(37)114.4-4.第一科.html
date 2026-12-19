@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第37題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第37題<br>時間序列抽樣</h1>
+<div class="q"><b>題目：</b>某金融科技公司在利用歷史交易資料建立風險控管模型時，嘗試推估整體詐騙交易比例。近期發現，樣本間存在明顯的時間序列相關性，導致模型在實際偵測新交易時誤判率升高。若希望同時改善詐騙比例推估的準確性並提升模型的穩健性，下列哪一種做法最為合適？<br>(A) 擴充樣本數量，以涵蓋更多潛在的詐騙型態，但維持既有的隨機抽樣方式不變；<br>(B) 採取時間序列敏感的抽樣策略，例如依據交易時間區間進行分層，以保存原始的時間結構特性；<br>(C) 將資料完全隨機打散，以降低序列相關性對模型訓練造成的影響；<br>(D) 在模型評估時，針對相鄰時間區段進行誤差合併，以便用整體估計方式修正詐騙比例<br><span class="ans">正解：(B) 採取時間序列敏感的抽樣策略，例如依據交易時間區間進行分層，以保存原始的時間結構特性；</span></div>
+<div class="chat">
+<div class="s">交易有時間相關性，抽樣怎麼保住結構？</div>
+<div class="p"><b>布丁：</b>不能把時間打散像洗牌，詐騙型態會隨時間變；依時間區間分層，才能保留先後結構與比例。</div>
+<div class="s">B 依交易時間區間分層抽樣？</div>
+<div class="p"><b>布丁：</b><b>正解 B。</b>A 只擴充樣本不改抽樣，解決不了時間結構；C 完全隨機打散會破壞序列相關、造成洩漏式樂觀；D 合併相鄰誤差不能修正推估根源。B 同時顧比例與時間結構。</div>
+<div class="s">為什麼隨機打散危險？</div>
+<div class="p"><b>布丁：</b>未來資料可能混進訓練，評估太樂觀。變形題看到時間序列，記得依時間切分。</div>
+</div>
+<div class="mnemonic">口訣：口訣：時間資料不洗牌，依時分層保結構。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 37 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 9 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(36)114.4-4.第一科.html">← 上一題</a><a href="(38)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

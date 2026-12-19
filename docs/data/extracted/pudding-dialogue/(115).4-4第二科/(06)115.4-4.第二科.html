@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第二科 第6題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第二科 第6題<br>RAG版本篩選</h1>
+<div class="q"><b>題目：</b>某保險公司建立AI理賠規章查詢系統，並採用檢索增強生成（Retrieval-Augmented Generation，RAG）架構。知識庫保留歷次修訂版本，且每份文件均已標記適用險種、生效日期及失效日期。測試發現，新舊規章內容相近時，系統有時會引用不適用於案件發生日期的版本。在保留歷史版本的前提下，為降低上述情形，應如何調整檢索流程？<br>(A) 先依案件條件篩選適用版本，再從篩選結果中進行語意檢索；<br>(B) 先對所有版本進行語意檢索，再優先採用上傳時間較新的文件；<br>(C) 先將案件日期加入查詢文字，再由模型比較各版本內容後決定；<br>(D) 先依語意相似程度重排所有版本，再選擇修訂日期最近的文件<br><span class="ans">正解：(A) 先依案件條件篩選適用版本，再從篩選結果中進行語意檢索；</span></div>
+<div class="chat">
+<div class="s">RAG找到最像的規章，為什麼還會錯？</div>
+<div class="p"><b>布丁：</b>像找法條：內容再像，<b>不適用案件日期</b>就是錯的。正解 <b>A</b>：先依險種、生效與失效日期篩出適用版本，再做語意檢索。</div>
+<div class="s">B、D選最新版不行嗎？</div>
+<div class="p"><b>布丁：</b>案件發生在舊版期間，就要用舊版，最新不等於適用。C把日期丟給模型自己比，仍可能被相似內容混淆，不如先用中繼資料硬篩選。</div>
+<div class="s">陷阱提醒？</div>
+<div class="p"><b>布丁：</b><b>先篩選、後檢索</b>。變形題換成產品型號、地區、權限，也都是先用條件過濾，再比語意。</div>
+</div>
+<div class="mnemonic">口訣：口訣：版本先篩適用，再比語意像不像。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 6 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 2 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (A)。</div>
+<div class="nav"><a href="(05)115.4-4.第二科.html">← 上一題</a><a href="(07)115.4-4.第二科.html">下一題 →</a></div>
+</div></body></html>

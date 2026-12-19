@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第一科 第18題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第一科 第18題<br>Deep Q-Learning</h1>
+<div class="q"><b>題目：</b>關於Q-Learning與Deep Q-Learning，下列敘述何者最正確？<br>(A) Q-Learning與Deep Q-Learning的差異在於是否使用標記資料作為學習基礎；<br>(B) Q-Learning可處理任意維度的狀態空間，因此比Deep Q-Learning更靈活；<br>(C) Deep Q-Learning透過深度神經網路近似Q值，避免了Q表在高維空間中難以擴展的問題；<br>(D) Deep Q-Learning無法搭配經驗回放（Experience Replay），因為會導致樣本順序被打亂<br><span class="ans">正解：(C) Deep Q-Learning透過深度神經網路近似Q值，避免了Q表在高維空間中難以擴展的問題；</span></div>
+<div class="chat">
+<div class="s">Q-Learning 加 Deep，差別在哪？</div>
+<div class="p"><b>布丁：</b>傳統 Q 表像查字典，狀態太多表格爆掉；Deep 版用<b>神經網路近似 Q 值</b>，不用把每種狀態都列出來。</div>
+<div class="s">C 神經網路近似 Q 值？</div>
+<div class="p"><b>布丁：</b><b>正解 C。</b>A 錯，兩者都不靠標記資料，差別不在標籤；B 錯，Q 表在高維狀態空間難以擴展，不是更靈活；D 錯，經驗回放正是 Deep Q 常用技巧，打亂順序反而減少相關性。C 正確。</div>
+<div class="s">經驗回放為什麼打亂還好？</div>
+<div class="p"><b>布丁：</b>避免連續樣本太相似、訓練不穩。變形題看到高維狀態、Q 表爆炸，就選深度近似。</div>
+</div>
+<div class="mnemonic">口訣：口訣：狀態太多表爆掉，神經網路來近似。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 18 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 4 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (C)。</div>
+<div class="nav"><a href="(17)114.4-4.第一科.html">← 上一題</a><a href="(19)114.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

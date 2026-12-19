@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-4次 第一科 第20題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-4次 第一科 第20題<br>分類改迴歸</h1>
+<div class="q"><b>題目：</b>某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力。團隊將歷史配送時間分成「30分鐘內、30～60分鐘、60分鐘以上」三類後訓練分類模型。測試結果顯示類別預測準確率良好，但管理者仍無法直接估算各訂單預計需要多少分鐘。若希望模型輸出更符合原始業務需求，下列調整何者最適當？<br>(A) 保留三類目標，但以1、2、3取代原本的類別名稱，使模型輸出可直接進行數值運算；<br>(B) 以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間；<br>(C) 增加配送時間的分類區間數量，使模型能以更多類別近似實際配送時間；<br>(D) 移除配送時間標籤，改由模型依訂單特徵形成群組，再以群組編號代表配送時間<br><span class="ans">正解：(B) 以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間；</span></div>
+<div class="chat">
+<div class="s">配送時間分三類準確率好，但管理者要知道幾分鐘，怎麼改？</div>
+<div class="p"><b>布丁：</b>業務要的是<b>分鐘數</b>，模型卻只給區間標籤，像問幾公斤只答輕中重。目標型態錯了。</div>
+<div class="s">所以B改用實際分鐘數做迴歸？</div>
+<div class="p"><b>布丁：</b>正解<b>B</b>。A把類別換成1、2、3只是換名字，仍不是分鐘；C增加區間只是切更細，仍非直接數值預測。</div>
+<div class="s">D拿掉標籤分群，用群號代表時間？</div>
+<div class="p"><b>布丁：</b>D更遠，群號沒有時間意義。判斷訣竅：<b>要類別用分類，要連續數值用迴歸</b>。</div>
+</div>
+<div class="mnemonic">口訣：要分鐘用迴歸，不要標籤冒充數字。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-4 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 20 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 5 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(19)115.4-4.第一科.html">← 上一題</a><a href="(21)115.4-4.第一科.html">下一題 →</a></div>
+</div></body></html>

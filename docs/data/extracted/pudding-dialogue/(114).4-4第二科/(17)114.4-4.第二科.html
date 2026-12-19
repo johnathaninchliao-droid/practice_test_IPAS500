@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜114 第4-4次 第二科 第17題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜114 第4-4次 第二科 第17題<br>Fine-tuning＋RAG 維護</h1>
+<div class="q"><b>題目：</b>某公司部署結合Fine-tuning與檢索增強生成（RAG）的語言模型系統作為內部文件助理。系統需同時確保回覆語氣一致、能即時查詢每日新增文件、維持效能穩定，並避免頻繁重新訓練。在長期維護與效能平衡下，下列哪一種策略最合適？<br>(A) 每週重新Fine-tune模型，將新文件整合進模型知識，逐步取代RAG模組；<br>(B) 完全依靠基礎模型與RAG，不進行Fine-tune，僅透過提示設計控制語氣；<br>(C) 每日進行增量Fine-tune，讓模型即時學習新文件內容，避免依賴檢索；<br>(D) 保留語氣相關Fine-tuning，僅透過檢索系統更新文件內容，不頻繁改動模型<br><span class="ans">正解：(D) 保留語氣相關Fine-tuning，僅透過檢索系統更新文件內容，不頻繁改動模型</span></div>
+<div class="chat">
+<div class="s">語氣要一致、文件每日新增、又不想常重訓，怎麼分工？</div>
+<div class="p"><b>布丁：</b><b>微調管語氣，檢索管知識</b>。像員工受訓學公司說話方式（微調），新文件放資料櫃隨查隨用（RAG），不用每天重新受訓。</div>
+<div class="s">D 保留語氣微調、檢索更新文件？</div>
+<div class="p"><b>布丁：</b><b>正解 D</b>。A 每週重訓取代 RAG，成本高又跟不上每日新增；B 完全不微調只靠提示，語氣一致性難保證；C 每日增量微調最耗資源，正是題目要避免的。</div>
+<div class="s">黃金分工記法？</div>
+<div class="p"><b>布丁：</b><b>風格進模型，知識進檢索</b>。變動快的放 RAG，穩定的放微調。</div>
+</div>
+<div class="mnemonic">口訣：語氣靠微調，新知靠檢索。</div>
+<div class="source"><b>來源</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第二科（第二科｜生成式 AI 應用與規劃）第 17 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃(當次試題公告114_20251226000507.pdf，第 4 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (D)。</div>
+<div class="nav"><a href="(16)114.4-4.第二科.html">← 上一題</a><a href="(18)114.4-4.第二科.html">下一題 →</a></div>
+</div></body></html>

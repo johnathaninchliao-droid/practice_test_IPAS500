@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁對話解題｜115 第4-2次 第一科 第14題</title><style>body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:760px;margin:auto}h1{color:#7cc4ff;font-size:24px;line-height:1.4}
+.q{background:#111a2e;border-radius:12px;padding:16px;line-height:1.7}
+.ans{color:#7dffb0;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.s{align-self:flex-end;background:#1e3a5f;border-radius:16px 16px 4px 16px;padding:12px 16px;max-width:82%;line-height:1.65}
+.p{align-self:flex-start;background:#2a1a3d;border:1px solid #a855f7;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:87%;line-height:1.65}
+.p b{color:#d8b4fe}
+.mnemonic{background:#f59e0b;color:#111;border-radius:12px;padding:16px;font-weight:800;margin-top:18px;line-height:1.7}
+.source{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:#cbd5e1}
+.source b{color:#7cc4ff}.nav{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}.nav a{color:#d8b4fe}</style></head><body><div class="wrap">
+<h1>布丁家教時間｜115 第4-2次 第一科 第14題<br>時間序列交叉驗證</h1>
+<div class="q"><b>題目：</b>某能源公司以過去三年每小時用電資料建立需求預測模型，並以5 -fold交叉驗證評估，但上線後誤差偏高。技術主管認為問題出在資料分割方式。下列何者最能說明使用標準k -fold交叉驗證的根本問題？<br>(A) k -fold交叉驗證需要的計算資源過大，不適合處理三年以上的長期資料；<br>(B) k -fold交叉驗證會隨機分割資料，使訓練集中可能包含比測試集更晚的時間點，破壞時間依賴性；<br>(C) k -fold交叉驗證的折數設定過少，應改為10 -fold以提升驗證穩定性；<br>(D) k -fold交叉驗證僅適用於分類問題，不適合電力需求這類連續數值預測任務<br><span class="ans">正解：(B) k -fold交叉驗證會隨機分割資料，使訓練集中可能包含比測試集更晚的時間點，破壞時間依賴性；</span></div>
+<div class="chat">
+<div class="s">用電預測用一般 k-fold，為什麼上線誤差高？</div>
+<div class="p"><b>布丁：</b>像考試偷看未來答案：隨機切分讓訓練集混入比測試集更晚的資料，<b>破壞時間依賴性</b>，正解 <b>B</b>。</div>
+<div class="s">那剩下三個為什麼不能選？</div>
+<div class="p"><b>布丁：</b>A 計算資源不是根本問題；C 改 10-fold 仍會隨機混時間；D k-fold 也能用於迴歸，不是只能分類。</div>
+<div class="s">這題的陷阱是什麼？換個問法呢？</div>
+<div class="p"><b>布丁：</b>陷阱是折數與算力。變形題應選依時間先後切分或滾動驗證，永遠用過去預測未來。</div>
+</div>
+<div class="mnemonic">口訣：時間題不亂切，過去只能猜未來。</div>
+<div class="source"><b>來源</b><br>
+題目來源：115 年第 4-2 次初級 AI 應用規劃師 第一科（第一科｜人工智慧基礎概論）第 14 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 4 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準<br>
+本頁由布丁（Muse）以對話方式解題，正解依題庫官方答案 (B)。</div>
+<div class="nav"><a href="(13)115.4-2.第一科.html">← 上一題</a><a href="(15)115.4-2.第一科.html">下一題 →</a></div>
+</div></body></html>

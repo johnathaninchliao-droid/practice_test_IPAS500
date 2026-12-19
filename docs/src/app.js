@@ -638,7 +638,7 @@ function updateQuizProgress() {
 function clearAntigravityDiagramLink() {
   feedback
     .querySelectorAll(
-      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-diagram-link"
+      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-diagram-link, .pudding-dialogue-link"
     )
     .forEach((link) => link.remove());
 }
@@ -730,6 +730,24 @@ function showAnswerFeedback(question) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
+    answerActions.append(link);
+  }
+
+  const puddingPath =
+    window.PUDDING_DIALOGUES && window.PUDDING_DIALOGUES[question.id];
+  if (puddingPath) {
+    const link = document.createElement("a");
+    link.className = "pudding-dialogue-link";
+    link.href = new URL(
+      `../${puddingPath
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/")}`,
+      document.baseURI
+    ).href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = `布丁對話解題（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   }
 
