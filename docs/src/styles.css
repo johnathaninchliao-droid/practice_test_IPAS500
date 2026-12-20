@@ -1747,3 +1747,15 @@ footer {
   .answer-actions { grid-template-columns: repeat(2, 1fr); }
   .feedback .answer-actions > a { white-space: normal; }
 }
+
+/* opencode推理鏈解題內頁優化：與作答區淺綠按鈕一致 */
+.opencode-hero { padding: 40px 0 28px; }
+.opencode-hero .eyebrow { color: #0b6e4f; }
+.opencode-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+.opencode-hero h1 span { color: #0b6e4f; }
+.opencode-hero .intro { max-width: 720px; line-height: 1.7; margin-bottom: 20px; }
+.opencode-single .opencode-confirmation { border-top: 4px solid #bfe3d4; }
+@media (max-width: 720px) {
+  .opencode-hero { padding: 28px 0 20px; }
+  .opencode-hero h1 { font-size: 1.9rem; }
+}
