@@ -1660,3 +1660,90 @@ footer {
   border-color: #c084fc;
   background: #f3e8ff;
 }
+
+/* === 作答回饋區代理按鈕統一外觀（2026-12-20） === */
+.answer-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.feedback .answer-actions > a,
+.feedback > a.opencode-confirmation-link,
+.feedback > a.pudding-dialogue-link,
+.feedback > a.antigravity-diagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 8px 8px 0 0;
+  padding: 10px 14px;
+  border: 1.5px solid;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.feedback .answer-actions > a { margin: 0; }
+.feedback .answer-actions > a:hover,
+.feedback > a.opencode-confirmation-link:hover,
+.feedback > a.pudding-dialogue-link:hover,
+.feedback > a.antigravity-diagram-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.14);
+}
+.feedback .answer-actions > a:focus-visible,
+.feedback > a.opencode-confirmation-link:focus-visible,
+.feedback > a.pudding-dialogue-link:focus-visible,
+.feedback > a.antigravity-diagram-link:focus-visible,
+.gemini-desktop-explanation summary:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.55);
+  outline-offset: 2px;
+}
+.feedback .opencode-merged-link,
+.feedback .opencode-diagram-link,
+.feedback .opencode-confirmation-link {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  color: #047857;
+}
+.feedback .opencode-merged-link:hover,
+.feedback .opencode-diagram-link:hover,
+.feedback .opencode-confirmation-link:hover { background: #d1fae5; border-color: #34d399; }
+.feedback .pudding-dialogue-link {
+  border-color: #d8b4fe;
+  background: #faf5ff;
+  color: #7e22ce;
+}
+.feedback .pudding-dialogue-link:hover { background: #f3e8ff; border-color: #c084fc; }
+.feedback .antigravity-diagram-link {
+  border-color: #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+}
+.feedback .antigravity-diagram-link:hover { background: #e0e7ff; border-color: #818cf8; }
+.feedback .gemini-desktop-explanation {
+  border: 1.5px solid #fed7aa;
+  border-radius: 12px;
+  background: #fff7ed;
+  padding: 0 14px 10px;
+}
+.gemini-desktop-explanation summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: #9a3412;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .answer-actions { grid-template-columns: repeat(2, 1fr); }
+  .feedback .answer-actions > a { white-space: normal; }
+}

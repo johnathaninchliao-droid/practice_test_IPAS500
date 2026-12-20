@@ -661,8 +661,8 @@ function addGeminiDesktopExplanations(question) {
     const summary = document.createElement("summary");
     summary.textContent =
       images.length === 1
-        ? "顯示 Gemini 桌機版詳解圖（PNG）"
-        : `顯示 Gemini 桌機版詳解圖 ${index + 1}（PNG）`;
+        ? "Gemini 圖解"
+        : `Gemini 圖解 ${index + 1}`;
     const preview = document.createElement("img");
     preview.src = new URL(
       `../${image.path
@@ -707,7 +707,7 @@ function showAnswerFeedback(question) {
     link.href = new URL(`../${diagramPath}`, document.baseURI).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `查看 Antigravity 手機版圖解（第 ${question.number} 題） ↗`;
+    link.textContent = "Antigravity 圖解 ↗";
     sourceLink.insertAdjacentElement("afterend", link);
   }
 
@@ -721,7 +721,7 @@ function showAnswerFeedback(question) {
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
+    link.textContent = "OpenCode 解題 ↗";
     sourceLink.insertAdjacentElement("afterend", link);
   }
 
@@ -739,7 +739,7 @@ function showAnswerFeedback(question) {
     ).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `布丁對話解題（第 ${question.number} 題） ↗`;
+    link.textContent = "布丁對話解題 ↗";
     const confirmationLink = feedback.querySelector(
       ".opencode-confirmation-link"
     );
