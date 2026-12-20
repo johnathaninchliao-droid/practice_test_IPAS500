@@ -35,16 +35,16 @@
 
   const requestedId = new URLSearchParams(window.location.search).get("id");
   if (!requestedId) {
-    showError("請從題目的解題區按鈕開啟對應的 opencode(scikit learn) 解題。");
+    showError("請從題目的解題區按鈕開啟對應的 opencode推理鏈解題。");
     return;
   }
   if (!Object.keys(merged).length) {
-    showError("opencode(scikit learn) 解題資料載入失敗，請重新整理頁面。");
+    showError("opencode推理鏈解題資料載入失敗，請重新整理頁面。");
     return;
   }
   const mergedPath = merged[requestedId];
   if (!mergedPath) {
-    showError("找不到這題的 opencode(scikit learn) 解題資料。");
+    showError("找不到這題的 opencode推理鏈解題資料。");
     return;
   }
 
