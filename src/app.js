@@ -707,7 +707,7 @@ function showAnswerFeedback(question) {
     link.href = new URL(`../${diagramPath}`, document.baseURI).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Antigravity 圖解 ↗";
+    link.textContent = "Antigravity 互動解題 ↗";
     sourceLink.insertAdjacentElement("afterend", link);
   }
 
