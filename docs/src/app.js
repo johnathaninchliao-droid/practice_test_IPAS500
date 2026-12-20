@@ -661,8 +661,8 @@ function addGeminiDesktopExplanations(question) {
     const summary = document.createElement("summary");
     summary.textContent =
       images.length === 1
-        ? "Gemini 圖解"
-        : `Gemini 圖解 ${index + 1}`;
+        ? "Gemini Notebook圖解"
+        : `Gemini Notebook圖解 ${index + 1}`;
     const preview = document.createElement("img");
     preview.src = new URL(
       `../${image.path
