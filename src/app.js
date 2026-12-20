@@ -721,7 +721,7 @@ function showAnswerFeedback(question) {
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "OpenCode 解題 ↗";
+    link.textContent = "opencode推理鏈解題 ↗";
     sourceLink.insertAdjacentElement("afterend", link);
   }
 
