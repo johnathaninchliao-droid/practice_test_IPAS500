@@ -5,7 +5,8 @@ on:
     branches:
       - pudding/dark-gemini-images
     paths:
-      - '暗色系97張_WebP_q90_待上傳.zip'
+      - 'dark97.zip.00'
+      - 'dark97.zip.01'
   workflow_dispatch:
 
 permissions:
@@ -19,16 +20,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: pudding/dark-gemini-images
-      - name: Unzip images and remove temporary files
+      - name: Combine parts, unzip images and remove temporary files
         shell: bash
         run: |
           set -euo pipefail
-          zip='暗色系97張_WebP_q90_待上傳.zip'
-          test -f "$zip"
+          test -f dark97.zip.00
+          test -f dark97.zip.01
+          cat dark97.zip.00 dark97.zip.01 > dark97.zip
+          test "$(stat -c%s dark97.zip)" = '41579131'
           python3 - <<'PY'
           import zipfile
-          name = '暗色系97張_WebP_q90_待上傳.zip'
-          with zipfile.ZipFile(name) as archive:
+          with zipfile.ZipFile('dark97.zip') as archive:
               entries = archive.namelist()
               bad = [entry for entry in entries if entry.startswith('/') or '..' in entry.split('/')]
               if bad:
@@ -37,8 +39,8 @@ jobs:
               for entry in entries:
                   print(entry)
           PY
-          unzip -o "$zip" -d .
-          rm "$zip"
+          unzip -o dark97.zip -d .
+          rm dark97.zip.00 dark97.zip.01 dark97.zip
           rm -f .github/workflows/unzip-dark-gemini-images.yml
           echo 'WebP files under target directory:'
           find 'docs/data/extracted/gemini-desktop' -type f -iname '*.webp' | sort
