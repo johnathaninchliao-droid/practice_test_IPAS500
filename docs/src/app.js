@@ -717,9 +717,7 @@ function showAnswerFeedback(question) {
     link.href = url.href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = opencodeDiagramPath
-      ? `查看 OpenCode 詳解（文字確認＋圖解）（第 ${question.number} 題） ↗`
-      : `查看 OpenCode 文字確認（第 ${question.number} 題） ↗`;
+    link.textContent = `opencode(scikit learn) 解題（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   } else if (opencodeDiagramPath) {
     const link = document.createElement("a");
@@ -733,7 +731,7 @@ function showAnswerFeedback(question) {
     ).href;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = `查看 OpenCode 詳解圖（第 ${question.number} 題） ↗`;
+    link.textContent = `opencode(scikit learn) 圖解（第 ${question.number} 題） ↗`;
     answerActions.append(link);
   }
 

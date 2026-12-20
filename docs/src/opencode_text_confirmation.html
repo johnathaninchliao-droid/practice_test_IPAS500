@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=1280, initial-scale=1">
-    <meta name="theme-color" content="#0b1220">
-    <title>OpenCode 詳解（文字確認＋圖解）｜AI 應用規劃師</title>
-    <link rel="stylesheet" href="./styles.css?v=20261219d">
+    <meta name="theme-color" content="#f2f5f9">
+    <title>opencode(scikit learn) 解題｜AI 應用規劃師</title>
+    <link rel="stylesheet" href="./styles.css?v=20261220a">
     <script src="./view_mode.js" defer></script>
-    <script src="../data/extracted/antigravity_diagram_index.js?v=500" defer></script>
     <script src="../data/extracted/opencode_text_confirmation_index.js?v=500" defer></script>
-    <script src="../data/extracted/opencode_merged_index.js?v=20261219d" defer></script>
-    <script src="./opencode_text_confirmation.js?v=20261219d" defer></script>
+    <script src="../data/extracted/opencode_merged_index.js?v=20261220a" defer></script>
+    <script src="./opencode_text_confirmation.js?v=20261220a" defer></script>
   </head>
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">OPENCODE MERGED EXPLANATIONS</p>
-        <h1>OpenCode<br><span>文字確認＋圖解</span></h1>
-        <p class="intro">瀏覽 114.4-4 與 115.4-1 至 115.4-4 共十個題組的 500 題合併詳解：選答後展開推論、選項判定、場景反饋迴路、公開來源查核與頁尾評估。</p>
+        <p class="eyebrow">OPENCODE(SCIKIT LEARN) · STUDY</p>
+        <h1>opencode(scikit learn)<br><span>解題</span></h1>
+        <p class="intro">每一題只放 OpenCode 自己的解題：正解與理由、推理鏈、錯項診斷、關鍵字口訣、公開來源查核（盡量以 scikit-learn 官方文件為主）與出題視角；不再重貼題目與選項。</p>
         <button class="view-mode-toggle" type="button" data-view-mode-toggle>
           切換為手機版
         </button>
@@ -27,8 +26,8 @@
       <section class="opencode-library" aria-labelledby="confirmation-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">MERGED EXPLANATIONS</p>
-            <h2 id="confirmation-title">合併詳解資料庫</h2>
+            <p class="eyebrow">OPENCODE SOLUTIONS</p>
+            <h2 id="confirmation-title">opencode(scikit learn) 解題（500 題）</h2>
           </div>
           <p class="result-count" id="confirmation-count" aria-live="polite"></p>
         </div>
@@ -46,19 +45,11 @@
 
         <p class="data-error" id="confirmation-error" role="alert" hidden></p>
         <p class="empty-state" id="confirmation-empty" hidden>找不到符合條件的題目，請調整搜尋內容。</p>
-        <p class="confirmation-note">每一題只有一份合併內容：文字確認與圖解不再各貼一次；官方答案僅供對照，來源查核日期與題目頁碼保留於該題內。</p>
+        <p class="confirmation-note">每一題只有一份 opencode(scikit learn) 解題內容：官方答案僅供對照，來源與日期保留於題內。</p>
 
         <article class="opencode-confirmation" id="confirmation-article" hidden>
-          <header class="confirmation-header">
-            <h3 id="confirmation-record-title"></h3>
-            <p id="confirmation-source-page"></p>
-            <div class="confirmation-links">
-              <a class="confirmation-merged-link" id="confirmation-merged-open-link" target="_blank" rel="noopener">另開合併詳解 ↗</a>
-              <a class="confirmation-diagram-link" id="confirmation-diagram-link" hidden target="_blank" rel="noopener">查看 Antigravity 圖解 ↗</a>
-            </div>
-          </header>
-          <section class="confirmation-diagram" id="confirmation-diagram-section" hidden aria-label="OpenCode 合併詳解">
-            <iframe id="confirmation-diagram-frame" title="OpenCode 合併詳解：文字確認＋圖解" loading="lazy"></iframe>
+          <section class="confirmation-diagram" id="confirmation-diagram-section" hidden aria-label="opencode(scikit learn) 解題">
+            <iframe id="confirmation-diagram-frame" title="opencode(scikit learn) 解題" loading="lazy"></iframe>
           </section>
         </article>
       </section>

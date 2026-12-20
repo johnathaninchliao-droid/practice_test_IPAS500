@@ -9,10 +9,6 @@
   const error = document.getElementById("confirmation-error");
   const empty = document.getElementById("confirmation-empty");
   const article = document.getElementById("confirmation-article");
-  const title = document.getElementById("confirmation-record-title");
-  const sourcePage = document.getElementById("confirmation-source-page");
-  const diagramLink = document.getElementById("confirmation-diagram-link");
-  const mergedOpenLink = document.getElementById("confirmation-merged-open-link");
   const diagramSection = document.getElementById("confirmation-diagram-section");
   const diagramFrame = document.getElementById("confirmation-diagram-frame");
 
@@ -27,49 +23,25 @@
   }
 
   function renderSelected(id) {
-    const record = byId.get(id);
-    if (!record) {
+    if (!byId.has(id)) {
       article.hidden = true;
       error.hidden = false;
-      error.textContent = "找不到這題的 OpenCode 合併詳解資料。";
+      error.textContent = "找不到這題的 OpenCode 解題資料。";
       return;
     }
-    error.hidden = true;
-    title.textContent = record.label;
-    sourcePage.textContent = record.source_page
-      ? `題目來源：考卷 PDF 第 ${record.source_page} 頁`
-      : "題目來源：同題組考卷 PDF";
-
-    const diagramPath =
-      window.ANTIGRAVITY_DIAGRAMS && window.ANTIGRAVITY_DIAGRAMS[id];
-    if (diagramPath) {
-      diagramLink.href = assetUrl(diagramPath);
-      diagramLink.hidden = false;
-    } else {
-      diagramLink.removeAttribute("href");
-      diagramLink.hidden = true;
-    }
-
     const mergedPath = merged[id];
     if (!mergedPath) {
       diagramFrame.removeAttribute("src");
       diagramFrame.style.height = "";
-      if (mergedOpenLink) {
-        mergedOpenLink.removeAttribute("href");
-        mergedOpenLink.hidden = true;
-      }
-      diagramSection.hidden = true;
+      article.hidden = true;
       error.hidden = false;
-      error.textContent = "找不到這題的 OpenCode 合併詳解頁面。";
-      article.hidden = false;
+      error.textContent = "找不到這題的 OpenCode 解題頁面。";
       return;
     }
-    const url = assetUrl(mergedPath);
-    diagramFrame.src = url;
-    if (mergedOpenLink) {
-      mergedOpenLink.href = url;
-      mergedOpenLink.hidden = false;
-    }
+    error.hidden = true;
+    const url = new URL(assetUrl(mergedPath));
+    url.searchParams.set("v", "20261220a");
+    diagramFrame.src = url.href;
     diagramSection.hidden = false;
     article.hidden = false;
   }
@@ -112,7 +84,7 @@
 
   if (!index.length || !Object.keys(merged).length) {
     error.hidden = false;
-    error.textContent = "OpenCode 合併詳解資料載入失敗，請重新整理頁面。";
+    error.textContent = "OpenCode 解題資料載入失敗，請重新整理頁面。";
     return;
   }
 

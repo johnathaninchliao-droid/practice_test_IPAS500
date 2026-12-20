@@ -3,29 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>初級 115.4-3.第二科 (24)｜OpenCode 合併詳解：文字確認＋圖解</title>
+<meta name="theme-color" content="#f2f5f9">
+<title>115.4-3.第二科 第 24 題｜OpenCode 刷題工作台</title>
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --panel: #111a2e;
-  --panel-2: #0f172a;
-  --panel-3: #0c1426;
-  --line: #26324a;
-  --line-2: #334155;
-  --ink: #e6ecf5;
-  --muted: #9fb0c8;
-  --accent: #7cc4ff;
-  --good: #34d399;
-  --good-bg: #062b22;
-  --good-line: #14795c;
-  --bad: #f87171;
-  --bad-bg: #2b0f12;
-  --bad-line: #8f2d33;
-  --warn: #fbbf24;
-  --warn-bg: #241b07;
-  --violet: #c084fc;
+  color-scheme: light;
+  --bg: #f2f5f9;
+  --paper: #ffffff;
+  --ink: #162033;
+  --muted: #5b6a80;
+  --line: #d9e2ee;
+  --line-soft: #e8eef6;
+  --navy: #0e1a2e;
+  --teal: #0f766e;
+  --teal-soft: #e4f5f2;
+  --teal-line: #99d5cc;
+  --orange: #c2410c;
+  --orange-soft: #fff3e8;
+  --orange-line: #fdba74;
+  --red: #b42318;
+  --red-soft: #fef0ef;
+  --green: #067647;
+  --green-soft: #e9f8ef;
+  --violet: #5b4bb7;
+  --violet-soft: #f1efff;
   --radius: 14px;
 }
 * { box-sizing: border-box; }
@@ -34,428 +35,495 @@ body {
   margin: 0;
   padding: 0;
   color: var(--ink);
-  background:
-    radial-gradient(900px 420px at 85% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
-  line-height: 1.68;
+  line-height: 1.72;
   font-size: 15px;
 }
-.page { max-width: 1040px; margin: 0 auto; padding: 18px 16px 44px; }
-a { color: var(--accent); }
+.page { max-width: 920px; margin: 0 auto; padding: 16px 14px 40px; }
+a { color: var(--teal); overflow-wrap: anywhere; }
 code {
   padding: 1px 5px;
   border-radius: 5px;
-  background: #0a1428;
+  background: #eef3f9;
   border: 1px solid var(--line);
   font-size: 0.92em;
   word-break: break-word;
 }
-h2 {
-  margin: 0 0 12px;
-  font-size: 1.08rem;
-  line-height: 1.45;
-  color: #dcecff;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-h2::before {
-  content: "";
-  width: 4px;
-  height: 1.05em;
-  border-radius: 4px;
-  background: var(--accent);
-  flex: none;
-}
-h2 .sub { font-size: 0.76rem; font-weight: 400; color: var(--muted); }
-h3 { margin: 0 0 6px; font-size: 0.98rem; color: #cfe3ff; }
 p { margin: 6px 0; }
-ul, ol { margin: 6px 0; padding-left: 1.35em; }
+ul, ol { margin: 6px 0; padding-left: 1.3em; }
 li { margin: 4px 0; }
-small { color: var(--muted); }
 
+/* ===== 品牌頁首：OpenCode 刷題工作台 ===== */
 .top {
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius);
-  padding: 14px 18px;
+  padding: 18px 20px;
   margin-bottom: 14px;
-  background: linear-gradient(105deg, #101d36, #0d1527);
+  color: #e6eefb;
+  background:
+    radial-gradient(420px 160px at 92% -20%, rgba(110, 231, 183, 0.22), transparent 70%),
+    linear-gradient(120deg, #0e1a2e, #12233c 60%, #0f1f35);
+  border: 1px solid #1f3a5c;
 }
-.top h1 { margin: 0; font-size: 1.26rem; line-height: 1.5; }
+.top::after {
+  content: "opencode://study";
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(148, 197, 250, 0.45);
+}
 .top .eyebrow {
   margin: 0 0 4px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #6ee7b7;
+  font-weight: 700;
 }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.top h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+.top .sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: #a9bfd9;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: #0d182c;
-  color: #d5e3f7;
-  font-size: 0.76rem;
+  border: 1px solid #2c4a70;
+  background: rgba(13, 30, 52, 0.72);
+  color: #cfe0f5;
+  font-size: 0.74rem;
   line-height: 1.55;
 }
-.badge.accent { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
-.badge.warn { border-color: #7a5a12; color: var(--warn); background: var(--warn-bg); }
+.badge.accent { border-color: #2f7f74; color: #8ff0dd; background: rgba(15, 118, 110, 0.22); }
+.badge.warn { border-color: #8a5a14; color: #fcd48b; background: rgba(120, 77, 12, 0.28); }
 
+/* ===== 卡片與流程標題 ===== */
 .card {
-  background: var(--panel);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 16px 18px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
+.sec-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed var(--line);
+}
+.step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--navy);
+  color: #7ef0d6;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.sec-name { font-size: 1rem; font-weight: 800; color: var(--ink); }
+.sec-sub { font-size: 0.78rem; color: var(--muted); }
+.sec-top .mini-btn { margin-left: auto; }
 
-.scene-line {
-  margin: 0 0 8px;
-  padding: 8px 11px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  background: #0d192e;
-  color: #c9d8ec;
-  font-size: 0.86rem;
-  line-height: 1.7;
+/* ===== 01 作答區 ===== */
+.practice-count {
+  margin-left: auto;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-line);
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.scene-line .k { color: var(--accent); font-weight: 800; margin-right: 6px; }
-.stem { font-size: 1rem; line-height: 1.85; margin: 4px 0 12px; }
-.choices { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0 8px; }
+.stem {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #10192b;
+  margin: 0 0 12px;
+}
+.choices { display: grid; gap: 8px; }
 .choice {
-  width: 100%;
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
   text-align: left;
-  padding: 11px 13px;
-  border: 1.5px solid var(--line-2);
-  border-radius: 12px;
-  background: #0e192e;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: #fbfdff;
   color: var(--ink);
   font: inherit;
-  line-height: 1.62;
+  line-height: 1.65;
   cursor: pointer;
-  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
-.choice:hover, .choice:focus-visible {
-  border-color: var(--accent);
-  background: #12213b;
-  outline: none;
-}
-.choice:active { transform: translateY(1px); }
+.choice:hover { border-color: var(--teal-line); background: var(--teal-soft); }
+.choice:focus-visible { outline: 3px solid #99d5cc; outline-offset: 1px; }
 .choice .letter {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 25px;
-  height: 25px;
-  border-radius: 8px;
-  background: #172844;
-  border: 1px solid var(--line-2);
-  color: #cfe3ff;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: #e8eef7;
+  color: #334763;
   font-weight: 800;
-  font-size: 0.84rem;
-  line-height: 1;
+  font-size: 0.82rem;
 }
-.choice.is-correct { border-color: var(--good); background: var(--good-bg); }
-.choice.is-correct .letter { border-color: var(--good); color: var(--good); }
-.choice.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
-.choice.is-wrong .letter { border-color: var(--bad); color: var(--bad); }
-
-.hint { color: var(--muted); font-size: 0.86rem; margin: 6px 0 10px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.choice.is-selected { box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25); }
+.choice.is-correct {
+  border-color: #34b37e;
+  background: var(--green-soft);
+}
+.choice.is-correct .letter { background: #0d8a55; color: #fff; }
+.choice.is-wrong {
+  border-color: #e0796f;
+  background: var(--red-soft);
+}
+.choice.is-wrong .letter { background: #c33a2d; color: #fff; }
+.hint { margin: 9px 0 0; font-size: 0.8rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: #13223c;
-  color: #dbe9ff;
+  background: #fff;
+  color: #31425c;
+  padding: 7px 14px;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  text-decoration: none;
   cursor: pointer;
 }
-.btn:hover, .btn:focus-visible { border-color: var(--accent); background: #172b4c; outline: none; }
-.btn.primary { background: color-mix(in srgb, var(--accent) 77%, #0b1220); border-color: var(--accent); color: #081321; }
-.btn.primary:hover { filter: brightness(1.06); }
-
-.feedback { margin-top: 10px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line-2); font-size: 0.92rem; line-height: 1.72; }
-.feedback:empty { display: none; }
-.feedback.is-good { border-color: var(--good-line); background: var(--good-bg); }
-.feedback.is-bad { border-color: var(--bad-line); background: var(--bad-bg); }
-.feedback.is-info { border-color: #3a5d88; background: #0d1f37; }
-.feedback strong { color: #fff; }
-.feedback .fb-good { margin-top: 6px; padding-top: 6px; border-top: 1px dashed color-mix(in srgb, var(--good) 45%, transparent); }
-.feedback .fb-label { color: var(--warn); font-weight: 800; }
-
-.locked .reveal { display: none; }
-
-.angle-note { color: var(--muted); font-size: 0.82rem; margin: -4px 0 10px; }
-.angle-note b { color: var(--accent); }
-
-.quick-card {
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-  background: linear-gradient(120deg, #101f38, #0f172a);
-}
-.quick-title { font-weight: 800; color: var(--accent); margin-bottom: 8px; font-size: 1.02rem; }
-.quick-grid { display: grid; grid-template-columns: 1.05fr 1fr 1.35fr; gap: 10px; }
-.quick-item { background: #0c172b; border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; min-width: 0; }
-.quick-item .k { display: block; color: var(--muted); font-size: 0.76rem; margin-bottom: 4px; letter-spacing: 0.03em; }
-.quick-item p { margin: 0; font-size: 0.9rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  display: inline-flex;
-  max-width: 100%;
-  padding: 2px 9px;
+.btn:hover { border-color: #9fb2ca; background: #f5f8fc; }
+.btn.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+.btn.primary:hover { background: #172b48; }
+.btn[hidden] { display: none; }
+.mini-btn {
+  border: 1px solid var(--teal-line);
   border-radius: 999px;
-  border: 1px solid #2d4f7c;
-  background: #12233f;
-  color: #cfe3ff;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  word-break: break-word;
+  background: var(--teal-soft);
+  color: var(--teal);
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-.chip.good { border-color: var(--good-line); color: #a7f3d0; background: var(--good-bg); }
-.chip.muted { color: var(--muted); }
+.mini-btn:hover { border-color: var(--teal); }
 
-.option-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.opt-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; background: var(--panel-2); min-width: 0; }
-.opt-card.good { border-color: var(--good-line); background: linear-gradient(140deg, var(--good-bg), var(--panel-2)); }
-.opt-card.bad { border-color: color-mix(in srgb, var(--bad-line) 70%, var(--line)); background: linear-gradient(140deg, #1c1015, var(--panel-2)); }
-.opt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 5px; }
-.opt-head .letter { font-weight: 800; color: var(--accent); }
-.opt-card.good .opt-head .letter { color: var(--good); }
-.opt-card.bad .opt-head .letter { color: var(--bad); }
-.opt-head .verdict { font-size: 0.76rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: #dbe7f7; }
-.opt-card.good .verdict { border-color: var(--good-line); color: #a7f3d0; }
-.opt-card.bad .verdict { border-color: var(--bad-line); color: #fecaca; }
-.opt-text { font-size: 0.86rem; color: #dbe7f7; margin: 3px 0 6px; }
-.opt-reason { font-size: 0.88px; font-size: 0.88rem; color: #c9d8ec; margin: 0; }
-
-.path-wrap { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel-3); }
-.path {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  align-items: stretch;
-}
-.path-step {
-  position: relative;
-  background: #0d1c34;
-  border: 1px solid #2c4d78;
+.feedback {
+  margin-top: 12px;
+  padding: 11px 13px;
   border-radius: 11px;
-  padding: 10px 11px;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  min-width: 0;
-}
-.path-step .pn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #17335a; border: 1px solid #2d4f7c; color: var(--accent); font-size: 0.72rem; font-weight: 800; margin-right: 5px; }
-.path-step b { color: #dbe7f7; }
-.path-step p { margin: 4px 0 0; color: #c5d5eb; }
-.path-answer {
-  margin-top: 9px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  border-top: 1px dashed var(--line-2);
-  padding-top: 9px;
-  font-size: 0.86rem;
-  color: #cfe3ff;
-}
-.path-answer .arrow { color: var(--accent); font-weight: 800; }
-
-.tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tip { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: var(--panel-3); min-width: 0; }
-.tip.rule { border-color: #7a5a12; background: var(--warn-bg); }
-.tip.rule h3 { color: var(--warn); }
-.tip p, .tip li { font-size: 0.89rem; }
-.tip ul { margin: 4px 0 0; }
-
-.verify-box { border: 1.5px solid #7a5a12; background: var(--warn-bg); border-radius: 12px; padding: 11px 13px; font-size: 0.88rem; margin-bottom: 10px; }
-.verify-box b { color: var(--warn); }
-.source-head-row { display: grid; grid-template-columns: 1.05fr 1.3fr 1.25fr; gap: 10px; font-size: 0.74rem; color: var(--muted); padding: 0 12px 4px; }
-.source-grid { display: grid; gap: 8px; }
-.source-row { display: grid; grid-template-columns: 1.05fr 1.3fr 1.25fr; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-3); font-size: 0.86rem; }
-.source-row .sr-item { font-weight: 700; color: #dbe7f7; }
-.source-row .sr-src { color: #b9cbe4; }
-.source-row .sr-purpose { color: #c5d5eb; }
-.source-note { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
-
-.cite-list { display: grid; gap: 8px; margin-top: 10px; }
-.cite { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; background: var(--panel-3); font-size: 0.86rem; }
-.cite-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; }
-.cite-claim { color: #dbe7f7; font-weight: 700; }
-.cite-urls { display: grid; gap: 4px; margin-top: 4px; }
-.cite-urls a { word-break: break-all; overflow-wrap: anywhere; font-size: 0.82rem; }
-.status-ok { color: var(--good); border: 1px solid var(--good-line); background: var(--good-bg); border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; font-weight: 700; }
-.status-other { color: var(--warn); border: 1px solid #7a5a12; background: var(--warn-bg); border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; font-weight: 700; }
-
-.meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.meta { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; background: var(--panel-2); font-size: 0.84rem; min-width: 0; }
-.meta h3 { margin: 0 0 5px; color: var(--accent); font-size: 0.86rem; }
-.meta p { margin: 4px 0; }
-.meta .tiny { color: var(--muted); font-size: 0.78rem; word-break: break-word; }
-
-.footer-note { color: var(--muted); font-size: 0.78rem; line-height: 1.7; margin-top: 12px; }
-.footer-note strong { color: #cfe3ff; }
-
-@media (max-width: 900px) {
-  .quick-grid { grid-template-columns: 1fr; }
-  .path { grid-template-columns: 1fr 1fr; }
-  .source-row, .source-head-row { grid-template-columns: 1fr 1fr; }
-  .source-row .sr-purpose { grid-column: 1 / -1; }
-  .source-head-row span:last-child { display: none; }
-}
-@media (max-width: 720px) {
-  body { font-size: 14.5px; }
-  .page { padding: 12px 10px 32px; }
-  .top, .card { padding: 13px 12px; }
-  .top h1 { font-size: 1.1rem; }
-  .option-list, .tip-grid, .meta-grid { grid-template-columns: 1fr; }
-  .path { grid-template-columns: 1fr; }
-  .path-step { padding: 9px 10px; }
-  .feedback { font-size: 0.88rem; }
-  .source-head-row { display: none; }
-  .source-row { grid-template-columns: 1fr; gap: 4px; }
-  .source-row .sr-purpose { grid-column: auto; }
-  .source-row .sr-item::before { content: "項目："; color: var(--muted); font-weight: 400; }
-  .source-row .sr-src::before { content: "來源出處："; color: var(--muted); font-weight: 400; }
-  .source-row .sr-purpose::before { content: "設計目的："; color: var(--muted); font-weight: 400; }
-}
-@media (max-width: 520px) {
-  .choice { padding: 10px 11px; }
-  h2 { font-size: 1rem; }
-}
-
-/* ===== 合併版新增：推論步驟、四格圖解、深色場景迴路 ===== */
-.quick-card .path-wrap { margin-top: 10px; background: #0c172b; }
-.path-title { margin: 12px 0 6px; font-size: 0.86rem; color: #cfe3ff; }
-.quick-card .path-title { margin-top: 12px; }
-.infer-list { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.infer-list li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 8px;
-  background: var(--panel-3);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 11px;
-  font-size: 0.88rem;
+  background: #f7fafc;
+  font-size: 0.92rem;
+}
+.feedback:empty { display: none; }
+.feedback.is-good { border-color: #7ed6aa; background: var(--green-soft); color: #0b4f32; }
+.feedback.is-bad { border-color: var(--orange-line); background: var(--orange-soft); color: #7a2e0b; }
+.feedback.is-info { border-color: #b6c7df; background: #f3f7fd; color: #20395c; }
+.feedback strong { display: block; line-height: 1.6; }
+.feedback .fb-label { font-weight: 800; }
+.feedback .fb-good, .feedback .fb-wrong, .feedback .fb-why {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  line-height: 1.68;
+}
+
+/* ===== 展開後內容 ===== */
+.locked .reveal { display: none; }
+.footer-note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* 02 推理鏈 */
+.reason-chain { list-style: none; margin: 0; padding: 0; }
+.reason-chain li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 9px;
+  padding: 0 0 12px;
   margin: 0;
 }
-.infer-list li::before {
-  content: counter(step);
+.reason-chain li:last-child { padding-bottom: 0; }
+.reason-chain li::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 22px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.reason-chain li:last-child::before { display: none; }
+.chain-dot {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #163055;
-  border: 1px solid #2d4f7c;
-  color: var(--accent);
+  background: var(--teal-soft);
+  border: 1.5px solid var(--teal-line);
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+.chain-body b { display: block; color: #16243b; font-size: 0.94rem; line-height: 1.55; }
+.chain-body p, .chain-body span { display: block; margin: 1px 0 0; font-size: 0.88rem; color: #3c4e66; line-height: 1.68; overflow-wrap: anywhere; }
+.inner-note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f5f8fc;
+  border: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: #3c4e66;
+  line-height: 1.65;
+}
+.inner-note b { color: #16243b; }
+
+/* 03 錯項診斷 */
+.diag-list { display: grid; gap: 8px; }
+.diag-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #fbfdff;
+}
+.diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
+.diag-item.bad { border-color: var(--line); background: #fbfdff; }
+.diag-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e8eef7;
+  color: #334763;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
+.diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.diag-head strong { font-size: 0.93rem; color: #142036; }
+.pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.pill.good { background: #0d8a55; color: #fff; }
+.pill.bad { background: #e8eef7; color: #586a82; }
+.diag-opt { margin: 3px 0 0; font-size: 0.85rem; color: #51627a; line-height: 1.62; }
+.diag-why { margin: 4px 0 0; font-size: 0.9rem; color: #1c2a42; line-height: 1.7; }
+.diag-item.bad .diag-why { color: #9a3412; }
+
+/* 04 關鍵字與口訣 */
+.kw-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  border: 1px solid #d4cffa;
+  color: #463a99;
   font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.chip.muted { background: #f2f5f9; border-color: var(--line); color: var(--muted); }
+.rule-box {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--teal-line);
+  background: var(--teal-soft);
+  color: #0d3f3a;
+  font-size: 0.92rem;
+  line-height: 1.72;
+}
+.rule-box.collapsed { display: none; }
+.rule-box p { margin: 0; }
+.rule-box ol, .rule-box ul { margin: 0; }
+.rule-box li { margin: 3px 0; }
+
+/* 05 公開來源查核 */
+.verify-line {
+  margin: 0 0 9px;
+  font-size: 0.84rem;
+  color: #33455e;
+}
+.source-list { display: grid; gap: 7px; }
+.src-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fbfdff;
+}
+.src-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 8px; }
+.src-claim { font-size: 0.88rem; font-weight: 700; color: #1b2a42; flex: 1 1 220px; }
+.status {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.status-ok { background: var(--green-soft); border: 1px solid #8fd9b5; color: var(--green); }
+.status-other { background: var(--orange-soft); border: 1px solid var(--orange-line); color: var(--orange); }
+.src-urls { margin-top: 3px; font-size: 0.8rem; line-height: 1.6; }
+.src-urls a { margin-right: 8px; }
+details.more { margin-top: 10px; }
+details.more summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal);
+  padding: 4px 0;
+}
+.basis {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f6f9fc;
+  border: 1px solid var(--line-soft);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+.basis b { color: #16243b; }
+.basis p { margin: 2px 0 0; }
+.tiny-note { margin: 9px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+/* 06 出題視角 */
+.view-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.view-grid > div {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #fbfdff;
+}
+.view-grid h3 { margin: 0 0 4px; font-size: 0.9rem; color: var(--teal); }
+.view-grid p { margin: 0; font-size: 0.87rem; color: #33455e; line-height: 1.68; }
+
+/* 00 怎麼讀 & 01 正解卡 */
+.top .guide {
+  margin: 9px 0 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px dashed #2c4a70;
+  background: rgba(13, 30, 52, 0.55);
+  color: #cfe0f5;
+  font-size: 0.82rem;
+  line-height: 1.68;
+}
+.top .guide b { color: #8ff0dd; }
+.answer-card {
+  border-color: #7ed6aa;
+  background: linear-gradient(180deg, #f3fcf7, #ffffff 70%);
+}
+.answer-line {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+}
+.ans-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #0d8a55;
+  color: #fff;
+  font-size: 1.05rem;
   font-weight: 800;
 }
-.infer-list b { color: #dbe7f7; font-weight: 700; }
-.infer-list span { color: #c5d5eb; display: block; }
-
-.flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-.flow-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; min-width: 0; }
-.flow-card .flow-k { display: block; font-size: 0.72rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-.flow-card h3 { margin: 0 0 6px; font-size: 0.88rem; color: #dcecff; }
-.flow-card p { margin: 4px 0; font-size: 0.84rem; line-height: 1.62; color: #c5d5eb; overflow-wrap: anywhere; }
-.flow-card:nth-child(2) .flow-k { color: var(--good); }
-.flow-card:nth-child(3) .flow-k { color: var(--warn); }
-.flow-card:nth-child(4) .flow-k { color: var(--violet); }
-
-.tip.wide { grid-column: 1 / -1; }
-.tip ol { margin: 4px 0 0; padding-left: 1.35em; }
-.tip li { font-size: 0.89rem; }
-
-.scene-dark .scenario-panel { margin: 0; padding: 0; background: transparent; border: 0; }
-.scene-dark .scenario-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
-.scene-dark .scenario-head h2 { margin: 0; font-size: 1.02rem; color: #dcecff; }
-.scene-dark .scenario-head h2::before { display: none; }
-.scene-dark .scenario-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #12233f; border: 1px solid #2d4f7c; color: #9fd8ff; font-size: 0.74rem; font-weight: 800; }
-.scene-dark .scenario-sub { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
-.scene-dark .scenario-constraints { margin: 0 0 10px; }
-.scene-dark .scenario-constraints h3,
-.scene-dark .scenario-steps-title { margin: 0 0 6px; font-size: 0.86rem; font-weight: 800; color: var(--accent); }
-.scene-dark .constraint-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.scene-dark .constraint-chips span { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #12233f; border: 1px solid #2d4f7c; color: #cfe3ff; font-size: 0.78rem; font-weight: 600; line-height: 1.45; }
-.scene-dark .scenario-flow { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) 34px minmax(0, 1fr) 34px minmax(0, 1fr); align-items: stretch; }
-.scene-dark .scenario-node { background: var(--panel-3); border: 1.5px solid #2c4d78; border-radius: 10px; padding: 9px 11px; font-size: 0.84rem; line-height: 1.6; color: #cfe3ff; min-width: 0; overflow-wrap: anywhere; }
-.scene-dark .scenario-node-feedback { border-color: #5b4a8a; background: #181530; }
-.scene-dark .scenario-node h3 { margin: 0 0 4px; font-size: 0.84rem; color: #dcecff; }
-.scene-dark .scenario-node p { margin: 0; }
-.scene-dark .node-tag { display: inline-block; margin-right: 5px; padding: 0 6px; border-radius: 999px; background: #1d3a62; color: #9fd8ff; font-size: 0.7rem; font-weight: 800; }
-.scene-dark .scenario-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--accent); font-size: 0.7rem; font-weight: 800; line-height: 1.2; text-align: center; }
-.scene-dark .scenario-arrow svg { display: block; }
-.scene-dark .scenario-arrow svg path,
-.scene-dark .scenario-return svg path { stroke: var(--accent) !important; }
-.scene-dark .scenario-steps { margin-top: 10px; }
-.scene-dark .scenario-mini-note { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #12233f; border: 1px solid #2d4f7c; color: #9fd8ff; font-size: 0.7rem; font-weight: 600; }
-.scene-dark .scenario-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.scene-dark .scenario-steps li { background: var(--panel-3); border: 1.5px solid #2c4d78; border-radius: 10px; padding: 8px 9px; font-size: 0.8rem; line-height: 1.55; color: #c5d5eb; overflow-wrap: anywhere; }
-.scene-dark .scenario-steps li p { margin: 3px 0 0; }
-.scene-dark .scenario-steps li strong { display: block; font-size: 0.82rem; color: #dcecff; }
-.scene-dark .step-no { display: inline-block; margin-bottom: 3px; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: #081321; font-size: 0.68rem; font-weight: 800; }
-.scene-dark .scenario-dynamic { margin-top: 8px; padding: 8px 10px; border: 1.5px dashed #7c5a1a; border-radius: 10px; background: var(--warn-bg); color: #fde68a; font-size: 0.82rem; font-weight: 600; line-height: 1.55; }
-.scene-dark .scenario-return { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 11px; border: 1.5px dashed #5b4a8a; border-radius: 10px; background: #181530; color: #d5c8f7; font-size: 0.82rem; line-height: 1.5; }
-.scene-dark .scenario-return span { min-width: 0; }
-.inner-note { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
-.inner-note b { color: #dbe7f7; }
-
-@media (max-width: 1240px) {
-  .scene-dark .scenario-flow { grid-template-columns: minmax(0, 1fr); }
-  .scene-dark .scenario-arrow { flex-direction: row; padding: 4px 0; }
-  .scene-dark .scenario-arrow svg { transform: rotate(90deg); }
-  .scene-dark .scenario-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.answer-body strong {
+  display: block;
+  font-size: 1rem;
+  color: #0b4f32;
+  line-height: 1.55;
 }
-@media (max-width: 900px) {
-  .flow-grid { grid-template-columns: 1fr 1fr; }
+.answer-body p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #1c2a42;
+  line-height: 1.72;
 }
-@media (max-width: 720px) {
-  .scene-dark .scenario-steps ol { grid-template-columns: 1fr; }
-  .flow-grid { grid-template-columns: 1fr; }
-}
-@media print {
-  .locked .reveal { display: block !important; }
-  .flow-card, .infer-list li, .scene-dark .scenario-node, .scene-dark .scenario-steps li,
-  .scene-dark .constraint-chips span, .scene-dark .scenario-return, .scene-dark .scenario-dynamic {
-    background: #fff !important; color: #111 !important; border-color: #999 !important;
-  }
-  .flow-card h3, .flow-card .flow-k, .scene-dark .scenario-head h2, .scene-dark .scenario-node h3,
-  .scene-dark .scenario-steps li strong, .scene-dark .scenario-constraints h3 { color: #111 !important; }
+
+@media (max-width: 680px) {
+  body { font-size: 14.5px; }
+  .page { padding: 10px 9px 30px; }
+  .top, .card { padding: 13px 12px; }
+  .top h1 { font-size: 1.1rem; }
+  .view-grid { grid-template-columns: 1fr; }
+  .choice { padding: 9px 10px; }
+  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
+  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .practice-count { margin-left: 0; }
 }
 @media print {
   :root { color-scheme: light; }
   body { background: #fff !important; color: #111; font-size: 11px; }
   .page { max-width: none; padding: 0; }
   .locked .reveal { display: block !important; }
-  .skip-btn, .actions, .hint { display: none !important; }
-  .top, .card, .opt-card, .tip, .meta, .cite, .verify-box, .quick-item, .source-row, .path-step, .scene-line {
-    background: #fff !important; color: #111 !important; border-color: #999 !important;
+  .skip-btn, .actions, .mini-btn, .hint { display: none !important; }
+  .top { background: #fff !important; color: #111 !important; border-color: #999 !important; }
+  .top h1, .top .sub, .top::after { color: #111 !important; }
+  .badge { background: #fff !important; color: #111 !important; border-color: #999 !important; }
+  .card, .choice, .diag-item, .rule-box, .src-item, .basis, .view-grid > div, .feedback {
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #aaa !important;
   }
-  .card, .opt-card, .meta, .tip, .source-row, .cite { break-inside: avoid; }
-  h2, h3, .top h1, .quick-title, .path-step b { color: #111 !important; }
-  a { color: #0645ad !important; }
+  .rule-box.collapsed { display: block !important; }
 }
 
 </style>
@@ -463,155 +531,127 @@ small { color: var(--muted); }
 <body>
 <main class="page">
   <header class="top">
-    <p class="eyebrow">OPENCODE · 文字確認＋圖解 合併版</p>
-    <h1>115.4-3.第二科 第 24 題｜先選答，再看推論</h1>
+    <p class="eyebrow">OPENCODE · 解題</p>
+    <h1>115.4-3.第二科｜第 24 題</h1>
+    <p class="sub">這是 OpenCode 的解題頁：只放答案、推理、錯項、口訣與來源，不再重貼題目與選項。</p>
+    <p class="guide"><b>怎麼讀：</b>① 先看正解 → ② 沿推理鏈理解 → ③ 看錯項為什麼錯 → ④ 用口訣記住 → ⑤ 核對來源</p>
     <div class="badges">
-      <span class="badge accent">文字確認＋圖解合併（內容不重複）</span>
+      <span class="badge accent">OpenCode 解題</span>
       <span class="badge warn">已產出・待人工確認（非人工核准）</span>
     </div>
   </header>
 
-  <section class="card quiz" id="quiz">
-    <p class="stem">某企業「人資 AI助理」採檢索增強生成（RAG）技術，系統會先檢索前 10筆相關規章，再由其中排序最前面的 3 筆文件提供大型語言模型（LLM）作為回答依據。員工查詢「留職停薪規定」時，AI 遺漏了所屬部門最新補充規定。技術團隊確認該規定已成功檢索，但排序第 8 名，因此未被優先提供給大型語言模型作為回答依據。在不重新訓練模型、不重新建立向量資料庫的前提下，應優先導入下列何種元件改善此問題？</p>
-    <div class="choices" role="group" aria-label="選項">
-        <button type="button" class="choice" data-k="A" onclick="choose('A')"><span class="letter">A</span><span>查詢擴展器（Query Expansion），自動加入同義詞或相關關鍵字擴展查詢內容，以提高相關文件被檢索到的機率；</span></button>
-        <button type="button" class="choice" data-k="B" onclick="choose('B')"><span class="letter">B</span><span>文本切分器（Text Splitter），將長篇規章拆分成較小段落，以利建立文件索引；</span></button>
-        <button type="button" class="choice" data-k="C" onclick="choose('C')"><span class="letter">C</span><span>重排序器（Reranker），重新評估初步檢索結果的相關性，將最相關的文件優先提供大型語言模型（LLM）參考；</span></button>
-        <button type="button" class="choice" data-k="D" onclick="choose('D')"><span class="letter">D</span><span>語意快取器（Semantic Cache），儲存常見查詢與 AI回覆，遇到語意相近的問題時直接回傳先前結果，以降低運算成本與回應時間</span></button>
+    <section class="card answer-card" id="answer">
+      <div class="sec-top">
+        <span class="step-no">01</span><span class="sec-name">正解</span>
+        <span class="sec-sub">官方答案 (C) 僅供對照</span>
+      </div>
+      <div class="answer-line">
+        <span class="ans-letter">C</span>
+        <div class="answer-body">
+          <strong>重排序器重新評估相關性</strong>
+          <p>Cohere 文件指出 rerank 模型依查詢語意相關性排序文字，常用於重新排序既有搜尋結果；Azure 也說 semantic ranker 對初步排序結果重新計算相關性分數。正對準「第 8 名但要進前 3」。</p>
+        </div>
+      </div>
+    </section>
+
+  <section class="card" id="reasoning">
+    <div class="sec-top">
+      <span class="step-no">02</span><span class="sec-name">推理鏈</span>
+      <span class="sec-sub">公開依據 → 比對 → 結論</span>
     </div>
-    <p class="hint" id="hint">先憑自己的判斷選一個答案；選答後才展開推論與圖解。</p>
-    <div class="actions">
-      <button type="button" class="btn primary skip-btn" id="skipBtn" onclick="revealAll()">直接看完整推論</button>
-      <button type="button" class="btn" id="resetBtn" onclick="resetQuiz()">重做本題</button>
-    </div>
-    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <ol class="reason-chain">
+      <li><span class="chain-dot">1</span><div class="chain-body"><b>定位故障點</b><p>文件已檢索到，但排序第 8，未進前 3 名</p></div></li>
+        <li><span class="chain-dot">2</span><div class="chain-body"><b>查 rerank 定義</b><p>Cohere：依語意相關性排序既有搜尋結果；Azure：對 preranked results 重算分數</p></div></li>
+        <li><span class="chain-dot">3</span><div class="chain-body"><b>排除 A</b><p>題幹已成功檢索，不需要提高召回</p></div></li>
+        <li><span class="chain-dot">4</span><div class="chain-body"><b>排除 B</b><p>切分屬索引階段，且題幹禁止重建</p></div></li>
+        <li><span class="chain-dot">5</span><div class="chain-body"><b>排除 D</b><p>快取會回舊答案，不利最新規定</p></div></li>
+    </ol>
+    
   </section>
 
-  <div id="analysis" class="locked">
-    <section class="card reveal" id="quick">
-      <h2>速解 <span class="sub">關鍵字＋口訣，考前反覆掃描</span></h2>
-      <div class="quick-grid">
-        <div class="quick-item"><span class="k">關鍵字</span><div class="chips"><span class="chip">Reranker（重排序器）</span><span class="chip">初步檢索結果重新排序</span><span class="chip">語意相關性</span><span class="chip">Top-K 提供 LLM</span><span class="chip">Query Expansion</span><span class="chip">Text Splitter</span><span class="chip">Semantic Cache 辨異</span></div></div>
-        <div class="quick-item"><span class="k">口訣</span><ol class="rule-list"><li>先問「查不到還是排不好？」查不到→Query Expansion／切分；排不好→Reranker</li><li>看到「已檢索到但排序太後面、沒進 Top-K」→ Reranker</li><li>「不重訓模型、不重建索引」時，改用查詢後的第二階段排序最合理</li></ol></div>
-      </div>
-    </section>
-
-    <section class="card reveal" id="options">
-      <h2>逐項判定 <span class="sub">正確項為何對、其他選項錯在哪</span></h2>
-      <div class="option-list">
-        <div class="opt-card bad">
-          <div class="opt-head"><span class="letter">A</span><strong class="opt-name">查詢擴展增加召回</strong><span class="verdict">錯誤</span></div>
-          <p class="opt-text">查詢擴展器（Query Expansion），自動加入同義詞或相關關鍵字擴展查詢內容，以提高相關文件被檢索到的機率；</p>
-          <p class="opt-reason">題幹已確認文件成功檢索到，召回不是問題；查詢擴展是為了解決「查不到」，無法修正已回傳結果的排序。</p>
-        </div>
-        <div class="opt-card bad">
-          <div class="opt-head"><span class="letter">B</span><strong class="opt-name">文本切分重建索引</strong><span class="verdict">錯誤</span></div>
-          <p class="opt-text">文本切分器（Text Splitter），將長篇規章拆分成較小段落，以利建立文件索引；</p>
-          <p class="opt-reason">文本切分器用於建立索引階段；題幹明說不重新建立向量資料庫，且文件已在檢索結果內。</p>
-        </div>
-        <div class="opt-card good">
-          <div class="opt-head"><span class="letter">C</span><strong class="opt-name">重排序器重新評估相關性</strong><span class="verdict">最正確</span></div>
-          <p class="opt-text">重排序器（Reranker），重新評估初步檢索結果的相關性，將最相關的文件優先提供大型語言模型（LLM）參考；</p>
-          <p class="opt-reason">Cohere 文件指出 rerank 模型依查詢語意相關性排序文字，常用於重新排序既有搜尋結果；Azure 也說 semantic ranker 對初步排序結果重新計算相關性分數。正對準「第 8 名但要進前 3」。</p>
-        </div>
-        <div class="opt-card bad">
-          <div class="opt-head"><span class="letter">D</span><strong class="opt-name">語意快取直接回舊答案</strong><span class="verdict">錯誤</span></div>
-          <p class="opt-text">語意快取器（Semantic Cache），儲存常見查詢與 AI回覆，遇到語意相近的問題時直接回傳先前結果，以降低運算成本與回應時間</p>
-          <p class="opt-reason">語意快取會回傳舊答案，反而可能掩蓋最新補充規定，與解決排序無關。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card reveal" id="inference">
-      <h2>推理鏈 <span class="sub">公開依據查核下的推論步驟</span></h2>
-      <ol class="infer-list">
-        <li><div><b>定位故障點</b><span>文件已檢索到，但排序第 8，未進前 3 名</span></div></li>
-        <li><div><b>查 rerank 定義</b><span>Cohere：依語意相關性排序既有搜尋結果；Azure：對 preranked results 重算分數</span></div></li>
-        <li><div><b>排除 A</b><span>題幹已成功檢索，不需要提高召回</span></div></li>
-        <li><div><b>排除 B</b><span>切分屬索引階段，且題幹禁止重建</span></div></li>
-        <li><div><b>排除 D</b><span>快取會回舊答案，不利最新規定</span></div></li>
-      </ol>
-      
-    </section>
-
-    <section class="card reveal" id="diagrams">
-      <h2>場景反饋迴路 <span class="sub">題目情境的約束、流程與動態回饋（不是解題步驟）</span></h2>
-      <div class="scene-dark">
-      <div class="scenario-panel" id="scenario-feedback-loop" aria-label="場景反饋迴路圖：題目情境的約束、流程與動態回饋">
-        <div class="scenario-constraints">
-          <h3>場景硬性約束</h3>
-          <div class="constraint-chips"><span>文件「已經被檢索到」，只是排在第 8 名、沒進前 3 名。問題不…</span></div>
-        </div>
-        <div class="scenario-flow">
-          <div class="scenario-node">
-            <h3><span class="node-tag">① 輸入</span>場景輸入</h3>
-            <p>文件「已經被檢索到」，只是排在第 8 名、沒進前 3 名。問題不在查不到、不在索引或切分，而…</p>
-          </div>
-          <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>投入</span></div>
-          <div class="scenario-node">
-            <h3><span class="node-tag">② 處理</span>核心機制</h3>
-            <p>重排序器重新評估相關性：Cohere 文件指出 rerank 模型依查詢語意相關性排序文字，常用於重新排序既…</p>
-          </div>
-          <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>產出</span></div>
-          <div class="scenario-node">
-            <h3><span class="node-tag">③ 產出</span>結果／目標</h3>
-            <p>再由其中排序最前面的 3 筆文件提供大型語言模型（LLM）作為回答依據</p>
-          </div>
-          <div class="scenario-arrow"><svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8 H20 M15 3 L22 8 L15 13" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>回饋</span></div>
-          <div class="scenario-node scenario-node-feedback">
-            <h3><span class="node-tag">④ 回饋</span>檢核與調整</h3>
-            <p>持續以「Reranker（重排序器）」檢核產出，偏差時回送輸入端調整下一輪。</p>
+  <section class="card" id="diagnosis">
+    <div class="sec-top">
+      <span class="step-no">03</span><span class="sec-name">錯項診斷</span>
+      <span class="sec-sub">只列錯項與理由，不重貼題目選項</span>
+    </div>
+    <div class="diag-list">
+        <div class="diag-item bad" data-k="A">
+          <span class="diag-mark">A</span>
+          <div class="diag-body">
+            <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
+            <p class="diag-why">題幹已確認文件成功檢索到，召回不是問題；查詢擴展是為了解決「查不到」，無法修正已回傳結果的排序。</p>
           </div>
         </div>
-        <div class="scenario-return"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.4 9A6.4 6.4 0 1 1 13.5 4.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M13.4 2.3 L14.1 5.8 L10.6 6.4" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>↺ 動態回饋：</strong>節點 ④ 的檢核結果回送節點 ①，形成題目情境的閉環。</span></div>
-      </div>
-      </div>
-    </section>
-
-    <section class="card reveal" id="sources">
-      <h2>答案查核與來源 <span class="sub">官方答案僅供對照，若自由推論不同則並列兩者</span></h2>
-      <div class="verify-box">
-        <b>官方答案：</b>(C)　<b>來源查核：</b>全數一致（2 筆）　<b>查核日期：</b>2026-11-26　<b>題目來源：</b>考卷 PDF 第 8 頁
-      </div>
-      <div class="cite-list">
-        <div class="cite">
-          <div class="cite-head"><span class="cite-claim">Rerank 依語意相關性排序既有結果</span><span class="status-ok">一致</span></div>
-          <div class="cite-urls"><a href="https://docs.cohere.com/docs/rerank" target="_blank" rel="noopener">https://docs.cohere.com/docs/rerank</a></div>
+        <div class="diag-item bad" data-k="B">
+          <span class="diag-mark">B</span>
+          <div class="diag-body">
+            <div class="diag-head"><strong>選項 B</strong><span class="pill bad">錯項</span></div>
+            <p class="diag-why">文本切分器用於建立索引階段；題幹明說不重新建立向量資料庫，且文件已在檢索結果內。</p>
+          </div>
         </div>
-        <div class="cite">
-          <div class="cite-head"><span class="cite-claim">Semantic ranker 重算初步結果分數</span><span class="status-ok">一致</span></div>
-          <div class="cite-urls"><a href="https://learn.microsoft.com/en-us/azure/search/semantic-search-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/semantic-search-overview</a></div>
+        <div class="diag-item bad" data-k="D">
+          <span class="diag-mark">D</span>
+          <div class="diag-body">
+            <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
+            <p class="diag-why">語意快取會回傳舊答案，反而可能掩蓋最新補充規定，與解決排序無關。</p>
+          </div>
         </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="meta-grid reveal" aria-label="能力評估、出題動機與來源依據">
-      <article class="meta">
-        <h3>能力範疇與難度評估</h3>
-        <p><b>評定等級：</b>【初級偏中級】</p>
-        <p><b>評估理由：</b>需要區分召回與排序兩個階段，但題幹已明說「已檢索到、第 8 名、不重訓不重建」，線索非常明確。</p>
-      </article>
-      <article class="meta">
-        <h3>題目設計目的與動機</h3>
+  <section class="card" id="rule">
+    <div class="sec-top">
+      <span class="step-no">04</span><span class="sec-name">關鍵字與口訣</span>
+      <button type="button" class="mini-btn" id="ruleToggle" onclick="toggleRule()">遮住口訣自測</button>
+    </div>
+    <div class="kw-row"><span class="chip">Reranker（重排序器）</span><span class="chip">初步檢索結果重新排序</span><span class="chip">語意相關性</span><span class="chip">Top-K 提供 LLM</span><span class="chip">Query Expansion</span><span class="chip">Text Splitter</span><span class="chip">Semantic Cache 辨異</span></div>
+    <div class="rule-box" id="ruleBody"><ol><li>先問「查不到還是排不好？」查不到→Query Expansion／切分；排不好→Reranker</li><li>看到「已檢索到但排序太後面、沒進 Top-K」→ Reranker</li><li>「不重訓模型、不重建索引」時，改用查詢後的第二階段排序最合理</li></ol></div>
+  </section>
+
+  <section class="card" id="sources">
+    <div class="sec-top">
+      <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
+      <span class="sec-sub">官方答案 (C) 僅供對照，非推論前提</span>
+    </div>
+    <p class="verify-line">公開來源全數一致（2 筆）｜查核日期 2026-11-26｜題目來源：考卷 PDF 第 8 頁</p>
+    <div class="source-list">
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">Rerank 依語意相關性排序既有結果</span><span class="status status-ok">一致</span></div>
+          <div class="src-urls"><a href="https://docs.cohere.com/docs/rerank" target="_blank" rel="noopener">https://docs.cohere.com/docs/rerank</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">Semantic ranker 重算初步結果分數</span><span class="status status-ok">一致</span></div>
+          <div class="src-urls"><a href="https://learn.microsoft.com/en-us/azure/search/semantic-search-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/semantic-search-overview</a></div>
+        </div>
+    </div>
+    <details class="more">
+      <summary>來源出處（發明者／年份／設計目的）</summary>
+      <div class="basis"><b>Rerank 的定義</b><p>Cohere, <em>Rerank</em>（官方文件，查核 2026-11-26）</p><p><em>設計目的：</em>說明 rerank 模型依查詢語意相關性排序，常用於排序既有搜尋結果</p></div><div class="basis"><b>二階段重新排序</b><p>Microsoft, <em>Semantic search overview</em>（查核 2026-11-26）</p><p><em>設計目的：</em>指出 semantic ranker 對 preranked results 重新計算相關性分數</p></div><div class="basis"><b>RAG 情境的應用</b><p>Cohere, <em>Rerank</em>（官方文件，查核 2026-11-26）</p><p><em>設計目的：</em>列出「為 RAG 挑選 context、減少送給 LLM 的 token」為主要用途</p></div><p class="tiny-note">誠實標註：Reranker 沒有單一 inventor；以 Cohere Rerank 與 Azure AI Search 的官方文件作為代表來源，不把任何一人或廠商寫成唯一發明人</p>
+    </details>
+    <p class="tiny-note">官方答案不是唯一解；若自由推論不同，將並列兩個答案並說明差異。</p>
+  </section>
+
+  <section class="card" id="viewpoint">
+    <div class="sec-top">
+      <span class="step-no">06</span><span class="sec-name">出題視角</span>
+      <span class="sec-sub">難度評估與設計動機</span>
+    </div>
+    <div class="view-grid">
+      <div>
+        <h3>難度評估｜【初級偏中級】</h3>
+        <p>需要區分召回與排序兩個階段，但題幹已明說「已檢索到、第 8 名、不重訓不重建」，線索非常明確。</p>
+      </div>
+      <div>
+        <h3>設計動機</h3>
         <p>檢驗考生能否精準定位 RAG 管線的故障階段：不是召回、不是索引，而是初步排序；並能選出不需重訓或重建索引的 reranker。</p>
-      </article>
-      <article class="meta">
-        <h3>來源依據（發明者／年份／設計目的）</h3>
-        <p><b>Rerank 的定義</b><br>Cohere, <em>Rerank</em>（官方文件，查核 2026-11-26）<br><em>設計目的：</em>說明 rerank 模型依查詢語意相關性排序，常用於排序既有搜尋結果</p><p><b>二階段重新排序</b><br>Microsoft, <em>Semantic search overview</em>（查核 2026-11-26）<br><em>設計目的：</em>指出 semantic ranker 對 preranked results 重新計算相關性分數</p><p><b>RAG 情境的應用</b><br>Cohere, <em>Rerank</em>（官方文件，查核 2026-11-26）<br><em>設計目的：</em>列出「為 RAG 挑選 context、減少送給 LLM 的 token」為主要用途</p><p class="inner-note">誠實標註：Reranker 沒有單一 inventor；以 Cohere Rerank 與 Azure AI Search 的官方文件作為代表來源，不把任何一人或廠商寫成唯一發明人</p>
-      </article>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <p class="footer-note reveal">OpenCode 合併詳解｜文字確認＋圖解（已去重）｜狀態：已產出、待人工確認（非人工核准）</p>
-  </div>
+  <p class="footer-note">OpenCode 解題頁｜只放解題內容，不重貼題目｜已產出、待人工確認（非人工核准）</p>
 </main>
-<noscript><style>.locked .reveal { display: block !important; }</style></noscript>
 <script>
-  var ANSWER = "C";
-  var ANSWER_LABEL = "重排序器重新評估相關性";
-  var WRONG = {"A": "題幹已確認文件成功檢索到，召回不是問題；查詢擴展是為了解決「查不到」，無法修正已回傳結果的排序。", "B": "文本切分器用於建立索引階段；題幹明說不重新建立向量資料庫，且文件已在檢索結果內。", "D": "語意快取會回傳舊答案，反而可能掩蓋最新補充規定，與解決排序無關。"};
-  var LABELS = {"A": "查詢擴展增加召回", "B": "文本切分重建索引", "C": "重排序器重新評估相關性", "D": "語意快取直接回舊答案"};
-  var chosen = null;
-
   function notifyHeight() {
     if (window.parent && window.parent !== window) {
       try {
@@ -623,70 +663,17 @@ small { color: var(--muted); }
     }
   }
 
-  function markOpts() {
-    var buttons = document.querySelectorAll(".choice");
-    for (var i = 0; i < buttons.length; i++) {
-      var b = buttons[i];
-      b.classList.remove("is-correct", "is-wrong", "is-selected");
-      if (!chosen) continue;
-      if (b.dataset.k === ANSWER) b.classList.add("is-correct");
-      if (b.dataset.k === chosen) {
-        b.classList.add("is-selected");
-        if (chosen !== ANSWER) b.classList.add("is-wrong");
-      }
-    }
+  function toggleRule() {
+    var box = document.getElementById("ruleBody");
+    var btn = document.getElementById("ruleToggle");
+    if (!box || !btn) return;
+    var hide = !box.classList.contains("collapsed");
+    box.classList.toggle("collapsed", hide);
+    btn.textContent = hide ? "顯示口訣" : "遮住口訣自測";
+    setTimeout(notifyHeight, 30);
   }
 
-  function unlock() {
-    var a = document.getElementById("analysis");
-    if (a) a.classList.remove("locked");
-    var s = document.getElementById("skipBtn");
-    if (s) s.style.display = "none";
-    setTimeout(notifyHeight, 60);
-  }
-
-  function choose(k) {
-    chosen = k;
-    markOpts();
-    var fb = document.getElementById("feedback");
-    if (k === ANSWER) {
-      fb.className = "feedback is-good";
-      fb.innerHTML = "<strong>✓ 答對了！正解 (" + ANSWER + ") " + ANSWER_LABEL + "。</strong>";
-    } else {
-      fb.className = "feedback is-bad";
-      fb.innerHTML = "<strong>✗ 你選 (" + k + ")，不是正解。</strong>" +
-        "<div class=\"fb-good\"><span class=\"fb-label\">陷阱：</span>" +
-        (WRONG[k] || "與題幹判準不符。") + "</div>" +
-        "<div class=\"fb-good\"><span class=\"fb-label\">正解：</span>(" +
-        ANSWER + ") " + ANSWER_LABEL + "</div>";
-    }
-    unlock();
-  }
-
-  function revealAll() {
-    chosen = null;
-    markOpts();
-    var fb = document.getElementById("feedback");
-    fb.className = "feedback is-info";
-    fb.innerHTML = "<strong>已展開完整解析（未作答）；正解 (" + ANSWER + ") " + ANSWER_LABEL + "。</strong>";
-    unlock();
-  }
-
-  function resetQuiz() {
-    chosen = null;
-    markOpts();
-    var fb = document.getElementById("feedback");
-    fb.className = "feedback";
-    fb.innerHTML = "";
-    var a = document.getElementById("analysis");
-    if (a) a.classList.add("locked");
-    var s = document.getElementById("skipBtn");
-    if (s) s.style.display = "";
-    notifyHeight();
-    var q = document.getElementById("quiz");
-    if (q && q.scrollIntoView) q.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
+  document.addEventListener("toggle", function () { setTimeout(notifyHeight, 30); }, true);
   window.addEventListener("load", notifyHeight);
   window.addEventListener("resize", notifyHeight);
 </script>
