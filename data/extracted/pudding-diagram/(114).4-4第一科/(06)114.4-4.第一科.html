@@ -18,8 +18,11 @@ table{width:100%;border-collapse:collapse}td,th{border:1px solid #155e75;padding
 .mnemonic{background:#f59e0b;color:#111;border-radius:14px;padding:18px;font-weight:900;font-size:20px;margin-top:16px;line-height:1.6;text-align:center}
 .source{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:16px;margin-top:16px;font-size:14px;line-height:1.8;color:#cbd5e1}
 .source b{color:#7cc4ff}.source a{color:#7cc4ff;word-break:break-all}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mascot{font-size:34px;line-height:1}.badge{background:#f59e0b;color:#111;font-weight:900;border-radius:999px;padding:6px 14px;font-size:15px}.scene{background:linear-gradient(135deg,#1e3a5f,#0f172a);border:1px solid #334155;border-radius:14px;padding:14px;margin-top:14px;text-align:center;font-size:44px;line-height:1.3}.scene small{display:block;font-size:14px;color:#cbd5e1;margin-top:6px}
 </style></head><body><div class="wrap">
-<h1>🍮 布丁圖解｜114 第4-4次 第一科 第6題<br>Lasso 稀疏解</h1>
+<div class="head"><span class="mascot" aria-hidden="true">🍮</span><h1 style="margin:0">布丁圖解</h1><span class="badge">114 第4-4次 第一科 第6題</span></div>
+<h1 style="font-size:22px;margin:10px 0 0">Lasso 稀疏解</h1>
+<div class="scene" aria-label="場景圖：剪刀修剪模型特徵權重">✂️ 🌿⚖️🌿<small>場景：修剪不重要的特徵枝葉，只留下關鍵權重</small></div>
 <div class="q"><b>場景題幹：</b>在 Lasso 模型中，L1 正則化（Regularization）導致參數收斂為零的原因為何？<br>
 (A) L1 正則化忽略目標變數；(B) L1 對梯度有平滑作用；(C) L1 對大係數懲罰較強，促使稀疏解；(D) L1 會轉換損失函數為非凸形</div>
 <div class="grid">
