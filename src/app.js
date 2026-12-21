@@ -639,7 +639,7 @@ function updateQuizProgress() {
 
 function clearAntigravityDiagramLink() {
   feedback
-    .querySelectorAll(".antigravity-diagram-link, .opencode-confirmation-link, .pudding-dialogue-link")
+    .querySelectorAll(".antigravity-diagram-link, .opencode-confirmation-link, .pudding-dialogue-link, .pudding-diagram-link")
     .forEach((link) => link.remove());
 }
 
@@ -744,6 +744,31 @@ function showAnswerFeedback(question) {
       ".opencode-confirmation-link"
     );
     (confirmationLink || sourceLink).insertAdjacentElement("afterend", link);
+  }
+
+  const puddingDiagramPath =
+    window.PUDDING_DIAGRAMS && window.PUDDING_DIAGRAMS[question.id];
+  if (puddingDiagramPath) {
+    const link = document.createElement("a");
+    link.className = "pudding-diagram-link";
+    link.href = new URL(
+      `../${puddingDiagramPath
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/")}`,
+      document.baseURI
+    ).href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "布丁圖解 ↗";
+    const dialogueLink = feedback.querySelector(".pudding-dialogue-link");
+    const confirmationLink = feedback.querySelector(
+      ".opencode-confirmation-link"
+    );
+    (dialogueLink || confirmationLink || sourceLink).insertAdjacentElement(
+      "afterend",
+      link
+    );
   }
 }
 

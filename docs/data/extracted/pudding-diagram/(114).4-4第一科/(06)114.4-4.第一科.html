@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布丁圖解｜114 第4-4次 第一科 第6題</title><style>
+body{background:#0b1220;color:#e6ecf5;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px}
+.wrap{max-width:820px;margin:auto}h1{color:#fbbf24;font-size:26px;line-height:1.4}
+.q{background:#13294d;border:2px solid #3b82f6;border-radius:14px;padding:18px;line-height:1.8}
+.q b{color:#7cc4ff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:16px;line-height:1.75}
+.ok{background:#052e16;border:2px solid #22c55e}.ok h2{color:#4ade80}
+.bad{background:#2a0a0a;border:2px solid #ef4444}.bad h2{color:#f87171}
+.formula{background:#2a1a05;border:2px solid #f59e0b}.formula h2{color:#fbbf24}
+.compare{background:#042f2e;border:2px solid #14b8a6}.compare h2{color:#2dd4bf}
+.card h2{margin:0 0 8px;font-size:19px}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #155e75;padding:8px;text-align:left}
+.check{background:#1c1917;border:2px solid #f59e0b;border-radius:14px;padding:18px;margin-top:16px;line-height:1.8}
+.check h2{color:#fbbf24;margin:0 0 8px;font-size:20px}.check a{color:#7cc4ff;word-break:break-all}
+.mnemonic{background:#f59e0b;color:#111;border-radius:14px;padding:18px;font-weight:900;font-size:20px;margin-top:16px;line-height:1.6;text-align:center}
+.source{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:16px;margin-top:16px;font-size:14px;line-height:1.8;color:#cbd5e1}
+.source b{color:#7cc4ff}.source a{color:#7cc4ff;word-break:break-all}
+</style></head><body><div class="wrap">
+<h1>🍮 布丁圖解｜114 第4-4次 第一科 第6題<br>Lasso 稀疏解</h1>
+<div class="q"><b>場景題幹：</b>在 Lasso 模型中，L1 正則化（Regularization）導致參數收斂為零的原因為何？<br>
+(A) L1 正則化忽略目標變數；(B) L1 對梯度有平滑作用；(C) L1 對大係數懲罰較強，促使稀疏解；(D) L1 會轉換損失函數為非凸形</div>
+<div class="grid">
+<div class="card ok"><h2>✅ 正解 C（官方）</h2>L1 對大係數懲罰較強，促使稀疏解。考場選唯一提到「稀疏解」的 C。</div>
+<div class="card bad"><h2>❌ 錯項拆解</h2>A 錯：L1 沒忽略目標變數，仍最小化預測誤差。<br>B 錯：L1 在零點不可微，不是平滑作用；平滑較像 L2。<br>D 錯：L1 懲罰本身是凸的，不會變非凸。</div>
+<div class="card formula"><h2>🧮 公式推論</h2>L1 懲罰 λΣ|w|，導數為常數 ±λ（零點不可微、次梯度區間），小係數也被同等力道推到恰好 0（soft-thresholding）。</div>
+<div class="card compare"><h2>⚖️ 對照決策</h2><table><tr><th></th><th>L1 Lasso</th><th>L2 Ridge</th></tr>
+<tr><td>懲罰</td><td>λΣ|w|</td><td>λΣw²</td></tr>
+<tr><td>推力</td><td>常數推力</td><td>與係數成正比 2w</td></tr>
+<tr><td>結果</td><td>恰好歸零、稀疏</td><td>縮小但不歸零</td></tr></table></div>
+</div>
+<div class="check"><h2>⚖️ 答案查核（官方與網路並行）</h2>
+<p><b>官方答案：</b>C：L1 對大係數懲罰較強，促使稀疏解。</p>
+<p><b>網路查證另一說：</b>L1 稀疏來自懲罰導數為常數 ±λ，小係數也被同等力道推到恰好 0；反而是 L2 懲罰導數 2w 與係數成正比、對大係數懲罰較強。</p>
+<p><b>差異說明：</b>官方 C 把 L1/L2 特性講反，其餘選項亦不正確，屬四選項皆不嚴謹、官方挑相對接近者。爭議程度：高（機制解釋方向相反）。</p>
+<p><b>布丁考場建議：</b>考場仍選官方 C；正確記法是 L1 常數推力→歸零，L2 比例推力→大係數縮得多、小係數縮不完。</p></div>
+<div class="mnemonic">口訣：L1 尖角卡零點，稀疏自然來；L1 砍特徵、L2 縮權重。</div>
+<div class="source"><b>來源出處</b><br>
+題目來源：114 年第 4-4 次初級 AI 應用規劃師 第一科（人工智慧基礎概論）第 6 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 1 頁。<br>
+概念出處：依本題題幹與選項敘述，概念出處以原始試題為準；爭議查核來源<a href="https://unseel.com/cs/regularization" target="_blank" rel="noopener">https://unseel.com/cs/regularization</a><br>
+本頁由布丁（Muse）圖解，正解依題庫官方答案 (C)，爭議部分官方與網路並行呈現。</div>
+</div></body></html>

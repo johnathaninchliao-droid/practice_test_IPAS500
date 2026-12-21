@@ -638,7 +638,7 @@ function updateQuizProgress() {
 function clearAntigravityDiagramLink() {
   feedback
     .querySelectorAll(
-      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-merged-link, .opencode-diagram-link, .pudding-dialogue-link"
+      ".antigravity-diagram-link, .opencode-confirmation-link, .opencode-merged-link, .opencode-diagram-link, .pudding-dialogue-link, .pudding-diagram-link"
     )
     .forEach((link) => link.remove());
 }
@@ -750,6 +750,24 @@ function showAnswerFeedback(question) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "布丁對話解題 ↗";
+    answerActions.append(link);
+  }
+
+  const puddingDiagramPath =
+    window.PUDDING_DIAGRAMS && window.PUDDING_DIAGRAMS[question.id];
+  if (puddingDiagramPath) {
+    const link = document.createElement("a");
+    link.className = "pudding-diagram-link";
+    link.href = new URL(
+      `../${puddingDiagramPath
+        .split("/")
+        .map((part) => encodeURIComponent(part))
+        .join("/")}`,
+      document.baseURI
+    ).href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "布丁圖解 ↗";
     answerActions.append(link);
   }
 

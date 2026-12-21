@@ -1671,6 +1671,7 @@ footer {
 .feedback .answer-actions > a,
 .feedback > a.opencode-confirmation-link,
 .feedback > a.pudding-dialogue-link,
+.feedback > a.pudding-diagram-link,
 .feedback > a.antigravity-diagram-link {
   display: inline-flex;
   align-items: center;
@@ -1693,6 +1694,7 @@ footer {
 .feedback .answer-actions > a:hover,
 .feedback > a.opencode-confirmation-link:hover,
 .feedback > a.pudding-dialogue-link:hover,
+.feedback > a.pudding-diagram-link:hover,
 .feedback > a.antigravity-diagram-link:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(30, 58, 95, 0.14);
@@ -1700,6 +1702,7 @@ footer {
 .feedback .answer-actions > a:focus-visible,
 .feedback > a.opencode-confirmation-link:focus-visible,
 .feedback > a.pudding-dialogue-link:focus-visible,
+.feedback > a.pudding-diagram-link:focus-visible,
 .feedback > a.antigravity-diagram-link:focus-visible,
 .gemini-desktop-explanation summary:focus-visible {
   outline: 3px solid rgba(59, 130, 246, 0.55);
@@ -1721,6 +1724,12 @@ footer {
   color: #7e22ce;
 }
 .feedback .pudding-dialogue-link:hover { background: #f3e8ff; border-color: #c084fc; }
+.feedback .pudding-diagram-link {
+  border-color: #fbbf24;
+  background: #fffbeb;
+  color: #92400e;
+}
+.feedback .pudding-diagram-link:hover { background: #fef3c7; border-color: #f59e0b; }
 .feedback .antigravity-diagram-link {
   border-color: #c7d2fe;
   background: #eef2ff;
