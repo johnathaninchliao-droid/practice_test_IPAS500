@@ -1,0 +1,27 @@
+name: unpack-diagram-fix151
+on:
+  push:
+    branches: [pudding/diagram-fix151]
+    paths: ['diagram-fix151.zip.01']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pudding/diagram-fix151
+      - name: Unpack overlay
+        run: |
+          test -f diagram-fix151.zip.00 && test -f diagram-fix151.zip.01
+          cat diagram-fix151.zip.00 diagram-fix151.zip.01 > /tmp/diagram.zip
+          unzip -o /tmp/diagram.zip
+          rm -f diagram-fix151.zip.* .github/workflows/unpack-diagram-fix151.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "布丁圖解修正批21題符合小貓標準 (爭議具體化/實景/口訣/表頭)"
+          git push
