@@ -378,6 +378,57 @@ li { margin: 4px 0; }
 .rule-box ol, .rule-box ul { margin: 0; }
 .rule-box li { margin: 3px 0; }
 
+/* 07 判定規則卡與例外 */
+.rule-card-body.collapsed { display: none; }
+.rule-cards { display: grid; gap: 8px; }
+.rule-card {
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #fbfdff;
+}
+.rule-card.is-answer { border-color: #8fd9b5; background: var(--green-soft); }
+.rule-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.rule-row + .rule-row { margin-top: 5px; }
+.rule-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.rule-tag.cond { background: var(--violet-soft); border: 1px solid #d4cffa; color: #463a99; }
+.rule-tag.then { background: var(--teal-soft); border: 1px solid var(--teal-line); color: var(--teal); }
+.rule-if { font-weight: 700; color: #1b2a42; font-size: 0.9rem; }
+.rule-then { font-weight: 700; color: #0d3f3a; font-size: 0.9rem; }
+.rule-card.is-answer .rule-then { color: var(--green); }
+.rule-badge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.rule-badge.answer { background: #0d8a55; color: #fff; }
+.rule-badge.boundary { background: #e8eef7; color: #586a82; }
+.rule-exception {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px dashed var(--orange-line);
+  background: var(--orange-soft);
+  color: #7c2d12;
+}
+.rule-exception b { display: block; margin-bottom: 2px; font-size: 0.82rem; color: var(--orange); }
+.rule-exception p { margin: 0; font-size: 0.9rem; line-height: 1.7; }
+
 /* 05 公開來源查核 */
 .verify-line {
   margin: 0 0 9px;
@@ -503,13 +554,13 @@ details.more summary {
   .top { background: #fff !important; color: #111 !important; border-color: #999 !important; }
   .top h1, .top .sub, .top::after { color: #111 !important; }
   .badge { background: #fff !important; color: #111 !important; border-color: #999 !important; }
-  .card, .choice, .diag-item, .rule-box, .src-item, .basis, .view-grid > div, .feedback {
+  .card, .choice, .diag-item, .rule-box, .rule-card, .rule-exception, .src-item, .basis, .view-grid > div, .feedback {
     box-shadow: none !important;
     background: #fff !important;
     color: #111 !important;
     border-color: #aaa !important;
   }
-  .rule-box.collapsed { display: block !important; }
+  .rule-box.collapsed, .rule-card-body.collapsed { display: block !important; }
 }
 
 </style>
@@ -519,8 +570,8 @@ details.more summary {
   <header class="top">
     <p class="eyebrow">OPENCODE · 解題</p>
     <h1>115.4-1.第二科｜第 04 題</h1>
-    <p class="sub">這是 OpenCode 的解題頁：只放答案、推理、錯項、口訣與來源，不再重貼題目與選項。</p>
-    <p class="guide"><b>怎麼讀：</b>① 先看正解 → ② 沿推理鏈理解 → ③ 看錯項為什麼錯 → ④ 用口訣記住 → ⑤ 核對來源</p>
+    <p class="sub">這是 OpenCode 的解題頁：只放答案、推理、錯項、口訣、規則卡與來源，不再重貼題目與選項。</p>
+    <p class="guide"><b>怎麼讀：</b>① 先看正解 → ② 沿推理鏈理解 → ③ 看錯項為什麼錯 → ④ 用口訣記住 → ⑤ 核對來源 → ⑥ 用規則卡自測（含例外與邊界）</p>
     <div class="badges">
       <span class="badge accent">OpenCode 解題</span>
       <span class="badge warn">已產出・待人工確認（非人工核准）</span>
@@ -585,7 +636,7 @@ details.more summary {
   <section class="card" id="rule">
     <div class="sec-top">
       <span class="step-no">04</span><span class="sec-name">關鍵字與口訣</span>
-      <button type="button" class="mini-btn" id="ruleToggle" onclick="toggleRule()">遮住口訣自測</button>
+      <button type="button" class="mini-btn" id="ruleToggle" data-rule-toggle aria-controls="ruleBody ruleCardBody" aria-expanded="true" onclick="toggleRule()">遮住口訣與規則卡自測</button>
     </div>
     <div class="kw-row"><span class="chip">延遲（latency） vs 吞吐量（throughput）</span><span class="chip">單次請求回應時間</span><span class="chip">卡頓感</span><span class="chip">response time</span><span class="chip">requests per second</span><span class="chip">AI 客服</span><span class="chip">已排除前端與網路因素</span></div>
     <div class="rule-box" id="ruleBody"><ol><li>看到「卡頓、等待、慢、回應慢」→ 量 latency／單次回應時間</li><li>看到「每秒多少請求、總處理量、大量並發」→ 量 throughput</li><li>看到「長時間、穩定性」→ 穩定性／耐久測試；看到「語言品質」→ 生成品質評估</li></ol></div>
@@ -635,6 +686,34 @@ details.more summary {
     </div>
   </section>
 
+    <section class="card" id="rulecard">
+    <div class="sec-top">
+      <span class="step-no">07</span><span class="sec-name">判定規則卡與例外</span>
+      <button type="button" class="mini-btn" id="ruleCardToggle" data-rule-toggle aria-controls="ruleBody ruleCardBody" aria-expanded="true" onclick="toggleRule()">遮住口訣與規則卡自測</button>
+    </div>
+    <div class="rule-card-body" id="ruleCardBody">
+      <div class="rule-cards">
+        <div class="rule-card is-answer">
+          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">卡頓、等待、回應慢</span></div>
+          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">量測單次互動回覆的反應速度（latency）</span><span class="rule-badge answer">本題正解</span></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">題幹改成每秒請求量或大量並發</span></div>
+          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">量測吞吐量（throughput）</span><span class="rule-badge boundary">邊界對照</span></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">題幹改成語言品質或生成效果</span></div>
+          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">生成品質評估，非效能指標</span><span class="rule-badge boundary">邊界對照</span></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">題幹改成長時間穩定性</span></div>
+          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">soak／穩定性測試</span><span class="rule-badge boundary">邊界對照</span></div>
+        </div>
+      </div>
+      <div class="rule-exception"><b>例外與邊界</b><p>題幹已排除前端與網路且說吞吐量沒問題，才把矛頭指向單次回應延遲；若改成單位時間處理量不足，就要改看 throughput。</p></div>
+    </div>
+  </section>
+
   <p class="footer-note">OpenCode 解題頁｜只放解題內容，不重貼題目｜已產出、待人工確認（非人工核准）</p>
 </main>
 <script>
@@ -643,20 +722,30 @@ details.more summary {
       try {
         window.parent.postMessage({
           type: "opencode-merged-height",
-          height: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
+          height: document.body.scrollHeight
         }, "*");
       } catch (e) {}
     }
   }
 
+  function setRuleHidden(hide) {
+    var box = document.getElementById("ruleBody");
+    var cards = document.getElementById("ruleCardBody");
+    if (box) box.classList.toggle("collapsed", hide);
+    if (cards) cards.classList.toggle("collapsed", hide);
+    var buttons = document.querySelectorAll("[data-rule-toggle]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].textContent = hide ? "顯示口訣與規則卡" : "遮住口訣與規則卡自測";
+      buttons[i].setAttribute("aria-expanded", hide ? "false" : "true");
+    }
+    setTimeout(notifyHeight, 30);
+  }
+
   function toggleRule() {
     var box = document.getElementById("ruleBody");
-    var btn = document.getElementById("ruleToggle");
-    if (!box || !btn) return;
-    var hide = !box.classList.contains("collapsed");
-    box.classList.toggle("collapsed", hide);
-    btn.textContent = hide ? "顯示口訣" : "遮住口訣自測";
-    setTimeout(notifyHeight, 30);
+    var cards = document.getElementById("ruleCardBody");
+    var hidden = box ? box.classList.contains("collapsed") : (cards && cards.classList.contains("collapsed"));
+    setRuleHidden(!hidden);
   }
 
   document.addEventListener("toggle", function () { setTimeout(notifyHeight, 30); }, true);

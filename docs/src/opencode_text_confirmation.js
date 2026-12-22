@@ -49,7 +49,7 @@
   }
 
   const url = new URL(assetUrl(mergedPath));
-  url.searchParams.set("v", "20261220a");
+  url.searchParams.set("v", "20261222e");
   error.hidden = true;
   diagramFrame.src = url.href;
   diagramSection.hidden = false;

@@ -58,6 +58,13 @@ OpenCode 在版面產生**之前**做文字內容確認，不需要讀圖。工�
 - 視覺驗證（Antigravity 負責）檢查的是目的是否達成，不是形式是否與原圖相同。
 
 ## 紀錄
+### 2026-12-22 10:39｜新增 07 判定規則卡與例外，按鈕可同時遮住口訣與規則卡
+
+- 使用者需求：使用者確認「就照你說的做」並要求完成網站修正，且「按鈕也一併修正」。
+- 結論／決定：在 500 個 opencode-merged 解題頁加入 07 判定規則卡（IF→THEN）＋例外／邊界，共 1877 張規則卡，每題一張標示本題正解、其餘為邊界對照；04 與 07 的自測按鈕統一為「遮住口訣與規則卡自測」，任一按鈕可同步切換口訣與規則卡並更新 aria-expanded 與按鈕文字；修正 iframe 高度回報使用 document.body.scrollHeight，避免父頁與子頁高度互相加 8px 無限成長，折疊後可正確縮短；前端資源版本更新為 20261222e、更新頁面簡介；新增 tests/test_opencode_rulecards.py，執行通過（2/2）
+- 異動檔案：docs/data/extracted/opencode-merged/**/*.html（500 頁）、docs/src/opencode_text_confirmation.html、docs/src/opencode_text_confirmation.js、tests/test_opencode_rulecards.py
+- 待辦／需其他代理支援：隨本次提交推送並確認 GitHub Pages 部署後線上抽驗。
+
 ### 2026-12-22 10:05｜錯項診斷卡片移除重複選項字母標記
 
 - 使用者需求：網站錯項診斷每張卡片同時有左側字母徽章與「選項 X」，重複；把前面的字母徽章刪掉
