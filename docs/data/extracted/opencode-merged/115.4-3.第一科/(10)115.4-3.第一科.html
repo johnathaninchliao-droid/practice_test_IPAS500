@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -504,8 +491,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -576,21 +562,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
-          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="C">
-          <span class="diag-mark">C</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 C</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">標準化只是平移與縮放，不會把任意分佈變成標準常態分配。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
-          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。</p>

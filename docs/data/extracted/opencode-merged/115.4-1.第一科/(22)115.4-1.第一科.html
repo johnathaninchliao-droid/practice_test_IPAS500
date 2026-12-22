@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -504,8 +491,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -576,21 +562,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
-          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">監督式分類需要兩類標註（正常／異常）才能學決策邊界；題目明言「缺乏完整異常標註資料」。若是 one-class SVM 雖可用正常資料，但選項寫的是「異常分類模型」，仍不如 VAE 直接對應「學習正常資料分佈」。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="B">
-          <span class="diag-mark">B</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 B</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">決策樹規則同樣需要已標註的異常類型作為訓練目標；沒有異常標籤就無從歸納規則，且「異常類型」暗示多類標註，與題幹矛盾。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
-          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">GAN 是生成模型（G 與 D 對抗），本質不是「直接預測標籤」的分類器；把 GAN 拿來輸出異常標籤混淆了生成與判別任務（Goodfellow et al. 2014）。</p>

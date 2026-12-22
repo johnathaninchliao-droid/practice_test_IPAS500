@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -504,8 +491,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -578,21 +564,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
-          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">「編碼＋解碼兩階段」與「Decoder-only 單一模型」在結構描述上並非全錯，但只講結構、未點出核心機制差異：Encoder 負責把輸入轉成表徵、Decoder 再依該表徵生成；Decoder-only 則是在同一個自回歸堆疊中<strong>一邊讀上下文、一邊生成</strong>。因此不是「最能正確說明」的選項。此為本題最容易被誤選的相近項，詳見第 3 節。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="C">
-          <span class="diag-mark">C</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 C</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">是否使用外部檢索是 <strong>RAG</strong> 的設計選擇，與模型是 Encoder–Decoder 或 Decoder-only 無關； Lewis et al.（2020）的 RAG 反而使用 pretrained seq2seq（encoder–decoder）搭配 dense vector index。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
-          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">Transformer 原始論文以機器翻譯做實驗，但 Encoder–Decoder 亦廣泛用於摘要等序列到序列任務；「僅適用翻譯」是過度限縮。「對話適合 Decoder-only」是常見實現選擇，但不足以成為核心機制差異。</p>

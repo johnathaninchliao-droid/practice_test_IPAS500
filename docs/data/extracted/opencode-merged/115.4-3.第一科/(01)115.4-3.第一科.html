@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -504,8 +491,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -578,21 +564,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="B">
-          <span class="diag-mark">B</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 B</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">AWS 定義非監督式學習是在<strong>未標註</strong>資料上尋找隱藏結構（如分群）；本題已有人工標註，不需靠無標籤探索。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="C">
-          <span class="diag-mark">C</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 C</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">強化學習的核心是 agent 在環境中採取行動、收到獎勵／懲罰後調整策略；題幹沒有行動—獎勵循環，只是從歷史標註學習。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
-          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">半監督式學習的適用前提是<strong>少量標註＋大量未標註</strong>混合（scikit-learn 官方文件即以小量 labeled、大量 unlabeled 描述）；本題強調「逐一完成人工標註」，全部有標籤，無需半監督機制。</p>
