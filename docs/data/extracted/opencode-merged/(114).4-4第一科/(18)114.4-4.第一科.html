@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 32px minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,6 +334,19 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
+.diag-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e8eef7;
+  color: #334763;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -378,63 +391,46 @@ li { margin: 4px 0; }
 .rule-box ol, .rule-box ul { margin: 0; }
 .rule-box li { margin: 3px 0; }
 
-/* 07 判定規則卡與例外 */
-.rule-card-body.collapsed { display: none; }
-.rule-cards { display: grid; gap: 8px; }
-.rule-card {
-  padding: 9px 11px;
-  border-radius: 11px;
-  border: 1px solid var(--line);
-  background: #fbfdff;
-}
-.rule-card.is-answer { border-color: #8fd9b5; background: var(--green-soft); }
-.rule-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.rule-row + .rule-row { margin-top: 5px; }
-.rule-tag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 38px;
-  padding: 1px 7px;
-  border-radius: 6px;
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-.rule-tag.cond { background: var(--violet-soft); border: 1px solid #d4cffa; color: #463a99; }
-.rule-tag.then { background: var(--teal-soft); border: 1px solid var(--teal-line); color: var(--teal); }
-.rule-if { font-weight: 700; color: #1b2a42; font-size: 0.9rem; }
-.rule-then { font-weight: 700; color: #0d3f3a; font-size: 0.9rem; }
-.rule-card.is-answer .rule-then { color: var(--green); }
-.rule-badge {
-  flex: none;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1.55;
-}
-.rule-badge.answer { background: #0d8a55; color: #fff; }
-.rule-badge.boundary { background: #e8eef7; color: #586a82; }
-.rule-exception {
-  margin-top: 9px;
-  padding: 9px 11px;
-  border-radius: 11px;
-  border: 1px dashed var(--orange-line);
-  background: var(--orange-soft);
-  color: #7c2d12;
-}
-.rule-exception b { display: block; margin-bottom: 2px; font-size: 0.82rem; color: var(--orange); }
-.rule-exception p { margin: 0; font-size: 0.9rem; line-height: 1.7; }
-
 /* 05 公開來源查核 */
 .verify-line {
   margin: 0 0 9px;
   font-size: 0.84rem;
   color: #33455e;
 }
+.code-map {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--teal-line);
+  background: var(--teal-soft);
+  display: grid;
+  gap: 5px;
+}
+.code-map-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0d3f3a;
+}
+.code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.code-tag {
+  flex: none;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #33455e;
+}
+.code-tag.ans { border-color: #8fd9b5; background: var(--green-soft); color: var(--green); }
+.code-concept { font-weight: 700; color: #16243b; }
 .source-list { display: grid; gap: 7px; }
 .src-item {
   padding: 8px 10px;
@@ -454,6 +450,7 @@ li { margin: 4px 0; }
 }
 .status-ok { background: var(--green-soft); border: 1px solid #8fd9b5; color: var(--green); }
 .status-other { background: var(--orange-soft); border: 1px solid var(--orange-line); color: var(--orange); }
+.status-ext { background: var(--teal-soft); border: 1px solid var(--teal-line); color: var(--teal); }
 .src-urls { margin-top: 3px; font-size: 0.8rem; line-height: 1.6; }
 .src-urls a { margin-right: 8px; }
 details.more { margin-top: 10px; }
@@ -542,7 +539,8 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
+  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -554,13 +552,13 @@ details.more summary {
   .top { background: #fff !important; color: #111 !important; border-color: #999 !important; }
   .top h1, .top .sub, .top::after { color: #111 !important; }
   .badge { background: #fff !important; color: #111 !important; border-color: #999 !important; }
-  .card, .choice, .diag-item, .rule-box, .rule-card, .rule-exception, .src-item, .basis, .view-grid > div, .feedback {
+  .card, .choice, .diag-item, .rule-box, .src-item, .basis, .view-grid > div, .feedback {
     box-shadow: none !important;
     background: #fff !important;
     color: #111 !important;
     border-color: #aaa !important;
   }
-  .rule-box.collapsed, .rule-card-body.collapsed { display: block !important; }
+  .rule-box.collapsed { display: block !important; }
 }
 
 </style>
@@ -570,8 +568,8 @@ details.more summary {
   <header class="top">
     <p class="eyebrow">OPENCODE · 解題</p>
     <h1>114.4-4.第一科｜第 18 題</h1>
-    <p class="sub">這是 OpenCode 的解題頁：只放答案、推理、錯項、口訣、規則卡與來源，不再重貼題目與選項。</p>
-    <p class="guide"><b>怎麼讀：</b>① 先看正解 → ② 沿推理鏈理解 → ③ 看錯項為什麼錯 → ④ 用口訣記住 → ⑤ 核對來源 → ⑥ 用規則卡自測（含例外與邊界）</p>
+    <p class="sub">這是 OpenCode 的解題頁：只放答案、推理、錯項、口訣與來源，不再重貼題目與選項。</p>
+    <p class="guide"><b>怎麼讀：</b>① 先看正解 → ② 沿推理鏈理解 → ③ 看錯項為什麼錯 → ④ 用口訣記住 → ⑤ 核對來源</p>
     <div class="badges">
       <span class="badge accent">OpenCode 解題</span>
       <span class="badge warn">已產出・待人工確認（非人工核准）</span>
@@ -612,18 +610,21 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
+          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">兩者都是 RL，差異在 Q 值估計用表格 vs 深度網路，非「是否用標記資料」。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="B">
+          <span class="diag-mark">B</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 B</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">Q-Learning 表格難以擴展到高維/任意維度狀態空間，正是 Deep Q-Learning 要解決的；不是 Q-Learning 更靈活。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
+          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">Deep Q-Learning 正是搭配經驗回放 (Experience Replay) 訓練（打亂樣本相關性），非無法搭配。</p>
@@ -635,7 +636,7 @@ details.more summary {
   <section class="card" id="rule">
     <div class="sec-top">
       <span class="step-no">04</span><span class="sec-name">關鍵字與口訣</span>
-      <button type="button" class="mini-btn" id="ruleToggle" data-rule-toggle aria-controls="ruleBody ruleCardBody" aria-expanded="true" onclick="toggleRule()">遮住口訣與規則卡自測</button>
+      <button type="button" class="mini-btn" id="ruleToggle" onclick="toggleRule()">遮住口訣自測</button>
     </div>
     <div class="kw-row"><span class="chip">Q表</span><span class="chip">深度神經網路</span><span class="chip">高維</span><span class="chip">經驗回放</span><span class="chip">Experience Replay</span></div>
     <div class="rule-box" id="ruleBody"><ol><li>Deep Q=用網路近似 Q→解高維；並搭配 experience replay</li></ol></div>
@@ -646,7 +647,11 @@ details.more summary {
       <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
       <span class="sec-sub">官方答案 (C) 僅供對照，非推論前提</span>
     </div>
-    <p class="verify-line">0／3 筆標示一致｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 4 頁</p>
+    <p class="verify-line">來源 6 筆：已對照 1 筆、已查證 3 筆、延伸閱讀 2 筆｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 4 頁</p>
+    <div class="code-map">
+      <div class="code-map-title">程式碼來源（答案＋選項；點連結開啟官網複製範例程式碼，修改資料與參數後即可執行）</div>
+      <div class="code-row"><span class="code-tag ans">正解 C</span><span class="code-concept">強化學習</span><a href="https://gymnasium.farama.org/" target="_blank" rel="noopener">Gymnasium：強化學習環境文件</a></div>
+    </div>
     <div class="source-list">
         <div class="src-item">
           <div class="src-head"><span class="src-claim">Q-learning</span><span class="status status-other">已查證</span></div>
@@ -659,6 +664,18 @@ details.more summary {
         <div class="src-item">
           <div class="src-head"><span class="src-claim">DQN</span><span class="status status-other">已查證</span></div>
           <div class="src-urls"><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener">https://arxiv.org/abs/1312.5602</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">陳昭明《深度學習 -- 最佳入門邁向 AI 專題實戰 2/e》書附程式碼（深度學習與應用對照）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">Gymnasium：強化學習環境文件</span><span class="status status-ext">延伸閱讀</span></div>
+          <div class="src-urls"><a href="https://gymnasium.farama.org/" target="_blank" rel="noopener">https://gymnasium.farama.org/</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">PyTorch：官方教學與 API 文件</span><span class="status status-ext">延伸閱讀</span></div>
+          <div class="src-urls"><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">https://pytorch.org/tutorials/</a></div>
         </div>
     </div>
     <details class="more">
@@ -685,34 +702,6 @@ details.more summary {
     </div>
   </section>
 
-    <section class="card" id="rulecard">
-    <div class="sec-top">
-      <span class="step-no">07</span><span class="sec-name">判定規則卡與例外</span>
-      <button type="button" class="mini-btn" id="ruleCardToggle" data-rule-toggle aria-controls="ruleBody ruleCardBody" aria-expanded="true" onclick="toggleRule()">遮住口訣與規則卡自測</button>
-    </div>
-    <div class="rule-card-body" id="ruleCardBody">
-      <div class="rule-cards">
-        <div class="rule-card is-answer">
-          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">用深度神經網路近似 Q 值、解決高維狀態</span></div>
-          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">Deep Q-Learning</span><span class="rule-badge answer">本題正解</span></div>
-        </div>
-        <div class="rule-card">
-          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">兩者差異在是否用標記資料</span></div>
-          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">錯，兩者都是 RL</span><span class="rule-badge boundary">邊界對照</span></div>
-        </div>
-        <div class="rule-card">
-          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">表格 Q-Learning 可擴展到高維</span></div>
-          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">錯，表格難以擴展</span><span class="rule-badge boundary">邊界對照</span></div>
-        </div>
-        <div class="rule-card">
-          <div class="rule-row"><span class="rule-tag cond">IF</span><span class="rule-if">Deep Q 無法搭配經驗回放</span></div>
-          <div class="rule-row"><span class="rule-tag then">THEN</span><span class="rule-then">錯，正是搭配 Experience Replay</span><span class="rule-badge boundary">邊界對照</span></div>
-        </div>
-      </div>
-      <div class="rule-exception"><b>例外與邊界</b><p>Q-Learning 與 Deep Q 的差別在 Q 值用表格或深度網路，不是是否用標記資料；DQN 正是搭配經驗回放。</p></div>
-    </div>
-  </section>
-
   <p class="footer-note">OpenCode 解題頁｜只放解題內容，不重貼題目｜已產出、待人工確認（非人工核准）</p>
 </main>
 <script>
@@ -721,30 +710,20 @@ details.more summary {
       try {
         window.parent.postMessage({
           type: "opencode-merged-height",
-          height: document.body.scrollHeight
+          height: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
         }, "*");
       } catch (e) {}
     }
   }
 
-  function setRuleHidden(hide) {
-    var box = document.getElementById("ruleBody");
-    var cards = document.getElementById("ruleCardBody");
-    if (box) box.classList.toggle("collapsed", hide);
-    if (cards) cards.classList.toggle("collapsed", hide);
-    var buttons = document.querySelectorAll("[data-rule-toggle]");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].textContent = hide ? "顯示口訣與規則卡" : "遮住口訣與規則卡自測";
-      buttons[i].setAttribute("aria-expanded", hide ? "false" : "true");
-    }
-    setTimeout(notifyHeight, 30);
-  }
-
   function toggleRule() {
     var box = document.getElementById("ruleBody");
-    var cards = document.getElementById("ruleCardBody");
-    var hidden = box ? box.classList.contains("collapsed") : (cards && cards.classList.contains("collapsed"));
-    setRuleHidden(!hidden);
+    var btn = document.getElementById("ruleToggle");
+    if (!box || !btn) return;
+    var hide = !box.classList.contains("collapsed");
+    box.classList.toggle("collapsed", hide);
+    btn.textContent = hide ? "顯示口訣" : "遮住口訣自測";
+    setTimeout(notifyHeight, 30);
   }
 
   document.addEventListener("toggle", function () { setTimeout(notifyHeight, 30); }, true);
