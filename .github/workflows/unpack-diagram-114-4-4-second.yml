@@ -1,0 +1,29 @@
+name: unpack-diagram-114-4-4-second
+on:
+  push:
+    branches: [pudding/diagram-114-4-4-second]
+    paths: ['diagram-114-4-4-second.zip.02']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pudding/diagram-114-4-4-second
+      - name: Unpack overlay
+        run: |
+          test -f diagram-114-4-4-second.zip.00
+          test -f diagram-114-4-4-second.zip.01
+          test -f diagram-114-4-4-second.zip.02
+          cat diagram-114-4-4-second.zip.00 diagram-114-4-4-second.zip.01 diagram-114-4-4-second.zip.02 > /tmp/diagram.zip
+          unzip -o /tmp/diagram.zip
+          rm -f diagram-114-4-4-second.zip.* .github/workflows/unpack-diagram-114-4-4-second.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "布丁圖解逐題畫圖 114.4-4第二科 50題上線 (模擬場景核心)"
+          git push
