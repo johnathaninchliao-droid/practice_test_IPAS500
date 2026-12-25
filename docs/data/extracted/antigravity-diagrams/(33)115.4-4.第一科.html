@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加模型訓練資料與訓練次數，再重新部</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加模型訓練資料與訓練次數</mark></div>
             <div class="elim-why">不減資源；反而增訓練成本；設備仍記憶體不足。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>延長模型可接收的輸入內容長度，使單次</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>延長模型可接收的輸入內容長度</mark></div>
             <div class="elim-why">增加上下文→更多計算/記憶體，非降資源。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>提高模型生成時的隨機程度，使不同請求</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>提高模型生成時的隨機程度</mark></div>
             <div class="elim-why">不降資源；且可能降品質。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Quantization（model）&#x27;, &#x27;HuggingFace Quantization；量化文獻&#x27;, &#x27;降精度減記憶體</div>
+        <div>記憶體/速度不足→模型量化（降精度）+驗證品質效能；非加訓練/非加上下文/非加隨機；保留能力要實測</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公司希望將既有生成式AI模型部署於門市設備。測試發現，原模型的回應品質符合需求，但設備記憶體不足，且推論速度未達即時服務要求。公司希望盡量保留原模型…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜大型電商平台情境】某大型電商平台正在建置「商品個人化推薦與智能客服系統」，團隊希望落實「Quantization」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">增加模型訓練資料與訓練次數，再重新部署完整模型至門市設備；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「Quantization」原則：降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">延長模型可接收的輸入內容長度，使單次推論能取得更多背景資訊；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「增加模型訓練資料與訓練次數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「延長模型可接收的輸入內容長度」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 33 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://huggingface.co/docs/transformers/quantization" target="_blank" rel="noopener">https://huggingface.co/docs/transformers/quantization</a></li>
+<li><a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">https://arxiv.org/abs/2208.07339</a></li>
+<li><a href="https://huggingface.co/docs/optimum/en/concept_guides/quantization" target="_blank" rel="noopener">https://huggingface.co/docs/optimum/en/concept_guides/quantization</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「增加模型訓練資料與訓練次數，再重新部…」，但請注意：不減資源；反而增訓練成本；設備仍記憶體不足。", "C": "你會選 (C) 通常是看到「延長模型可接收的輸入內容長度，使單次…」，但請注意：增加上下文→更多計算/記憶體，非降資源。", "D": "你會選 (D) 通常是看到「提高模型生成時的隨機程度，使不同請求…」，但請注意：不降資源；且可能降品質。"}, "correct_why": "量化減少記憶體/計算、提速，盡量保留能力，且須驗證品質+效能。", "correct_keywords": ["Quantization", "量化", "降低參數精度", "INT8/FP16"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「不減資源；反而增訓練成本；設備仍記憶體不足。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "增加模型訓練資料與訓練次數，再重新部署完整模型至門市設備；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：量化減少記憶體/計算、提速，盡量保留能力，且須驗證品質+效能。", "exam_phrase": "降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答"}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「增加模型訓練資料與訓練次數」，但請注意：不減資源；反而增訓練成本；設備仍記憶體不足。", "C": "你會選 (C) 通常是看到「延長模型可接收的輸入內容長度」，但請注意：增加上下文→更多計算/記憶體，非降資源。", "D": "你會選 (D) 通常是看到「提高模型生成時的隨機程度」，但請注意：不降資源；且可能降品質。"}, "correct_why": "量化減少記憶體/計算、提速，盡量保留能力，且須驗證品質+效能。", "correct_keywords": ["Quantization", "量化", "降低參數精度", "INT8/FP16"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：不降資源；且可能降品質。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：不減資源；反而增訓練成本；設備仍記憶體不足。，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：增加上下文→更多計算/記憶體，非降資源。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「Quantization」：量化減少記憶體/計算、提速，盡量保留能力，且須驗證品質+效能。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "增加模型訓練資料與訓練次數，再重新部署完整模型至門市設備"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：量化減少記憶體/計算、提速，盡量保留能力，且須驗證品質+效能。", "exam_phrase": "降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

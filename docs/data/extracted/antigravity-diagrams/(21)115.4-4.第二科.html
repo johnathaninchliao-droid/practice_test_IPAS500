@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>檢查輸入內容是否遭到截斷，並將兩種情</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>檢查輸入內容是否遭到截斷</mark></div>
             <div class="elim-why">兩種一律改大 context，輸出被截斷沒改 max output。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先比較各模型的參數規模，再將兩種現象</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先比較各模型的參數規模</mark></div>
             <div class="elim-why">一律改參數多模型。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Token/context window/max output&#x27;, &#x27;OpenAI Understanding and cou</div>
+        <div>輸入截斷 vs 輸出截斷分別診斷</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某保險公司導入生成式AI協助整理長篇理賠案件資料。測試時發現兩種現象：部分回覆遺漏原始資料後半段的重要條件；另有部分回覆尚未完成指定段落便中途停止。團…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Context Window」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">檢查輸入內容是否遭到截斷，並將兩種情況一律改用支援較大上下文視窗（Context Window）的模型；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「檢查輸入內容是否遭到截斷」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">檢查回覆是否達到最大輸出Token數，並將兩種情況一律提高最大輸出Token數；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「檢查回覆是否達到最大輸出Token數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">先比較各模型的參數規模，再將兩種現象一律改用參數較多的模型處理；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「先比較各模型的參數規模」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">分別檢查輸入是否完整及輸出是否達到上限，再依各自原因調整輸入內容與輸出長度</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「Context Window」原則：分別檢查輸入是否完整及輸出是否達到上限</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 21 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" rel="noopener">https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></li>
+<li><a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener">https://platform.openai.com/docs/guides/prompt-engineering</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「檢查輸入內容是否遭到截斷，並將兩種情…」，但請注意：兩種一律改大 context，輸出被截斷沒改 max output。", "B": "你會選 (B) 通常是看到「檢查回覆是否達到最大輸出Token數…」，但請注意：一律提高 max output 不解決輸入截斷且增成本。", "C": "你會選 (C) 通常是看到「先比較各模型的參數規模，再將兩種現象…」，但請注意：一律改參數多模型。"}, "correct_why": "分別檢查輸入是否完整 + 輸出是否達上限，各自調整。", "correct_keywords": ["Context Window", "輸入截斷", "max output tokens", "輸入vs輸出"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「兩種一律改大 context，輸出被截斷沒改 max output。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "檢查輸入內容是否遭到截斷，並將兩種情況一律改用支援較大上下文視窗（Context Wind"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：分別檢查輸入是否完整 + 輸出是否達上限，各自調整。", "exam_phrase": "分別檢查輸入是否完整及輸出是否達到上限，再依各自原因調整輸入內容與輸出長度"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "先比較各模型的參數規模，再將兩種現象一律改用參數較多的模型處理；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「檢查輸入內容是否遭到截斷」，但請注意：兩種一律改大 context，輸出被截斷沒改 max output。", "B": "你會選 (B) 通常是看到「檢查回覆是否達到最大輸出Token數」，但請注意：一律提高 max output 不解決輸入截斷且增成本。", "C": "你會選 (C) 通常是看到「先比較各模型的參數規模」，但請注意：一律改參數多模型。"}, "correct_why": "分別檢查輸入是否完整 + 輸出是否達上限，各自調整。", "correct_keywords": ["Context Window", "輸入截斷", "max output tokens", "輸入vs輸出"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：兩種一律改大 context，輸出被截斷沒改 max output。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：一律提高 max output 不解決輸入截斷且增成本。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：一律改參數多模型。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (D) 才能真正落實「Context Window」：分別檢查輸入是否完整 + 輸出是否達上限，各自調整。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "檢查輸入內容是否遭到截斷"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：分別檢查輸入是否完整 + 輸出是否達上限，各自調整。", "exam_phrase": "分別檢查輸入是否完整及輸出是否達到上限，再依各自原因調整輸入內容與輸出長度"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "先比較各模型的參數規模，再將兩種現象一律改用參數較多的模型處理"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

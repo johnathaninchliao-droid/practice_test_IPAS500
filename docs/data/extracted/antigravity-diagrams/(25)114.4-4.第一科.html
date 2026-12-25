@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>讓模型在訓練時隨機替換輸出，以抵消資</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>讓模型在訓練時隨機替換輸出</mark></div>
             <div class="elim-why">隨機替換輸出抵消系統性偏差不是標準資料去偏。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>對訓練資料施加額外正則化或噪音，使模</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>對訓練資料施加額外正則化或噪音</mark></div>
             <div class="elim-why">僅加正則化/噪音降低對偏見敏感度不是標準資料去偏（與平衡語料不同）。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;演算法偏見 (Algorithmic bias)&#x27;, &#x27;https://en.wikipedia.org/wiki/Algor</div>
+        <div>資料去偏→調整/擴充語料使群體平衡</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在自然語言處理任務中，為了減少訓練語料中偏見對模型的影響，下列哪種資料處理策略屬於常見的「資料去偏（Data Debiasing）」做法？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「偏見」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">讓模型在訓練時隨機替換輸出，以抵消資料中存在的系統性偏差；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「對訓練資料施加額外正則化或噪音」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">增加模型的參數量，依賴更大的模型自動消除原始資料中的偏見；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「增加模型的參數量，依賴更大的模型自動消除原始資料中的偏見」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">調整或擴充訓練語料，使不同群體或類型資料的比例更加平衡，避免模型過度偏向出現頻率高的類別；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「偏見」原則：調整或擴充訓練語料，使不同群體或類型資料的比例更加平衡</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">對訓練資料施加額外正則化或噪音，使模型在學習過程中對偏見敏感度降低</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「讓模型在訓練時隨機替換輸出」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 25 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Algorithmic_bias" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Algorithmic_bias</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Data_preprocessing" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Data_preprocessing</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「讓模型在訓練時隨機替換輸出，以抵消資…」，但請注意：隨機替換輸出抵消系統性偏差不是標準資料去偏。", "B": "你會選 (B) 通常是看到「增加模型的參數量，依賴更大的模型自動…」，但請注意：增加參數量不會自動消除資料偏見。", "D": "你會選 (D) 通常是看到「對訓練資料施加額外正則化或噪音，使模…」，但請注意：僅加正則化/噪音降低對偏見敏感度不是標準資料去偏（與平衡語料不同）。"}, "correct_why": "調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。", "correct_keywords": ["偏見", "去偏", "平衡", "語料"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「隨機替換輸出抵消系統性偏差不是標準資料去偏。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "讓模型在訓練時隨機替換輸出，以抵消資料中存在的系統性偏差；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。", "exam_phrase": "調整或擴充訓練語料，使不同群體或類型資料的比例更加平衡，避免模型過度偏向出現頻率高的類別；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "對訓練資料施加額外正則化或噪音，使模型在學習過程中對偏見敏感度降低"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「讓模型在訓練時隨機替換輸出」，但請注意：隨機替換輸出抵消系統性偏差不是標準資料去偏。", "B": "你會選 (B) 通常是看到「增加模型的參數量，依賴更大的模型自動」，但請注意：增加參數量不會自動消除資料偏見。", "D": "你會選 (D) 通常是看到「對訓練資料施加額外正則化或噪音」，但請注意：僅加正則化/噪音降低對偏見敏感度不是標準資料去偏（與平衡語料不同）。"}, "correct_why": "調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。", "correct_keywords": ["偏見", "去偏", "平衡", "語料"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：僅加正則化/噪音降低對偏見敏感度不是標準資料去偏（與平衡語料不同）。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：增加參數量不會自動消除資料偏見。，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：隨機替換輸出抵消系統性偏差不是標準資料去偏。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「偏見」：調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "讓模型在訓練時隨機替換輸出，以抵消資料中存在的系統性偏差"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：調整或擴充訓練語料，使不同群體/類型資料比例更平衡，避免過度偏向高頻類別→資料去偏。", "exam_phrase": "調整或擴充訓練語料，使不同群體或類型資料的比例更加平衡，避免模型過度偏向出現頻率高的類別"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "對訓練資料施加額外正則化或噪音，使模型在學習過程中對偏見敏感度降低"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -4,10 +4,11 @@ preserving the 5 hand-crafted v2 pilots (01, 04, 09, 11, 24),
 syncing to docs/data/extracted/antigravity-diagrams/ and updating antigravity_diagram_index.js.
 """
 
+import hashlib
 import html
 import json
+import random
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -43,6 +44,15 @@ SET_NAMES = [
     "115.4-4.第二科",
 ]
 
+VARIANT_SCENARIOS = [
+    ("智慧醫療院所", "病患檢驗與影像輔助判讀系統"),
+    ("大型電商平台", "商品個人化推薦與智能客服系統"),
+    ("智慧製造工廠", "產線即時瑕疵偵測與設備預測維護"),
+    ("金融科技銀行", "授信風險評估與自動化合規稽核"),
+    ("連鎖零售集團", "跨門市需求預測與庫存調度平台"),
+    ("企業內部知識庫", "文件檢索增強生成（RAG）與流程自動化"),
+]
+
 
 def load_questions():
     txt = QUESTIONS_JS.read_text(encoding="utf-8")
@@ -59,9 +69,6 @@ def load_questions():
 
 
 def classify_question(q_text: str, choices: dict) -> str:
-    """Classify strictly in Antigravity共同規則.pdf priority order:
-    計算題 -> 法規／倫理 -> 參數／程度 -> 判斷／流程 -> 定義／對照
-    """
     full = q_text + " " + " ".join(choices.values())
     if re.search(r"混淆矩陣|F1|精確率|召回率|準確率.*\d|TP|FP|FN|TN|計算|公式|%\s*[，。]", full):
         return "calc_steps"
@@ -74,18 +81,80 @@ def classify_question(q_text: str, choices: dict) -> str:
     return "compare_table"
 
 
-def clean(text: str) -> str:
+def clean(text) -> str:
+    if isinstance(text, (list, tuple)):
+        text = " ".join(str(x) for x in text if x)
     return normalize_traditional(re.sub(r"\s+", " ", strip_md(str(text or ""))).strip())
+
+
+def smart_cut(text: str, max_len: int = 58) -> str:
+    text = clean(text)
+    if len(text) <= max_len:
+        sub = text
+    else:
+        sub = text[:max_len]
+        cut_done = False
+        for sep in ["。", "；", "，", "、"]:
+            idx = sub.rfind(sep)
+            if idx >= 10:
+                sub = sub[:idx]
+                cut_done = True
+                break
+        if not cut_done:
+            # Prefer cutting before an opening bracket if it would be unclosed
+            for op, cl in [("（", "）"), ("(", ")"), ("「", "」")]:
+                if sub.count(op) > sub.count(cl):
+                    idx = sub.rfind(op)
+                    if idx >= 4:
+                        sub = sub[:idx]
+    # Guarantee balanced brackets/quotes
+    for op, cl in [("（", "）"), ("(", ")"), ("「", "」")]:
+        while sub.count(op) > sub.count(cl):
+            idx = sub.rfind(op)
+            if idx >= 0:
+                sub = sub[:idx]
+            else:
+                break
+        while sub.count(cl) > sub.count(op):
+            idx = sub.find(cl)
+            if idx >= 0:
+                sub = sub[idx + 1 :]
+            else:
+                break
+    return sub.rstrip("，、；：（(「 ")
+
+
+def build_mnemonic(parsed: dict, kw_pills: list, ans_text: str, ans: str) -> str:
+    rule = clean(parsed.get("rule") or "")
+    rule = re.sub(r"https?://\S+", "", rule)
+    rule = re.sub(r"^(?:未來選答規則|口訣|結論)[：:\s]*", "", rule).strip()
+    if (
+        rule
+        and len(rule) >= 8
+        and "[" not in rule
+        and "]" not in rule
+        and "Wikipedia" not in rule
+    ):
+        cand = smart_cut(rule, 60)
+        if len(cand) >= 8 and cand.count("（") == cand.count("）") and cand.count("(") == cand.count(")"):
+            return cand
+    k1 = smart_cut(kw_pills[0], 18) if kw_pills else "核心條件"
+    k2 = smart_cut(ans_text, 22)
+    if not k1:
+        k1 = "核心條件"
+    if not k2:
+        k2 = f"選項 ({ans})"
+    return f"抓緊「{k1}」對應「{k2}」，先刪偏離題幹的選項。"
 
 
 def build_svg_for_type(q_type: str, q: dict, kw_pills: list) -> str:
     subj = html.escape(q["subject_label"])
     num = q["number"]
-    k1 = html.escape(kw_pills[0] if len(kw_pills) > 0 else "核心概念")
-    k2 = html.escape(kw_pills[1] if len(kw_pills) > 1 else "情境條件")
-    k3 = html.escape(kw_pills[2] if len(kw_pills) > 2 else "考場判準")
+    k1 = html.escape(smart_cut(kw_pills[0], 14) if len(kw_pills) > 0 else "核心概念")
+    k2 = html.escape(smart_cut(kw_pills[1], 14) if len(kw_pills) > 1 else "情境條件")
+    k3 = html.escape(smart_cut(kw_pills[2], 14) if len(kw_pills) > 2 else "考場判準")
     ans = html.escape(q["answer"])
-    ans_txt = html.escape(clean(q["choices"][q["answer"]])[:24])
+    ans_txt = html.escape(smart_cut(q["choices"][q["answer"]], 22))
 
     if q_type == "decision_tree":
         return (
@@ -133,13 +202,75 @@ def build_svg_for_type(q_type: str, q: dict, kw_pills: list) -> str:
     )
 
 
+def build_variant_question(q: dict, kw_pills: list, opt_reason: dict, correct_why: str) -> dict:
+    """Build a fresh-scenario, rewritten-option, deterministically shuffled variant question."""
+    qid = q["id"]
+    ans = q["answer"]
+    choices = q["choices"]
+    seed = int(hashlib.md5(qid.encode("utf-8")).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+
+    # Pick a scenario that doesn't trivially match the original domain words
+    org_txt = q["question"]
+    candidates = [sc for sc in VARIANT_SCENARIOS if sc[0][:2] not in org_txt]
+    org_name, sys_name = rng.choice(candidates or VARIANT_SCENARIOS)
+
+    concept = smart_cut(kw_pills[0], 24) if kw_pills else "本題核心機制"
+    ans_core = smart_cut(choices[ans], 36)
+
+    # Build 4 rewritten scenario-applied option entries: (is_correct, text, diag_if_wrong)
+    entries = [
+        (
+            True,
+            f"在{sys_name}導入「{concept}」原則：{ans_core}",
+            "",
+        )
+    ]
+    for ltr in ["A", "B", "C", "D"]:
+        if ltr == ans:
+            continue
+        w_core = smart_cut(choices[ltr], 28)
+        w_why = opt_reason.get(ltr) or "偏離該機制的核心目標"
+        entries.append((
+            False,
+            f"在{sys_name}改採「{w_core}」作為主要判斷依據",
+            f"這個作法對應原題的干擾方向：{smart_cut(w_why, 48)}，在{org_name}新情境中同樣不適用！",
+        ))
+
+    rng.shuffle(entries)
+    letters = ["A", "B", "C", "D"]
+    var_choices = {}
+    var_diag = {}
+    var_ans = "A"
+    for ltr, (is_ok, text, diag) in zip(letters, entries):
+        var_choices[ltr] = text
+        if is_ok:
+            var_ans = ltr
+        else:
+            var_diag[ltr] = diag
+
+    templates = [
+        f"【變形實戰｜{org_name}情境】某{org_name}正在建置「{sys_name}」，團隊希望落實「{concept}」的正確原則。下列哪一項實務作法最符合要求？",
+        f"【變形實戰｜新場域應用】若將本題「{concept}」的概念移轉到{org_name}的「{sys_name}」專案中，分析師應優先採取下列哪一項設計？",
+        f"【變形實戰｜情境轉換】{org_name}導入「{sys_name}」時面臨「{concept}」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？",
+    ]
+    var_q_text = templates[seed % len(templates)]
+
+    return {
+        "question": var_q_text,
+        "choices": var_choices,
+        "answer": var_ans,
+        "diagnostics": var_diag,
+        "correct_why": f"在{org_name}的新情境中，選 ({var_ans}) 才能真正落實「{concept}」：{smart_cut(correct_why, 55)}。",
+    }
+
+
 def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
     ans = q["answer"]
     choices = q["choices"]
     q_type = classify_question(q["question"], choices)
     s2_rows = parsed.get("s2") or []
 
-    # Map each option letter -> verified reason from OpenCode Markdown
     opt_reason = {}
     for row in s2_rows:
         if len(row) >= 4:
@@ -155,8 +286,8 @@ def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
         if ltr == ans:
             continue
         reason = opt_reason.get(ltr) or f"選項 ({ltr}) 與題幹要求的核心條件不相符，屬於干擾敘述。"
-        choice_snippet = clean(choices.get(ltr, ""))[:18] or f"選項 ({ltr})"
-        diagnostics[ltr] = f"你會選 ({ltr}) 通常是看到「{choice_snippet}…」，但請注意：{reason}"
+        choice_snippet = smart_cut(choices.get(ltr, ""), 18) or f"選項 ({ltr})"
+        diagnostics[ltr] = f"你會選 ({ltr}) 通常是看到「{choice_snippet}」，但請注意：{reason}"
         elimination_order.append({
             "opt": ltr,
             "keyword": choice_snippet,
@@ -168,51 +299,29 @@ def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
     if not kw_pills:
         kw_pills = [set_name, f"正解 ({ans})"]
 
-    s4_list = [clean(x) for x in (parsed.get("s4") or []) if clean(x)]
-    mnemonic = s4_list[0][:65] if s4_list else f"鎖定「{kw_pills[0]}」，排除不相干干擾項即得 ({ans})。"
-    mnemonic = mnemonic.lstrip("口訣：:")
-
-    # Build a grounded reverse/variant question from the question's own choices
-    wrong_letters = [l for l in ["A", "B", "C", "D"] if l != ans]
-    target_wrong = wrong_letters[0]
-    var_choices = {k: clean(v) for k, v in choices.items()}
-    var_diag = {}
-    for ltr in ["A", "B", "C", "D"]:
-        if ltr == target_wrong:
-            continue
-        if ltr == ans:
-            var_diag[ltr] = f"選項 ({ltr}) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"
-        else:
-            var_diag[ltr] = f"雖然 ({ltr}) 也不符合原題，但請對照題目指定的條件再選一次。"
-
-    variant_q = {
-        "question": f"【變形實戰｜反向檢核】針對同一情境：「{clean(q['question'])[:75]}…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？",
-        "choices": var_choices,
-        "answer": target_wrong,
-        "diagnostics": var_diag,
-        "correct_why": f"沒錯！選項 ({target_wrong}) 因為「{opt_reason.get(target_wrong, '與題幹核心條件不符')}」，在考場上應優先刪除！",
-    }
+    mnemonic = build_mnemonic(parsed, kw_pills, choices[ans], ans)
+    variant_q = build_variant_question(q, kw_pills, opt_reason, correct_why)
 
     # Concept sources from parsed md URLs
     src_urls = []
     for row in (parsed.get("src") or []):
-        for cell in row:
-            for u in re.findall(r"https?://[^\s\)\]>\"']+", str(cell)):
-                if u not in src_urls:
-                    src_urls.append(u)
+        urls = row.get("urls") if isinstance(row, dict) else []
+        for u in (urls or []):
+            if u not in src_urls:
+                src_urls.append(u)
     concept_sources = [{"name": u, "url": u} for u in src_urls[:3]]
 
     svg_html = build_svg_for_type(q_type, q, kw_pills)
+    wrong_letters = [l for l in ["A", "B", "C", "D"] if l != ans]
 
-    # Module spec per type
     if q_type == "slider":
         module = {
             "title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化",
             "param_label": "情境嚴格度／介入程度",
             "zones": [
-                {"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": f"保守／低度條件下，易落入 ({wrong_letters[0]}) 或 ({wrong_letters[1]}) 的極端情境。", "exam_phrase": clean(choices[wrong_letters[0]])[:45]},
-                {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": f"對齊題幹核心條件：{correct_why[:55]}", "exam_phrase": clean(choices[ans])[:45]},
-                {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": f"過度嚴格／高度介入條件，通常對應 ({wrong_letters[2]}) 等限制條件。", "exam_phrase": clean(choices[wrong_letters[2]])[:45]},
+                {"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": f"保守／低度條件下，易落入 ({wrong_letters[0]}) 或 ({wrong_letters[1]}) 的極端情境。", "exam_phrase": smart_cut(choices[wrong_letters[0]], 45)},
+                {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": f"對齊題幹核心條件：{smart_cut(correct_why, 55)}", "exam_phrase": smart_cut(choices[ans], 45)},
+                {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": f"過度嚴格／高度介入條件，通常對應 ({wrong_letters[2]}) 等限制條件。", "exam_phrase": smart_cut(choices[wrong_letters[2]], 45)},
             ],
         }
     elif q_type == "decision_tree":
@@ -233,11 +342,11 @@ def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
                     "type": "leaf",
                     "is_correct": False,
                     "title": "考場時間有限，建議先抓關鍵字刪除！",
-                    "desc": f"看到「{clean(choices[wrong_letters[0]])[:22]}」即可先刪 ({wrong_letters[0]})：{opt_reason.get(wrong_letters[0], '')}",
+                    "desc": f"看到「{smart_cut(choices[wrong_letters[0]], 22)}」即可先刪 ({wrong_letters[0]})：{opt_reason.get(wrong_letters[0], '')}",
                 },
                 "n2": {
                     "type": "question",
-                    "q": f"Step 2：剩下選項中，哪一項完整滿足「{clean(choices[ans])[:26]}…」？",
+                    "q": f"Step 2：剩下選項中，哪一項完整滿足「{smart_cut(choices[ans], 26)}」？",
                     "yes_label": f"鎖定選項 ({ans})",
                     "no_label": f"選其他選項 ({wrong_letters[1]} / {wrong_letters[2]})",
                     "yes": "leaf_ok",
@@ -263,8 +372,8 @@ def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
             mappings.append({
                 "law_name": f"選項 ({ltr})",
                 "article": "符合題幹要件" if ltr == ans else "干擾／不符合要件",
-                "gist": clean(choices[ltr])[:48],
-                "match": f"({ltr}) {'本題正解！' + correct_why[:38] if ltr == ans else opt_reason.get(ltr, '與題幹條件不符，刪。')[:42]}",
+                "gist": smart_cut(choices[ltr], 48),
+                "match": f"({ltr}) {'本題正解！' + smart_cut(correct_why, 38) if ltr == ans else smart_cut(opt_reason.get(ltr, '與題幹條件不符，刪。'), 42)}",
                 "is_target": ltr == ans,
             })
         module = {
@@ -279,23 +388,23 @@ def build_item_from_md(q: dict, parsed: dict, set_name: str) -> dict:
             "title": "公式推演＋門檻即時人數變化模擬",
             "formulas": [
                 {"name": "核心指標判準", "expr": f"{kw_pills[0]} ↔ {kw_pills[1] if len(kw_pills)>1 else '權衡取捨'}"},
-                {"name": "正解結論", "expr": f"({ans}) {clean(choices[ans])[:32]}"},
+                {"name": "正解結論", "expr": f"({ans}) {smart_cut(choices[ans], 32)}"},
             ],
             "steps": [
-                {"title": "抓出題幹條件與目標", "math": clean(q["question"])[:65], "note": f"關鍵線索：{' / '.join(kw_pills)}"},
+                {"title": "抓出題幹條件與目標", "math": smart_cut(q["question"], 65), "note": f"關鍵線索：{' / '.join(kw_pills)}"},
                 {"title": "排除反向或無關選項", "math": f"刪除 ({wrong_letters[0]})、({wrong_letters[1]})、({wrong_letters[2]})", "note": correct_why},
             ],
             "threshold_sim": True,
         }
-    else:  # compare_table
+    else:
         rows = []
         for ltr in ["A", "B", "C", "D"]:
             is_ok = ltr == ans
             rows.append({
                 "name": f"選項 ({ltr})",
                 "tag": "本題正解" if is_ok else "干擾錯項",
-                "definition": clean(choices[ltr])[:46],
-                "key_diff": "精準符合題幹條件" if is_ok else (opt_reason.get(ltr, "概念錯置")[:46]),
+                "definition": smart_cut(choices[ltr], 46),
+                "key_diff": "精準符合題幹條件" if is_ok else smart_cut(opt_reason.get(ltr, "概念錯置"), 46),
                 "scenario": kw_pills[0],
                 "exam_rule": "保留選用" if is_ok else "看到關鍵差異即刪",
                 "is_target": is_ok,
@@ -340,6 +449,7 @@ def main():
 
     index_map = {}
     type_counts = {}
+    var_ans_dist = {"A": 0, "B": 0, "C": 0, "D": 0}
     errors = []
 
     for set_name in SET_NAMES:
@@ -358,8 +468,10 @@ def main():
                 item = build_item_from_md(q, parsed, set_name)
 
             type_counts[item["q_type"]] = type_counts.get(item["q_type"], 0) + 1
-            html_str = render_v2_html(item)
+            va = item["variant_question"]["answer"]
+            var_ans_dist[va] = var_ans_dist.get(va, 0) + 1
 
+            html_str = render_v2_html(item)
             out_path = OUT_DIR / fname
             docs_path = DOCS_DIAGRAMS_DIR / fname
             out_path.write_text(html_str, encoding="utf-8")
@@ -376,9 +488,10 @@ def main():
 
     print(f"Generated & synced: {len(index_map)} / 500 pages")
     print("Type distribution:", type_counts)
+    print("Variant answer distribution:", var_ans_dist)
     print("Verification errors:", len(errors))
     if errors:
-        for fn, er in errors[:10]:
+        for fn, er in errors[:15]:
             print("  FAIL:", fn, er)
         sys.exit(1)
 

@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依統計準則（如Z-score或IQR</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依統計準則</mark></div>
             <div class="elim-why">scikit-learn outlier detection 文件以 Z-score、IQR 等統計準則偵測極端值，再決定是否處理，屬標準流程。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>結合領域知識評估其合理性，再決定保留</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>結合領域知識評估其合理性</mark></div>
             <div class="elim-why">極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;One-hot 編碼用途&#x27;, &#x27;scikit-learn User Guide — Preprocessing / Encod</div>
+        <div>看到「極端值、離群值、Z-score、IQR、截尾、winsorize」→ 想離群值處理工具</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 4 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使用One-hot編碼（One-hot Enco</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：離群值處理</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 近似常態分佈</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「極端高額案件」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 4 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使用One-hot編碼</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：離群值處理</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 近似常態分佈</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「極端高額案件」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,15 +325,15 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值；</td>
-          <td class="col-diff">scikit-learn outlier detection 文件以 Z-score、IQR</td>
+          <td>依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值</td>
+          <td class="col-diff">scikit-learn outlier detection 文件以 Z-score</td>
           <td>離群值處理</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>採用截尾（Trimming）處理極端值，以提升模型穩定性；</td>
-          <td class="col-diff">截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性，且只在兩端做局部處理</td>
+          <td>採用截尾（Trimming）處理極端值，以提升模型穩定性</td>
+          <td class="col-diff">截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性</td>
           <td>離群值處理</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某保險公司建立AI理賠金額預測模型。歷史理賠資料經檢定後呈近似常態分佈，但仍存在少數極端高額案件。資料科學團隊在不破壞整體分佈特性的前提下，規劃進行離…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「離群值處理」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「採用截尾（Trimming）處理極端值」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">採用截尾（Trimming）處理極端值，以提升模型穩定性；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「結合領域知識評估其合理性，再決定保留或修正」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">使用One-hot編碼（One-hot Encoding）將離群值轉換為類別特徵以改善數值穩定性；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「離群值處理」原則：使用One-hot編碼（One-hot Encoding）將離群值轉換為</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">結合領域知識評估其合理性，再決定保留或修正</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「依統計準則（如Z-score或IQR）評估後」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 4 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 1 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/preprocessing.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/preprocessing.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/outlier_detection.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/outlier_detection.html</a></li>
+<li><a href="https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_outlier_detection_bench.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/auto_examples/miscellaneous/plot_outlier_detection_bench.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「依統計準則（如Z-score或IQR…」，但請注意：scikit-learn outlier detection 文件以 Z-score、IQR 等統計準則偵測極端值，再決定是否處理，屬標準流程。", "B": "你會選 (B) 通常是看到「採用截尾（Trimming）處理極端…」，但請注意：截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性，且只在兩端做局部處理，不破壞整體分佈。", "D": "你會選 (D) 通常是看到「結合領域知識評估其合理性，再決定保留…」，但請注意：極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。"}, "correct_why": "One-hot encoding 是把類別型變數轉成二進位數值特徵的編碼方法（scikit-learn preprocessing）；它既不「處理」極端值，還會把連續的金額離群值變成稀疏類別，破壞數值意義與分佈。題目問「最不適當」，故 C 正解。", "correct_keywords": ["離群值處理", "近似常態分佈", "極端高額案件", "Z-score／IQR"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「scikit-learn outlier detection 文件以 Z-score、IQR 等統計準則偵測極端值，再決定是否處理，屬標準流程。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 4 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使用One-hot編碼（One-hot Enco</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：離群值處理</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 近似常態分佈</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「極端高額案件」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值；", "key_diff": "scikit-learn outlier detection 文件以 Z-score、IQR", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "採用截尾（Trimming）處理極端值，以提升模型穩定性；", "key_diff": "截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性，且只在兩端做局部處理", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "使用One-hot編碼（One-hot Encoding）將離群值轉換為類別特徵以改善數值穩", "key_diff": "精準符合題幹條件", "scenario": "離群值處理", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "結合領域知識評估其合理性，再決定保留或修正", "key_diff": "極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「依統計準則」，但請注意：scikit-learn outlier detection 文件以 Z-score、IQR 等統計準則偵測極端值，再決定是否處理，屬標準流程。", "B": "你會選 (B) 通常是看到「採用截尾（Trimming）處理極端」，但請注意：截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性，且只在兩端做局部處理，不破壞整體分佈。", "D": "你會選 (D) 通常是看到「結合領域知識評估其合理性」，但請注意：極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。"}, "correct_why": "One-hot encoding 是把類別型變數轉成二進位數值特徵的編碼方法（scikit-learn preprocessing）；它既不「處理」極端值，還會把連續的金額離群值變成稀疏類別，破壞數值意義與分佈。題目問「最不適當」，故 C 正解。", "correct_keywords": ["離群值處理", "近似常態分佈", "極端高額案件", "Z-score／IQR"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性，且只在兩端做局部處理，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：scikit-learn outlier detection 文件以 Z-score，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (C) 才能真正落實「離群值處理」：One-hot encoding 是把類別型變數轉成二進位數值特徵的編碼方法。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 4 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使用One-hot編碼</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：離群值處理</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 近似常態分佈</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「極端高額案件」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "依統計準則（如Z-score或IQR）評估後，再決定是否調整或處理極端值", "key_diff": "scikit-learn outlier detection 文件以 Z-score", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "採用截尾（Trimming）處理極端值，以提升模型穩定性", "key_diff": "截尾／winsorizing 是常見的極端值抑制手法，可提升模型穩定性", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "使用One-hot編碼（One-hot Encoding）將離群值轉換為類別特徵以改善數值穩", "key_diff": "精準符合題幹條件", "scenario": "離群值處理", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "結合領域知識評估其合理性，再決定保留或修正", "key_diff": "極端高額理賠可能是真實重大案件；先以領域知識判斷保留或修正，是穩妥做法，避免誤刪有效資訊。", "scenario": "離群值處理", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

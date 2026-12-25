@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>假名化（Pseudonymizati</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>假名化</mark></div>
             <div class="elim-why">假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;ε-差分隱私正式定義&#x27;, &#x27;Dwork, McSherry, Nissim &amp; Smith（2006,《Calibrating</div>
+        <div>看到「查詢結果加入隨機雜訊、相鄰資料集難以區分」→ 差分隱私；看到「準識別碼分組、至少 k 人相同」→ k-匿名化</div>
       </section>
 
       
@@ -317,24 +317,24 @@
         <span class="badge badge-blue">實景情境＋四選項條文對應</span>
         <h2>實景情境＋四選項法規／治理要件對應</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">統計查詢加隨機雜訊・增刪一人不改變輸出</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (B)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">差分隱私（Differential Privac</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：ε-差分隱私</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">統計查詢加隨機雜訊・增刪一人不改變輸出</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (B)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">差分隱私</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：ε-差分隱私</text></svg></div>
       <div class="scenario-card">
         <div>某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？</div>
         <div class="fact-row"><span class="fact-pill">統計查詢加隨機雜訊</span><span class="fact-pill">增刪一人不改變輸出</span><span class="fact-pill">ε-差分隱私</span></div>
       </div>
       <div class="law-list"><div class="law-row ">
           <div><span class="law-name">選項 (A)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>k-匿名化（k-Anonymity）；</div>
+          <div>k-匿名化（k-Anonymity）</div>
           <div><strong>對應選項：</strong>(A) k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。</div>
         </div>
 <div class="law-row is-target">
           <div><span class="law-name">選項 (B)</span><span class="law-article">符合題幹要件</span></div>
-          <div>差分隱私（Differential Privacy）；</div>
-          <div><strong>對應選項：</strong>(B) 本題正解！加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的</div>
+          <div>差分隱私（Differential Privacy）</div>
+          <div><strong>對應選項：</strong>(B) 本題正解！加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (C)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>假名化（Pseudonymization）；</div>
+          <div>假名化（Pseudonymization）</div>
           <div><strong>對應選項：</strong>(C) 假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。</div>
         </div>
 <div class="law-row ">
@@ -349,23 +349,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧醫療院所導入「病患檢驗與影像輔助判讀系統」時面臨「統計查詢加隨機雜訊」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">k-匿名化（k-Anonymity）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「統計查詢加隨機雜訊」原則：差分隱私（Differential Privacy）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">差分隱私（Differential Privacy）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「假名化（Pseudonymization）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">假名化（Pseudonymization）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「k-匿名化（k-Anonymity）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">資料遮罩（Data Masking）</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「資料遮罩（Data Masking）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -389,14 +389,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 18 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://doi.org/10.1007/11681878_14" target="_blank" rel="noopener">https://doi.org/10.1007/11681878_14</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Differential_privacy" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Differential_privacy</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「k-匿名化（k-Anonymity）…」，但請注意：k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。", "C": "你會選 (C) 通常是看到「假名化（Pseudonymizati…」，但請注意：假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。", "D": "你會選 (D) 通常是看到「資料遮罩（Data Masking）…」，但請注意：資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。"}, "correct_why": "加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的定義。", "correct_keywords": ["統計查詢加隨機雜訊", "增刪一人不改變輸出", "ε-差分隱私", "防止推論個人存在；對照：k-匿名化"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。」，在考場上應優先刪除！", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">統計查詢加隨機雜訊・增刪一人不改變輸出</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (B)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">差分隱私（Differential Privac</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：ε-差分隱私</text></svg>", "scenario_summary": "某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？", "key_facts": ["統計查詢加隨機雜訊", "增刪一人不改變輸出", "ε-差分隱私"], "mappings": [{"law_name": "選項 (A)", "article": "干擾／不符合要件", "gist": "k-匿名化（k-Anonymity）；", "match": "(A) k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。", "is_target": false}, {"law_name": "選項 (B)", "article": "符合題幹要件", "gist": "差分隱私（Differential Privacy）；", "match": "(B) 本題正解！加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的", "is_target": true}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "假名化（Pseudonymization）；", "match": "(C) 假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。", "is_target": false}, {"law_name": "選項 (D)", "article": "干擾／不符合要件", "gist": "資料遮罩（Data Masking）", "match": "(D) 資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「k-匿名化（k-Anonymity）」，但請注意：k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。", "C": "你會選 (C) 通常是看到「假名化」，但請注意：假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。", "D": "你會選 (D) 通常是看到「資料遮罩（Data Masking）」，但請注意：資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。"}, "correct_why": "加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的定義。", "correct_keywords": ["統計查詢加隨機雜訊", "增刪一人不改變輸出", "ε-差分隱私", "防止推論個人存在；對照：k-匿名化"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「統計查詢加隨機雜訊」：加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同，正是差分隱私的定義。。", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">統計查詢加隨機雜訊・增刪一人不改變輸出</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (B)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">差分隱私</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：ε-差分隱私</text></svg>", "scenario_summary": "某公共衛生研究中心建置民眾健康資料分析平台，提供研究人員查詢各地區慢性病患者的統計資訊。為防範研究人員透過多次查詢不同條件的統計結果進行比對，而推論特定個人是否存在於資料庫中，平台在輸出統計結果時，會依據演算法加入適當的隨機雜訊（Random Noise），使單一病患資料的新增或刪除，不會造成明顯改變統計查詢結果。下列何者最符合此系統採用的隱私保護技術？", "key_facts": ["統計查詢加隨機雜訊", "增刪一人不改變輸出", "ε-差分隱私"], "mappings": [{"law_name": "選項 (A)", "article": "干擾／不符合要件", "gist": "k-匿名化（k-Anonymity）", "match": "(A) k-匿名化靠泛化與抑制讓準識別碼分組，不是對查詢結果加入隨機雜訊。", "is_target": false}, {"law_name": "選項 (B)", "article": "符合題幹要件", "gist": "差分隱私（Differential Privacy）", "match": "(B) 本題正解！加入校準過的雜訊，使相鄰資料集（只差一人）的輸出分佈幾乎相同", "is_target": true}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "假名化（Pseudonymization）", "match": "(C) 假名化以假名取代直接識別碼，不提供統計查詢結果的隨機雜訊保證。", "is_target": false}, {"law_name": "選項 (D)", "article": "干擾／不符合要件", "gist": "資料遮罩（Data Masking）", "match": "(D) 資料遮罩是遮蔽欄位內容（如遮住部分身分證號），不是統計輸出加噪。", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>少樣本提示（Few-Shot Pro</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>少樣本提示</mark></div>
             <div class="elim-why">每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都一致，不符合「壓低單次成本」的要求。Brown et al.（2020）指出 few-shot 無需權重更新，但示範本身佔用脈絡。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>檢索增強生成（RAG）；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>檢索增強生成（RAG）</mark></div>
             <div class="elim-why">RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是語氣／格式一致，不是知識檢索，且檢索會增加延遲，與「壓低延遲」衝突。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>思維鏈提示（Chain-of-Tho</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>思維鏈提示</mark></div>
             <div class="elim-why">CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直接幫助。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;微調的適用時機&#x27;, &#x27;OpenAI, *Optimizing LLM Accuracy*／*Model Optimizatio</div>
+        <div>題目要的是「知識來源」還是「行為／風格一致」？後者偏微調；有沒有大量、已審核的高品質資料？有就讓微調成為可行選項</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 3 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">微調（Fine-Tuning）；</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：微調（Fine-Tuning）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 少樣本提示（Few-Shot）</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「RAG」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 3 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">微調（Fine-Tuning）</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：微調</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 少樣本提示</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「RAG」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>少樣本提示（Few-Shot Prompting）；</td>
-          <td class="col-diff">每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都</td>
+          <td>少樣本提示（Few-Shot Prompting）</td>
+          <td class="col-diff">每次請求都要帶入示範範例，增加輸入 token 與成本</td>
           <td>微調（Fine-Tuning）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>檢索增強生成（RAG）；</td>
-          <td class="col-diff">RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是</td>
+          <td>檢索增強生成（RAG）</td>
+          <td class="col-diff">RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）</td>
           <td>微調（Fine-Tuning）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>微調（Fine-Tuning）；</td>
+          <td>微調（Fine-Tuning）</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>微調（Fine-Tuning）</td>
           <td class="col-rule">保留選用</td>
@@ -347,7 +347,7 @@
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
           <td>思維鏈提示（Chain-of-Thought Prompting）</td>
-          <td class="col-diff">CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直</td>
+          <td class="col-diff">CoT 適合複雜推理，會增加推理 token 與延遲</td>
           <td>微調（Fine-Tuning）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某保險公司客服中心每日需處理約八千通線上客服對話，且累積了三年份、經主管審核通過的優質應答紀錄。技術團隊希望AI在所有對話中都能穩定維持相同的語氣與回…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「微調（Fine-Tuning）」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">少樣本提示（Few-Shot Prompting）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「思維鏈提示」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">檢索增強生成（RAG）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「檢索增強生成（RAG）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">微調（Fine-Tuning）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「微調（Fine-Tuning）」原則：微調（Fine-Tuning）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">思維鏈提示（Chain-of-Thought Prompting）</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「少樣本提示（Few-Shot Prompting）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 3 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 1 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy" target="_blank" rel="noopener">https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/model-optimization" target="_blank" rel="noopener">https://developers.openai.com/api/docs/guides/model-optimization</a></li>
+<li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">https://arxiv.org/abs/2005.14165</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「少樣本提示（Few-Shot Pro…」，但請注意：每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都一致，不符合「壓低單次成本」的要求。Brown et al.（2020）指出 few-shot 無需權重更新，但示範本身佔用脈絡。", "B": "你會選 (B) 通常是看到「檢索增強生成（RAG）；…」，但請注意：RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是語氣／格式一致，不是知識檢索，且檢索會增加延遲，與「壓低延遲」衝突。", "D": "你會選 (D) 通常是看到「思維鏈提示（Chain-of-Tho…」，但請注意：CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直接幫助。"}, "correct_why": "已有三年審核通過的高品質應答資料，正適合微調；把語氣與格式內化進模型權重後，推論時不必帶大量範例或做檢索，因此單次成本與延遲都低、穩定性高。OpenAI 準確度指南把微調列為「讓模型在特定任務上表現穩定」的方法之一。", "correct_keywords": ["微調（Fine-Tuning）", "少樣本提示（Few-Shot）", "RAG", "思維鏈（CoT）"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都一致，不符合「壓低單次成本」的要求。Brown et al.（2020）指出 few-shot 無需權重更新，但示範本身佔用脈絡。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 3 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">微調（Fine-Tuning）；</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：微調（Fine-Tuning）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 少樣本提示（Few-Shot）</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「RAG」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "少樣本提示（Few-Shot Prompting）；", "key_diff": "每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "檢索增強生成（RAG）；", "key_diff": "RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "微調（Fine-Tuning）；", "key_diff": "精準符合題幹條件", "scenario": "微調（Fine-Tuning）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "思維鏈提示（Chain-of-Thought Prompting）", "key_diff": "CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「少樣本提示」，但請注意：每次請求都要帶入示範範例，增加輸入 token 與成本；且只靠少量範例難以保證「所有對話」都一致，不符合「壓低單次成本」的要求。Brown et al.（2020）指出 few-shot 無需權重更新，但示範本身佔用脈絡。", "B": "你會選 (B) 通常是看到「檢索增強生成（RAG）」，但請注意：RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）；本題目標是語氣／格式一致，不是知識檢索，且檢索會增加延遲，與「壓低延遲」衝突。", "D": "你會選 (D) 通常是看到「思維鏈提示」，但請注意：CoT 適合複雜推理，會增加推理 token 與延遲；與「語氣格式一致、降低成本與延遲」無直接幫助。"}, "correct_why": "已有三年審核通過的高品質應答資料，正適合微調；把語氣與格式內化進模型權重後，推論時不必帶大量範例或做檢索，因此單次成本與延遲都低、穩定性高。OpenAI 準確度指南把微調列為「讓模型在特定任務上表現穩定」的方法之一。", "correct_keywords": ["微調（Fine-Tuning）", "少樣本提示（Few-Shot）", "RAG", "思維鏈（CoT）"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：CoT 適合複雜推理，會增加推理 token 與延遲，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020），在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：每次請求都要帶入示範範例，增加輸入 token 與成本，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (C) 才能真正落實「微調（Fine-Tuning）」：已有三年審核通過的高品質應答資料，正適合微調。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 3 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">微調（Fine-Tuning）</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：微調</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 少樣本提示</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「RAG」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "少樣本提示（Few-Shot Prompting）", "key_diff": "每次請求都要帶入示範範例，增加輸入 token 與成本", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "檢索增強生成（RAG）", "key_diff": "RAG 適合需要外部知識、引用來源的任務（Lewis et al., 2020）", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "微調（Fine-Tuning）", "key_diff": "精準符合題幹條件", "scenario": "微調（Fine-Tuning）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "思維鏈提示（Chain-of-Thought Prompting）", "key_diff": "CoT 適合複雜推理，會增加推理 token 與延遲", "scenario": "微調（Fine-Tuning）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

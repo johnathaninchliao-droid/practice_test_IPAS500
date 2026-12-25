@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>Batching在低併發（Concu</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>Batching在低併發</mark></div>
             <div class="elim-why">低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;批次提升加速器利用率&#x27;, &#x27;Yu et al., *Orca: A Distributed Serving System fo</div>
+        <div>看到 Batching → 先聯想 throughput ↑、GPU 利用率 ↑、單筆延遲可能 ↑</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 25 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">Batching可提升加速器資源使用效率並增加整</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Batching</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 加速器利用率</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「GPU」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 25 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">Batching可提升加速器資源使用效率並增</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Batching</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 加速器利用率</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「GPU」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,22 +325,22 @@
           </thead>
           <tbody><tr class="row-ok">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>Batching可提升加速器資源使用效率並增加整體吞吐量（Throughput），但在部分情</td>
+          <td>Batching可提升加速器資源使用效率並增加整體吞吐量（Throughput）</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>Batching</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>Batching主要用於加快單筆請求回應時間；</td>
-          <td class="col-diff">批次的主要目的是分攤模型載入與平行計算以提高整體吞吐；對單筆請求反而可能因等待湊批、padd</td>
+          <td>Batching主要用於加快單筆請求回應時間</td>
+          <td class="col-diff">批次的主要目的是分攤模型載入與平行計算以提高整體吞吐</td>
           <td>Batching</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>Batching的效益主要來自降低記憶體使用量，對於吞吐量（Throughput）與延遲表現</td>
-          <td class="col-diff">因果相反：batching 會增加 KV cache／logits 的記憶體壓力（HF 文件</td>
+          <td>Batching的效益主要來自降低記憶體使用量</td>
+          <td class="col-diff">因果相反：batching 會增加 KV cache／logits 的記憶體壓力</td>
           <td>Batching</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在大型語言模型（LLM）的推論服務中，常透過請求批次處理（Batching）來提升系統效能。關於批次處理（Batching）機制的影響，下列敘述何者最…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜企業內部知識庫情境】某企業內部知識庫正在建置「文件檢索增強生成（RAG）與流程自動化」，團隊希望落實「Batching」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">Batching可提升加速器資源使用效率並增加整體吞吐量（Throughput），但在部分情境下可能對單筆請求延遲造成影響；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「Batching主要用於加快單筆請求回應時間」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">Batching主要用於加快單筆請求回應時間；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「Batching在低併發（Concurrency）請求下」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">Batching的效益主要來自降低記憶體使用量，對於吞吐量（Throughput）與延遲表現影響有限；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「Batching的效益主要來自降低記憶體使用量」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">Batching在低併發（Concurrency）請求下，仍能明顯提升系統效能</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化導入「Batching」原則：Batching可提升加速器資源使用效率並增加整體吞吐量</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 25 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 6 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://www.usenix.org/system/files/osdi22-yu.pdf" target="_blank" rel="noopener">https://www.usenix.org/system/files/osdi22-yu.pdf</a></li>
+<li><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" target="_blank" rel="noopener">https://www.anyscale.com/blog/continuous-batching-llm-inference</a></li>
+<li><a href="https://www.snowflake.com/en/engineering-blog/snowflake-llm-inference-interactive-workloads/" target="_blank" rel="noopener">https://www.snowflake.com/en/engineering-blog/snowflake-llm-inference-interactive-workloads/</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Batching主要用於加快單筆請求…」，但請注意：批次的主要目的是分攤模型載入與平行計算以提高整體吞吐；對單筆請求反而可能因等待湊批、padding、與 prefill 競爭而變慢（Snowflake 2024；Hugging Face continuous batching 文件）。", "C": "你會選 (C) 通常是看到「Batching的效益主要來自降低記…」，但請注意：因果相反：batching 會增加 KV cache／logits 的記憶體壓力（HF 文件提到以 token budget、cache budget、request cap 控管），效益來自提升利用率與吞吐，不是省記憶體。", "D": "你會選 (D) 通常是看到「Batching在低併發（Concu…」，但請注意：低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。"}, "correct_why": "Anyscale（2023）：批次讓模型參數只載入一次、處理多序列，提高 compute utilization 與 throughput；Snowflake（2024）明確指出「大批次提高 GPU 利用率，但也增加平均 TPOT」，存在 throughput–latency tradeoff；HF（2025）亦說明 continuous batching 提高 throughput 且降低平均延遲，但個別請求仍有排隊／prefill 干擾。A 的「部分情境下可能影響單筆延遲」最為準確。", "correct_keywords": ["Batching", "加速器利用率", "GPU", "Throughput"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「批次的主要目的是分攤模型載入與平行計算以提高整體吞吐；對單筆請求反而可能因等待湊批、padding、與 prefill 競爭而變慢（Snowflake 2024；Hugging Face continuous batching 文件）。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 25 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">Batching可提升加速器資源使用效率並增加整</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Batching</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 加速器利用率</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「GPU」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "Batching可提升加速器資源使用效率並增加整體吞吐量（Throughput），但在部分情", "key_diff": "精準符合題幹條件", "scenario": "Batching", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Batching主要用於加快單筆請求回應時間；", "key_diff": "批次的主要目的是分攤模型載入與平行計算以提高整體吞吐；對單筆請求反而可能因等待湊批、padd", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "Batching的效益主要來自降低記憶體使用量，對於吞吐量（Throughput）與延遲表現", "key_diff": "因果相反：batching 會增加 KV cache／logits 的記憶體壓力（HF 文件", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "Batching在低併發（Concurrency）請求下，仍能明顯提升系統效能", "key_diff": "低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Batching主要用於加快單筆請求」，但請注意：批次的主要目的是分攤模型載入與平行計算以提高整體吞吐；對單筆請求反而可能因等待湊批、padding、與 prefill 競爭而變慢（Snowflake 2024；Hugging Face continuous batching 文件）。", "C": "你會選 (C) 通常是看到「Batching的效益主要來自降低記」，但請注意：因果相反：batching 會增加 KV cache／logits 的記憶體壓力（HF 文件提到以 token budget、cache budget、request cap 控管），效益來自提升利用率與吞吐，不是省記憶體。", "D": "你會選 (D) 通常是看到「Batching在低併發」，但請注意：低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。"}, "correct_why": "Anyscale（2023）：批次讓模型參數只載入一次、處理多序列，提高 compute utilization 與 throughput；Snowflake（2024）明確指出「大批次提高 GPU 利用率，但也增加平均 TPOT」，存在 throughput–latency tradeoff；HF（2025）亦說明 continuous batching 提高 throughput 且降低平均延遲，但個別請求仍有排隊／prefill 干擾。A 的「部分情境下可能影響單筆延遲」最為準確。", "correct_keywords": ["Batching", "加速器利用率", "GPU", "Throughput"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：批次的主要目的是分攤模型載入與平行計算以提高整體吞吐，在企業內部知識庫新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。，在企業內部知識庫新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：因果相反：batching 會增加 KV cache／logits 的記憶體壓力，在企業內部知識庫新情境中同樣不適用！"}, "variant_correct_why": "在企業內部知識庫的新情境中，選 (D) 才能真正落實「Batching」：Anyscale（2023）：批次讓模型參數只載入一次、處理多序列。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 25 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">Batching可提升加速器資源使用效率並增</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Batching</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 加速器利用率</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「GPU」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "Batching可提升加速器資源使用效率並增加整體吞吐量（Throughput）", "key_diff": "精準符合題幹條件", "scenario": "Batching", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Batching主要用於加快單筆請求回應時間", "key_diff": "批次的主要目的是分攤模型載入與平行計算以提高整體吞吐", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "Batching的效益主要來自降低記憶體使用量", "key_diff": "因果相反：batching 會增加 KV cache／logits 的記憶體壓力", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "Batching在低併發（Concurrency）請求下，仍能明顯提升系統效能", "key_diff": "低併發時可合併的請求少，加速有限，還可能為等待湊批而增加延遲；效益隨併發量上升才明顯。", "scenario": "Batching", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

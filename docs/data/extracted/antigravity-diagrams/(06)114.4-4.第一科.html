@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>L1正則化忽略目標變數；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>L1正則化忽略目標變數</mark></div>
             <div class="elim-why">L1 正則化不忽略目標變數；它在損失函數上加 | | w | | 1 懲罰，仍以最小化預測誤差為目標。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>L1對梯度有平滑作用；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>L1對梯度有平滑作用</mark></div>
             <div class="elim-why">L1 對梯度沒有平滑作用；L1 在 0 處不可微，L2 才有平滑作用。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Lasso (L1 正則化)&#x27;, &#x27;https://en.wikipedia.org/wiki/Lasso_(statisti</div>
+        <div>L1 恆梯度把係數推向 0→稀疏；不忽略目標、不平滑、不致非凸</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在Lasso模型中，L1正則化（Regularization）導致參數收斂為零的原因為何？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「L1」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">L1正則化忽略目標變數；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「L1對梯度有平滑作用」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">L1對梯度有平滑作用；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「L1正則化忽略目標變數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">L1對大係數懲罰較強，促使稀疏解；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「L1」原則：L1對大係數懲罰較強，促使稀疏解</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">L1會轉換損失函數為非凸形</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「L1會轉換損失函數為非凸形」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 6 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 1 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Lasso_(statistics)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Lasso_(statistics)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Regularization_(mathematics)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Regularization_(mathematics)</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「L1正則化忽略目標變數；…」，但請注意：L1 正則化不忽略目標變數；它在損失函數上加 | | w | | 1 懲罰，仍以最小化預測誤差為目標。", "B": "你會選 (B) 通常是看到「L1對梯度有平滑作用；…」，但請注意：L1 對梯度沒有平滑作用；L1 在 0 處不可微，L2 才有平滑作用。", "D": "你會選 (D) 通常是看到「L1會轉換損失函數為非凸形…」，但請注意：L1 不會把損失函數變成非凸；正則化 L1 損失仍可為凸（L1 項本身凸），非凸性與此無關。"}, "correct_why": "L1 對大係數的（次）梯度不隨係數縮小而變小（恆為 ±λ），會持續把係數往 0 推，直到係數被壓成 0（稀疏），較強懲罰大係數→促使稀疏解。", "correct_keywords": ["L1", "Lasso", "稀疏", "特徵選擇"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「L1 正則化不忽略目標變數；它在損失函數上加 | | w | | 1 懲罰，仍以最小化預測誤差為目標。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "L1正則化忽略目標變數；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：L1 對大係數的（次）梯度不隨係數縮小而變小（恆為 ±λ），會持續把係數往 0 推，直到係數被壓成 0（稀疏）", "exam_phrase": "L1對大係數懲罰較強，促使稀疏解；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "L1會轉換損失函數為非凸形"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「L1正則化忽略目標變數」，但請注意：L1 正則化不忽略目標變數；它在損失函數上加 | | w | | 1 懲罰，仍以最小化預測誤差為目標。", "B": "你會選 (B) 通常是看到「L1對梯度有平滑作用」，但請注意：L1 對梯度沒有平滑作用；L1 在 0 處不可微，L2 才有平滑作用。", "D": "你會選 (D) 通常是看到「L1會轉換損失函數為非凸形」，但請注意：L1 不會把損失函數變成非凸；正則化 L1 損失仍可為凸（L1 項本身凸），非凸性與此無關。"}, "correct_why": "L1 對大係數的（次）梯度不隨係數縮小而變小（恆為 ±λ），會持續把係數往 0 推，直到係數被壓成 0（稀疏），較強懲罰大係數→促使稀疏解。", "correct_keywords": ["L1", "Lasso", "稀疏", "特徵選擇"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：L1 對梯度沒有平滑作用；L1 在 0 處不可微，L2 才有平滑作用。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：L1 正則化不忽略目標變數，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：L1 不會把損失函數變成非凸；正則化 L1 損失仍可為凸（L1 項本身凸），非凸性與此無關。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「L1」：L1 對大係數的（次）梯度不隨係數縮小而變小（恆為 ±λ），會持續把係數往 0 推。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "L1正則化忽略目標變數"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：L1 對大係數的（次）梯度不隨係數縮小而變小（恆為 ±λ），會持續把係數往 0 推", "exam_phrase": "L1對大係數懲罰較強，促使稀疏解"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "L1會轉換損失函數為非凸形"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

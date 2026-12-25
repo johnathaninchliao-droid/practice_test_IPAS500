@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加資料集的特徵數量，以提升模型預測</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加資料集的特徵數量</mark></div>
             <div class="elim-why">增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>重複執行多次交叉驗證，並取其平均評估</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>重複執行多次交叉驗證</mark></div>
             <div class="elim-why">多次平均可降低評估變異，但每次分割仍可能不同；稽核要求的是「同一分割可重放」，平均結果無法保證這一點。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;KFold 與 random_state&#x27;, &#x27;scikit-learn《KFold》（查核 2026-11-26）&#x27;, &#x27;說</div>
+        <div>題目出現「每次執行結果一致」「可重現」「稽核重放」→ 先找 random seed／random_state</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某保險公司建置理賠風險預測模型，主管要求模型驗證流程需具備可重現性，以符合模型治理與稽核要求。若模型驗證採用包含隨機資料切分的k-fold交叉驗證，下…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「可重現性（reproducibility）」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">增加資料集的特徵數量，以提升模型預測能力；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「調整交叉驗證參數，將k值由5折提高至10折以增加模型評估」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">固定隨機數種子（Random Seed），使每次執行使用相同的亂數序列；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「增加資料集的特徵數量，以提升模型預測能力」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">調整交叉驗證參數，將k值由5折提高至10折以增加模型評估的細緻度；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「可重現性（reproducibility）」原則：固定隨機數種子（Random Seed），使每次執行使用相同的亂數序列</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">重複執行多次交叉驗證，並取其平均評估結果作為最終稽核依據</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「重複執行多次交叉驗證，並取其平均評估結果作為最終稽核依據」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 29 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.KFold.html</a></li>
+<li><a href="https://scikit-learn.org/stable/glossary.html#term-random_state" target="_blank" rel="noopener">https://scikit-learn.org/stable/glossary.html#term-random_state</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/cross_validation.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「增加資料集的特徵數量，以提升模型預測…」，但請注意：增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。", "C": "你會選 (C) 通常是看到「調整交叉驗證參數，將k值由5折提高至…」，但請注意：改變 k 會改變 folds 數量與分割方式，但每次仍可能因未固定種子而不同；且提高 k 不等於可重現。", "D": "你會選 (D) 通常是看到「重複執行多次交叉驗證，並取其平均評估…」，但請注意：多次平均可降低評估變異，但每次分割仍可能不同；稽核要求的是「同一分割可重放」，平均結果無法保證這一點。"}, "correct_why": "scikit-learn 的 KFold 提供 random_state 參數；官方詞彙說明 random_state 控制隨機數生成器的種子，固定後可多次執行得到相同結果。", "correct_keywords": ["可重現性（reproducibility）", "隨機資料切分", "Random Seed／random_state", "KFold"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "增加資料集的特徵數量，以提升模型預測能力；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：scikit-learn 的 KFold 提供 random_state 參數；官方詞彙說明 random_s", "exam_phrase": "固定隨機數種子（Random Seed），使每次執行使用相同的亂數序列；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "重複執行多次交叉驗證，並取其平均評估結果作為最終稽核依據"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「增加資料集的特徵數量」，但請注意：增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。", "C": "你會選 (C) 通常是看到「調整交叉驗證參數，將k值由5折提高至」，但請注意：改變 k 會改變 folds 數量與分割方式，但每次仍可能因未固定種子而不同；且提高 k 不等於可重現。", "D": "你會選 (D) 通常是看到「重複執行多次交叉驗證」，但請注意：多次平均可降低評估變異，但每次分割仍可能不同；稽核要求的是「同一分割可重放」，平均結果無法保證這一點。"}, "correct_why": "scikit-learn 的 KFold 提供 random_state 參數；官方詞彙說明 random_state 控制隨機數生成器的種子，固定後可多次執行得到相同結果。", "correct_keywords": ["可重現性（reproducibility）", "隨機資料切分", "Random Seed／random_state", "KFold"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：改變 k 會改變 folds 數量與分割方式，但每次仍可能因未固定種子而不同，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：增加特徵可能影響預測能力，但與「分割結果一致」無關；題目問的是抽樣切分可重現性。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：多次平均可降低評估變異，但每次分割仍可能不同，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (C) 才能真正落實「可重現性（reproducibility）」：scikit-learn 的 KFold 提供 random_state 參數。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "增加資料集的特徵數量，以提升模型預測能力"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：scikit-learn 的 KFold 提供 random_state 參數", "exam_phrase": "固定隨機數種子（Random Seed），使每次執行使用相同的亂數序列"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "重複執行多次交叉驗證，並取其平均評估結果作為最終稽核依據"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

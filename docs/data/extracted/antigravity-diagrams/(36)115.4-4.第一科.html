@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>GAN通常需在推論時反覆去除雜訊，雖</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>GAN通常需在推論時反覆去除雜訊</mark></div>
             <div class="elim-why">GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>擴散模型通常以生成器（Generat</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>擴散模型通常以生成器</mark></div>
             <div class="elim-why">Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>擴散模型透過反覆去除雜訊產生影像，而</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>擴散模型透過反覆去除雜訊產生影像</mark></div>
             <div class="elim-why">「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;GAN&#x27;, &#x27;Ian Goodfellow et al. 2014 arXiv:1406.2661；GAN（維基百科）&#x27;, &#x27;</div>
+        <div>GAN=推論快+對抗訓練不穩+mode collapse；Diffusion=反覆去噪慢+訓練穩+多樣性</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業規劃運用AI即時產生虛擬角色影像，將推論速度列為重要考量，同時也評估訓練穩定性與生成多樣性。比較AI影像生成領域中傳統生成對抗網路（GAN）與傳…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「GAN」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">GAN通常需在推論時反覆去除雜訊，雖然生成步驟較多，但較不容易發生模式崩潰（Mode Collapse）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「擴散模型透過反覆去除雜訊產生影像」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">GAN通常以生成器（Generator）一次前向運算產生影像，推論較快，但對抗式訓練（Adversarial Training）可能不穩定並出現模式崩潰（Mode Collapse）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「GAN通常需在推論時反覆去除雜訊，雖然生成步驟較多」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">擴散模型通常以生成器（Generator）一次完成影像，並由鑑別器（Discriminator）判斷結果，因此推論速度較快且多樣性高；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「GAN」原則：GAN通常以生成器（Generator）一次前向運算產生影像，推論較快</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">擴散模型透過反覆去除雜訊產生影像，而其訓練必須依賴生成器（Generator）與鑑別器（Discriminator）的動態對抗</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「擴散模型通常以生成器（Generator）一次完成影像」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 36 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">https://arxiv.org/abs/1406.2661</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Generative_adversarial_network" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Generative_adversarial_network</a></li>
+<li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">https://arxiv.org/abs/2006.11239</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「GAN通常需在推論時反覆去除雜訊，雖…」，但請注意：GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。", "C": "你會選 (C) 通常是看到「擴散模型通常以生成器（Generat…」，但請注意：Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。", "D": "你會選 (D) 通常是看到「擴散模型透過反覆去除雜訊產生影像，而…」，但請注意：「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。"}, "correct_why": "GAN 特性：快推論、adversarial 不穩、mode collapse；且速度快但穩定性/多樣性非保證。", "correct_keywords": ["GAN", "Generative Adversarial Network", "Generator", "Discriminator"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 36 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">GAN／Generative Adversarial Network</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 Generator 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">GAN通常以生成器（Generator）一次前向</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「GAN」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「GAN通常需在推論時反覆去除雜訊，雖然生成步」即可先刪 (A)：GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「GAN通常以生成器（Generator）一次前向運算…」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。；(D) 「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "GAN 特性：快推論、adversarial 不穩、mode collapse；且速度快但穩定性/多樣性非保證。"}}}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「GAN通常需在推論時反覆去除雜訊」，但請注意：GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。", "C": "你會選 (C) 通常是看到「擴散模型通常以生成器」，但請注意：Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。", "D": "你會選 (D) 通常是看到「擴散模型透過反覆去除雜訊產生影像」，但請注意：「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。"}, "correct_why": "GAN 特性：快推論、adversarial 不穩、mode collapse；且速度快但穩定性/多樣性非保證。", "correct_keywords": ["GAN", "Generative Adversarial Network", "Generator", "Discriminator"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「GAN」：GAN 特性：快推論、adversarial 不穩、mode collapse。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 36 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">GAN／Generative Adv</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 Generator 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">GAN通常以生成器（Generator）一次</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「GAN」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「GAN通常需在推論時反覆去除雜訊」即可先刪 (A)：GAN 推論一次前向（不反覆去噪）；反覆去噪是 Diffusion；GAN 反而易 mode collapse。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「GAN通常以生成器（Generator）一次前向運算」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) Diffusion 反覆去噪、推論慢；不用 discriminator 對抗。；(D) 「反覆去噪」對；但 Diffusion 訓練不依賴 discriminator 對抗。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "GAN 特性：快推論、adversarial 不穩、mode collapse；且速度快但穩定性/多樣性非保證。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

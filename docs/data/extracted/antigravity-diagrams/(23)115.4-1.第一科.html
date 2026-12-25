@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>批次推論通常以同步請求方式回傳結果，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>批次推論通常以同步請求方式回傳結果</mark></div>
             <div class="elim-why">Google Vertex AI 文件：online inferences 是 synchronous、低延遲；batch inferences 是 asynchronous、不需立即回覆。AWS 亦將 Batch Transform 歸為 offline／asynchronous。A 把兩者對調。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>批次推論因計算資源需求高，僅適用於影</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>批次推論因計算資源需求高</mark></div>
             <div class="elim-why">推論模式與資料型態無綁定關係。AWS 明言 batch transform 可用於各類大資料（GB 級、可達數天），real-time 也常用於影像／ NLP； Vertex AI 亦以請求時效而非模態區分。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>即時推論為確保回應速度，通常限制為單</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>即時推論為確保回應速度</mark></div>
             <div class="elim-why">即時端點可透過 batching 一次處理多筆（見第 25 題）；批次推論則通常是非同步且整批完成後才回傳，不是「同步多筆即時回傳」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;四種推論選項與適用情境&#x27;, &#x27;Amazon SageMaker AI, *Inference options*／*Model </div>
+        <div>看到「大量、離線、可等、排程、GB～TB、SLA 以小時計」→ 批次推論</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Batch Inference／Batch Transform ↔ Real-time／Online Inference</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 批次推論多用於延遲容忍度較高的大規模資料處理，通常以吞吐量（Th</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Batch Inference／Batch Transform ↔ Real-time／Online Inference</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 批次推論多用於延遲容忍度較高的大規模資料處理</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">在AI推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常</div>
+            <div class="step-math">在AI推論服務架構設計中</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：Batch Inference／Batch Transform / Real-time／Online Inference / Throughput / Latency</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在AI推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常依任務特性選擇不同機…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧醫療院所導入「病患檢驗與影像輔助判讀系統」時面臨「Batch Inference／Batch Tr」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">批次推論通常以同步請求方式回傳結果，以確保資料一致性；即時推論則多採非同步機制以提升系統吞吐量（Throughput）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「批次推論通常以同步請求方式回傳結果，以確保資料一致性」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">批次推論多用於延遲容忍度較高的大規模資料處理，通常以吞吐量（Throughput）最佳化為優先；即時推論則著重於請求回應時間的穩定性與低延遲特性；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Batch Inference／Batch Tr」原則：批次推論多用於延遲容忍度較高的大規模資料處理</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">批次推論因計算資源需求高，僅適用於影像類模型；即時推論則主要應用於結構化資料模型；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「即時推論為確保回應速度，通常限制為單筆資料輸入」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">即時推論為確保回應速度，通常限制為單筆資料輸入；批次推論則可支援同步多筆資料即時回傳</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「批次推論因計算資源需求高，僅適用於影像類模型」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 23 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html</a></li>
+<li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html</a></li>
+<li><a href="https://aws.amazon.com/blogs/architecture/batch-inference-at-scale-with-amazon-sagemaker" target="_blank" rel="noopener">https://aws.amazon.com/blogs/architecture/batch-inference-at-scale-with-amazon-sagemaker</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「批次推論通常以同步請求方式回傳結果，…」，但請注意：Google Vertex AI 文件：online inferences 是 synchronous、低延遲；batch inferences 是 asynchronous、不需立即回覆。AWS 亦將 Batch Transform 歸為 offline／asynchronous。A 把兩者對調。", "C": "你會選 (C) 通常是看到「批次推論因計算資源需求高，僅適用於影…」，但請注意：推論模式與資料型態無綁定關係。AWS 明言 batch transform 可用於各類大資料（GB 級、可達數天），real-time 也常用於影像／ NLP； Vertex AI 亦以請求時效而非模態區分。", "D": "你會選 (D) 通常是看到「即時推論為確保回應速度，通常限制為單…」，但請注意：即時端點可透過 batching 一次處理多筆（見第 25 題）；批次推論則通常是非同步且整批完成後才回傳，不是「同步多筆即時回傳」。"}, "correct_why": "AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time Inference 適合 sustained traffic 且需要 lower and consistent latency。AWS Architecture Blog（2021）表格：real-time 為 synchronous、subsecond prediction latency；batch 為 asynchronous、indefinite latency。", "correct_keywords": ["Batch Inference／Batch Transform", "Real-time／Online Inference", "Throughput", "Latency"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「Google Vertex AI 文件：online inferences 是 synchronous、低延遲；batch inferences 是 asynchronous、不需立即回覆。AWS 亦將 Batch Transform 歸為 offline／asynchronous。A 把兩者對調。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Batch Inference／Batch Transform ↔ Real-time／Online Inference"}, {"name": "正解結論", "expr": "(B) 批次推論多用於延遲容忍度較高的大規模資料處理，通常以吞吐量（Th"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在AI推論服務架構設計中，「批次推論（Batch Inference）」與「即時推論（Real-time Inference）」常", "note": "關鍵線索：Batch Inference／Batch Transform / Real-time／Online Inference / Throughput / Latency"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time Inference 適合 sustained traffic 且需要 lower and consistent latency。AWS Architecture Blog（2021）表格：real-time 為 synchronous、subsecond prediction latency；batch 為 asynchronous、indefinite latency。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「批次推論通常以同步請求方式回傳結果」，但請注意：Google Vertex AI 文件：online inferences 是 synchronous、低延遲；batch inferences 是 asynchronous、不需立即回覆。AWS 亦將 Batch Transform 歸為 offline／asynchronous。A 把兩者對調。", "C": "你會選 (C) 通常是看到「批次推論因計算資源需求高」，但請注意：推論模式與資料型態無綁定關係。AWS 明言 batch transform 可用於各類大資料（GB 級、可達數天），real-time 也常用於影像／ NLP； Vertex AI 亦以請求時效而非模態區分。", "D": "你會選 (D) 通常是看到「即時推論為確保回應速度」，但請注意：即時端點可透過 batching 一次處理多筆（見第 25 題）；批次推論則通常是非同步且整批完成後才回傳，不是「同步多筆即時回傳」。"}, "correct_why": "AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time Inference 適合 sustained traffic 且需要 lower and consistent latency。AWS Architecture Blog（2021）表格：real-time 為 synchronous、subsecond prediction latency；batch 為 asynchronous、indefinite latency。", "correct_keywords": ["Batch Inference／Batch Transform", "Real-time／Online Inference", "Throughput", "Latency"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Google Vertex AI 文件：online inferences 是 synchron，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：即時端點可透過 batching 一次處理多筆（見第 25 題），在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：推論模式與資料型態無綁定關係，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (B) 才能真正落實「Batch Inference／Batch Tr」：AWS SageMaker 官方：Batch Transform 適合 large datasets／offl。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Batch Inference／Batch Transform ↔ Real-time／Online Inference"}, {"name": "正解結論", "expr": "(B) 批次推論多用於延遲容忍度較高的大規模資料處理"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在AI推論服務架構設計中", "note": "關鍵線索：Batch Inference／Batch Transform / Real-time／Online Inference / Throughput / Latency"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "AWS SageMaker 官方：Batch Transform 適合 large datasets／offline；Real-Time Inference 適合 sustained traffic 且需要 lower and consistent latency。AWS Architecture Blog（2021）表格：real-time 為 synchronous、subsecond prediction latency；batch 為 asynchronous、indefinite latency。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

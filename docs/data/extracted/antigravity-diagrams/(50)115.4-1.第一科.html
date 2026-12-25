@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>精準率（Precision）；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>精準率（Precision）</mark></div>
             <div class="elim-why">Precision＝TP／(TP+FP)，關注「被預測為陽性者中真正患病比例」；提高 precision 通常減少誤判，但不等於找出更多患者。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>假陽性率（False Positiv</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>假陽性率</mark></div>
             <div class="elim-why">FPR＝FP／(FP+TN)，衡量健康者被誤判為陽性的比例；題目關心的是漏診（FN），不是誤報健康者。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Recall／TPR 定義&#x27;, &#x27;scikit-learn, *Metrics and Scoring: Quantifyin</div>
+        <div>題目出現「降低漏診／不要漏掉／找出所有病患／sensitivity」→ Recall</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Recall ↔ Sensitivity</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 召回率（Recall）；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Recall ↔ Sensitivity</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 召回率（Recall）</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某醫院使用機器學習模型篩檢癌症患者。模型預測結果會決定哪些病人需要進一步檢查。院方非常重視盡量找出所有可能的癌症患者，即希望降低漏</div>
+            <div class="step-math">某醫院使用機器學習模型篩檢癌症患者。模型預測結果會決定哪些病人需要進一步檢查</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：Recall / Sensitivity / True Positive Rate / 漏診</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某醫院使用機器學習模型篩檢癌症患者。模型預測結果會決定哪些病人需要進一步檢查。院方非常重視盡量找出所有可能的癌症患者，即希望降低漏診（Missed D…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「Recall」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">精準率（Precision）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「精準率（Precision）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">召回率（Recall）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「假陽性率（False Positive Rate）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">假陽性率（False Positive Rate）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Recall」原則：召回率（Recall）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">ROC-AUC曲線</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「ROC-AUC曲線」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 50 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/model_evaluation.html</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall</a></li>
+<li><a href="https://ajronline.org/doi/10.2214/ajr.177.3.1770543" target="_blank" rel="noopener">https://ajronline.org/doi/10.2214/ajr.177.3.1770543</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「精準率（Precision）；…」，但請注意：Precision＝TP／(TP+FP)，關注「被預測為陽性者中真正患病比例」；提高 precision 通常減少誤判，但不等於找出更多患者。", "C": "你會選 (C) 通常是看到「假陽性率（False Positiv…」，但請注意：FPR＝FP／(FP+TN)，衡量健康者被誤判為陽性的比例；題目關心的是漏診（FN），不是誤報健康者。", "D": "你會選 (D) 通常是看到「ROC-AUC曲線…」，但請注意：ROC-AUC 是跨門檻的整體區辨能力摘要（TPR 對 FPR 曲線下面積），不是直接回答「找出多少癌症患者」的單一指標；題幹還明說可接受較多誤判，因此應直接看 recall。"}, "correct_why": "Recall＝TP／(TP+FN)，又稱 sensitivity／TPR；分母含漏診的 FN，所以「找出所有可能癌症患者、降低漏診」正是 recall 的定義。", "correct_keywords": ["Recall", "Sensitivity", "True Positive Rate", "漏診"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「Precision＝TP／(TP+FP)，關注「被預測為陽性者中真正患病比例」；提高 precision 通常減少誤判，但不等於找出更多患者。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Recall ↔ Sensitivity"}, {"name": "正解結論", "expr": "(B) 召回率（Recall）；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某醫院使用機器學習模型篩檢癌症患者。模型預測結果會決定哪些病人需要進一步檢查。院方非常重視盡量找出所有可能的癌症患者，即希望降低漏", "note": "關鍵線索：Recall / Sensitivity / True Positive Rate / 漏診"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "Recall＝TP／(TP+FN)，又稱 sensitivity／TPR；分母含漏診的 FN，所以「找出所有可能癌症患者、降低漏診」正是 recall 的定義。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「精準率（Precision）」，但請注意：Precision＝TP／(TP+FP)，關注「被預測為陽性者中真正患病比例」；提高 precision 通常減少誤判，但不等於找出更多患者。", "C": "你會選 (C) 通常是看到「假陽性率」，但請注意：FPR＝FP／(FP+TN)，衡量健康者被誤判為陽性的比例；題目關心的是漏診（FN），不是誤報健康者。", "D": "你會選 (D) 通常是看到「ROC-AUC曲線」，但請注意：ROC-AUC 是跨門檻的整體區辨能力摘要（TPR 對 FPR 曲線下面積），不是直接回答「找出多少癌症患者」的單一指標；題幹還明說可接受較多誤判，因此應直接看 recall。"}, "correct_why": "Recall＝TP／(TP+FN)，又稱 sensitivity／TPR；分母含漏診的 FN，所以「找出所有可能癌症患者、降低漏診」正是 recall 的定義。", "correct_keywords": ["Recall", "Sensitivity", "True Positive Rate", "漏診"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Precision＝TP／(TP+FP)，關注「被預測為陽性者中真正患病比例」，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：FPR＝FP／(FP+TN)，衡量健康者被誤判為陽性的比例，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：ROC-AUC 是跨門檻的整體區辨能力摘要（TPR 對 FPR 曲線下面積），在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「Recall」：Recall＝TP／(TP+FN)，又稱 sensitivity／TPR。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Recall ↔ Sensitivity"}, {"name": "正解結論", "expr": "(B) 召回率（Recall）"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某醫院使用機器學習模型篩檢癌症患者。模型預測結果會決定哪些病人需要進一步檢查", "note": "關鍵線索：Recall / Sensitivity / True Positive Rate / 漏診"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "Recall＝TP／(TP+FN)，又稱 sensitivity／TPR；分母含漏診的 FN，所以「找出所有可能癌症患者、降低漏診」正是 recall 的定義。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

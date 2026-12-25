@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將遺漏值全數填補為0；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將遺漏值全數填補為0</mark></div>
             <div class="elim-why">溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常」，此舉恰好製造虛假低溫異常。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>填補整份資料的平均值；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>填補整份資料的平均值</mark></div>
             <div class="elim-why">平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值取代隨時間變動的觀測，可能掩蓋真實變化。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;插值補值機制&#x27;, &#x27;pandas 官方文件 — Working with missing data／Interpolation</div>
+        <div>題幹出現「時序／時間連續性／前後時間點」→ 優先在「插值（interpolation）」類方法中找答案</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">以前後時間點的觀測值進行線性插補；</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：時間連續性</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 線性插補（linear interpolation）</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「不引入虛假異常」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">以前後時間點的觀測值進行線性插補</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：時間連續性</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 線性插補</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「不引入虛假異常」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,29 +325,29 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>將遺漏值全數填補為0；</td>
-          <td class="col-diff">溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常</td>
+          <td>將遺漏值全數填補為0</td>
+          <td class="col-diff">溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值</td>
           <td>時間連續性</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>以前後時間點的觀測值進行線性插補；</td>
+          <td>以前後時間點的觀測值進行線性插補</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>時間連續性</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>填補整份資料的平均值；</td>
-          <td class="col-diff">平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值</td>
+          <td>填補整份資料的平均值</td>
+          <td class="col-diff">平均值是全域常數，會抹平早晚溫差與局部趨勢</td>
           <td>時間連續性</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
           <td>直接刪除包含遺漏值的時間點</td>
-          <td class="col-diff">直接刪除會讓時間軸出現斷點，破壞時序相鄰關係；本題遺漏率僅約 5%，刪除既損失資訊又不利後續</td>
+          <td class="col-diff">直接刪除會讓時間軸出現斷點，破壞時序相鄰關係</td>
           <td>時間連續性</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某工業感測器回傳溫度時序資料，約5%出現遺漏值，確認為短暫失聯所致，非設備異常。資料工程師需在不引入虛假異常的前提下進行補值。考量資料具時間連續性，下…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「時間連續性」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將遺漏值全數填補為0；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「直接刪除包含遺漏值的時間點」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">以前後時間點的觀測值進行線性插補；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「將遺漏值全數填補為0」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">填補整份資料的平均值；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「時間連續性」原則：以前後時間點的觀測值進行線性插補</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">直接刪除包含遺漏值的時間點</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「填補整份資料的平均值」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 18 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener">https://pandas.pydata.org/docs/user_guide/missing_data.html</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12392262/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC12392262/</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Time_series" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Time_series</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「將遺漏值全數填補為0；…」，但請注意：溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常」，此舉恰好製造虛假低溫異常。", "C": "你會選 (C) 通常是看到「填補整份資料的平均值；…」，但請注意：平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值取代隨時間變動的觀測，可能掩蓋真實變化。", "D": "你會選 (D) 通常是看到「直接刪除包含遺漏值的時間點…」，但請注意：直接刪除會讓時間軸出現斷點，破壞時序相鄰關係；本題遺漏率僅約 5%，刪除既損失資訊又不利後續時間序列分析。"}, "correct_why": "pandas 官方文件說明 Series.interpolate()／DataFrame.interpolate() 以多種插值方法填補 NA；線性插補取相鄰前後觀測值連成直線估計缺口，保留時間連續性與局部趨勢，不會憑空插入極端值。2025 年 PMC 的時序補值基準研究亦指出，線性插補在各種遺漏比例下表現最佳。", "correct_keywords": ["時間連續性", "線性插補（linear interpolation）", "不引入虛假異常", "短暫失聯"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常」，此舉恰好製造虛假低溫異常。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">以前後時間點的觀測值進行線性插補；</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：時間連續性</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 線性插補（linear interpolation）</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「不引入虛假異常」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將遺漏值全數填補為0；", "key_diff": "溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "以前後時間點的觀測值進行線性插補；", "key_diff": "精準符合題幹條件", "scenario": "時間連續性", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "填補整份資料的平均值；", "key_diff": "平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "直接刪除包含遺漏值的時間點", "key_diff": "直接刪除會讓時間軸出現斷點，破壞時序相鄰關係；本題遺漏率僅約 5%，刪除既損失資訊又不利後續", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「將遺漏值全數填補為0」，但請注意：溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值；題幹明確要求「不引入虛假異常」，此舉恰好製造虛假低溫異常。", "C": "你會選 (C) 通常是看到「填補整份資料的平均值」，但請注意：平均值是全域常數，會抹平早晚溫差與局部趨勢；在具有時間連續性的資料上，等於用不隨時間變動的值取代隨時間變動的觀測，可能掩蓋真實變化。", "D": "你會選 (D) 通常是看到「直接刪除包含遺漏值的時間點」，但請注意：直接刪除會讓時間軸出現斷點，破壞時序相鄰關係；本題遺漏率僅約 5%，刪除既損失資訊又不利後續時間序列分析。"}, "correct_why": "pandas 官方文件說明 Series.interpolate()／DataFrame.interpolate() 以多種插值方法填補 NA；線性插補取相鄰前後觀測值連成直線估計缺口，保留時間連續性與局部趨勢，不會憑空插入極端值。2025 年 PMC 的時序補值基準研究亦指出，線性插補在各種遺漏比例下表現最佳。", "correct_keywords": ["時間連續性", "線性插補（linear interpolation）", "不引入虛假異常", "短暫失聯"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：直接刪除會讓時間軸出現斷點，破壞時序相鄰關係，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：平均值是全域常數，會抹平早晚溫差與局部趨勢，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「時間連續性」：pandas 官方文件說明 Series.interpolate()／DataFrame.interpolat。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">以前後時間點的觀測值進行線性插補</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：時間連續性</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 線性插補</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「不引入虛假異常」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將遺漏值全數填補為0", "key_diff": "溫度感測值被硬設為 0，等於人為插入一個與前後時段無關的極端值", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "以前後時間點的觀測值進行線性插補", "key_diff": "精準符合題幹條件", "scenario": "時間連續性", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "填補整份資料的平均值", "key_diff": "平均值是全域常數，會抹平早晚溫差與局部趨勢", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "直接刪除包含遺漏值的時間點", "key_diff": "直接刪除會讓時間軸出現斷點，破壞時序相鄰關係", "scenario": "時間連續性", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

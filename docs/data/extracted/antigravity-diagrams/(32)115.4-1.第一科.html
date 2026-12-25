@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>影像分類，判斷影像中是否有煙霧；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>影像分類，判斷影像中是否有煙霧</mark></div>
             <div class="elim-why">只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>物件偵測，找出煙霧位置並用方框標示；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>物件偵測，找出煙霧位置並用方框標示</mark></div>
             <div class="elim-why">物件偵測能找出位置，但輸出是矩形框（bounding box）；煙霧沒有明確剛體輪廓，題目又要求「精確標示像素區域」，因此不如分割。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;像素到像素的分割&#x27;, &#x27;Long, Shelhamer &amp; Darrell, *Fully Convolutional Net</div>
+        <div>只問「有沒有」→ 影像分類；要「在哪裡、用框圈起來」→ 物件偵測；要「哪些像素屬於它、精確輪廓／範圍」→ 影像分割</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 32 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">影像分割，精確標示出煙霧的像素區域；</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：影像分割</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 像素級</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「語意分割」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 32 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">影像分割，精確標示出煙霧的像素區域</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：影像分割</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 像素級</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「語意分割」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>影像分類，判斷影像中是否有煙霧；</td>
+          <td>影像分類，判斷影像中是否有煙霧</td>
           <td class="col-diff">只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。</td>
           <td>影像分割</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>物件偵測，找出煙霧位置並用方框標示；</td>
-          <td class="col-diff">物件偵測能找出位置，但輸出是矩形框（bounding box）；煙霧沒有明確剛體輪廓，題目又</td>
+          <td>物件偵測，找出煙霧位置並用方框標示</td>
+          <td class="col-diff">物件偵測能找出位置，但輸出是矩形框（bounding box）</td>
           <td>影像分割</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>影像分割，精確標示出煙霧的像素區域；</td>
+          <td>影像分割，精確標示出煙霧的像素區域</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>影像分割</td>
           <td class="col-rule">保留選用</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某環保局想建立AI系統監測空氣品質，透過分析監測站攝影機拍攝的影像來識別煙霧。系統需要在影像中找出煙霧區域並標示其位置和範圍。這個應用主要屬於電腦視覺…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】金融科技銀行導入「授信風險評估與自動化合規稽核」時面臨「影像分割」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">影像分類，判斷影像中是否有煙霧；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「物件偵測，找出煙霧位置並用方框標示」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">物件偵測，找出煙霧位置並用方框標示；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「影像分類，判斷影像中是否有煙霧」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">影像分割，精確標示出煙霧的像素區域；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「影像分割」原則：影像分割，精確標示出煙霧的像素區域</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">人臉辨識，識別煙霧來源</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「人臉辨識，識別煙霧來源」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 32 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://openaccess.thecvf.com/content_cvpr_2015/html/Long_Fully_Convolutional_Networks_2015_CVPR_paper.html" target="_blank" rel="noopener">https://openaccess.thecvf.com/content_cvpr_2015/html/Long_Fully_Convolutional_Networks_2015_CVPR_paper.html</a></li>
+<li><a href="https://arxiv.org/abs/1703.06870" target="_blank" rel="noopener">https://arxiv.org/abs/1703.06870</a></li>
+<li><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「影像分類，判斷影像中是否有煙霧；…」，但請注意：只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。", "B": "你會選 (B) 通常是看到「物件偵測，找出煙霧位置並用方框標示；…」，但請注意：物件偵測能找出位置，但輸出是矩形框（bounding box）；煙霧沒有明確剛體輪廓，題目又要求「精確標示像素區域」，因此不如分割。", "D": "你會選 (D) 通常是看到「人臉辨識，識別煙霧來源…」，但請注意：題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。"}, "correct_why": "Long、Shelhamer 與 Darrell（CVPR 2015）以全卷積網路 end-to-end、pixels-to-pixels 產生與輸入相對應尺寸的密集預測；He 等（Mask R-CNN, 2017）以高品質分割遮罩標出每個實例的像素輪廓。正對應「精確標示煙霧的像素區域」。", "correct_keywords": ["影像分割", "像素級", "語意分割", "實例分割"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 32 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">影像分割，精確標示出煙霧的像素區域；</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：影像分割</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 像素級</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「語意分割」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "影像分類，判斷影像中是否有煙霧；", "key_diff": "只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "物件偵測，找出煙霧位置並用方框標示；", "key_diff": "物件偵測能找出位置，但輸出是矩形框（bounding box）；煙霧沒有明確剛體輪廓，題目又", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "影像分割，精確標示出煙霧的像素區域；", "key_diff": "精準符合題幹條件", "scenario": "影像分割", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "人臉辨識，識別煙霧來源", "key_diff": "題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「影像分類，判斷影像中是否有煙霧」，但請注意：只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。", "B": "你會選 (B) 通常是看到「物件偵測，找出煙霧位置並用方框標示」，但請注意：物件偵測能找出位置，但輸出是矩形框（bounding box）；煙霧沒有明確剛體輪廓，題目又要求「精確標示像素區域」，因此不如分割。", "D": "你會選 (D) 通常是看到「人臉辨識，識別煙霧來源」，但請注意：題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。"}, "correct_why": "Long、Shelhamer 與 Darrell（CVPR 2015）以全卷積網路 end-to-end、pixels-to-pixels 產生與輸入相對應尺寸的密集預測；He 等（Mask R-CNN, 2017）以高品質分割遮罩標出每個實例的像素輪廓。正對應「精確標示煙霧的像素區域」。", "correct_keywords": ["影像分割", "像素級", "語意分割", "實例分割"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：物件偵測能找出位置，但輸出是矩形框（bounding box），在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「影像分割」：Long、Shelhamer 與 Darrell（CVPR 2015）以全卷積網路 end-to-end。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 32 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">影像分割，精確標示出煙霧的像素區域</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：影像分割</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 像素級</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「語意分割」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "影像分類，判斷影像中是否有煙霧", "key_diff": "只回答「整張影像有沒有煙霧」，輸出是一個類別標籤，無法指出位置與範圍。", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "物件偵測，找出煙霧位置並用方框標示", "key_diff": "物件偵測能找出位置，但輸出是矩形框（bounding box）", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "影像分割，精確標示出煙霧的像素區域", "key_diff": "精準符合題幹條件", "scenario": "影像分割", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "人臉辨識，識別煙霧來源", "key_diff": "題目沒有要辨識人，且「識別煙霧來源」也不是人臉任務。", "scenario": "影像分割", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

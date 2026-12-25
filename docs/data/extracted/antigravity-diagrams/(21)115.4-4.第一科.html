@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵影像資料自動完成資料標記，減</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵影像資料自動完成資料標記</mark></div>
             <div class="elim-why">Optimizer 不標記資料；資料標記非訓練最佳化目的。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵辨識模型自動選定網路架構，減</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵辨識模型自動選定網路架構</mark></div>
             <div class="elim-why">Optimizer 不做架構搜尋（NAS）；架構由人/框架設定。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵辨識系統自動完成模型部署，減</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>協助瑕疵辨識系統自動完成模型部署</mark></div>
             <div class="elim-why">Optimizer 訓練階段，不負責部署。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Adam&#x27;, &#x27;Kingma &amp; Ba, Adam (2014, arXiv:1412.6980)&#x27;, &#x27;自適應動量估計優化器</div>
+        <div>Optimizer=訓練時調整參數更新（學習率/動量/自適應）；非資料標記/非自動選架構/非部署</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公司使用深度學習模型辨識產品瑕疵。訓練模型時，團隊選用框架內建的Adam（Adaptive Moment Estimation）最佳化器（Optim…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Adam」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">協助瑕疵影像資料自動完成資料標記，減少人工分類；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「協助瑕疵影像資料自動完成資料標記，減少人工分類」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">協助瑕疵辨識模型自動選定網路架構，減少模型設計；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「協助瑕疵辨識系統自動完成模型部署，減少環境設定」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">協助瑕疵辨識系統自動完成模型部署，減少環境設定；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「協助瑕疵辨識模型自動選定網路架構，減少模型設計」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">協助瑕疵辨識模型調整參數更新幅度，減少反覆設定</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「Adam」原則：協助瑕疵辨識模型調整參數更新幅度，減少反覆設定</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 21 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 6 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">https://arxiv.org/abs/1412.6980</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stochastic_gradient_descent" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Stochastic_gradient_descent</a></li>
+<li><a href="https://keras.io/api/optimizers/" target="_blank" rel="noopener">https://keras.io/api/optimizers/</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「協助瑕疵影像資料自動完成資料標記，減…」，但請注意：Optimizer 不標記資料；資料標記非訓練最佳化目的。", "B": "你會選 (B) 通常是看到「協助瑕疵辨識模型自動選定網路架構，減…」，但請注意：Optimizer 不做架構搜尋（NAS）；架構由人/框架設定。", "C": "你會選 (C) 通常是看到「協助瑕疵辨識系統自動完成模型部署，減…」，但請注意：Optimizer 訓練階段，不負責部署。"}, "correct_why": "Adam 自適應調整每參數學習率/動量，控制參數更新幅度，收斂較穩、減少手動調。", "correct_keywords": ["Adam", "Adaptive Moment Estimation", "Optimizer", "參數更新"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「Optimizer 不標記資料；資料標記非訓練最佳化目的。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "協助瑕疵影像資料自動完成資料標記，減少人工分類；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Adam 自適應調整每參數學習率/動量，控制參數更新幅度，收斂較穩、減少手動調。", "exam_phrase": "協助瑕疵辨識模型調整參數更新幅度，減少反覆設定"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "協助瑕疵辨識系統自動完成模型部署，減少環境設定；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「協助瑕疵影像資料自動完成資料標記」，但請注意：Optimizer 不標記資料；資料標記非訓練最佳化目的。", "B": "你會選 (B) 通常是看到「協助瑕疵辨識模型自動選定網路架構」，但請注意：Optimizer 不做架構搜尋（NAS）；架構由人/框架設定。", "C": "你會選 (C) 通常是看到「協助瑕疵辨識系統自動完成模型部署」，但請注意：Optimizer 訓練階段，不負責部署。"}, "correct_why": "Adam 自適應調整每參數學習率/動量，控制參數更新幅度，收斂較穩、減少手動調。", "correct_keywords": ["Adam", "Adaptive Moment Estimation", "Optimizer", "參數更新"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Optimizer 不標記資料；資料標記非訓練最佳化目的。，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：Optimizer 訓練階段，不負責部署。，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Optimizer 不做架構搜尋（NAS）；架構由人/框架設定。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (D) 才能真正落實「Adam」：Adam 自適應調整每參數學習率/動量，控制參數更新幅度，收斂較穩、減少手動調。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "協助瑕疵影像資料自動完成資料標記，減少人工分類"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Adam 自適應調整每參數學習率/動量，控制參數更新幅度，收斂較穩、減少手動調。", "exam_phrase": "協助瑕疵辨識模型調整參數更新幅度，減少反覆設定"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "協助瑕疵辨識系統自動完成模型部署，減少環境設定"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

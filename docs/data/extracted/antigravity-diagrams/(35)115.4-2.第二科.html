@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>系統中部分Agent的上下文視窗（C</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>系統中部分Agent的上下文視窗</mark></div>
             <div class="elim-why">選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window 大小影響單一回應完整性，不解釋跨代理狀態落差。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;多代理共享狀態同步&#x27;, &#x27;*Multi-Agent Systems Should Prioritize Concurrency</div>
+        <div>看到多代理「更新後別人還用舊資訊」→ 找上下文／共享狀態同步機制</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 35 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">各Agent之間缺乏有效的上下文（Context</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：多代理共享狀態（shared state）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 上下文同步／一致性（context synchronization）</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「stale read（讀到過期資訊）」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 35 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">各Agent之間缺乏有效的上下文</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：多代理共享狀態</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 上下文同步／一致性</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「stale read」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,29 +325,29 @@
           </thead>
           <tbody><tr class="row-ok">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>各Agent之間缺乏有效的上下文（Context）同步機制，導致各自持有不一致的資訊狀態進行</td>
+          <td>各Agent之間缺乏有效的上下文（Context）同步機制</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>多代理共享狀態（shared state）</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>Agent B與Agent C的伺服器記憶體不足，無法即時載入Agent A傳遞的最新資訊；</td>
+          <td>Agent B與Agent C的伺服器記憶體不足，無法即時載入Agent A傳遞的最新資訊</td>
           <td class="col-diff">把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。</td>
           <td>多代理共享狀態（shared state）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>三個Agent使用了不同廠商的語言模型，各平台的上下文（Context）格式互不相容；</td>
+          <td>三個Agent使用了不同廠商的語言模型，各平台的上下文（Context）格式互不相容</td>
           <td class="col-diff">格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。</td>
           <td>多代理共享狀態（shared state）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>系統中部分Agent的上下文視窗（Context Window）較小，影響其回應完整性，但不</td>
-          <td class="col-diff">選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window </td>
+          <td>系統中部分Agent的上下文視窗（Context Window）較小，影響其回應完整性</td>
+          <td class="col-diff">選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關</td>
           <td>多代理共享狀態（shared state）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某金融集團建構了多代理（Multi-Agent）AI系統，由不同的Agent分別負責市場分析、風險評估與交易執行。系統架構師發現，當Agent A完成…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「多代理共享狀態（shared state）」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">各Agent之間缺乏有效的上下文（Context）同步機制，導致各自持有不一致的資訊狀態進行決策；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「Agent B與Agent C的伺服器記憶體不足」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">Agent B與Agent C的伺服器記憶體不足，無法即時載入Agent A傳遞的最新資訊；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「三個Agent使用了不同廠商的語言模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">三個Agent使用了不同廠商的語言模型，各平台的上下文（Context）格式互不相容；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「系統中部分Agent的上下文視窗」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">系統中部分Agent的上下文視窗（Context Window）較小，影響其回應完整性，但不會影響各Agent之間的資訊同步機制</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「多代理共享狀態（shared state）」原則：各Agent之間缺乏有效的上下文（Context）同步機制</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 35 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260604212719.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/html/2608.18092v1" target="_blank" rel="noopener">https://arxiv.org/html/2608.18092v1</a></li>
+<li><a href="https://arxiv.org/html/2606.21666v1" target="_blank" rel="noopener">https://arxiv.org/html/2606.21666v1</a></li>
+<li><a href="https://arxiv.org/html/2605.20563v1" target="_blank" rel="noopener">https://arxiv.org/html/2605.20563v1</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Agent B與Agent C的伺服…」，但請注意：把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。", "C": "你會選 (C) 通常是看到「三個Agent使用了不同廠商的語言模…」，但請注意：格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。", "D": "你會選 (D) 通常是看到「系統中部分Agent的上下文視窗（C…」，但請注意：選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window 大小影響單一回應完整性，不解釋跨代理狀態落差。"}, "correct_why": "題幹描述的是典型「stale read／狀態不一致」：A 更新後 B、C 未取得最新狀態；多篇多代理研究指出共享狀態的同步與並行控制是此類矛盾的根源。", "correct_keywords": ["多代理共享狀態（shared state）", "上下文同步／一致性（context synchronization）", "stale read（讀到過期資訊）", "race condition"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 35 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">各Agent之間缺乏有效的上下文（Context</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：多代理共享狀態（shared state）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 上下文同步／一致性（context synchronization）</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「stale read（讀到過期資訊）」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "各Agent之間缺乏有效的上下文（Context）同步機制，導致各自持有不一致的資訊狀態進行", "key_diff": "精準符合題幹條件", "scenario": "多代理共享狀態（shared state）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Agent B與Agent C的伺服器記憶體不足，無法即時載入Agent A傳遞的最新資訊；", "key_diff": "把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "三個Agent使用了不同廠商的語言模型，各平台的上下文（Context）格式互不相容；", "key_diff": "格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "系統中部分Agent的上下文視窗（Context Window）較小，影響其回應完整性，但不", "key_diff": "選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window ", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Agent B與Agent C的伺服」，但請注意：把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。", "C": "你會選 (C) 通常是看到「三個Agent使用了不同廠商的語言模」，但請注意：格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。", "D": "你會選 (D) 通常是看到「系統中部分Agent的上下文視窗」，但請注意：選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關；context window 大小影響單一回應完整性，不解釋跨代理狀態落差。"}, "correct_why": "題幹描述的是典型「stale read／狀態不一致」：A 更新後 B、C 未取得最新狀態；多篇多代理研究指出共享狀態的同步與並行控制是此類矛盾的根源。", "correct_keywords": ["多代理共享狀態（shared state）", "上下文同步／一致性（context synchronization）", "stale read（讀到過期資訊）", "race condition"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (D) 才能真正落實「多代理共享狀態（shared state）」：題幹描述的是典型「stale read／狀態不一致」：A 更新後 B、C 未取得最新狀態。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 35 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">各Agent之間缺乏有效的上下文</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：多代理共享狀態</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 上下文同步／一致性</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「stale read」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "各Agent之間缺乏有效的上下文（Context）同步機制", "key_diff": "精準符合題幹條件", "scenario": "多代理共享狀態（shared state）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Agent B與Agent C的伺服器記憶體不足，無法即時載入Agent A傳遞的最新資訊", "key_diff": "把系統設計問題歸咎於硬體資源；若無同步機制，即使記憶體充足仍會讀到舊資訊。", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "三個Agent使用了不同廠商的語言模型，各平台的上下文（Context）格式互不相容", "key_diff": "格式不相容不是題幹核心；即使格式相同，沒有同步／版本機制仍會產生舊資訊。", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "系統中部分Agent的上下文視窗（Context Window）較小，影響其回應完整性", "key_diff": "選項自己還說「不會影響資訊同步機制」，等於承認與題幹現象無關", "scenario": "多代理共享狀態（shared state）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

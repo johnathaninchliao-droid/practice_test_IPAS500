@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>以近期銷售資料更新模型，並使用歷史資</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>以近期銷售資料更新模型</mark></div>
             <div class="elim-why">只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>合併全部歷史與近期資料，維持原有資料</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>合併全部歷史與近期資料</mark></div>
             <div class="elim-why">歷史量遠多於近期、維持原比例→新型態被稀釋，不適應目前需求。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>保留原有模型不重新訓練，依近期平均銷</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>保留原有模型不重新訓練</mark></div>
             <div class="elim-why">不重訓；僅調平均非適應結構性分布改變。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Concept drift&#x27;, &#x27;Concept drift（維基百科）&#x27;, &#x27;分布隨時間改變&#x27;]</div>
+        <div>部分分布改變但舊模式仍存→混合近期+代表性歷史；不丟舊主流；不維持壓倒性舊比例；重訓後分型態驗證；不只調預測平均</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某零售商利用歷史銷售、促銷活動及通路資料建立商品需求預測模型。近期新增外送服務後，部分商品的購買時段與通路占比明顯改變；但實體門市仍占相當比例，原有購…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「Concept drift」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「保留原有模型不重新訓練」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">合併全部歷史與近期資料，維持原有資料比例重新訓練並檢查預測表現；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「合併全部歷史與近期資料」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「以近期銷售資料更新模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Concept drift」原則：混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 23 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 6 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Concept_drift" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Concept_drift</a></li>
+<li><a href="https://scikit-learn.org/stable/computing/scaling_strategies.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/computing/scaling_strategies.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/cross_validation.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「以近期銷售資料更新模型，並使用歷史資…」，但請注意：只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。", "B": "你會選 (B) 通常是看到「合併全部歷史與近期資料，維持原有資料…」，但請注意：歷史量遠多於近期、維持原比例→新型態被稀釋，不適應目前需求。", "D": "你會選 (D) 通常是看到「保留原有模型不重新訓練，依近期平均銷…」，但請注意：不重訓；僅調平均非適應結構性分布改變。"}, "correct_why": "兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。", "correct_keywords": ["Concept drift", "分布偏移", "近期資料", "代表性歷史"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。", "exam_phrase": "混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「以近期銷售資料更新模型」，但請注意：只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。", "B": "你會選 (B) 通常是看到「合併全部歷史與近期資料」，但請注意：歷史量遠多於近期、維持原比例→新型態被稀釋，不適應目前需求。", "D": "你會選 (D) 通常是看到「保留原有模型不重新訓練」，但請注意：不重訓；僅調平均非適應結構性分布改變。"}, "correct_why": "兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。", "correct_keywords": ["Concept drift", "分布偏移", "近期資料", "代表性歷史"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：不重訓；僅調平均非適應結構性分布改變。，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：歷史量遠多於近期、維持原比例→新型態被稀釋，不適應目前需求。，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：只用近期會丟失仍存在的實體門市/原模式；整體檢查不足以涵蓋不同型態。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (D) 才能真正落實「Concept drift」：兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：兼顧新型態(外送)+保留仍存在舊模式(實體門市)；代表性歷史不被近期稀釋；分型態驗證。", "exam_phrase": "混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

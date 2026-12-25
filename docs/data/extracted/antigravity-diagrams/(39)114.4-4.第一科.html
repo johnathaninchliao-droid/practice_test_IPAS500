@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>僅針對一般病人樣本進行交叉驗證，以避</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>僅針對一般病人樣本進行交叉驗證</mark></div>
             <div class="elim-why">只驗證一般病人、排除重症，不能確保重症穩健。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將所有病人的住院日數進行標準化處理，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將所有病人的住院日數進行標準化處理</mark></div>
             <div class="elim-why">標準化不等於評估穩健；重症長住仍影響。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;MAE&#x27;, &#x27;https://en.wikipedia.org/wiki/Mean_absolute_error&#x27;, &#x27;穩健。</div>
+        <div>兼顧大部分+重症→多指標 MAE+重症子群誤差</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某醫院計畫開發住院日數預測模型，以協助病房調度。多數病人的住院日數集中在3–7天，但仍有少數重症患者因治療需求而住院日數明顯偏長。醫院希望採用一種合適…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】連鎖零售集團導入「跨門市需求預測與庫存調度平台」時面臨「MAE」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">在模型檢核時，同時呈現平均絕對誤差（MAE）與重症子群的誤差指標；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「MAE」原則：在模型檢核時，同時呈現平均絕對誤差（MAE）與重症子群的誤差指標</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">僅針對一般病人樣本進行交叉驗證，以避免重症個案拉高誤差；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「僅針對一般病人樣本進行交叉驗證，以避免重症個案拉高誤差」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">將所有病人的住院日數進行標準化處理，以減少數值範圍差異的影響；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「只採用單一的整體決定係數（R²）作為模型優劣的判斷依據」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">只採用單一的整體決定係數（R²）作為模型優劣的判斷依據</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「將所有病人的住院日數進行標準化處理」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 39 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Mean_absolute_error" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Mean_absolute_error</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Coefficient_of_determination" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Coefficient_of_determination</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Cross-validation_(statistics)</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「僅針對一般病人樣本進行交叉驗證，以避…」，但請注意：只驗證一般病人、排除重症，不能確保重症穩健。", "C": "你會選 (C) 通常是看到「將所有病人的住院日數進行標準化處理，…」，但請注意：標準化不等於評估穩健；重症長住仍影響。", "D": "你會選 (D) 通常是看到「只採用單一的整體決定係數（R²）作為…」，但請注意：只用單一整體 R² 不能確保重症子群穩健。"}, "correct_why": "同時呈現 MAE 與重症子群誤差指標→兼顧大部分+重症穩健。", "correct_keywords": ["MAE", "重症子群", "多指標", "R²"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「只驗證一般病人、排除重症，不能確保重症穩健。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 39 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">MAE／重症子群</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 多指標 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">在模型檢核時，同時呈現平均絕對誤差（MAE）與重</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「MAE」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「僅針對一般病人樣本進行交叉驗證，以避免重症個」即可先刪 (B)：只驗證一般病人、排除重症，不能確保重症穩健。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「在模型檢核時，同時呈現平均絕對誤差（MAE）與重症子…」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 標準化不等於評估穩健；重症長住仍影響。；(D) 只用單一整體 R² 不能確保重症子群穩健。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "同時呈現 MAE 與重症子群誤差指標→兼顧大部分+重症穩健。"}}}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「僅針對一般病人樣本進行交叉驗證」，但請注意：只驗證一般病人、排除重症，不能確保重症穩健。", "C": "你會選 (C) 通常是看到「將所有病人的住院日數進行標準化處理」，但請注意：標準化不等於評估穩健；重症長住仍影響。", "D": "你會選 (D) 通常是看到「只採用單一的整體決定係數（R²）作為」，但請注意：只用單一整體 R² 不能確保重症子群穩健。"}, "correct_why": "同時呈現 MAE 與重症子群誤差指標→兼顧大部分+重症穩健。", "correct_keywords": ["MAE", "重症子群", "多指標", "R²"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：只驗證一般病人、排除重症，不能確保重症穩健。，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：只用單一整體 R² 不能確保重症子群穩健。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：標準化不等於評估穩健；重症長住仍影響。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (A) 才能真正落實「MAE」：同時呈現 MAE 與重症子群誤差指標→兼顧大部分+重症穩健。。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 39 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">MAE／重症子群</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 多指標 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">在模型檢核時，同時呈現平均絕對誤差（MAE）</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「MAE」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「僅針對一般病人樣本進行交叉驗證」即可先刪 (B)：只驗證一般病人、排除重症，不能確保重症穩健。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「在模型檢核時，同時呈現平均絕對誤差（MAE）與重症子」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 標準化不等於評估穩健；重症長住仍影響。；(D) 只用單一整體 R² 不能確保重症子群穩健。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "同時呈現 MAE 與重症子群誤差指標→兼顧大部分+重症穩健。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>布林轉換（Boolean Conve</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>布林轉換</mark></div>
             <div class="elim-why">布林轉換不解範圍差。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>時間序列分解（Time Series</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>時間序列分解</mark></div>
             <div class="elim-why">時間序列分解不適用。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>One-hot編碼（One-hot </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>One-hot編碼</mark></div>
             <div class="elim-why">One-hot 用於類別，不用數值縮放。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;特徵縮放 (Feature scaling)&#x27;, &#x27;https://en.wikipedia.org/wiki/Feature</div>
+        <div>數值範圍差+梯度下降→數值標準化</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公司欲建立員工離職風險預測模型，資料集中包含「年度績效分數」、 「平均每月加班時數」、「年齡」等數值型特徵。由於各特徵的數值範圍差異極大（例如績效分…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「數值標準化」的概念移轉到智慧製造工廠的「產線即時瑕疵偵測與設備預測維護」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">布林轉換（Boolean Conversion）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「時間序列分解」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">時間序列分解（Time Series Decomposition）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「布林轉換（Boolean Conversion）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">One-hot編碼（One-hot Encoding）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「One-hot編碼（One-hot Encoding）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">數值標準化（Numerical Standardization）</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「數值標準化」原則：數值標準化（Numerical Standardization）</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 43 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Feature_scaling" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Feature_scaling</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「布林轉換（Boolean Conve…」，但請注意：布林轉換不解範圍差。", "B": "你會選 (B) 通常是看到「時間序列分解（Time Series…」，但請注意：時間序列分解不適用。", "C": "你會選 (C) 通常是看到「One-hot編碼（One-hot …」，但請注意：One-hot 用於類別，不用數值縮放。"}, "correct_why": "數值標準化 (Numerical Standardization，如 StandardScaler z-score) 縮放特徵→梯度下降收斂快+準確。", "correct_keywords": ["數值標準化", "StandardScaler", "縮放"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「布林轉換不解範圍差。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "布林轉換（Boolean Conversion）；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：數值標準化 (Numerical Standardization，如 StandardScaler z-sco", "exam_phrase": "數值標準化（Numerical Standardization）"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "One-hot編碼（One-hot Encoding）；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「布林轉換」，但請注意：布林轉換不解範圍差。", "B": "你會選 (B) 通常是看到「時間序列分解」，但請注意：時間序列分解不適用。", "C": "你會選 (C) 通常是看到「One-hot編碼」，但請注意：One-hot 用於類別，不用數值縮放。"}, "correct_why": "數值標準化 (Numerical Standardization，如 StandardScaler z-score) 縮放特徵→梯度下降收斂快+準確。", "correct_keywords": ["數值標準化", "StandardScaler", "縮放"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：時間序列分解不適用。，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：布林轉換不解範圍差。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：One-hot 用於類別，不用數值縮放。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (D) 才能真正落實「數值標準化」：數值標準化。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "布林轉換（Boolean Conversion）"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：數值標準化", "exam_phrase": "數值標準化（Numerical Standardization）"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "One-hot編碼（One-hot Encoding）"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

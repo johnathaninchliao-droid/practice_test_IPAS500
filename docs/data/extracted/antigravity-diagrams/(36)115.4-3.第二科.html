@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>攻擊者透過設計多次對話提示，試圖取得</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>攻擊者透過設計多次對話提示</mark></div>
             <div class="elim-why">「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程手法；本題攻擊藏在履歷檔案中，目的不是竊取規則，而是讓模型改為執行攻擊者的指令。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>攻擊者污染模型訓練資料，使模型學習錯</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>攻擊者污染模型訓練資料</mark></div>
             <div class="elim-why">資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集；本題是推論期處理外部履歷文件時被注入指令，模型權重未被修改，故非資料汙染。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;OWASP LLM01:2025 Prompt Injection&#x27;, &#x27;OWASP Gen AI Security Proj</div>
+        <div>看到「外部檔案／網頁／郵件中藏指令，模型照做」→ 間接提示注入；看到「用對話套出系統提示詞」→ 提示詞萃取</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 36 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">攻擊者在AI處理的外部資料中夾帶指令，使模型偏離</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：間接提示注入（Indirect Prompt Injection）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 OWASP LLM01:2025</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「外部資料夾帶指令」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 36 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">攻擊者在AI處理的外部資料中夾帶指令</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：間接提示注入</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 OWASP LLM01:20</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「外部資料夾帶指令」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>攻擊者透過設計多次對話提示，試圖取得模型內部設定的提示詞或規則；</td>
+          <td>攻擊者透過設計多次對話提示，試圖取得模型內部設定的提示詞或規則</td>
           <td class="col-diff">「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程</td>
           <td>間接提示注入（Indirect Prompt Injection）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>攻擊者污染模型訓練資料，使模型學習錯誤模式並產生異常判斷結果；</td>
-          <td class="col-diff">資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集；本題是推論</td>
+          <td>攻擊者污染模型訓練資料，使模型學習錯誤模式並產生異常判斷結果</td>
+          <td class="col-diff">資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集</td>
           <td>間接提示注入（Indirect Prompt Injection）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>攻擊者在AI處理的外部資料中夾帶指令，使模型偏離原有設定並執行非預期操作；</td>
+          <td>攻擊者在AI處理的外部資料中夾帶指令，使模型偏離原有設定並執行非預期操作</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>間接提示注入（Indirect Prompt Injection）</td>
           <td class="col-rule">保留選用</td>
@@ -347,7 +347,7 @@
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
           <td>攻擊者入侵伺服器並修改評分系統的程式碼，使系統產生錯誤的評分結果</td>
-          <td class="col-diff">修改伺服器程式碼屬於系統入侵或供應鏈篡改；題幹完全沒有提到入侵伺服器或改寫程式，只有外部文件</td>
+          <td class="col-diff">修改伺服器程式碼屬於系統入侵或供應鏈篡改</td>
           <td>間接提示注入（Indirect Prompt Injection）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業導入AI協助篩選求職者履歷，系統提示詞（System Prompt）設定AI僅能依據工作經歷與專業技能進行評分。某位求職者在履歷檔案文字內容中，…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜大型電商平台情境】某大型電商平台正在建置「商品個人化推薦與智能客服系統」，團隊希望落實「間接提示注入」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">攻擊者透過設計多次對話提示，試圖取得模型內部設定的提示詞或規則；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「攻擊者透過設計多次對話提示」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">攻擊者污染模型訓練資料，使模型學習錯誤模式並產生異常判斷結果；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「攻擊者入侵伺服器並修改評分系統的程式碼」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">攻擊者在AI處理的外部資料中夾帶指令，使模型偏離原有設定並執行非預期操作；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「攻擊者污染模型訓練資料」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">攻擊者入侵伺服器並修改評分系統的程式碼，使系統產生錯誤的評分結果</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「間接提示注入」原則：攻擊者在AI處理的外部資料中夾帶指令</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 36 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">https://genai.owasp.org/llm-top-10/</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">https://csrc.nist.gov/pubs/ai/100/2/e2025/final</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「攻擊者透過設計多次對話提示，試圖取得…」，但請注意：「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程手法；本題攻擊藏在履歷檔案中，目的不是竊取規則，而是讓模型改為執行攻擊者的指令。", "B": "你會選 (B) 通常是看到「攻擊者污染模型訓練資料，使模型學習錯…」，但請注意：資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集；本題是推論期處理外部履歷文件時被注入指令，模型權重未被修改，故非資料汙染。", "D": "你會選 (D) 通常是看到「攻擊者入侵伺服器並修改評分系統的程式…」，但請注意：修改伺服器程式碼屬於系統入侵或供應鏈篡改；題幹完全沒有提到入侵伺服器或改寫程式，只有外部文件內容。"}, "correct_why": "OWASP LLM01:2025 指出，間接提示注入發生於模型接受來自外部來源（如網站或檔案）的輸入，外部內容中藏有會改變模型行為的指令。題幹「履歷檔案文字中嵌入指令、AI 誤認為指令並執行」與之逐字對應，故 C 正確。", "correct_keywords": ["間接提示注入（Indirect Prompt Injection）", "OWASP LLM01:2025", "外部資料夾帶指令", "系統提示詞與資料混淆"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程手法；本題攻擊藏在履歷檔案中，目的不是竊取規則，而是讓模型改為執行攻擊者的指令。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 36 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">攻擊者在AI處理的外部資料中夾帶指令，使模型偏離</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：間接提示注入（Indirect Prompt Injection）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 OWASP LLM01:2025</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「外部資料夾帶指令」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "攻擊者透過設計多次對話提示，試圖取得模型內部設定的提示詞或規則；", "key_diff": "「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "攻擊者污染模型訓練資料，使模型學習錯誤模式並產生異常判斷結果；", "key_diff": "資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集；本題是推論", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "攻擊者在AI處理的外部資料中夾帶指令，使模型偏離原有設定並執行非預期操作；", "key_diff": "精準符合題幹條件", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "攻擊者入侵伺服器並修改評分系統的程式碼，使系統產生錯誤的評分結果", "key_diff": "修改伺服器程式碼屬於系統入侵或供應鏈篡改；題幹完全沒有提到入侵伺服器或改寫程式，只有外部文件", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「攻擊者透過設計多次對話提示」，但請注意：「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程手法；本題攻擊藏在履歷檔案中，目的不是竊取規則，而是讓模型改為執行攻擊者的指令。", "B": "你會選 (B) 通常是看到「攻擊者污染模型訓練資料」，但請注意：資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集；本題是推論期處理外部履歷文件時被注入指令，模型權重未被修改，故非資料汙染。", "D": "你會選 (D) 通常是看到「攻擊者入侵伺服器並修改評分系統的程式」，但請注意：修改伺服器程式碼屬於系統入侵或供應鏈篡改；題幹完全沒有提到入侵伺服器或改寫程式，只有外部文件內容。"}, "correct_why": "OWASP LLM01:2025 指出，間接提示注入發生於模型接受來自外部來源（如網站或檔案）的輸入，外部內容中藏有會改變模型行為的指令。題幹「履歷檔案文字中嵌入指令、AI 誤認為指令並執行」與之逐字對應，故 C 正確。", "correct_keywords": ["間接提示注入（Indirect Prompt Injection）", "OWASP LLM01:2025", "外部資料夾帶指令", "系統提示詞與資料混淆"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程手法，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：修改伺服器程式碼屬於系統入侵或供應鏈篡改，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (D) 才能真正落實「間接提示注入」：OWASP LLM01:2025 指出，間接提示注入發生於模型接受來自外部來源（如網站或檔案）的輸入。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 36 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">攻擊者在AI處理的外部資料中夾帶指令</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：間接提示注入</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 OWASP LLM01:20</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「外部資料夾帶指令」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "攻擊者透過設計多次對話提示，試圖取得模型內部設定的提示詞或規則", "key_diff": "「多次對話試探以取得內部提示詞」是提示詞萃取（prompt extraction）或社交工程", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "攻擊者污染模型訓練資料，使模型學習錯誤模式並產生異常判斷結果", "key_diff": "資料汙染（data poisoning）發生在訓練階段，必須把惡意樣本混入訓練集", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "攻擊者在AI處理的外部資料中夾帶指令，使模型偏離原有設定並執行非預期操作", "key_diff": "精準符合題幹條件", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "攻擊者入侵伺服器並修改評分系統的程式碼，使系統產生錯誤的評分結果", "key_diff": "修改伺服器程式碼屬於系統入侵或供應鏈篡改", "scenario": "間接提示注入（Indirect Prompt Injection）", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

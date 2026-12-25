@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先以全部資料訓練模型，再抽取部分日期</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先以全部資料訓練模型</mark></div>
             <div class="elim-why">測試資料已訓練→洩漏；非真正未來評估。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依不同門市分為訓練集與測試集，使部分</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依不同門市分為訓練集與測試集</mark></div>
             <div class="elim-why">評估「新門市」非「未來」；題目要預測未來資料。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;TimeSeriesSplit&#x27;, &#x27;scikit-learn TimeSeriesSplit；Cross-validatio</div>
+        <div>時間序列預測→時間切分（訓練過去/測試未來）；不隨機 shuffle；不把測試放入訓練</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Time series split ↔ 時間序列</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Time series split ↔ 時間序列</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 以某一日期為界，使用該日期以前資料訓練</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求。團隊希望在模型上線前，評估其</div>
+            <div class="step-math">某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：Time series split / 時間序列 / temporal split / 以日期為界</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求。團隊希望在模型上線前，評估其預測未來資料的能力，…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】金融科技銀行導入「授信風險評估與自動化合規稽核」時面臨「Time series split」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將兩年資料隨機打散後分成訓練集與測試集，使各季節資料平均分布於兩組；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Time series split」原則：以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">先以全部資料訓練模型，再抽取部分日期資料計算預測誤差作為測試結果；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「先以全部資料訓練模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「依不同門市分為訓練集與測試集」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">依不同門市分為訓練集與測試集，使部分門市訓練、其餘門市進行模型評估</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「將兩年資料隨機打散後分成訓練集與測試集」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 42 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/common_pitfalls.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「將兩年資料隨機打散後分成訓練集與測試…」，但請注意：隨機切分時間序列→用未來資訊訓練洩漏，無法評估預測未來。", "B": "你會選 (B) 通常是看到「先以全部資料訓練模型，再抽取部分日期…」，但請注意：測試資料已訓練→洩漏；非真正未來評估。", "D": "你會選 (D) 通常是看到「依不同門市分為訓練集與測試集，使部分…」，但請注意：評估「新門市」非「未來」；題目要預測未來資料。"}, "correct_why": "temporal split；訓練只用過去、測試未來；模擬部署。", "correct_keywords": ["Time series split", "時間序列", "temporal split", "以日期為界"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「隨機切分時間序列→用未來資訊訓練洩漏，無法評估預測未來。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Time series split ↔ 時間序列"}, {"name": "正解結論", "expr": "(C) 以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求。團隊希望在模型上線前，評估其", "note": "關鍵線索：Time series split / 時間序列 / temporal split / 以日期為界"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "temporal split；訓練只用過去、測試未來；模擬部署。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「將兩年資料隨機打散後分成訓練集與測試」，但請注意：隨機切分時間序列→用未來資訊訓練洩漏，無法評估預測未來。", "B": "你會選 (B) 通常是看到「先以全部資料訓練模型」，但請注意：測試資料已訓練→洩漏；非真正未來評估。", "D": "你會選 (D) 通常是看到「依不同門市分為訓練集與測試集」，但請注意：評估「新門市」非「未來」；題目要預測未來資料。"}, "correct_why": "temporal split；訓練只用過去、測試未來；模擬部署。", "correct_keywords": ["Time series split", "時間序列", "temporal split", "以日期為界"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：測試資料已訓練→洩漏；非真正未來評估。，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：評估「新門市」非「未來」；題目要預測未來資料。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：隨機切分時間序列→用未來資訊訓練洩漏，無法評估預測未來。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (A) 才能真正落實「Time series split」：temporal split；訓練只用過去、測試未來；模擬部署。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Time series split ↔ 時間序列"}, {"name": "正解結論", "expr": "(C) 以某一日期為界，使用該日期以前資料訓練"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求", "note": "關鍵線索：Time series split / 時間序列 / temporal split / 以日期為界"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "temporal split；訓練只用過去、測試未來；模擬部署。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

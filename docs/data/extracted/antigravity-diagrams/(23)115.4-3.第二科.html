@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>系統因為看不懂這個新單字，會直接在對</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>系統因為看不懂這個新單字</mark></div>
             <div class="elim-why">忽略刪除會丟失使用者輸入語意，不是現代做法。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>系統會立即判定格式錯誤，並強制中斷整</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>系統會立即判定格式錯誤</mark></div>
             <div class="elim-why">罕見詞不是格式錯誤，不會造成對話中斷。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>手動建立該名詞的新Token，並更新</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>手動建立該名詞的新Token</mark></div>
             <div class="elim-why">手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;子詞斷詞流程&#x27;, &#x27;Hugging Face, *NLP Course: Tokenization*（查核 2026-11-2</div>
+        <div>看到「從未看過的字／罕見專有名詞」→ 想 subword tokenization</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「生成式AI在處理文字前，會先進行斷詞（Tokenization），將文字拆解成多個Token。當模型遇到訓練資料中從未看過的罕見專有名詞時，現代AI技…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「Tokenization（斷詞）」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將該名詞拆解為較小的已知片段，再依據這些片段進行後續語言處理與生成；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「系統會立即判定格式錯誤，並強制中斷整段對話的運行」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">系統因為看不懂這個新單字，會直接在對話中忽略並刪除它；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「Tokenization（斷詞）」原則：將該名詞拆解為較小的已知片段，再依據這些片段進行後續語言處理與生成</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">系統會立即判定格式錯誤，並強制中斷整段對話的運行；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「系統因為看不懂這個新單字，會直接在對話中忽略並刪除它」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">手動建立該名詞的新Token，並更新模型詞彙表後再繼續生成內容</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「手動建立該名詞的新Token」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 23 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://huggingface.co/learn/nlp-course/chapter6/4" target="_blank" rel="noopener">https://huggingface.co/learn/nlp-course/chapter6/4</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Byte_pair_encoding" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Byte_pair_encoding</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「系統因為看不懂這個新單字，會直接在對…」，但請注意：忽略刪除會丟失使用者輸入語意，不是現代做法。", "C": "你會選 (C) 通常是看到「系統會立即判定格式錯誤，並強制中斷整…」，但請注意：罕見詞不是格式錯誤，不會造成對話中斷。", "D": "你會選 (D) 通常是看到「手動建立該名詞的新Token，並更新…」，但請注意：手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。"}, "correct_why": "Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切成 subtokens；Wikipedia 的 BPE 條目也說修改版 BPE 產生的 token 可從單一字元到完整單詞。罕見詞因此能被拆成已知片段。", "correct_keywords": ["Tokenization（斷詞）", "Subword（子詞）", "BPE", "WordPiece"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「忽略刪除會丟失使用者輸入語意，不是現代做法。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 23 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">Tokenization（斷詞）／Subword（子詞）</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 BPE 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">將該名詞拆解為較小的已知片段，再依據這些片段進行</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「Tokenization（斷詞）」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「系統因為看不懂這個新單字，會直接在對話中忽略」即可先刪 (B)：忽略刪除會丟失使用者輸入語意，不是現代做法。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「將該名詞拆解為較小的已知片段，再依據這些片段進行後續…」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 罕見詞不是格式錯誤，不會造成對話中斷。；(D) 手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切成 subtokens；Wikipedia 的 BPE 條目也說修改版 BPE 產生的 token 可從單一字元到完整單詞。罕見詞因此能被拆成已知片段。"}}}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「系統因為看不懂這個新單字」，但請注意：忽略刪除會丟失使用者輸入語意，不是現代做法。", "C": "你會選 (C) 通常是看到「系統會立即判定格式錯誤」，但請注意：罕見詞不是格式錯誤，不會造成對話中斷。", "D": "你會選 (D) 通常是看到「手動建立該名詞的新Token」，但請注意：手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。"}, "correct_why": "Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切成 subtokens；Wikipedia 的 BPE 條目也說修改版 BPE 產生的 token 可從單一字元到完整單詞。罕見詞因此能被拆成已知片段。", "correct_keywords": ["Tokenization（斷詞）", "Subword（子詞）", "BPE", "WordPiece"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：罕見詞不是格式錯誤，不會造成對話中斷。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：忽略刪除會丟失使用者輸入語意，不是現代做法。，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (B) 才能真正落實「Tokenization（斷詞）」：Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 23 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">Tokenization／Subword（子詞）</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 BPE 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">將該名詞拆解為較小的已知片段</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「Tokenization（斷詞）」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「系統因為看不懂這個新單字」即可先刪 (B)：忽略刪除會丟失使用者輸入語意，不是現代做法。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「將該名詞拆解為較小的已知片段」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 罕見詞不是格式錯誤，不會造成對話中斷。；(D) 手動新增 token 並更新詞彙表需要重新訓練或至少重建嵌入，不是「最普遍」的即時處理方式；子詞機制正是為了避免這種情況。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "Hugging Face NLP 課程說明 BPE／WordPiece／Unigram 等子詞演算法先把文字切成 subtokens；Wikipedia 的 BPE 條目也說修改版 BPE 產生的 token 可從單一字元到完整單詞。罕見詞因此能被拆成已知片段。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

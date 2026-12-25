@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先將整份文件濃縮為單一摘要，再直接依</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先將整份文件濃縮為單一摘要</mark></div>
             <div class="elim-why">摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避免的做法。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將各章節分別摘要後直接作為最終結果，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將各章節分別摘要後直接作為最終結果</mark></div>
             <div class="elim-why">只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」矛盾。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>一次將整份文件完整輸入模型進行摘要，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>一次將整份文件完整輸入模型進行摘要</mark></div>
             <div class="elim-why">一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定較低；LangChain 文件指出 stuff 最便宜但僅在文本放得下時適用，map_reduce／refine 才是超過 context window 的方案。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;MapReduce／Refine 摘要（LangChain）&#x27;, &#x27;LangChain 官方參考《MapReduceDocum</div>
+        <div>看到「先分章節／分塊摘要再整合」→ 想 MapReduce／Refine 階層式摘要</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 33 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">能逐步整合各章節的重要資訊，在處理長篇內容時較能</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：MapReduce／Refine 階層式摘要</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 長文件</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「chunk」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 33 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (A)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">能逐步整合各章節的重要資訊</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：MapReduce／Refi</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 長文件</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「chunk」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,29 +325,29 @@
           </thead>
           <tbody><tr class="row-ok">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性；</td>
+          <td>能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>MapReduce／Refine 階層式摘要</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節；</td>
-          <td class="col-diff">摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避</td>
+          <td>先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節</td>
+          <td class="col-diff">摘要本質是壓縮，不可能「完整保留所有原始細節」</td>
           <td>MapReduce／Refine 階層式摘要</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡；</td>
-          <td class="col-diff">只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」</td>
+          <td>將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡</td>
+          <td class="col-diff">只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡</td>
           <td>MapReduce／Refine 階層式摘要</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
           <td>一次將整份文件完整輸入模型進行摘要，通常比逐步整合摘要更能降低運算成本</td>
-          <td class="col-diff">一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定</td>
+          <td class="col-diff">一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本</td>
           <td>MapReduce／Refine 階層式摘要</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某單位需要整理數百頁會議紀錄，希望生成式AI能先整理各章節重點，再逐步整合成完整摘要，以兼顧整體內容的前後脈絡與成本考量。下列何者為此作法的主要優點？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「MapReduce／Refine 階層式摘要」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「將各章節分別摘要後直接作為最終結果，不再整合各章節內容」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「MapReduce／Refine 階層式摘要」原則：能逐步整合各章節的重要資訊</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">一次將整份文件完整輸入模型進行摘要，通常比逐步整合摘要更能降低運算成本</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「一次將整份文件完整輸入模型進行摘要」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 33 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 10 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://reference.langchain.com/python/langchain-classic/chains/combine_documents/map_reduce/MapReduceDocumentsChain" target="_blank" rel="noopener">https://reference.langchain.com/python/langchain-classic/chains/combine_documents/map_reduce/MapReduceDocumentsChain</a></li>
+<li><a href="https://www.learnwithparam.com/blog/langchain-chain-types-rag-summarization-stuff-map-reduce" target="_blank" rel="noopener">https://www.learnwithparam.com/blog/langchain-chain-types-rag-summarization-stuff-map-reduce</a></li>
+<li><a href="https://www.f22labs.com/blogs/map-reduce-for-large-document-summarization-with-llms" target="_blank" rel="noopener">https://www.f22labs.com/blogs/map-reduce-for-large-document-summarization-with-llms</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「先將整份文件濃縮為單一摘要，再直接依…」，但請注意：摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避免的做法。", "C": "你會選 (C) 通常是看到「將各章節分別摘要後直接作為最終結果，…」，但請注意：只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」矛盾。", "D": "你會選 (D) 通常是看到「一次將整份文件完整輸入模型進行摘要，…」，但請注意：一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定較低；LangChain 文件指出 stuff 最便宜但僅在文本放得下時適用，map_reduce／refine 才是超過 context window 的方案。"}, "correct_why": "先分塊摘要再逐步整合，正是 LangChain 的 map_reduce／refine 模式：map_reduce 先平行摘要各 chunk 再 reduce 成最終摘要；refine 則按順序把新章節與既有摘要合併，能保留敘事順序與跨章節脈絡。A 精確說出「逐步整合以維持脈絡與重點一致性」。", "correct_keywords": ["MapReduce／Refine 階層式摘要", "長文件", "chunk", "context window"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避免的做法。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 33 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">能逐步整合各章節的重要資訊，在處理長篇內容時較能</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：MapReduce／Refine 階層式摘要</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 長文件</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「chunk」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性；", "key_diff": "精準符合題幹條件", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節；", "key_diff": "摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡；", "key_diff": "只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "一次將整份文件完整輸入模型進行摘要，通常比逐步整合摘要更能降低運算成本", "key_diff": "一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「先將整份文件濃縮為單一摘要」，但請注意：摘要本質是壓縮，不可能「完整保留所有原始細節」；且「先濃縮為單一摘要再直接產出」正是題目要避免的做法。", "C": "你會選 (C) 通常是看到「將各章節分別摘要後直接作為最終結果」，但請注意：只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，與題幹「逐步整合為完整摘要」矛盾。", "D": "你會選 (D) 通常是看到「一次將整份文件完整輸入模型進行摘要」，但請注意：一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，成本不一定較低；LangChain 文件指出 stuff 最便宜但僅在文本放得下時適用，map_reduce／refine 才是超過 context window 的方案。"}, "correct_why": "先分塊摘要再逐步整合，正是 LangChain 的 map_reduce／refine 模式：map_reduce 先平行摘要各 chunk 再 reduce 成最終摘要；refine 則按順序把新章節與既有摘要合併，能保留敘事順序與跨章節脈絡。A 精確說出「逐步整合以維持脈絡與重點一致性」。", "correct_keywords": ["MapReduce／Refine 階層式摘要", "長文件", "chunk", "context window"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：摘要本質是壓縮，不可能「完整保留所有原始細節」，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「MapReduce／Refine 階層式摘要」：先分塊摘要再逐步整合。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 33 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (A)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">能逐步整合各章節的重要資訊</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：MapReduce／Refi</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 長文件</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「chunk」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "本題正解", "definition": "能逐步整合各章節的重要資訊，在處理長篇內容時較能維持整體脈絡與重點的一致性", "key_diff": "精準符合題幹條件", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "先將整份文件濃縮為單一摘要，再直接依摘要產生最終結果，可完整保留所有原始細節", "key_diff": "摘要本質是壓縮，不可能「完整保留所有原始細節」", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "將各章節分別摘要後直接作為最終結果，不再整合各章節內容，即可維持全文前後脈絡", "key_diff": "只把各章節摘要直接當最終結果、不再整合，就失去跨章節的整體脈絡", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "一次將整份文件完整輸入模型進行摘要，通常比逐步整合摘要更能降低運算成本", "key_diff": "一次輸入整份文件受限於 context window，且每次呼叫都要帶完整長文本", "scenario": "MapReduce／Refine 階層式摘要", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

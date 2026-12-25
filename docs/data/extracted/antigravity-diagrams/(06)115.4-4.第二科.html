@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先對所有版本進行語意檢索，再優先採用</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先對所有版本進行語意檢索</mark></div>
             <div class="elim-why">先全版本語意檢索再選上傳最新，仍會撈到不適用版本。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先將案件日期加入查詢文字，再由模型比</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先將案件日期加入查詢文字</mark></div>
             <div class="elim-why">把日期加查詢交給模型判斷，不保證精確過濾。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先依語意相似程度重排所有版本，再選擇</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先依語意相似程度重排所有版本</mark></div>
             <div class="elim-why">重排+選修訂最近，仍先檢索全部版本。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;RAG&#x27;, &#x27;Lewis et al. 2020 Retrieval-Augmented Generation for Kno</div>
+        <div>先 metadata 過濾(適用範圍/有效期間)再語意檢索</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某保險公司建立AI理賠規章查詢系統，並採用檢索增強生成（Retrieval-Augmented Generation，RAG）架構。知識庫保留歷次修訂…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜連鎖零售集團情境】某連鎖零售集團正在建置「跨門市需求預測與庫存調度平台」，團隊希望落實「RAG」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">先依案件條件篩選適用版本，再從篩選結果中進行語意檢索；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「先對所有版本進行語意檢索，再優先採用上傳時間較新的文件」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">先對所有版本進行語意檢索，再優先採用上傳時間較新的文件；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「先將案件日期加入查詢文字，再由模型比較各版本內容後決定」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">先將案件日期加入查詢文字，再由模型比較各版本內容後決定；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「RAG」原則：先依案件條件篩選適用版本，再從篩選結果中進行語意檢索</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">先依語意相似程度重排所有版本，再選擇修訂日期最近的文件</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「先依語意相似程度重排所有版本，再選擇修訂日期最近的文件」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 6 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 2 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
+<li><a href="https://docs.pinecone.io/guides/data/filter-with-metadata" target="_blank" rel="noopener">https://docs.pinecone.io/guides/data/filter-with-metadata</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「先對所有版本進行語意檢索，再優先採用…」，但請注意：先全版本語意檢索再選上傳最新，仍會撈到不適用版本。", "C": "你會選 (C) 通常是看到「先將案件日期加入查詢文字，再由模型比…」，但請注意：把日期加查詢交給模型判斷，不保證精確過濾。", "D": "你會選 (D) 通常是看到「先依語意相似程度重排所有版本，再選擇…」，但請注意：重排+選修訂最近，仍先檢索全部版本。"}, "correct_why": "先依案件條件(適用版本/日期)過濾再語意檢索，避免撈到不適用版本。", "correct_keywords": ["RAG", "metadata filtering", "版本控制", "生效日期"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「先全版本語意檢索再選上傳最新，仍會撈到不適用版本。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 6 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RAG／metadata filtering</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 版本控制 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">先依案件條件篩選適用版本，再從篩選結果中進行語意</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RAG」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「先對所有版本進行語意檢索，再優先採用上傳時間」即可先刪 (B)：先全版本語意檢索再選上傳最新，仍會撈到不適用版本。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「先依案件條件篩選適用版本，再從篩選結果中進行語意檢索…」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 把日期加查詢交給模型判斷，不保證精確過濾。；(D) 重排+選修訂最近，仍先檢索全部版本。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "先依案件條件(適用版本/日期)過濾再語意檢索，避免撈到不適用版本。"}}}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「先對所有版本進行語意檢索」，但請注意：先全版本語意檢索再選上傳最新，仍會撈到不適用版本。", "C": "你會選 (C) 通常是看到「先將案件日期加入查詢文字」，但請注意：把日期加查詢交給模型判斷，不保證精確過濾。", "D": "你會選 (D) 通常是看到「先依語意相似程度重排所有版本」，但請注意：重排+選修訂最近，仍先檢索全部版本。"}, "correct_why": "先依案件條件(適用版本/日期)過濾再語意檢索，避免撈到不適用版本。", "correct_keywords": ["RAG", "metadata filtering", "版本控制", "生效日期"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：先全版本語意檢索再選上傳最新，仍會撈到不適用版本。，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：把日期加查詢交給模型判斷，不保證精確過濾。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：重排+選修訂最近，仍先檢索全部版本。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (C) 才能真正落實「RAG」：先依案件條件(適用版本/日期)過濾再語意檢索，避免撈到不適用版本。。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 6 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RAG／metadata filte</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 版本控制 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">先依案件條件篩選適用版本</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RAG」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「先對所有版本進行語意檢索」即可先刪 (B)：先全版本語意檢索再選上傳最新，仍會撈到不適用版本。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「先依案件條件篩選適用版本」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 把日期加查詢交給模型判斷，不保證精確過濾。；(D) 重排+選修訂最近，仍先檢索全部版本。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "先依案件條件(適用版本/日期)過濾再語意檢索，避免撈到不適用版本。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

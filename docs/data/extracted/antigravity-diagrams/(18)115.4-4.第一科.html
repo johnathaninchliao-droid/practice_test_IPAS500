@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先將所有影像依視覺相似度自動分群，再</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先將所有影像依視覺相似度自動分群</mark></div>
             <div class="elim-why">非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>讓模型依每次檢測結果取得獎勵或懲罰，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>讓模型依每次檢測結果取得獎勵或懲罰</mark></div>
             <div class="elim-why">強化學習；非用既有標籤監督分類。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將未標記影像作為主要訓練資料，僅利用</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將未標記影像作為主要訓練資料</mark></div>
             <div class="elim-why">半監督式；但題述已有足夠正確標記，且主要非未標記。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Supervised learning&#x27;, &#x27;scikit-learn；Supervised learning（維基百科）&#x27;,</div>
+        <div>既定類別+足夠標記→監督式分類；無標籤找相似→非監督分群；獎勵/懲罰長期策略→強化學習；少量標籤+大量未標→半監督</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使用已標記影像學習影像特徵與既定類別的關係，再預</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：監督式學習 Supervised Learning</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 分類 Classification</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「已標記資料」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 18 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使用已標記影像學習影像特徵與既定類別的關係</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：監督式學習 Supervis</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 分類 Classificat</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「已標記資料」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別；</td>
+          <td>先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別</td>
           <td class="col-diff">非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。</td>
           <td>監督式學習 Supervised Learning</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別；</td>
+          <td>使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>監督式學習 Supervised Learning</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略；</td>
+          <td>讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略</td>
           <td class="col-diff">強化學習；非用既有標籤監督分類。</td>
           <td>監督式學習 Supervised Learning</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某電子製造商準備建立產品影像瑕疵檢測模型。現有資料包含大量產品影像，其中部分影像已由品管人員標示為「正常、刮傷、裂痕、缺角」，其餘影像尚未標記。若公司…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧製造工廠情境】某智慧製造工廠正在建置「產線即時瑕疵偵測與設備預測維護」，團隊希望落實「監督式學習 Supervised Learnin」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「監督式學習 Supervised Learnin」原則：使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「先將所有影像依視覺相似度自動分群」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">將未標記影像作為主要訓練資料，僅利用少量標記資料協助模型建立分類邊界</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「將未標記影像作為主要訓練資料」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 18 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/supervised_learning.html</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Supervised_learning" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Supervised_learning</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Statistical_classification" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Statistical_classification</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「先將所有影像依視覺相似度自動分群，再…」，但請注意：非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。", "C": "你會選 (C) 通常是看到「讓模型依每次檢測結果取得獎勵或懲罰，…」，但請注意：強化學習；非用既有標籤監督分類。", "D": "你會選 (D) 通常是看到「將未標記影像作為主要訓練資料，僅利用…」，但請注意：半監督式；但題述已有足夠正確標記，且主要非未標記。"}, "correct_why": "監督式分類：用已標記資料學特徵↔類別，預測新影像既定類別。", "correct_keywords": ["監督式學習 Supervised Learning", "分類 Classification", "已標記資料", "既定類別"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使用已標記影像學習影像特徵與既定類別的關係，再預</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：監督式學習 Supervised Learning</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 分類 Classification</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「已標記資料」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別；", "key_diff": "非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別；", "key_diff": "精準符合題幹條件", "scenario": "監督式學習 Supervised Learning", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略；", "key_diff": "強化學習；非用既有標籤監督分類。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "將未標記影像作為主要訓練資料，僅利用少量標記資料協助模型建立分類邊界", "key_diff": "半監督式；但題述已有足夠正確標記，且主要非未標記。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「先將所有影像依視覺相似度自動分群」，但請注意：非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。", "C": "你會選 (C) 通常是看到「讓模型依每次檢測結果取得獎勵或懲罰」，但請注意：強化學習；非用既有標籤監督分類。", "D": "你會選 (D) 通常是看到「將未標記影像作為主要訓練資料」，但請注意：半監督式；但題述已有足夠正確標記，且主要非未標記。"}, "correct_why": "監督式分類：用已標記資料學特徵↔類別，預測新影像既定類別。", "correct_keywords": ["監督式學習 Supervised Learning", "分類 Classification", "已標記資料", "既定類別"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：強化學習；非用既有標籤監督分類。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：半監督式；但題述已有足夠正確標記，且主要非未標記。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (B) 才能真正落實「監督式學習 Supervised Learnin」：監督式分類：用已標記資料學特徵↔類別，預測新影像既定類別。。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 18 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使用已標記影像學習影像特徵與既定類別的關係</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：監督式學習 Supervis</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 分類 Classificat</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「已標記資料」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別", "key_diff": "非監督分群；不用既定標籤；類別由模型決定，非判斷既定類別。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別", "key_diff": "精準符合題幹條件", "scenario": "監督式學習 Supervised Learning", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略", "key_diff": "強化學習；非用既有標籤監督分類。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "將未標記影像作為主要訓練資料，僅利用少量標記資料協助模型建立分類邊界", "key_diff": "半監督式；但題述已有足夠正確標記，且主要非未標記。", "scenario": "監督式學習 Supervised Learning", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

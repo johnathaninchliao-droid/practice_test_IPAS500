@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>RNN無法處理可變長度的序列輸入，因</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>RNN無法處理可變長度的序列輸入</mark></div>
             <div class="elim-why">RNN 可處理可變長度序列（非無法）。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>RNN無法捕捉時間上的依賴關係，因此</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>RNN無法捕捉時間上的依賴關係</mark></div>
             <div class="elim-why">RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>RNN只能用於分類任務，不能應用於時</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>RNN只能用於分類任務</mark></div>
             <div class="elim-why">RNN 不只分類，亦能時間序列預測/生成。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;循環神經網路 (RNN)&#x27;, &#x27;https://en.wikipedia.org/wiki/Recurrent_neural_</div>
+        <div>長序列→梯度消失/爆炸；RNN 可變長、可捕捉時間依賴、非僅分類</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某團隊想採用循環神經網路（Recurrent Neural Network, RNN）建構長期氣候數據的預測模型，以下哪一項敘述最符合使用RNN可能會…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「梯度消失」的概念移轉到智慧醫療院所的「病患檢驗與影像輔助判讀系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">RNN無法處理可變長度的序列輸入，因此在實務上限制極大；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「梯度消失」原則：RNN在長序列訓練中可能出現梯度消失，影響模型效果</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">RNN在長序列訓練中可能出現梯度消失，影響模型效果；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「RNN只能用於分類任務，不能應用於時間序列預測」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">RNN無法捕捉時間上的依賴關係，因此預測準確度低；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「RNN無法捕捉時間上的依賴關係，因此預測準確度低」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">RNN只能用於分類任務，不能應用於時間序列預測</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「RNN無法處理可變長度的序列輸入，因此在實務上限制極大」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 16 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 4 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Recurrent_neural_network" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Recurrent_neural_network</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Vanishing_gradient_problem" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Vanishing_gradient_problem</a></li>
+<li><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「RNN無法處理可變長度的序列輸入，因…」，但請注意：RNN 可處理可變長度序列（非無法）。", "C": "你會選 (C) 通常是看到「RNN無法捕捉時間上的依賴關係，因此…」，但請注意：RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。", "D": "你會選 (D) 通常是看到「RNN只能用於分類任務，不能應用於時…」，但請注意：RNN 不只分類，亦能時間序列預測/生成。"}, "correct_why": "RNN 在長序列訓練中易出現梯度消失( vanishing gradient)（亦可能梯度爆炸），影響長期依賴與模型效果。", "correct_keywords": ["梯度消失", "長序列", "時間依賴", "LSTM"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「RNN 可處理可變長度序列（非無法）。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 16 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">梯度消失／長序列</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 時間依賴 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">RNN在長序列訓練中可能出現梯度消失，影響模型效</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「梯度消失」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「RNN無法處理可變長度的序列輸入，因此在實務」即可先刪 (A)：RNN 可處理可變長度序列（非無法）。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「RNN在長序列訓練中可能出現梯度消失，影響模型效果；…」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。；(D) RNN 不只分類，亦能時間序列預測/生成。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "RNN 在長序列訓練中易出現梯度消失( vanishing gradient)（亦可能梯度爆炸），影響長期依賴與模型效果。"}}}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「RNN無法處理可變長度的序列輸入」，但請注意：RNN 可處理可變長度序列（非無法）。", "C": "你會選 (C) 通常是看到「RNN無法捕捉時間上的依賴關係」，但請注意：RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。", "D": "你會選 (D) 通常是看到「RNN只能用於分類任務」，但請注意：RNN 不只分類，亦能時間序列預測/生成。"}, "correct_why": "RNN 在長序列訓練中易出現梯度消失( vanishing gradient)（亦可能梯度爆炸），影響長期依賴與模型效果。", "correct_keywords": ["梯度消失", "長序列", "時間依賴", "LSTM"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：RNN 不只分類，亦能時間序列預測/生成。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：RNN 可處理可變長度序列（非無法）。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「梯度消失」：RNN 在長序列訓練中易出現梯度消失( vanishing gradient)（亦可能梯度爆炸）。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 16 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">梯度消失／長序列</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 時間依賴 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">RNN在長序列訓練中可能出現梯度消失</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「梯度消失」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「RNN無法處理可變長度的序列輸入」即可先刪 (A)：RNN 可處理可變長度序列（非無法）。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「RNN在長序列訓練中可能出現梯度消失，影響模型效果」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) RNN 本來就為捕捉時間依賴設計；問題是長期依賴難保留，非「無法捕捉」。；(D) RNN 不只分類，亦能時間序列預測/生成。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "RNN 在長序列訓練中易出現梯度消失( vanishing gradient)（亦可能梯度爆炸），影響長期依賴與模型效果。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

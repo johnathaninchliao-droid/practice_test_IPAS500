@@ -432,6 +432,17 @@ def verify_v2(path: Path, item: dict) -> list:
     for dup in ["口訣：口訣：", "來源出處 來源出處"]:
         if dup in txt:
             errs.append(f"Duplicate label: {dup}")
+    m_mn = re.search(r'<div class="m-label">考場速記口訣</div>\s*<div>([\s\S]*?)</div>', txt)
+    if not m_mn:
+        errs.append("Missing mnemonic box")
+    else:
+        mn = m_mn.group(1).strip()
+        if (re.search(r"https?://|&#x27;|\[|\]|Wikipedia", mn, re.I)
+            or mn.count("（") != mn.count("）")
+            or mn.count("(") != mn.count(")")
+            or mn.count("「") != mn.count("」")
+            or len(mn) < 6):
+            errs.append(f"Bad mnemonic: {mn[:50]}")
     if txt.count("<script>") != txt.count("</script>"):
         errs.append("Unbalanced <script> tags")
     if _CC_S2TW is not None:

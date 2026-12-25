@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>知識蒸餾（Knowledge Dis</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>知識蒸餾</mark></div>
             <div class="elim-why">蒸餾是把大型教師模型的行為轉移到小型學生模型，目的在部署階段的推論成本，不是「在微調時只更新少量參數」的 PEFT 類別；且需先有教師模型，不符合題幹的 GPU 受限微調場景。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>提示詞工程（Prompt Engin</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>提示詞工程</mark></div>
             <div class="elim-why">提示詞工程根本不更新模型參數，因此不符合題幹「Fine-tuning」與「降低需更新的參數數量」的敘述（是零參數更新，而非少量參數更新）。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>梯度凍結（Gradient Free</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>梯度凍結</mark></div>
             <div class="elim-why">凍結梯度是 PEFT 的一種操作手段（例如只解凍最後幾層），但單純「凍結」本身無法保證維持效能，也不是最具代表性的對應技術；LoRA 是明確以低秩分解達到「大幅減少可訓練參數」的方案。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;LoRA／低秩適配&#x27;, &#x27;Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan </div>
+        <div>題目出現 PEFT + 大幅降低可訓練參數 → 首選 LoRA（Hu et al. 2021）</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在進行大型語言模型(LLM)企業專屬知識的Fine-tuning時，若內部GPU運算資源與記憶體嚴重受限，下列哪一種參數高效微調（PEFT, Para…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧製造工廠情境】某智慧製造工廠正在建置「產線即時瑕疵偵測與設備預測維護」，團隊希望落實「PEFT」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">知識蒸餾（Knowledge Distillation）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「提示詞工程（Prompt Engineering）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">提示詞工程（Prompt Engineering）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「梯度凍結（Gradient Freezing）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">梯度凍結（Gradient Freezing）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「PEFT」原則：低秩適配（Low-Rank Adaptation）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">低秩適配（Low-Rank Adaptation）</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「知識蒸餾（Knowledge Distillation）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 2 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 1 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">https://arxiv.org/abs/2106.09685</a></li>
+<li><a href="https://huggingface.co/docs/peft/en/package_reference/lora" target="_blank" rel="noopener">https://huggingface.co/docs/peft/en/package_reference/lora</a></li>
+<li><a href="https://huggingface.co/learn/llm-course/en/chapter11/4" target="_blank" rel="noopener">https://huggingface.co/learn/llm-course/en/chapter11/4</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「知識蒸餾（Knowledge Dis…」，但請注意：蒸餾是把大型教師模型的行為轉移到小型學生模型，目的在部署階段的推論成本，不是「在微調時只更新少量參數」的 PEFT 類別；且需先有教師模型，不符合題幹的 GPU 受限微調場景。", "B": "你會選 (B) 通常是看到「提示詞工程（Prompt Engin…」，但請注意：提示詞工程根本不更新模型參數，因此不符合題幹「Fine-tuning」與「降低需更新的參數數量」的敘述（是零參數更新，而非少量參數更新）。", "C": "你會選 (C) 通常是看到「梯度凍結（Gradient Free…」，但請注意：凍結梯度是 PEFT 的一種操作手段（例如只解凍最後幾層），但單純「凍結」本身無法保證維持效能，也不是最具代表性的對應技術；LoRA 是明確以低秩分解達到「大幅減少可訓練參數」的方案。"}, "correct_why": "Hu et al.（2021）提出 LoRA：凍結預訓練權重，在 Transformer 每層注入可訓練的低秩分解矩陣。論文以 GPT-3 175B 為例，可 trainable parameters 減少約 10,000 倍、GPU 記憶體需求減少約 3 倍，且品質持平或更好、無額外推論延遲。Hugging Face PEFT 文件亦明確歸類 LoRA 為 PEFT 方法。", "correct_keywords": ["PEFT（Parameter-Efficient Fine-Tuning）", "低秩適配 LoRA", "凍結預訓練權重", "低秩分解矩陣"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「蒸餾是把大型教師模型的行為轉移到小型學生模型，目的在部署階段的推論成本，不是「在微調時只更新少量參數」的 PEFT 類別；且需先有教師模型，不符合題幹的 GPU 受限微調場景。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "知識蒸餾（Knowledge Distillation）；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Hu et al.（2021）提出 LoRA：凍結預訓練權重，在 Transformer 每層注入可訓練的低秩", "exam_phrase": "低秩適配（Low-Rank Adaptation）"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "梯度凍結（Gradient Freezing）；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「知識蒸餾」，但請注意：蒸餾是把大型教師模型的行為轉移到小型學生模型，目的在部署階段的推論成本，不是「在微調時只更新少量參數」的 PEFT 類別；且需先有教師模型，不符合題幹的 GPU 受限微調場景。", "B": "你會選 (B) 通常是看到「提示詞工程」，但請注意：提示詞工程根本不更新模型參數，因此不符合題幹「Fine-tuning」與「降低需更新的參數數量」的敘述（是零參數更新，而非少量參數更新）。", "C": "你會選 (C) 通常是看到「梯度凍結」，但請注意：凍結梯度是 PEFT 的一種操作手段（例如只解凍最後幾層），但單純「凍結」本身無法保證維持效能，也不是最具代表性的對應技術；LoRA 是明確以低秩分解達到「大幅減少可訓練參數」的方案。"}, "correct_why": "Hu et al.（2021）提出 LoRA：凍結預訓練權重，在 Transformer 每層注入可訓練的低秩分解矩陣。論文以 GPT-3 175B 為例，可 trainable parameters 減少約 10,000 倍、GPU 記憶體需求減少約 3 倍，且品質持平或更好、無額外推論延遲。Hugging Face PEFT 文件亦明確歸類 LoRA 為 PEFT 方法。", "correct_keywords": ["PEFT（Parameter-Efficient Fine-Tuning）", "低秩適配 LoRA", "凍結預訓練權重", "低秩分解矩陣"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：提示詞工程根本不更新模型參數，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：凍結梯度是 PEFT 的一種操作手段（例如只解凍最後幾層），但單純「凍結」本身無法保證維持效能，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：蒸餾是把大型教師模型的行為轉移到小型學生模型，目的在部署階段的推論成本，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (C) 才能真正落實「PEFT」：Hu et al.（2021）提出 LoRA：凍結預訓練權重。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "知識蒸餾（Knowledge Distillation）"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Hu et al.（2021）提出 LoRA：凍結預訓練權重", "exam_phrase": "低秩適配（Low-Rank Adaptation）"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "梯度凍結（Gradient Freezing）"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

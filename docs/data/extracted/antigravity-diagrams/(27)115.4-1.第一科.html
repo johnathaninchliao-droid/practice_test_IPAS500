@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依據特徵對模型整體準確率的影響，自動</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依據特徵對模型整體準確率的影響</mark></div>
             <div class="elim-why">SHAP 可計算特徵重要性並排序，但它是解釋方法，不是特徵選擇器，不會「自動篩除」變數；且核心資訊是單筆預測的貢獻分配，不限於整體準確率。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;SHAP 統一框架&#x27;, &#x27;Lundberg &amp; Lee, *A Unified Approach to Interpretin</div>
+        <div>看到 SHAP／Shapley → 立刻聯想「單一預測、各特徵貢獻分配、可加性、公平性」</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>SHAP ↔ Shapley value</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>SHAP ↔ Shapley value</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">SHAP（SHapley Additive exPlanations）值常用於分析機器學習模型的輸出行為。下列何者最符合SHAP值</div>
+            <div class="step-math">SHAP（SHapley Additive exPlanations）值常用於分析機器學習模型的輸出行為</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：SHAP / Shapley value / 合作賽局 / 單一預測</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「SHAP（SHapley Additive exPlanations）值常用於分析機器學習模型的輸出行為。下列何者最符合SHAP值所提供的資訊？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】連鎖零售集團導入「跨門市需求預測與庫存調度平台」時面臨「SHAP」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型在訓練過程中，各特徵對損失函數收斂速度的影響程度；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「透過調整特徵權重，使模型在推論階段降低計算複雜度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">依據特徵對模型整體準確率的影響，自動篩除低重要性變數；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「依據特徵對模型整體準確率的影響，自動篩除低重要性變數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「模型在訓練過程中，各特徵對損失函數收斂速度的影響程度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">透過調整特徵權重，使模型在推論階段降低計算複雜度</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「SHAP」原則：在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 27 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 6 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html" target="_blank" rel="noopener">https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html</a></li>
+<li><a href="https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html" target="_blank" rel="noopener">https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html</a></li>
+<li><a href="https://interpret.ml/docs/lime.html" target="_blank" rel="noopener">https://interpret.ml/docs/lime.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型在訓練過程中，各特徵對損失函數收…」，但請注意：SHAP 解釋的是已訓練模型的預測結果，不是訓練動態；Shapley 值分配的是模型輸出，不是損失函數收斂速度。", "B": "你會選 (B) 通常是看到「依據特徵對模型整體準確率的影響，自動…」，但請注意：SHAP 可計算特徵重要性並排序，但它是解釋方法，不是特徵選擇器，不會「自動篩除」變數；且核心資訊是單筆預測的貢獻分配，不限於整體準確率。", "D": "你會選 (D) 通常是看到「透過調整特徵權重，使模型在推論階段降…」，但請注意：SHAP 不修改模型權重，也不加速推論；相反的，估計 Shapley 值本身需要額外取樣／計算成本。把「解釋」誤當成「模型壓縮／效能優化」。"}, "correct_why": "Lundberg 與 Lee（NeurIPS 2017）摘要明確：「SHAP assigns each feature an importance value for a particular prediction」；SHAP 官方文件以 Shapley 值說明如何把模型輸出公平分配到各特徵。", "correct_keywords": ["SHAP", "Shapley value", "合作賽局", "單一預測"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「SHAP 解釋的是已訓練模型的預測結果，不是訓練動態；Shapley 值分配的是模型輸出，不是損失函數收斂速度。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "SHAP ↔ Shapley value"}, {"name": "正解結論", "expr": "(C) 在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "SHAP（SHapley Additive exPlanations）值常用於分析機器學習模型的輸出行為。下列何者最符合SHAP值", "note": "關鍵線索：SHAP / Shapley value / 合作賽局 / 單一預測"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "Lundberg 與 Lee（NeurIPS 2017）摘要明確：「SHAP assigns each feature an importance value for a particular prediction」；SHAP 官方文件以 Shapley 值說明如何把模型輸出公平分配到各特徵。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型在訓練過程中，各特徵對損失函數收」，但請注意：SHAP 解釋的是已訓練模型的預測結果，不是訓練動態；Shapley 值分配的是模型輸出，不是損失函數收斂速度。", "B": "你會選 (B) 通常是看到「依據特徵對模型整體準確率的影響」，但請注意：SHAP 可計算特徵重要性並排序，但它是解釋方法，不是特徵選擇器，不會「自動篩除」變數；且核心資訊是單筆預測的貢獻分配，不限於整體準確率。", "D": "你會選 (D) 通常是看到「透過調整特徵權重，使模型在推論階段降」，但請注意：SHAP 不修改模型權重，也不加速推論；相反的，估計 Shapley 值本身需要額外取樣／計算成本。把「解釋」誤當成「模型壓縮／效能優化」。"}, "correct_why": "Lundberg 與 Lee（NeurIPS 2017）摘要明確：「SHAP assigns each feature an importance value for a particular prediction」；SHAP 官方文件以 Shapley 值說明如何把模型輸出公平分配到各特徵。", "correct_keywords": ["SHAP", "Shapley value", "合作賽局", "單一預測"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：SHAP 不修改模型權重，也不加速推論，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：SHAP 可計算特徵重要性並排序，但它是解釋方法，不是特徵選擇器，不會「自動篩除」變數，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：SHAP 解釋的是已訓練模型的預測結果，不是訓練動態，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (D) 才能真正落實「SHAP」：Lundberg 與 Lee（NeurIPS 2017）摘要明確。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "SHAP ↔ Shapley value"}, {"name": "正解結論", "expr": "(C) 在單一預測結果中，各輸入特徵對最終輸出所產生的貢獻分配"}], "steps": [{"title": "抓出題幹條件與目標", "math": "SHAP（SHapley Additive exPlanations）值常用於分析機器學習模型的輸出行為", "note": "關鍵線索：SHAP / Shapley value / 合作賽局 / 單一預測"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "Lundberg 與 Lee（NeurIPS 2017）摘要明確：「SHAP assigns each feature an importance value for a particular prediction」；SHAP 官方文件以 Shapley 值說明如何把模型輸出公平分配到各特徵。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

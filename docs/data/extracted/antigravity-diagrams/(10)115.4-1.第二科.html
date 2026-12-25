@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>僅透過增加檢索文件數量改善效能；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>僅透過增加檢索文件數量改善效能</mark></div>
             <div class="elim-why">增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反向。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>停用生成模型以避免延遲問題；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>停用生成模型以避免延遲問題</mark></div>
             <div class="elim-why">停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;知識蒸餾代表論文&#x27;, &#x27;Geoffrey Hinton, Oriol Vinyals, Jeff Dean,《Distilli</div>
+        <div>看到「維持品質、降低推論成本／延遲、小模型學大模型」→ 首選 Knowledge Distillation</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 10 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使小型模型學習大型模型行為，以降低推論成本</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：知識蒸餾（Knowledge Distillation）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 teacher／student model</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「模型壓縮」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 10 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">使小型模型學習大型模型行為，以降低推論成本</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：知識蒸餾</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 teacher／studen</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「模型壓縮」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>將檢索資料轉換為結構化規則以取代模型；</td>
+          <td>將檢索資料轉換為結構化規則以取代模型</td>
           <td class="col-diff">這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。</td>
           <td>知識蒸餾（Knowledge Distillation）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>僅透過增加檢索文件數量改善效能；</td>
-          <td class="col-diff">增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反</td>
+          <td>僅透過增加檢索文件數量改善效能</td>
+          <td class="col-diff">增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本</td>
           <td>知識蒸餾（Knowledge Distillation）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>停用生成模型以避免延遲問題；</td>
+          <td>停用生成模型以避免延遲問題</td>
           <td class="col-diff">停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。</td>
           <td>知識蒸餾（Knowledge Distillation）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業建置檢索增強生成（Retrieval-augmented generation, RAG）系統支援內部知識查詢。隨著使用量提升，團隊發現模型回覆…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「知識蒸餾」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將檢索資料轉換為結構化規則以取代模型；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「僅透過增加檢索文件數量改善效能」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">僅透過增加檢索文件數量改善效能；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「知識蒸餾」原則：使小型模型學習大型模型行為，以降低推論成本</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">停用生成模型以避免延遲問題；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「將檢索資料轉換為結構化規則以取代模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">使小型模型學習大型模型行為，以降低推論成本</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「停用生成模型以避免延遲問題」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 10 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 3 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">https://arxiv.org/abs/1503.02531</a></li>
+<li><a href="https://www.ibm.com/think/topics/knowledge-distillation" target="_blank" rel="noopener">https://www.ibm.com/think/topics/knowledge-distillation</a></li>
+<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「將檢索資料轉換為結構化規則以取代模型…」，但請注意：這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。", "B": "你會選 (B) 通常是看到「僅透過增加檢索文件數量改善效能；…」，但請注意：增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反向。", "C": "你會選 (C) 通常是看到「停用生成模型以避免延遲問題；…」，但請注意：停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。"}, "correct_why": "Hinton、Vinyals、Dean（2015）提出蒸餾：讓小型 student 模型學習大型 teacher 模型的輸出分布（soft targets），在盡量保有品質的情況下得到更適合部署的小模型；IBM 亦明確指出 KD 的目的就是模型壓縮、知識轉移與降低推論資源需求。", "correct_keywords": ["知識蒸餾（Knowledge Distillation）", "teacher／student model", "模型壓縮", "soft targets"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 10 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使小型模型學習大型模型行為，以降低推論成本</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：知識蒸餾（Knowledge Distillation）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 teacher／student model</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「模型壓縮」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將檢索資料轉換為結構化規則以取代模型；", "key_diff": "這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "僅透過增加檢索文件數量改善效能；", "key_diff": "增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "停用生成模型以避免延遲問題；", "key_diff": "停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "使小型模型學習大型模型行為，以降低推論成本", "key_diff": "精準符合題幹條件", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「將檢索資料轉換為結構化規則以取代模型」，但請注意：這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。", "B": "你會選 (B) 通常是看到「僅透過增加檢索文件數量改善效能」，但請注意：增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反向。", "C": "你會選 (C) 通常是看到「停用生成模型以避免延遲問題」，但請注意：停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。"}, "correct_why": "Hinton、Vinyals、Dean（2015）提出蒸餾：讓小型 student 模型學習大型 teacher 模型的輸出分布（soft targets），在盡量保有品質的情況下得到更適合部署的小模型；IBM 亦明確指出 KD 的目的就是模型壓縮、知識轉移與降低推論資源需求。", "correct_keywords": ["知識蒸餾（Knowledge Distillation）", "teacher／student model", "模型壓縮", "soft targets"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本；與「降低推論延遲與運算成本」反向。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「知識蒸餾」：Hinton、Vinyals。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 10 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">使小型模型學習大型模型行為，以降低推論成本</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：知識蒸餾</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 teacher／studen</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「模型壓縮」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將檢索資料轉換為結構化規則以取代模型", "key_diff": "這是把生成式檢索改成規則系統，不是知識蒸餾；且「取代模型」無法保證維持原本回覆品質。", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "僅透過增加檢索文件數量改善效能", "key_diff": "增加文件只會讓檢索與 prompt 更長，通常增加延遲與成本", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "停用生成模型以避免延遲問題", "key_diff": "停用模型直接破壞 RAG 的生成能力，違反「維持回覆品質」的前提。", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "使小型模型學習大型模型行為，以降低推論成本", "key_diff": "精準符合題幹條件", "scenario": "知識蒸餾（Knowledge Distillation）", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

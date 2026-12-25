@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>卷積神經網路（Convolution</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>卷積神經網路</mark></div>
             <div class="elim-why">卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>自編碼器（Autoencoder, </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>自編碼器</mark></div>
             <div class="elim-why">自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期記憶問題。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>全連接神經網路（Fully Conn</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>全連接神經網路</mark></div>
             <div class="elim-why">全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;LSTM 原始論文&#x27;, &#x27;Hochreiter &amp; Schmidhuber, *Long Short-Term Memory*</div>
+        <div>看到「序列、時間、前後文、早期資訊難保留」→ LSTM／GRU 類；本題選項中只有 LSTM</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 33 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">長短期記憶網路（Long Short-Term </text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：RNN</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 長期依賴</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「梯度消失」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 33 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">長短期記憶網路</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：RNN</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 長期依賴</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「梯度消失」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,28 +325,28 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>卷積神經網路（Convolutional Neural Network, CNN），利用卷積</td>
+          <td>卷積神經網路（Convolutional Neural Network, CNN）</td>
           <td class="col-diff">卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。</td>
           <td>RNN</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>自編碼器（Autoencoder, AE），先進行資料壓縮再重建；</td>
-          <td class="col-diff">自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期</td>
+          <td>自編碼器（Autoencoder, AE），先進行資料壓縮再重建</td>
+          <td class="col-diff">自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE）</td>
           <td>RNN</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>全連接神經網路（Fully Connected Neural Network, FCNN），</td>
+          <td>全連接神經網路（Fully Connected Neural Network, FCNN）</td>
           <td class="col-diff">全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。</td>
           <td>RNN</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>長短期記憶網路（Long Short-Term Memory, LSTM），改善RNN的長期</td>
+          <td>長短期記憶網路（Long Short-Term Memory, LSTM）</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>RNN</td>
           <td class="col-rule">保留選用</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公車系統想預測各站點的到站時間，需要考慮歷史班次資料、即時路況、天氣等因素。由於路況變化複雜，傳統循環神經網路（Recurrent Neural N…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「RNN」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">卷積神經網路（Convolutional Neural Network, CNN），利用卷積層捕捉局部特徵；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「全連接神經網路」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">自編碼器（Autoencoder, AE），先進行資料壓縮再重建；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「RNN」原則：長短期記憶網路</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">全連接神經網路（Fully Connected Neural Network, FCNN），增加隱藏層數量；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「自編碼器（Autoencoder, AE）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">長短期記憶網路（Long Short-Term Memory, LSTM），改善RNN的長期記憶問題</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「卷積神經網路」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 33 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/" target="_blank" rel="noopener">https://colah.github.io/posts/2015-08-Understanding-LSTMs/</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/nlp/sequence_models_tutorial.html" target="_blank" rel="noopener">https://docs.pytorch.org/tutorials/beginner/nlp/sequence_models_tutorial.html</a></li>
+<li><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「卷積神經網路（Convolution…」，但請注意：卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。", "B": "你會選 (B) 通常是看到「自編碼器（Autoencoder, …」，但請注意：自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期記憶問題。", "C": "你會選 (C) 通常是看到「全連接神經網路（Fully Conn…」，但請注意：全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。"}, "correct_why": "Olah（2015）說明 LSTM 是「特殊的一種 RNN，能學習長期依賴」，由 Hochreiter 與 Schmidhuber（1997）提出，以 cell state 與遺忘／輸入／輸出閘讓資訊長期流動；PyTorch 官方教程亦以 LSTM 作為序列模型中處理長期依賴的代表。", "correct_keywords": ["RNN", "長期依賴", "梯度消失", "LSTM"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 33 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">長短期記憶網路（Long Short-Term </text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：RNN</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 長期依賴</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「梯度消失」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "卷積神經網路（Convolutional Neural Network, CNN），利用卷積", "key_diff": "卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "自編碼器（Autoencoder, AE），先進行資料壓縮再重建；", "key_diff": "自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "全連接神經網路（Fully Connected Neural Network, FCNN），", "key_diff": "全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "長短期記憶網路（Long Short-Term Memory, LSTM），改善RNN的長期", "key_diff": "精準符合題幹條件", "scenario": "RNN", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「卷積神經網路」，但請注意：卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。", "B": "你會選 (B) 通常是看到「自編碼器」，但請注意：自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），不解決 RNN 的長期記憶問題。", "C": "你會選 (C) 通常是看到「全連接神經網路」，但請注意：全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。"}, "correct_why": "Olah（2015）說明 LSTM 是「特殊的一種 RNN，能學習長期依賴」，由 Hochreiter 與 Schmidhuber（1997）提出，以 cell state 與遺忘／輸入／輸出閘讓資訊長期流動；PyTorch 官方教程亦以 LSTM 作為序列模型中處理長期依賴的代表。", "correct_keywords": ["RNN", "長期依賴", "梯度消失", "LSTM"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE），在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「RNN」：Olah（2015）說明 LSTM 是「特殊的一種 RNN，能學習長期依賴」。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 33 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">長短期記憶網路</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：RNN</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 長期依賴</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「梯度消失」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "卷積神經網路（Convolutional Neural Network, CNN）", "key_diff": "卷積擅長影像的空間局部性與參數共享，不是為序列長期依賴設計；本題瓶頸是時間跨度大的資訊保留。", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "自編碼器（Autoencoder, AE），先進行資料壓縮再重建", "key_diff": "自編碼器用於表徵學習、降維或重建式異常偵測（如第 22 題 VAE）", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "全連接神經網路（Fully Connected Neural Network, FCNN）", "key_diff": "全連接網路不具時間狀態或門控機制；單純加深不會保留早期序列資訊，反而可能更難訓練。", "scenario": "RNN", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "長短期記憶網路（Long Short-Term Memory, LSTM）", "key_diff": "精準符合題幹條件", "scenario": "RNN", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

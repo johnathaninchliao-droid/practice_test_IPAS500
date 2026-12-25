@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>PDP無法顯示模型的預測準確率；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>PDP無法顯示模型的預測準確率</mark></div>
             <div class="elim-why">這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本情境的限制重點。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>PDP僅能反映模型輸出結果，無法提供</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>PDP僅能反映模型輸出結果</mark></div>
             <div class="elim-why">說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar 的文件／專書都以 PDP 呈現特徵影響趨勢。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>PDP僅能用於單一特徵分析，無法同時</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>PDP僅能用於單一特徵分析</mark></div>
             <div class="elim-why">PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;PDP 官方定義&#x27;, &#x27;scikit-learn, *Partial Dependence Plots*（官方文件，查核 20</div>
+        <div>看到 PDP → 立刻貼上「global／average」標籤；問「這筆為什麼」時改找 ICE、LIME、SHAP</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 31 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">PDP僅呈現整體趨勢，無法判斷單一批次的原因</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：PDP</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 partial dependence</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「global／aggregate 平均效果」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 31 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">PDP僅呈現整體趨勢，無法判斷單一批次的原因</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：PDP</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 partial depend</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「global／aggrega」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>PDP無法顯示模型的預測準確率；</td>
-          <td class="col-diff">這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本</td>
+          <td>PDP無法顯示模型的預測準確率</td>
+          <td class="col-diff">這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」</td>
           <td>PDP</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊；</td>
-          <td class="col-diff">說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar </td>
+          <td>PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊</td>
+          <td class="col-diff">說反了。PDP 正是在顯示特徵對預測的邊際影響</td>
           <td>PDP</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響；</td>
+          <td>PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響</td>
           <td class="col-diff">PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。</td>
           <td>PDP</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某製造業AI品質預測模型採用部分依賴圖（Partial Dependence Plots, PDP）分析特徵影響效果。資料科學家希望了解「溫度特徵」對…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「PDP」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">PDP無法顯示模型的預測準確率；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「PDP」原則：PDP僅呈現整體趨勢，無法判斷單一批次的原因</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「PDP無法顯示模型的預測準確率」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">PDP僅呈現整體趨勢，無法判斷單一批次的原因</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 31 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/partial_dependence.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/partial_dependence.html</a></li>
+<li><a href="https://christophm.github.io/interpretable-ml-book/pdp.html" target="_blank" rel="noopener">https://christophm.github.io/interpretable-ml-book/pdp.html</a></li>
+<li><a href="https://christophm.github.io/interpretable-ml-book/ice.html" target="_blank" rel="noopener">https://christophm.github.io/interpretable-ml-book/ice.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「PDP無法顯示模型的預測準確率；…」，但請注意：這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本情境的限制重點。", "B": "你會選 (B) 通常是看到「PDP僅能反映模型輸出結果，無法提供…」，但請注意：說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar 的文件／專書都以 PDP 呈現特徵影響趨勢。", "C": "你會選 (C) 通常是看到「PDP僅能用於單一特徵分析，無法同時…」，但請注意：PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。"}, "correct_why": "PDP 是對所有樣本取平均後的 global 曲線；若要個別實例要看 ICE，若要歸因要看 LIME／SHAP。Molnar 專書明確指出 PDP 不適合要看單一實例的情境。", "correct_keywords": ["PDP", "partial dependence", "global／aggregate 平均效果", "ICE（單實例）"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本情境的限制重點。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 31 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">PDP僅呈現整體趨勢，無法判斷單一批次的原因</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：PDP</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 partial dependence</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「global／aggregate 平均效果」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "PDP無法顯示模型的預測準確率；", "key_diff": "這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊；", "key_diff": "說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar ", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響；", "key_diff": "PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "PDP僅呈現整體趨勢，無法判斷單一批次的原因", "key_diff": "精準符合題幹條件", "scenario": "PDP", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「PDP無法顯示模型的預測準確率」，但請注意：這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」；不是本情境的限制重點。", "B": "你會選 (B) 通常是看到「PDP僅能反映模型輸出結果」，但請注意：說反了。PDP 正是在顯示特徵對預測的邊際影響；scikit-learn 與 Molnar 的文件／專書都以 PDP 呈現特徵影響趨勢。", "C": "你會選 (C) 通常是看到「PDP僅能用於單一特徵分析」，但請注意：PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。"}, "correct_why": "PDP 是對所有樣本取平均後的 global 曲線；若要個別實例要看 ICE，若要歸因要看 LIME／SHAP。Molnar 專書明確指出 PDP 不適合要看單一實例的情境。", "correct_keywords": ["PDP", "partial dependence", "global／aggregate 平均效果", "ICE（單實例）"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：說反了。PDP 正是在顯示特徵對預測的邊際影響，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (A) 才能真正落實「PDP」：PDP 是對所有樣本取平均後的 global 曲線。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 31 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">PDP僅呈現整體趨勢，無法判斷單一批次的原因</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：PDP</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 partial depend</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「global／aggrega」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "PDP無法顯示模型的預測準確率", "key_diff": "這雖是事實（PDP 不是評估指標），但完全沒有回答題目問的「能不能判斷單一批次原因」", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "PDP僅能反映模型輸出結果，無法提供任何特徵影響的資訊", "key_diff": "說反了。PDP 正是在顯示特徵對預測的邊際影響", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "PDP僅能用於單一特徵分析，無法同時考慮多個特徵的影響", "key_diff": "PDP 支援兩個特徵的交互圖（二維 PDP）；限制不在「只能一個特徵」。", "scenario": "PDP", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "PDP僅呈現整體趨勢，無法判斷單一批次的原因", "key_diff": "精準符合題幹條件", "scenario": "PDP", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

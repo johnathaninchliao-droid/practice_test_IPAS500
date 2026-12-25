@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>精確率（Precision）；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>精確率（Precision）</mark></div>
             <div class="elim-why">Precision = TP/(TP+FP) = 80/(80+20) = 80%，衡量「報出來的是否真的有害蟲」。較高 Precision 代表誤判少，但題幹強調的是「漏檢」風險；若只追求 Precision，系統傾向保守不報，反而增加漏檢。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>準確率（Accuracy）；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>準確率（Accuracy）</mark></div>
             <div class="elim-why">Accuracy = (TP+TN)/全部樣本，會被大量正常葉片主導。本題 1000 張影像中多數為正常葉片，即使漏掉全部害蟲，Accuracy 仍可能很高，因此不適合作為關鍵任務的首選指標。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Recall 定義與 sensitivity 別名&#x27;, &#x27;Wikipedia — Precision and recall（查</div>
+        <div>先問「哪種錯誤代價較高？」：漏掉病蟲／腫瘤／詐騙 → 顧 Recall</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>召回率／敏感度（Recall／sensitivity） ↔ 漏檢（false negative）代價高</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 召回率（Recall）；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>召回率／敏感度（Recall／sensitivity） ↔ 漏檢（false negative）代價高</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 召回率（Recall）</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲，但誤判了20張</div>
+            <div class="step-math">某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：召回率／敏感度（Recall／sensitivity） / 漏檢（false negative）代價高 / 精確率（false positive） / 準確率</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲，但誤判了20張正常葉片為有害蟲，同…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「召回率／敏感度」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">召回率（Recall）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「精確率（Precision）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">精確率（Precision）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「召回率／敏感度」原則：召回率（Recall）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">準確率（Accuracy）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「準確率（Accuracy）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">F1分數（F1-Score）</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「F1分數（F1-Score）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 19 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Precision_and_recall" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Precision_and_recall</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/model_evaluation.html</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「精確率（Precision）；…」，但請注意：Precision = TP/(TP+FP) = 80/(80+20) = 80%，衡量「報出來的是否真的有害蟲」。較高 Precision 代表誤判少，但題幹強調的是「漏檢」風險；若只追求 Precision，系統傾向保守不報，反而增加漏檢。", "C": "你會選 (C) 通常是看到「準確率（Accuracy）；…」，但請注意：Accuracy = (TP+TN)/全部樣本，會被大量正常葉片主導。本題 1000 張影像中多數為正常葉片，即使漏掉全部害蟲，Accuracy 仍可能很高，因此不適合作為關鍵任務的首選指標。", "D": "你會選 (D) 通常是看到「F1分數（F1-Score）…」，但請注意：F1 是 Precision 與 Recall 的調和平均，兩者權重相同；本題明確要求「最需要優先關注」單一指標，且任務代價偏重漏檢，故不選兼顧型指標。本題 F1 = 2×0.80×0.8889/(0.80+0.8889) ≈ 84.2%，低於 Recall。"}, "correct_why": "Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」，即 TP/(TP+FN)；scikit-learn 也說 recall 是「找出所有正樣本的能力」。害蟲防治若漏檢，蟲害會擴散，故關鍵任務應優先壓低假陰性、提高 Recall。本題 TP=80、FN=10，Recall = 80/(80+10) = 80/90 ≈ 88.9%。", "correct_keywords": ["召回率／敏感度（Recall／sensitivity）", "漏檢（false negative）代價高", "精確率（false positive）", "準確率"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「Precision = TP/(TP+FP) = 80/(80+20) = 80%，衡量「報出來的是否真的有害蟲」。較高 Precision 代表誤判少，但題幹強調的是「漏檢」風險；若只追求 Precision，系統傾向保守不報，反而增加漏檢。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "召回率／敏感度（Recall／sensitivity） ↔ 漏檢（false negative）代價高"}, {"name": "正解結論", "expr": "(A) 召回率（Recall）；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲，但誤判了20張", "note": "關鍵線索：召回率／敏感度（Recall／sensitivity） / 漏檢（false negative）代價高 / 精確率（false positive） / 準確率"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」，即 TP/(TP+FN)；scikit-learn 也說 recall 是「找出所有正樣本的能力」。害蟲防治若漏檢，蟲害會擴散，故關鍵任務應優先壓低假陰性、提高 Recall。本題 TP=80、FN=10，Recall = 80/(80+10) = 80/90 ≈ 88.9%。"}], "threshold_sim": true}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「精確率（Precision）」，但請注意：Precision = TP/(TP+FP) = 80/(80+20) = 80%，衡量「報出來的是否真的有害蟲」。較高 Precision 代表誤判少，但題幹強調的是「漏檢」風險；若只追求 Precision，系統傾向保守不報，反而增加漏檢。", "C": "你會選 (C) 通常是看到「準確率（Accuracy）」，但請注意：Accuracy = (TP+TN)/全部樣本，會被大量正常葉片主導。本題 1000 張影像中多數為正常葉片，即使漏掉全部害蟲，Accuracy 仍可能很高，因此不適合作為關鍵任務的首選指標。", "D": "你會選 (D) 通常是看到「F1分數（F1-Score）」，但請注意：F1 是 Precision 與 Recall 的調和平均，兩者權重相同；本題明確要求「最需要優先關注」單一指標，且任務代價偏重漏檢，故不選兼顧型指標。本題 F1 = 2×0.80×0.8889/(0.80+0.8889) ≈ 84.2%，低於 Recall。"}, "correct_why": "Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」，即 TP/(TP+FN)；scikit-learn 也說 recall 是「找出所有正樣本的能力」。害蟲防治若漏檢，蟲害會擴散，故關鍵任務應優先壓低假陰性、提高 Recall。本題 TP=80、FN=10，Recall = 80/(80+10) = 80/90 ≈ 88.9%。", "correct_keywords": ["召回率／敏感度（Recall／sensitivity）", "漏檢（false negative）代價高", "精確率（false positive）", "準確率"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Precision = TP/(TP+FP) = 80/(80+20) = 80%，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Accuracy = (TP+TN)/全部樣本，會被大量正常葉片主導，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：F1 是 Precision 與 Recall 的調和平均，兩者權重相同，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「召回率／敏感度」：Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "召回率／敏感度（Recall／sensitivity） ↔ 漏檢（false negative）代價高"}, {"name": "正解結論", "expr": "(A) 召回率（Recall）"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某溫室農場開發AI系統自動識別作物葉片上的害蟲種類，測試結果顯示：在1000張測試影像中，系統正確識別出80隻害蟲", "note": "關鍵線索：召回率／敏感度（Recall／sensitivity） / 漏檢（false negative）代價高 / 精確率（false positive） / 準確率"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "Wikipedia 定義 Recall（又稱 sensitivity）為「所有相關實例中被成功檢出的比例」，即 TP/(TP+FN)；scikit-learn 也說 recall 是「找出所有正樣本的能力」。害蟲防治若漏檢，蟲害會擴散，故關鍵任務應優先壓低假陰性、提高 Recall。本題 TP=80、FN=10，Recall = 80/(80+10) = 80/90 ≈ 88.9%。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

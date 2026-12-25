@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>以整體正確率已提高作為主要依據，確認</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>以整體正確率已提高作為主要依據</mark></div>
             <div class="elim-why">整體 90% 掩蓋高風險任務（退款/帳務）per-slice 表現。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加一般商品詢問的測試數量，以提高整</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加一般商品詢問的測試數量</mark></div>
             <div class="elim-why">加量一般類→更壓低整體比例，掩蓋風險。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將所有任務的測試資料調整為相同數量，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將所有任務的測試資料調整為相同數量</mark></div>
             <div class="elim-why">平均掩蓋風險+使用頻率；非依實際使用。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Model evaluation&#x27;, &#x27;scikit-learn model evaluation；整體 vs 分片&#x27;, &#x27;指</div>
+        <div>上線決策看 per-task/per-slice+重要/高風險錯誤+實際使用頻率；不只看整體 accuracy</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>model evaluation ↔ 整體正確率</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>model evaluation ↔ 整體正確率</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大。若要判斷新</div>
+            <div class="step-math">某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：model evaluation / 整體正確率 / per-task / per-slice</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大。若要判斷新版模型是否適合正式上…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「model evaluation」的概念移轉到大型電商平台的「商品個人化推薦與智能客服系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">以整體正確率已提高作為主要依據，確認新版模型達到原定門檻即可上線；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「以整體正確率已提高作為主要依據」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">增加一般商品詢問的測試數量，以提高整體評估結果的統計穩定程度；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「增加一般商品詢問的測試數量」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「將所有任務的測試資料調整為相同數量」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">將所有任務的測試資料調整為相同數量，再以平均正確率決定是否上線</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「model evaluation」原則：分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 49 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/model_evaluation.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html</a></li>
+<li><a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">https://arxiv.org/abs/1810.03993</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「以整體正確率已提高作為主要依據，確認…」，但請注意：整體 90% 掩蓋高風險任務（退款/帳務）per-slice 表現。", "B": "你會選 (B) 通常是看到「增加一般商品詢問的測試數量，以提高整…」，但請注意：加量一般類→更壓低整體比例，掩蓋風險。", "D": "你會選 (D) 通常是看到「將所有任務的測試資料調整為相同數量，…」，但請注意：平均掩蓋風險+使用頻率；非依實際使用。"}, "correct_why": "per-task+重要錯誤+使用頻率/風險；再評估整體。", "correct_keywords": ["model evaluation", "整體正確率", "per-task", "per-slice"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「整體 90% 掩蓋高風險任務（退款/帳務）per-slice 表現。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "model evaluation ↔ 整體正確率"}, {"name": "正解結論", "expr": "(C) 分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大。若要判斷新", "note": "關鍵線索：model evaluation / 整體正確率 / per-task / per-slice"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "per-task+重要錯誤+使用頻率/風險；再評估整體。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「以整體正確率已提高作為主要依據」，但請注意：整體 90% 掩蓋高風險任務（退款/帳務）per-slice 表現。", "B": "你會選 (B) 通常是看到「增加一般商品詢問的測試數量」，但請注意：加量一般類→更壓低整體比例，掩蓋風險。", "D": "你會選 (D) 通常是看到「將所有任務的測試資料調整為相同數量」，但請注意：平均掩蓋風險+使用頻率；非依實際使用。"}, "correct_why": "per-task+重要錯誤+使用頻率/風險；再評估整體。", "correct_keywords": ["model evaluation", "整體正確率", "per-task", "per-slice"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：整體 90% 掩蓋高風險任務（退款/帳務）per-slice 表現。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：加量一般類→更壓低整體比例，掩蓋風險。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：平均掩蓋風險+使用頻率；非依實際使用。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (D) 才能真正落實「model evaluation」：per-task+重要錯誤+使用頻率/風險；再評估整體。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "model evaluation ↔ 整體正確率"}, {"name": "正解結論", "expr": "(C) 分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某客服模型更新後，整體回答正確率由86%提升至90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大", "note": "關鍵線索：model evaluation / 整體正確率 / per-task / per-slice"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "per-task+重要錯誤+使用頻率/風險；再評估整體。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

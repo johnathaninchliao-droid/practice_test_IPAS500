@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型參數增加會線性提升效能，且即使訓</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型參數增加會線性提升效能</mark></div>
             <div class="elim-why">參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>參數越多模型推理越快，因為每層可以並</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>參數越多模型推理越快</mark></div>
             <div class="elim-why">參數越多不等於推理越快；計算/記憶體負擔通常增加，非「每層並行更多參數」就更快。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加參數量不影響記憶體使用，只會影響</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加參數量不影響記憶體使用</mark></div>
             <div class="elim-why">增加參數量會增加記憶體使用，也影響計算，非「不影響記憶體」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Scaling Laws Kaplan et al 2020 arXiv:2001.08361&#x27;, &#x27;https://arxi</div>
+        <div>參數↑→表達/效能↑但需資料、非線性、記憶體↑、非更快</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Scaling Laws ↔ 表達能力</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 較大的參數量能提升模型的表達能力與預測效能，但需足夠訓練資料支持</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Scaling Laws ↔ 表達能力</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 較大的參數量能提升模型的表達能力與預測效能</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在保持GPT-OSS模型架構不變的前提下，如果將模型參數量從20億提升至120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Scaling Laws」的概念移轉到智慧醫療院所的「病患檢驗與影像輔助判讀系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型參數增加會線性提升效能，且即使訓練資料不變也不會遇到瓶頸；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「模型參數增加會線性提升效能」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">參數越多模型推理越快，因為每層可以並行計算更多參數；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Scaling Laws」原則：較大的參數量能提升模型的表達能力與預測效能，但需足夠訓練資料支持</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">較大的參數量能提升模型的表達能力與預測效能，但需足夠訓練資料支持；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「增加參數量不影響記憶體使用，只會影響計算速度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">增加參數量不影響記憶體使用，只會影響計算速度</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「參數越多模型推理越快，因為每層可以並行計算更多參數」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 24 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">https://arxiv.org/abs/2001.08361</a></li>
+<li><a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-oss/</a></li>
+<li><a href="https://arxiv.org/abs/2508.10925" target="_blank" rel="noopener">https://arxiv.org/abs/2508.10925</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型參數增加會線性提升效能，且即使訓…」，但請注意：參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。", "B": "你會選 (B) 通常是看到「參數越多模型推理越快，因為每層可以並…」，但請注意：參數越多不等於推理越快；計算/記憶體負擔通常增加，非「每層並行更多參數」就更快。", "D": "你會選 (D) 通常是看到「增加參數量不影響記憶體使用，只會影響…」，但請注意：增加參數量會增加記憶體使用，也影響計算，非「不影響記憶體」。"}, "correct_why": "較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。", "correct_keywords": ["Scaling Laws", "表達能力", "訓練資料", "非線性"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Scaling Laws ↔ 表達能力"}, {"name": "正解結論", "expr": "(C) 較大的參數量能提升模型的表達能力與預測效能，但需足夠訓練資料支持"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在保持GPT-OSS模型架構不變的前提下，如果將模型參數量從20億提升至120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？", "note": "關鍵線索：Scaling Laws / 表達能力 / 訓練資料 / 非線性"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型參數增加會線性提升效能」，但請注意：參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。", "B": "你會選 (B) 通常是看到「參數越多模型推理越快」，但請注意：參數越多不等於推理越快；計算/記憶體負擔通常增加，非「每層並行更多參數」就更快。", "D": "你會選 (D) 通常是看到「增加參數量不影響記憶體使用」，但請注意：增加參數量會增加記憶體使用，也影響計算，非「不影響記憶體」。"}, "correct_why": "較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。", "correct_keywords": ["Scaling Laws", "表達能力", "訓練資料", "非線性"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：參數增加非線性提升，且訓練資料不變仍會瓶頸(訓練不足/過擬合)；題目其實設訓練資料充足。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：增加參數量會增加記憶體使用，也影響計算，非「不影響記憶體」。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：參數越多不等於推理越快；計算/記憶體負擔通常增加，非「每層並行更多參數」就更快。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (B) 才能真正落實「Scaling Laws」：較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Scaling Laws ↔ 表達能力"}, {"name": "正解結論", "expr": "(C) 較大的參數量能提升模型的表達能力與預測效能"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在保持GPT-OSS模型架構不變的前提下，如果將模型參數量從20億提升至120億，並假設有足夠的訓練資料支撐，下列敘述何者最正確？", "note": "關鍵線索：Scaling Laws / 表達能力 / 訓練資料 / 非線性"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "較大參數量提升表達能力與預測效能，但需足夠訓練資料支持；符合 Scaling Laws 的非線性、需資料配比。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

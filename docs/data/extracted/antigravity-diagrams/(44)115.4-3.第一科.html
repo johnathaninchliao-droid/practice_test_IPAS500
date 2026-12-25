@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>經過量化處理後的模型，在執行時必須即</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>經過量化處理後的模型</mark></div>
             <div class="elim-why">量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;邊緣最佳化&#x27;, &#x27;Google AI Edge《LiteRT Model optimization》（查核 2026-11-2</div>
+        <div>看到「量化 quantization／INT8／定點數」→ 想到精度降低、體積變小、推論更快</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某軟體公司計劃開發一款手機App，需要在沒有網路的環境下，也能在手機本機端（邊緣裝置）執行微型大語言模型來提供即時語音翻譯服務。考量到行動裝置的記憶體…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「降低精度換取體積／記憶體／延遲」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">經過量化處理後的模型，在執行時必須即時連回雲端伺服器進行校正，否則手機端將無法獨立運作；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「降低精度換取體積／記憶體／延遲」原則：能大幅減少模型檔案體積與記憶體佔用量，並加速本機推論回應</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">能在完全不影響模型原本輸出品質的前提下壓縮模型體積，並降低記憶體需求；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「經過量化處理後的模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">模型量化後會自動在邊緣裝置上動態增加參數數量，藉此彌補因為精度降低所帶來的能力損失；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「能在完全不影響模型原本輸出品質的前提下壓縮模型體積」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">能大幅減少模型檔案體積與記憶體佔用量，並加速本機推論回應，但模型輸出品質可能會受到輕微影響</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「模型量化後會自動在邊緣裝置上動態增加參數數量」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 44 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://ai.google.dev/edge/litert/models/model_optimization" target="_blank" rel="noopener">https://ai.google.dev/edge/litert/models/model_optimization</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Quantization_(signal_processing)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Quantization_(signal_processing)</a></li>
+<li><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「經過量化處理後的模型，在執行時必須即…」，但請注意：量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。", "B": "你會選 (B) 通常是看到「能在完全不影響模型原本輸出品質的前提…」，但請注意：Google LiteRT 文件指出最佳化可能「以少量準確度為代價」；Wikipedia 亦說明量化會引入精度損失（distortion）。", "C": "你會選 (C) 通常是看到「模型量化後會自動在邊緣裝置上動態增加…」，但請注意：量化是降低數值精度以縮小模型，不會增加參數數量；此說法與量化方向相反。"}, "correct_why": "LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。", "correct_keywords": ["降低精度換取體積／記憶體／延遲", "可能輕微影響準確度", "本機推論；對照關鍵字：必須連雲端", "完全無損"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "經過量化處理後的模型，在執行時必須即時連回雲端伺服器進行校正，否則手機端將無法獨立運作；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。", "exam_phrase": "能大幅減少模型檔案體積與記憶體佔用量，並加速本機推論回應，但模型輸出品質可能會受到輕微影響"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "模型量化後會自動在邊緣裝置上動態增加參數數量，藉此彌補因為精度降低所帶來的能力損失；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「經過量化處理後的模型」，但請注意：量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。", "B": "你會選 (B) 通常是看到「能在完全不影響模型原本輸出品質的前提」，但請注意：Google LiteRT 文件指出最佳化可能「以少量準確度為代價」；Wikipedia 亦說明量化會引入精度損失（distortion）。", "C": "你會選 (C) 通常是看到「模型量化後會自動在邊緣裝置上動態增加」，但請注意：量化是降低數值精度以縮小模型，不會增加參數數量；此說法與量化方向相反。"}, "correct_why": "LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。", "correct_keywords": ["降低精度換取體積／記憶體／延遲", "可能輕微影響準確度", "本機推論；對照關鍵字：必須連雲端", "完全無損"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：量化正是為了讓模型在邊緣裝置獨立執行；需連雲端就失去離線應用的意義。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Google LiteRT 文件指出最佳化可能「以少量準確度為代價」，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：量化是降低數值精度以縮小模型，不會增加參數數量；此說法與量化方向相反。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「降低精度換取體積／記憶體／延遲」：LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "經過量化處理後的模型，在執行時必須即時連回雲端伺服器進行校正，否則手機端將無法獨立運作"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：LiteRT 文件列出體積縮減、延遲降低，並明確提到可能犧牲一些準確度，與題幹完全吻合。", "exam_phrase": "能大幅減少模型檔案體積與記憶體佔用量，並加速本機推論回應，但模型輸出品質可能會受到輕微影響"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "模型量化後會自動在邊緣裝置上動態增加參數數量，藉此彌補因為精度降低所帶來的能力損失"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>甲為模型過擬合（Overfittin</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>甲為模型過擬合</mark></div>
             <div class="elim-why">過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>甲與乙均屬概念漂移（Concept </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>甲與乙均屬概念漂移</mark></div>
             <div class="elim-why">兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;概念漂移定義&#x27;, &#x27;Wikipedia, *Concept drift*（查核 2026）&#x27;, &#x27;明確說明 input fea</div>
+        <div>資料漂移看 x 的分布是否變；概念漂移看 P(y|x) 或特徵與標籤的關係是否變，即使 x 分布相近</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 48 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">甲為概念漂移（Concept Drift）、乙為</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：concept drift</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 data drift</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「input distribution」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 48 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">甲為概念漂移（Concept Drift）</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：concept drift</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 data drift</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「input distribu」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>甲為資料漂移（Data Drift）、乙為概念漂移（Concept Drift）；</td>
+          <td>甲為資料漂移（Data Drift）、乙為概念漂移（Concept Drift）</td>
           <td class="col-diff">甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。</td>
           <td>concept drift</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>甲為概念漂移（Concept Drift）、乙為資料漂移（Data Drift）；</td>
+          <td>甲為概念漂移（Concept Drift）、乙為資料漂移（Data Drift）</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>concept drift</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>甲為模型過擬合（Overfitting）、乙為資料漂移（Data Drift）；</td>
+          <td>甲為模型過擬合（Overfitting）、乙為資料漂移（Data Drift）</td>
           <td class="col-diff">過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。</td>
           <td>concept drift</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某電商平台建置機器學習模型，用於預測用戶在瀏覽特定商品後的購買機率。模型上線初期表現穩定，但維運團隊在定期審查中發現兩種不同情形：情形甲：模型上線半年…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「concept drift」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">甲為資料漂移（Data Drift）、乙為概念漂移（Concept Drift）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「concept drift」原則：甲為概念漂移（Concept Drift）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">甲為概念漂移（Concept Drift）、乙為資料漂移（Data Drift）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「甲為模型過擬合（Overfitting）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">甲為模型過擬合（Overfitting）、乙為資料漂移（Data Drift）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「甲與乙均屬概念漂移（Concept Drift）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">甲與乙均屬概念漂移（Concept Drift），因為兩者都導致模型預測準確率下降</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「甲為資料漂移（Data Drift）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 48 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Concept_drift" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Concept_drift</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/docs/model-monitoring/overview" target="_blank" rel="noopener">https://cloud.google.com/vertex-ai/docs/model-monitoring/overview</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「甲為資料漂移（Data Drift）…」，但請注意：甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。", "C": "你會選 (C) 通常是看到「甲為模型過擬合（Overfittin…」，但請注意：過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。", "D": "你會選 (D) 通常是看到「甲與乙均屬概念漂移（Concept …」，但請注意：兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。"}, "correct_why": "Wikipedia 定義概念漂移為特徵與標籤關係隨時間改變；Google Vertex AI 定義資料漂移為輸入特徵分布相對基準改變。", "correct_keywords": ["concept drift", "data drift", "input distribution", "feature-label relationship"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 48 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">甲為概念漂移（Concept Drift）、乙為</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：concept drift</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 data drift</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「input distribution」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "甲為資料漂移（Data Drift）、乙為概念漂移（Concept Drift）；", "key_diff": "甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "甲為概念漂移（Concept Drift）、乙為資料漂移（Data Drift）；", "key_diff": "精準符合題幹條件", "scenario": "concept drift", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "甲為模型過擬合（Overfitting）、乙為資料漂移（Data Drift）；", "key_diff": "過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "甲與乙均屬概念漂移（Concept Drift），因為兩者都導致模型預測準確率下降", "key_diff": "兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「甲為資料漂移（Data Drift）」，但請注意：甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。", "C": "你會選 (C) 通常是看到「甲為模型過擬合」，但請注意：過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。", "D": "你會選 (D) 通常是看到「甲與乙均屬概念漂移」，但請注意：兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。"}, "correct_why": "Wikipedia 定義概念漂移為特徵與標籤關係隨時間改變；Google Vertex AI 定義資料漂移為輸入特徵分布相對基準改變。", "correct_keywords": ["concept drift", "data drift", "input distribution", "feature-label relationship"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「concept drift」：Wikipedia 定義概念漂移為特徵與標籤關係隨時間改變。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 48 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">甲為概念漂移（Concept Drift）</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：concept drift</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 data drift</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「input distribu」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "甲為資料漂移（Data Drift）、乙為概念漂移（Concept Drift）", "key_diff": "甲的輸入分布相近而關係改變，應是概念漂移；乙才是資料分布改變。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "甲為概念漂移（Concept Drift）、乙為資料漂移（Data Drift）", "key_diff": "精準符合題幹條件", "scenario": "concept drift", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "甲為模型過擬合（Overfitting）、乙為資料漂移（Data Drift）", "key_diff": "過擬合是訓練時學得太貼訓練樣本；甲是上線後 관계改變，不是過擬合。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "甲與乙均屬概念漂移（Concept Drift），因為兩者都導致模型預測準確率下降", "key_diff": "兩者都會使準確率下降，但原因不同；不能只看準確率下降就同類。", "scenario": "concept drift", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

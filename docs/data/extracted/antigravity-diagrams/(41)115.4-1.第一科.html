@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>透過忽略影響較小的注意力權重，減少模</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>透過忽略影響較小的注意力權重</mark></div>
             <div class="elim-why">這是稀疏／近似注意力的思路；FlashAttention 是 IO-aware 的精確注意力，不靠丟棄較小權重來省計算。代表論文標題即為 *Fast and Memory-Efficient Exact Attention with IO-Awareness*。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>透過增加注意力計算的並行程度，使模型</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>透過增加注意力計算的並行程度</mark></div>
             <div class="elim-why">增加注意力頭數是改變模型架構，不是 FlashAttention 的核心效益。FlashAttention-2 確實改善了 work partitioning／並行安排，但目的是更充分利用 GPU 資源，而不是「讓模型可同時處理更多頭部」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;FlashAttention／IO-aware／exact attention&#x27;, &#x27;Dao, Fu, Ermon, Lesk</div>
+        <div>題目出現「FlashAttention／長序列／記憶體瓶頸／中間結果／IO-aware／HBM」時</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>FlashAttention ↔ IO-aware</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>FlashAttention ↔ IO-aware</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率。關於F</div>
+            <div class="step-math">在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：FlashAttention / IO-aware / tiling／分塊 / HBM 與 SRAM</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率。關於Flash Atten…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「FlashAttention」的概念移轉到連鎖零售集團的「跨門市需求預測與庫存調度平台」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">透過忽略影響較小的注意力權重，減少模型需要計算的關聯數量，以降低運算成本；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「透過忽略影響較小的注意力權重」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改善速度與資源使用效率；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「透過增加注意力計算的並行程度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">透過增加注意力計算的並行程度，使模型可同時處理更多注意力頭部；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「透過將注意力結果暫存於高速快取記憶體」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">透過將注意力結果暫存於高速快取記憶體，以避免重複計算造成延遲</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「FlashAttention」原則：透過調整注意力計算與資料處理方式，減少中間結果的儲存需求</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 41 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 10 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://proceedings.neurips.cc/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract.html" target="_blank" rel="noopener">https://proceedings.neurips.cc/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract.html</a></li>
+<li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">https://arxiv.org/abs/2205.14135</a></li>
+<li><a href="https://github.com/Dao-AILab/flash-attention" target="_blank" rel="noopener">https://github.com/Dao-AILab/flash-attention</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「透過忽略影響較小的注意力權重，減少模…」，但請注意：這是稀疏／近似注意力的思路；FlashAttention 是 IO-aware 的精確注意力，不靠丟棄較小權重來省計算。代表論文標題即為 *Fast and Memory-Efficient Exact Attention with IO-Awareness*。", "C": "你會選 (C) 通常是看到「透過增加注意力計算的並行程度，使模型…」，但請注意：增加注意力頭數是改變模型架構，不是 FlashAttention 的核心效益。FlashAttention-2 確實改善了 work partitioning／並行安排，但目的是更充分利用 GPU 資源，而不是「讓模型可同時處理更多頭部」。", "D": "你會選 (D) 通常是看到「透過將注意力結果暫存於高速快取記憶體…」，但請注意：FlashAttention 並非單純把結果放進快取；它重在避免生成並存放大型中間矩陣，以分塊與重計算策略換取較少 HBM 流量。把它說成 cache 機制會混淆核心。"}, "correct_why": "FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM，並將 softmax 與矩陣乘融合計算，避免把完整 N×N 注意力矩陣寫回 HBM；因此降低記憶體讀寫並改善速度與資源使用。", "correct_keywords": ["FlashAttention", "IO-aware", "tiling／分塊", "HBM 與 SRAM"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「這是稀疏／近似注意力的思路；FlashAttention 是 IO-aware 的精確注意力，不靠丟棄較小權重來省計算。代表論文標題即為 *Fast and Memory-Efficient Exact Attention with IO-Awareness*。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "FlashAttention ↔ IO-aware"}, {"name": "正解結論", "expr": "(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求，進而改"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率。關於F", "note": "關鍵線索：FlashAttention / IO-aware / tiling／分塊 / HBM 與 SRAM"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM，並將 softmax 與矩陣乘融合計算，避免把完整 N×N 注意力矩陣寫回 HBM；因此降低記憶體讀寫並改善速度與資源使用。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「透過忽略影響較小的注意力權重」，但請注意：這是稀疏／近似注意力的思路；FlashAttention 是 IO-aware 的精確注意力，不靠丟棄較小權重來省計算。代表論文標題即為 *Fast and Memory-Efficient Exact Attention with IO-Awareness*。", "C": "你會選 (C) 通常是看到「透過增加注意力計算的並行程度」，但請注意：增加注意力頭數是改變模型架構，不是 FlashAttention 的核心效益。FlashAttention-2 確實改善了 work partitioning／並行安排，但目的是更充分利用 GPU 資源，而不是「讓模型可同時處理更多頭部」。", "D": "你會選 (D) 通常是看到「透過將注意力結果暫存於高速快取記憶體」，但請注意：FlashAttention 並非單純把結果放進快取；它重在避免生成並存放大型中間矩陣，以分塊與重計算策略換取較少 HBM 流量。把它說成 cache 機制會混淆核心。"}, "correct_why": "FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM，並將 softmax 與矩陣乘融合計算，避免把完整 N×N 注意力矩陣寫回 HBM；因此降低記憶體讀寫並改善速度與資源使用。", "correct_keywords": ["FlashAttention", "IO-aware", "tiling／分塊", "HBM 與 SRAM"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：這是稀疏／近似注意力的思路，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：增加注意力頭數是改變模型架構，不是 FlashAttention 的核心效益，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：FlashAttention 並非單純把結果放進快取，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (D) 才能真正落實「FlashAttention」：FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "FlashAttention ↔ IO-aware"}, {"name": "正解結論", "expr": "(B) 透過調整注意力計算與資料處理方式，減少中間結果的儲存需求"}], "steps": [{"title": "抓出題幹條件與目標", "math": "在大型語言模型（LLM）的效能優化中，Flash Attention常被用來改善Transformer注意力機制的運算效率", "note": "關鍵線索：FlashAttention / IO-aware / tiling／分塊 / HBM 與 SRAM"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "FlashAttention 以 tiling 把 Q、K、V 分塊載入 on-chip SRAM，並將 softmax 與矩陣乘融合計算，避免把完整 N×N 注意力矩陣寫回 HBM；因此降低記憶體讀寫並改善速度與資源使用。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

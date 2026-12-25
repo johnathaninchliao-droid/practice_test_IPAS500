@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>評估在不同模型參數設定下，預測結果的</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>評估在不同模型參數設定下</mark></div>
             <div class="elim-why">這是模型穩定性／敏感度分析，比較的是不同參數或設定，不是單次預測的輸入重要性。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Class saliency map&#x27;, &#x27;Simonyan, Vedaldi &amp; Zisserman, *Deep Insi</div>
+        <div>看到「圖、區域、像素、梯度、單張影像、單一類別」→ 顯著性圖／Grad-CAM 類</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在深度學習模型的分析與驗證過程中，研究人員有時會利用「顯著性圖（Saliency Map）」來輔助理解模型行為。下列何者最符合此技術的主要用途？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Saliency Map」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">量化各輸入特徵對模型整體預測準確度的平均影響程度；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Saliency Map」原則：標示輸入資料中對單一預測結果影響較大的區域或部分</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">標示輸入資料中對單一預測結果影響較大的區域或部分；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「量化各輸入特徵對模型整體預測準確度的平均影響程度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">評估在不同模型參數設定下，預測結果的穩定性變化；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「評估在不同模型參數設定下，預測結果的穩定性變化」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">比較不同模型架構在測試資料上的泛化能力差異</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「比較不同模型架構在測試資料上的泛化能力差異」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 29 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1312.6034" target="_blank" rel="noopener">https://arxiv.org/abs/1312.6034</a></li>
+<li><a href="https://arxiv.org/abs/1610.02391" target="_blank" rel="noopener">https://arxiv.org/abs/1610.02391</a></li>
+<li><a href="https://interpret.ml/docs/lime.html" target="_blank" rel="noopener">https://interpret.ml/docs/lime.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「量化各輸入特徵對模型整體預測準確度的…」，但請注意：「平均影響／整體準確度」是全局特徵重要性（如 permutation importance）的定義；顯著性圖是單筆、局部、視覺化的梯度資訊。", "C": "你會選 (C) 通常是看到「評估在不同模型參數設定下，預測結果的…」，但請注意：這是模型穩定性／敏感度分析，比較的是不同參數或設定，不是單次預測的輸入重要性。", "D": "你會選 (D) 通常是看到「比較不同模型架構在測試資料上的泛化能…」，但請注意：這是模型比較／泛化評估，與顯著性圖的任務無關。"}, "correct_why": "Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class saliency map：針對給定影像與類別，計算類別分數對輸入影像的梯度，標出重要區域；Grad-CAM（Selvaraju et al., 2016/2017）亦以梯度產生突出重要區域的定位圖。", "correct_keywords": ["Saliency Map", "class saliency map", "梯度", "單一預測"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「「平均影響／整體準確度」是全局特徵重要性（如 permutation importance）的定義；顯著性圖是單筆、局部、視覺化的梯度資訊。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "量化各輸入特徵對模型整體預測準確度的平均影響程度；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class salienc", "exam_phrase": "標示輸入資料中對單一預測結果影響較大的區域或部分；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "比較不同模型架構在測試資料上的泛化能力差異"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「量化各輸入特徵對模型整體預測準確度的」，但請注意：「平均影響／整體準確度」是全局特徵重要性（如 permutation importance）的定義；顯著性圖是單筆、局部、視覺化的梯度資訊。", "C": "你會選 (C) 通常是看到「評估在不同模型參數設定下」，但請注意：這是模型穩定性／敏感度分析，比較的是不同參數或設定，不是單次預測的輸入重要性。", "D": "你會選 (D) 通常是看到「比較不同模型架構在測試資料上的泛化能」，但請注意：這是模型比較／泛化評估，與顯著性圖的任務無關。"}, "correct_why": "Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class saliency map：針對給定影像與類別，計算類別分數對輸入影像的梯度，標出重要區域；Grad-CAM（Selvaraju et al., 2016/2017）亦以梯度產生突出重要區域的定位圖。", "correct_keywords": ["Saliency Map", "class saliency map", "梯度", "單一預測"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：「平均影響／整體準確度」是全局特徵重要性（如 permutation importance）的定，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：這是模型穩定性／敏感度分析，比較的是不同參數或設定，不是單次預測的輸入重要性。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：這是模型比較／泛化評估，與顯著性圖的任務無關。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (A) 才能真正落實「Saliency Map」：Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class salienc。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "量化各輸入特徵對模型整體預測準確度的平均影響程度"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Simonyan、Vedaldi 與 Zisserman（2013/2014）提出 class salienc", "exam_phrase": "標示輸入資料中對單一預測結果影響較大的區域或部分"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "比較不同模型架構在測試資料上的泛化能力差異"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

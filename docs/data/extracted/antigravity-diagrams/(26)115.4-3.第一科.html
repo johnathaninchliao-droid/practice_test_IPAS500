@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>根據激活函數（Activation </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>根據激活函數</mark></div>
             <div class="elim-why">激活函數提供非線性映射與輸出訊號，本身不是優化目標；參數更新方向來自損失對參數的梯度，而非激活值大小。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>根據各模型參數目前的權重大小，自動調</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>根據各模型參數目前的權重大小</mark></div>
             <div class="elim-why">權重大小是參數現況，不是更新方向的依據；同一權重值在不同資料與損失表面上可能需要不同方向。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>根據每次Epoch的準確率（Accu</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>根據每次Epoch的準確率</mark></div>
             <div class="elim-why">Accuracy 是評估指標，通常不適合直接當作可微分的訓練訊號；更新方向由可微損失函數的梯度決定，Accuracy 提升是結果而非依據。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;梯度下降定義&#x27;, &#x27;IBM Think《What is gradient descent?》（查核 2026-11-26）&#x27;,</div>
+        <div>看到「訓練中自動更新參數」「更新方向」「最小化損失」→ 優先聯想損失函數梯度與梯度下降</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>訓練過程 ↔ 參數自動更新</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 計算損失函數（Loss Function）的梯度（Gradien</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>訓練過程 ↔ 參數自動更新</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 計算損失函數（Loss Function）的梯度</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第1個Epoch（輪次）時預測表現不佳，隨著</div>
+            <div class="step-math">某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：訓練過程 / 參數自動更新 / 損失函數梯度 / 梯度下降</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第1個Epoch（輪次）時預測表現不佳，隨著訓練進行，內部參數不…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜連鎖零售集團情境】某連鎖零售集團正在建置「跨門市需求預測與庫存調度平台」，團隊希望落實「訓練過程」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">計算損失函數（Loss Function）的梯度（Gradient），並依梯度反方向更新模型參數；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「訓練過程」原則：計算損失函數（Loss Function）的梯度（Gradient）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">根據激活函數（Activation Function）的輸出值大小，直接決定模型參數的更新方向；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「根據激活函數（Activation Function）的」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">根據各模型參數目前的權重大小，自動調整各參數的更新方向；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「根據每次Epoch的準確率（Accuracy）變化」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">根據每次Epoch的準確率（Accuracy）變化，直接決定模型參數的更新方向</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「根據各模型參數目前的權重大小，自動調整各參數的更新方向」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 26 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://www.ibm.com/think/topics/gradient-descent" target="_blank" rel="noopener">https://www.ibm.com/think/topics/gradient-descent</a></li>
+<li><a href="https://www.ibm.com/think/topics/loss-function" target="_blank" rel="noopener">https://www.ibm.com/think/topics/loss-function</a></li>
+<li><a href="https://arxiv.org/pdf/1609.04747v1.pdf" target="_blank" rel="noopener">https://arxiv.org/pdf/1609.04747v1.pdf</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「根據激活函數（Activation …」，但請注意：激活函數提供非線性映射與輸出訊號，本身不是優化目標；參數更新方向來自損失對參數的梯度，而非激活值大小。", "C": "你會選 (C) 通常是看到「根據各模型參數目前的權重大小，自動調…」，但請注意：權重大小是參數現況，不是更新方向的依據；同一權重值在不同資料與損失表面上可能需要不同方向。", "D": "你會選 (D) 通常是看到「根據每次Epoch的準確率（Accu…」，但請注意：Accuracy 是評估指標，通常不適合直接當作可微分的訓練訊號；更新方向由可微損失函數的梯度決定，Accuracy 提升是結果而非依據。"}, "correct_why": "IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度，並朝梯度反方向調整參數以逐步降低損失。", "correct_keywords": ["訓練過程", "參數自動更新", "損失函數梯度", "梯度下降"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「激活函數提供非線性映射與輸出訊號，本身不是優化目標；參數更新方向來自損失對參數的梯度，而非激活值大小。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "訓練過程 ↔ 參數自動更新"}, {"name": "正解結論", "expr": "(A) 計算損失函數（Loss Function）的梯度（Gradien"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨。工程師觀察訓練紀錄發現：模型在第1個Epoch（輪次）時預測表現不佳，隨著", "note": "關鍵線索：訓練過程 / 參數自動更新 / 損失函數梯度 / 梯度下降"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度，並朝梯度反方向調整參數以逐步降低損失。"}], "threshold_sim": true}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「根據激活函數」，但請注意：激活函數提供非線性映射與輸出訊號，本身不是優化目標；參數更新方向來自損失對參數的梯度，而非激活值大小。", "C": "你會選 (C) 通常是看到「根據各模型參數目前的權重大小」，但請注意：權重大小是參數現況，不是更新方向的依據；同一權重值在不同資料與損失表面上可能需要不同方向。", "D": "你會選 (D) 通常是看到「根據每次Epoch的準確率」，但請注意：Accuracy 是評估指標，通常不適合直接當作可微分的訓練訊號；更新方向由可微損失函數的梯度決定，Accuracy 提升是結果而非依據。"}, "correct_why": "IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度，並朝梯度反方向調整參數以逐步降低損失。", "correct_keywords": ["訓練過程", "參數自動更新", "損失函數梯度", "梯度下降"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：激活函數提供非線性映射與輸出訊號，本身不是優化目標，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Accuracy 是評估指標，通常不適合直接當作可微分的訓練訊號，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：權重大小是參數現況，不是更新方向的依據；同一權重值在不同資料與損失表面上可能需要不同方向。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (A) 才能真正落實「訓練過程」：IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "訓練過程 ↔ 參數自動更新"}, {"name": "正解結論", "expr": "(A) 計算損失函數（Loss Function）的梯度"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某電商公司訓練一套深度學習模型，用來預測顧客是否會退貨", "note": "關鍵線索：訓練過程 / 參數自動更新 / 損失函數梯度 / 梯度下降"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "IBM 與梯度下降文獻皆說明：訓練以損失函數衡量預測與真實值的偏差，藉由計算損失對參數的梯度，並朝梯度反方向調整參數以逐步降低損失。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

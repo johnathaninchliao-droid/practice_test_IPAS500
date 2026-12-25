@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>外部RAG系統檢索延遲過高，導致模型</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>外部RAG系統檢索延遲過高</mark></div>
             <div class="elim-why">RAG 檢索延遲會造成回應變慢，但不會讓模型「忽略提示詞內容」；題幹也沒有 RAG 元件。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型部署環境的運算資源不足，導致部分</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型部署環境的運算資源不足</mark></div>
             <div class="elim-why">若資源不足通常表現為逾時或請求失敗，而不是選擇性忽略部分限制；與題幹描述不符。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;清楚直接與結構化&#x27;, &#x27;Anthropic, *Prompting best practices*（平台文件，查核 2026-</div>
+        <div>看到「一個提示詞塞了角色＋格式＋語氣＋安全＋流程」先想指令過載與競爭</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業開發客服郵件自動回覆AI助理，在單一提示詞中同時加入角色設定、回覆格式、語氣限制、安全規範及多項工作流程要求，並要求模型完成多步驟任務後再產生回…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧醫療院所導入「病患檢驗與影像輔助判讀系統」時面臨「提示工程」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">外部RAG系統檢索延遲過高，導致模型在生成時忽略了提示詞內容；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「模型部署環境的運算資源不足」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型部署環境的運算資源不足，導致部分推理請求失敗或回應逾時；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「溫度參數（Temperature）設定過高」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">單一提示詞包含過多不同層級且彼此競爭的指令，降低模型同時遵循所有要求的一致性；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「外部RAG系統檢索延遲過高」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">溫度參數（Temperature）設定過高，增加模型輸出變異性，使回覆較難維持一致格式</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「提示工程」原則：單一提示詞包含過多不同層級且彼此競爭的指令</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 8 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 3 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies" target="_blank" rel="noopener">https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/prompt-design-strategies</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「外部RAG系統檢索延遲過高，導致模型…」，但請注意：RAG 檢索延遲會造成回應變慢，但不會讓模型「忽略提示詞內容」；題幹也沒有 RAG 元件。", "B": "你會選 (B) 通常是看到「模型部署環境的運算資源不足，導致部分…」，但請注意：若資源不足通常表現為逾時或請求失敗，而不是選擇性忽略部分限制；與題幹描述不符。", "D": "你會選 (D) 通常是看到「溫度參數（Temperature）設…」，但請注意：溫度過高會增加變化，但題幹沒有要求創意，且「限制被偶爾忽略」更像是遵循度問題；D 是可能因素，但不是最可能的根本原因。"}, "correct_why": "Anthropic 提示最佳實踐指出，複雜提示應以清楚結構（如 XML 標籤）區隔指令、脈絡與範例，並明確指定輸出格式；把所有層級要求擠在同一段，模型難以同時兼顧，正是「指令競爭」現象。", "correct_keywords": ["提示工程", "單一提示詞過載", "指令競爭", "指令優先順序"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「RAG 檢索延遲會造成回應變慢，但不會讓模型「忽略提示詞內容」；題幹也沒有 RAG 元件。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "外部RAG系統檢索延遲過高，導致模型在生成時忽略了提示詞內容；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Anthropic 提示最佳實踐指出，複雜提示應以清楚結構（如 XML 標籤）區隔指令、脈絡與範例，並明確指定", "exam_phrase": "單一提示詞包含過多不同層級且彼此競爭的指令，降低模型同時遵循所有要求的一致性；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "溫度參數（Temperature）設定過高，增加模型輸出變異性，使回覆較難維持一致格式"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「外部RAG系統檢索延遲過高」，但請注意：RAG 檢索延遲會造成回應變慢，但不會讓模型「忽略提示詞內容」；題幹也沒有 RAG 元件。", "B": "你會選 (B) 通常是看到「模型部署環境的運算資源不足」，但請注意：若資源不足通常表現為逾時或請求失敗，而不是選擇性忽略部分限制；與題幹描述不符。", "D": "你會選 (D) 通常是看到「溫度參數（Temperature）設」，但請注意：溫度過高會增加變化，但題幹沒有要求創意，且「限制被偶爾忽略」更像是遵循度問題；D 是可能因素，但不是最可能的根本原因。"}, "correct_why": "Anthropic 提示最佳實踐指出，複雜提示應以清楚結構（如 XML 標籤）區隔指令、脈絡與範例，並明確指定輸出格式；把所有層級要求擠在同一段，模型難以同時兼顧，正是「指令競爭」現象。", "correct_keywords": ["提示工程", "單一提示詞過載", "指令競爭", "指令優先順序"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：若資源不足通常表現為逾時或請求失敗，而不是選擇性忽略部分限制；與題幹描述不符。，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：溫度過高會增加變化，但題幹沒有要求創意，且「限制被偶爾忽略」更像是遵循度問題，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：RAG 檢索延遲會造成回應變慢，但不會讓模型「忽略提示詞內容」；題幹也沒有 RAG 元件。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (D) 才能真正落實「提示工程」：Anthropic 提示最佳實踐指出，複雜提示應以清楚結構（如 XML 標籤）區隔指令、脈絡與範例。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "外部RAG系統檢索延遲過高，導致模型在生成時忽略了提示詞內容"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Anthropic 提示最佳實踐指出，複雜提示應以清楚結構（如 XML 標籤）區隔指令、脈絡與範例", "exam_phrase": "單一提示詞包含過多不同層級且彼此競爭的指令，降低模型同時遵循所有要求的一致性"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "溫度參數（Temperature）設定過高，增加模型輸出變異性，使回覆較難維持一致格式"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>樣本數量極少時只能採用少樣本提示（F</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>樣本數量極少時只能採用少樣本提示</mark></div>
             <div class="elim-why">「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並非「必然無法使用」。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>採用夠強大的預訓練模型後，兩種方法皆</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>採用夠強大的預訓練模型後</mark></div>
             <div class="elim-why">即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Few-shot prompting&#x27;, &#x27;Brown et al., *Language Models are Few-Sh</div>
+        <div>看到「few-shot prompting vs fine-tuning 比較」→ 找</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 34 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">少樣本微調（Few-shot Fine-tuni</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：過擬合（overfitting）風險</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 無需額外訓練（no weight update）</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「in-context learning vs 權重更新」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 34 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">少樣本微調</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：過擬合</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 無需額外訓練</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「in-context lea」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,22 +325,22 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>樣本數量極少時只能採用少樣本提示（Few-shot Prompting），少樣本微調（Few</td>
-          <td class="col-diff">「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並</td>
+          <td>樣本數量極少時只能採用少樣本提示（Few-shot Prompting）</td>
+          <td class="col-diff">「必然」「只能」過度絕對</td>
           <td>過擬合（overfitting）風險</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>少樣本微調（Few-shot Fine-tuning）需留意過擬合風險；少樣本提示無需額外訓</td>
+          <td>少樣本微調（Few-shot Fine-tuning）需留意過擬合風險</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>過擬合（overfitting）風險</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>兩者本質相同，差異僅在於例子提供的時機；</td>
-          <td class="col-diff">本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）；</td>
+          <td>兩者本質相同，差異僅在於例子提供的時機</td>
+          <td class="col-diff">本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）</td>
           <td>過擬合（overfitting）風險</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某新創公司正在開發一套AI客服系統，由於產品剛上線，目前僅能蒐集到少量的標準問答範例。技術團隊希望在資料有限的情況下，仍能有效提升模型回應品質，並評估…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】企業內部知識庫導入「文件檢索增強生成（RAG）與流程自動化」時面臨「過擬合（overfitting）風險」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">樣本數量極少時只能採用少樣本提示（Few-shot Prompting），少樣本微調（Few-shot Fine-tuning）在此情況下必然發生過擬合而無法使用；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化導入「過擬合（overfitting）風險」原則：少樣本微調（Few-shot Fine-tuning）需留意過擬合風險</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">少樣本微調（Few-shot Fine-tuning）需留意過擬合風險；少樣本提示無需額外訓練即可提升部分表現；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「樣本數量極少時只能採用少樣本提示」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">兩者本質相同，差異僅在於例子提供的時機；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「兩者本質相同，差異僅在於例子提供的時機」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">採用夠強大的預訓練模型後，兩種方法皆已無實質效益，不需額外考量</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「採用夠強大的預訓練模型後，兩種方法皆已無實質效益」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 34 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260604212719.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">https://arxiv.org/abs/2005.14165</a></li>
+<li><a href="https://www.promptingguide.ai/techniques/fewshot" target="_blank" rel="noopener">https://www.promptingguide.ai/techniques/fewshot</a></li>
+<li><a href="https://community.openai.com/t/accuracy-of-few-shot-learning-vs-fine-tuning-for-tens-of-examples/15556" target="_blank" rel="noopener">https://community.openai.com/t/accuracy-of-few-shot-learning-vs-fine-tuning-for-tens-of-examples/15556</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「樣本數量極少時只能採用少樣本提示（F…」，但請注意：「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並非「必然無法使用」。", "C": "你會選 (C) 通常是看到「兩者本質相同，差異僅在於例子提供的時…」，但請注意：本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）；成本、彈性、風險都不同。", "D": "你會選 (D) 通常是看到「採用夠強大的預訓練模型後，兩種方法皆…」，但請注意：即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。"}, "correct_why": "準確描述兩者本質差異：微調會更新權重，資料少時須防過擬合；few-shot prompting 只提供脈絡示範，不需訓練即可改善部分任務。", "correct_keywords": ["過擬合（overfitting）風險", "無需額外訓練（no weight update）", "in-context learning vs 權重更新", "Brown et al. 2020"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並非「必然無法使用」。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 34 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">少樣本微調（Few-shot Fine-tuni</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：過擬合（overfitting）風險</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 無需額外訓練（no weight update）</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「in-context learning vs 權重更新」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "樣本數量極少時只能採用少樣本提示（Few-shot Prompting），少樣本微調（Few", "key_diff": "「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "少樣本微調（Few-shot Fine-tuning）需留意過擬合風險；少樣本提示無需額外訓", "key_diff": "精準符合題幹條件", "scenario": "過擬合（overfitting）風險", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "兩者本質相同，差異僅在於例子提供的時機；", "key_diff": "本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）；", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "採用夠強大的預訓練模型後，兩種方法皆已無實質效益，不需額外考量", "key_diff": "即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「樣本數量極少時只能採用少樣本提示」，但請注意：「必然」「只能」過度絕對；少樣本微調確有過擬合風險，但可透過早停、正則化、資料增強等緩解，並非「必然無法使用」。", "C": "你會選 (C) 通常是看到「兩者本質相同，差異僅在於例子提供的時」，但請注意：本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）；成本、彈性、風險都不同。", "D": "你會選 (D) 通常是看到「採用夠強大的預訓練模型後」，但請注意：即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。"}, "correct_why": "準確描述兩者本質差異：微調會更新權重，資料少時須防過擬合；few-shot prompting 只提供脈絡示範，不需訓練即可改善部分任務。", "correct_keywords": ["過擬合（overfitting）風險", "無需額外訓練（no weight update）", "in-context learning vs 權重更新", "Brown et al. 2020"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：「必然」「只能」過度絕對，在企業內部知識庫新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning），在企業內部知識庫新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。，在企業內部知識庫新情境中同樣不適用！"}, "variant_correct_why": "在企業內部知識庫的新情境中，選 (A) 才能真正落實「過擬合（overfitting）風險」：準確描述兩者本質差異：微調會更新權重，資料少時須防過擬合。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 34 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">少樣本微調</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：過擬合</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 無需額外訓練</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「in-context lea」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "樣本數量極少時只能採用少樣本提示（Few-shot Prompting）", "key_diff": "「必然」「只能」過度絕對", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "少樣本微調（Few-shot Fine-tuning）需留意過擬合風險", "key_diff": "精準符合題幹條件", "scenario": "過擬合（overfitting）風險", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "兩者本質相同，差異僅在於例子提供的時機", "key_diff": "本質不同：一個不改變模型參數（prompting），一個更新權重（fine-tuning）", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "採用夠強大的預訓練模型後，兩種方法皆已無實質效益，不需額外考量", "key_diff": "即使模型很強，提示與微調仍能改善特定任務表現；「皆無實質效益」與實務與文獻不符。", "scenario": "過擬合（overfitting）風險", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

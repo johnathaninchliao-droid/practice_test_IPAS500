@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>自動調整模型權重初始化方式，以避免訓</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>自動調整模型權重初始化方式</mark></div>
             <div class="elim-why">BN 不修改初始化；它對每批次特徵做 (x−E[x])/√(Var[x]+ε)·γ+β，γ、β 是訓練出的縮放平移參數，不是初始化策略。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加模型隱藏層的非線性能力，以提升分</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加模型隱藏層的非線性能力</mark></div>
             <div class="elim-why">BN 本身是線性正規化＋可學習仿射變換，非線性來自 ReLU 等 activation；BN 反而常見效果是讓飽和非線性更好訓練。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Batch Normalization&#x27;, &#x27;Ioffe &amp; Szegedy, *Batch Normalization: A</div>
+        <div>抓緊「Batch Normalizatio」對應「降低不同批次輸入造成的內部特徵分布變動」，先刪偏離題幹的選項。</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某AI團隊正在訓練一個深度神經網路，用於辨識工廠產線上的瑕疵零件。工程師發現訓練過程中損失函數震盪幅度大，且不同批次資料造成模型學習方向不穩定。為改善…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧醫療院所導入「病患檢驗與影像輔助判讀系統」時面臨「Batch Normalization」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將輸入影像標準化，使不同類別的特徵分布更加一致；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Batch Normalization」原則：降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">自動調整模型權重初始化方式，以避免訓練初期震盪；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「增加模型隱藏層的非線性能力，以提升分類精度上限」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">增加模型隱藏層的非線性能力，以提升分類精度上限；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「自動調整模型權重初始化方式，以避免訓練初期震盪」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「將輸入影像標準化，使不同類別的特徵分布更加一致」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 28 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener">https://arxiv.org/abs/1502.03167</a></li>
+<li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm1d.html" target="_blank" rel="noopener">https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm1d.html</a></li>
+<li><a href="https://github.com/mc6666/DL_Book2" target="_blank" rel="noopener">https://github.com/mc6666/DL_Book2</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「將輸入影像標準化，使不同類別的特徵分…」，但請注意：輸入影像標準化發生在資料前處理（進入模型之前）；BN 是在每個隱藏層對 mini-batch 的活化值做正規化，兩者層級不同。", "B": "你會選 (B) 通常是看到「自動調整模型權重初始化方式，以避免訓…」，但請注意：BN 不修改初始化；它對每批次特徵做 (x−E[x])/√(Var[x]+ε)·γ+β，γ、β 是訓練出的縮放平移參數，不是初始化策略。", "C": "你會選 (C) 通常是看到「增加模型隱藏層的非線性能力，以提升分…」，但請注意：BN 本身是線性正規化＋可學習仿射變換，非線性來自 ReLU 等 activation；BN 反而常見效果是讓飽和非線性更好訓練。"}, "correct_why": "原始論文即以「reducing internal covariate shift」為標題，PyTorch 官方文件逐字說明按 mini-batch 計算 mean／variance 並正規化，目的正是讓梯度更新更穩定。", "correct_keywords": ["Batch Normalization", "Internal Covariate Shift", "mini-batch 統計量（mean／variance）", "梯度穩定"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「輸入影像標準化發生在資料前處理（進入模型之前）；BN 是在每個隱藏層對 mini-batch 的活化值做正規化，兩者層級不同。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "將輸入影像標準化，使不同類別的特徵分布更加一致；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：原始論文即以「reducing internal covariate shift」為標題，PyTorch 官方", "exam_phrase": "降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "增加模型隱藏層的非線性能力，以提升分類精度上限；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「將輸入影像標準化，使不同類別的特徵分」，但請注意：輸入影像標準化發生在資料前處理（進入模型之前）；BN 是在每個隱藏層對 mini-batch 的活化值做正規化，兩者層級不同。", "B": "你會選 (B) 通常是看到「自動調整模型權重初始化方式」，但請注意：BN 不修改初始化；它對每批次特徵做 (x−E[x])/√(Var[x]+ε)·γ+β，γ、β 是訓練出的縮放平移參數，不是初始化策略。", "C": "你會選 (C) 通常是看到「增加模型隱藏層的非線性能力」，但請注意：BN 本身是線性正規化＋可學習仿射變換，非線性來自 ReLU 等 activation；BN 反而常見效果是讓飽和非線性更好訓練。"}, "correct_why": "原始論文即以「reducing internal covariate shift」為標題，PyTorch 官方文件逐字說明按 mini-batch 計算 mean／variance 並正規化，目的正是讓梯度更新更穩定。", "correct_keywords": ["Batch Normalization", "Internal Covariate Shift", "mini-batch 統計量（mean／variance）", "梯度穩定"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：BN 本身是線性正規化＋可學習仿射變換，非線性來自 ReLU 等 activation，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：BN 不修改初始化；它對每批次特徵做 (x−E[x])/√(Var[x]+ε)·γ+β，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：輸入影像標準化發生在資料前處理（進入模型之前），在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「Batch Normalization」：原始論文即以「reducing internal covariate shift」為標題。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "將輸入影像標準化，使不同類別的特徵分布更加一致"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：原始論文即以「reducing internal covariate shift」為標題", "exam_phrase": "降低不同批次輸入造成的內部特徵分布變動，使梯度更新更穩定"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "增加模型隱藏層的非線性能力，以提升分類精度上限"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

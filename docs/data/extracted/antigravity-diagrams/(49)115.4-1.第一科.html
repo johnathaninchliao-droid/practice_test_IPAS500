@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>透過資料增強（Data Augmen</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>透過資料增強</mark></div>
             <div class="elim-why">Data augmentation 能擴充影像變化、提升強健性，是良好輔助；但它主要是對現有少數樣本做變換，未直接重用公司既有預訓練模型的知識，因此不是「最能利用既有技術優勢」的選項。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>重新蒐集大量影像並進行完整人工標註；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>重新蒐集大量影像並進行完整人工標註</mark></div>
             <div class="elim-why">與題幹「不大幅增加標註預算」直接衝突，也浪費既有成熟經驗。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;遷移學習總論&#x27;, &#x27;Pan &amp; Yang, *A Survey on Transfer Learning*, IEEE TKD</div>
+        <div>看到「新任務與舊任務相似＋標註很少＋已有預訓練模型」→ 首選 transfer learning</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某AI科技公司在工業缺陷檢測領域已有成熟的辨識產品經驗。現欲與新客戶合作開發一項類似產品的表面瑕疵檢測系統，但因新產品量產不久，標註樣本極為稀少且專家…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「遷移學習」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">增加模型參數規模，使模型具備更強表達能力；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「增加模型參數規模，使模型具備更強表達能力」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">透過資料增強（Data Augmentation）擴展影像變化，以提升模型穩定性；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「遷移學習」原則：採用遷移學習（Transfer Learning）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">重新蒐集大量影像並進行完整人工標註；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「透過資料增強（Data Augmentation）擴展影」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">採用遷移學習（Transfer Learning），利用既有預訓練模型進行調整</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「重新蒐集大量影像並進行完整人工標註」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 49 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://ieeexplore.ieee.org/document/5288526" target="_blank" rel="noopener">https://ieeexplore.ieee.org/document/5288526</a></li>
+<li><a href="https://www.tensorflow.org/guide/keras/transfer_learning" target="_blank" rel="noopener">https://www.tensorflow.org/guide/keras/transfer_learning</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener">https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「增加模型參數規模，使模型具備更強表達…」，但請注意：更大模型需要更多資料才能收斂；在標註稀少時反而更容易過擬合，也沒有利用既有產品經驗。", "B": "你會選 (B) 通常是看到「透過資料增強（Data Augmen…」，但請注意：Data augmentation 能擴充影像變化、提升強健性，是良好輔助；但它主要是對現有少數樣本做變換，未直接重用公司既有預訓練模型的知識，因此不是「最能利用既有技術優勢」的選項。", "C": "你會選 (C) 通常是看到「重新蒐集大量影像並進行完整人工標註；…」，但請注意：與題幹「不大幅增加標註預算」直接衝突，也浪費既有成熟經驗。"}, "correct_why": "把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取，可在少量標註下得到較佳表現；完全對應「既有優勢＋低標註成本」。", "correct_keywords": ["遷移學習", "預訓練模型", "微調（fine-tuning）", "小而相似的資料集"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「更大模型需要更多資料才能收斂；在標註稀少時反而更容易過擬合，也沒有利用既有產品經驗。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "增加模型參數規模，使模型具備更強表達能力；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取，可在少量標註下得到較佳表現", "exam_phrase": "採用遷移學習（Transfer Learning），利用既有預訓練模型進行調整"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "重新蒐集大量影像並進行完整人工標註；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「增加模型參數規模，使模型具備更強表達」，但請注意：更大模型需要更多資料才能收斂；在標註稀少時反而更容易過擬合，也沒有利用既有產品經驗。", "B": "你會選 (B) 通常是看到「透過資料增強」，但請注意：Data augmentation 能擴充影像變化、提升強健性，是良好輔助；但它主要是對現有少數樣本做變換，未直接重用公司既有預訓練模型的知識，因此不是「最能利用既有技術優勢」的選項。", "C": "你會選 (C) 通常是看到「重新蒐集大量影像並進行完整人工標註」，但請注意：與題幹「不大幅增加標註預算」直接衝突，也浪費既有成熟經驗。"}, "correct_why": "把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取，可在少量標註下得到較佳表現；完全對應「既有優勢＋低標註成本」。", "correct_keywords": ["遷移學習", "預訓練模型", "微調（fine-tuning）", "小而相似的資料集"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：更大模型需要更多資料才能收斂；在標註稀少時反而更容易過擬合，也沒有利用既有產品經驗。，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Data augmentation 能擴充影像變化、提升強健性，是良好輔助，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：與題幹「不大幅增加標註預算」直接衝突，也浪費既有成熟經驗。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「遷移學習」：把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "增加模型參數規模，使模型具備更強表達能力"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：把相近工業瑕疵檢測任務上學到的卷積特徵轉移到新產品，只微調最後幾層或用固定特徵提取", "exam_phrase": "採用遷移學習（Transfer Learning），利用既有預訓練模型進行調整"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "重新蒐集大量影像並進行完整人工標註"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

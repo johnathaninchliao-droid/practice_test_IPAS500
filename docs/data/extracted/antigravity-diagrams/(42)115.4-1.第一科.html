@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>提升模型推論資源配置，以維持高流量查</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>提升模型推論資源配置</mark></div>
             <div class="elim-why">增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」；題幹痛點在知識更新，不在生成吞吐量。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>調整語言模型的輸出限制機制，以降低生</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>調整語言模型的輸出限制機制</mark></div>
             <div class="elim-why">限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限制生成也無法把內容更新到最新版本。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>建立固定法規問答對照表，以規則化方式</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>建立固定法規問答對照表</mark></div>
             <div class="elim-why">規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能讓異動文件即時反映於檢索結果。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;RAG 與非參數記憶&#x27;, &#x27;Lewis, Perez, Piktus 等，*Retrieval-Augmented Gener</div>
+        <div>RAG 題目出現「文件更新、索引重建、舊版引用、知識新鮮度」時</div>
       </section>
 
       
@@ -317,30 +317,30 @@
         <span class="badge badge-blue">實景情境＋四選項條文對應</span>
         <h2>實景情境＋四選項法規／治理要件對應</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 42 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">RAG・檢索增強生成</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (D)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">導入可支援增量更新的索引管理方式，使異動文件可即</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：法遵知識庫</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 42 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">RAG・檢索增強生成</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (D)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">導入可支援增量更新的索引管理方式</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：法遵知識庫</text></svg></div>
       <div class="scenario-card">
         <div>某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？</div>
         <div class="fact-row"><span class="fact-pill">RAG</span><span class="fact-pill">檢索增強生成</span><span class="fact-pill">法遵知識庫</span></div>
       </div>
       <div class="law-list"><div class="law-row ">
           <div><span class="law-name">選項 (A)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>提升模型推論資源配置，以維持高流量查詢時的回應效能；</div>
-          <div><strong>對應選項：</strong>(A) 增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到</div>
+          <div>提升模型推論資源配置，以維持高流量查詢時的回應效能</div>
+          <div><strong>對應選項：</strong>(A) 增加 GPU／推論資源可改善高流量回應效能</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (B)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>調整語言模型的輸出限制機制，以降低生成內容與法規不一致的風險；</div>
-          <div><strong>對應選項：</strong>(B) 限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限</div>
+          <div>調整語言模型的輸出限制機制，以降低生成內容與法規不一致的風險</div>
+          <div><strong>對應選項：</strong>(B) 限制輸出只能在生成端降低幻覺或不一致風險</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (C)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>建立固定法規問答對照表，以規則化方式優先回應常見問題；</div>
-          <div><strong>對應選項：</strong>(C) 規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能</div>
+          <div>建立固定法規問答對照表，以規則化方式優先回應常見問題</div>
+          <div><strong>對應選項：</strong>(C) 規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護</div>
         </div>
 <div class="law-row is-target">
           <div><span class="law-name">選項 (D)</span><span class="law-article">符合題幹要件</span></div>
           <div>導入可支援增量更新的索引管理方式，使異動文件可即時反映於檢索結果</div>
-          <div><strong>對應選項：</strong>(D) 本題正解！增量索引只將新增／異動文件寫入既有索引，不需每次全量重建；可縮短更新時間、降</div>
+          <div><strong>對應選項：</strong>(D) 本題正解！增量索引只將新增／異動文件寫入既有索引，不需每次全量重建</div>
         </div></div>
     </section>
 
@@ -349,23 +349,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「RAG」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">提升模型推論資源配置，以維持高流量查詢時的回應效能；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「調整語言模型的輸出限制機制」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">調整語言模型的輸出限制機制，以降低生成內容與法規不一致的風險；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「提升模型推論資源配置，以維持高流量查詢時的回應效能」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">建立固定法規問答對照表，以規則化方式優先回應常見問題；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「RAG」原則：導入可支援增量更新的索引管理方式，使異動文件可即時反映於檢索結果</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">導入可支援增量更新的索引管理方式，使異動文件可即時反映於檢索結果</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「建立固定法規問答對照表，以規則化方式優先回應常見問題」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -389,14 +389,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 42 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 10 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230-Abstract.html" target="_blank" rel="noopener">https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230-Abstract.html</a></li>
+<li><a href="https://docs.lancedb.com/enterprise/v1-12-0/indexing/incremental-indexing" target="_blank" rel="noopener">https://docs.lancedb.com/enterprise/v1-12-0/indexing/incremental-indexing</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「提升模型推論資源配置，以維持高流量查…」，但請注意：增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」；題幹痛點在知識更新，不在生成吞吐量。", "B": "你會選 (B) 通常是看到「調整語言模型的輸出限制機制，以降低生…」，但請注意：限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限制生成也無法把內容更新到最新版本。", "C": "你會選 (C) 通常是看到「建立固定法規問答對照表，以規則化方式…」，但請注意：規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能讓異動文件即時反映於檢索結果。"}, "correct_why": "增量索引只將新增／異動文件寫入既有索引，不需每次全量重建；可縮短更新時間、降低停機，並讓檢索結果反映最新版本，正好對應題幹兩個痛點。", "correct_keywords": ["RAG", "檢索增強生成", "法遵知識庫", "完整重建索引"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」；題幹痛點在知識更新，不在生成吞吐量。」，在考場上應優先刪除！", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 42 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">RAG・檢索增強生成</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (D)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">導入可支援增量更新的索引管理方式，使異動文件可即</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：法遵知識庫</text></svg>", "scenario_summary": "某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？", "key_facts": ["RAG", "檢索增強生成", "法遵知識庫"], "mappings": [{"law_name": "選項 (A)", "article": "干擾／不符合要件", "gist": "提升模型推論資源配置，以維持高流量查詢時的回應效能；", "match": "(A) 增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到", "is_target": false}, {"law_name": "選項 (B)", "article": "干擾／不符合要件", "gist": "調整語言模型的輸出限制機制，以降低生成內容與法規不一致的風險；", "match": "(B) 限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限", "is_target": false}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "建立固定法規問答對照表，以規則化方式優先回應常見問題；", "match": "(C) 規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能", "is_target": false}, {"law_name": "選項 (D)", "article": "符合題幹要件", "gist": "導入可支援增量更新的索引管理方式，使異動文件可即時反映於檢索結果", "match": "(D) 本題正解！增量索引只將新增／異動文件寫入既有索引，不需每次全量重建；可縮短更新時間、降", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「提升模型推論資源配置」，但請注意：增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」；題幹痛點在知識更新，不在生成吞吐量。", "B": "你會選 (B) 通常是看到「調整語言模型的輸出限制機制」，但請注意：限制輸出只能在生成端降低幻覺或不一致風險；若 retriever 檢索到舊版法規，限制生成也無法把內容更新到最新版本。", "C": "你會選 (C) 通常是看到「建立固定法規問答對照表」，但請注意：規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，且不能讓異動文件即時反映於檢索結果。"}, "correct_why": "增量索引只將新增／異動文件寫入既有索引，不需每次全量重建；可縮短更新時間、降低停機，並讓檢索結果反映最新版本，正好對應題幹兩個痛點。", "correct_keywords": ["RAG", "檢索增強生成", "法遵知識庫", "完整重建索引"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：限制輸出只能在生成端降低幻覺或不一致風險，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：增加 GPU／推論資源可改善高流量回應效能，但無法解決「索引重建造成停機」與「檢索到舊版文件」，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (C) 才能真正落實「RAG」：增量索引只將新增／異動文件寫入既有索引，不需每次全量重建。", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 42 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">RAG・檢索增強生成</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (D)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">導入可支援增量更新的索引管理方式</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：法遵知識庫</text></svg>", "scenario_summary": "某企業建置基於檢索增強生成（RAG）的法遵知識輔助系統，用於整合法規條文、內控制度與歷史函釋文件。系統運行後發現，每當法規更新或新增解釋文件時，需重新建立完整索引，導致更新期間系統暫停服務，且部分回應偶有引用舊版內容的情形。若希望在兼顧查詢效率的同時提升知識更新彈性與系統穩定性，下列何者最適合？", "key_facts": ["RAG", "檢索增強生成", "法遵知識庫"], "mappings": [{"law_name": "選項 (A)", "article": "干擾／不符合要件", "gist": "提升模型推論資源配置，以維持高流量查詢時的回應效能", "match": "(A) 增加 GPU／推論資源可改善高流量回應效能", "is_target": false}, {"law_name": "選項 (B)", "article": "干擾／不符合要件", "gist": "調整語言模型的輸出限制機制，以降低生成內容與法規不一致的風險", "match": "(B) 限制輸出只能在生成端降低幻覺或不一致風險", "is_target": false}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "建立固定法規問答對照表，以規則化方式優先回應常見問題", "match": "(C) 規則化 FAQ 可覆蓋常見問題，但法規與函釋持續變動，固定對照表仍需人工維護", "is_target": false}, {"law_name": "選項 (D)", "article": "符合題幹要件", "gist": "導入可支援增量更新的索引管理方式，使異動文件可即時反映於檢索結果", "match": "(D) 本題正解！增量索引只將新增／異動文件寫入既有索引，不需每次全量重建", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

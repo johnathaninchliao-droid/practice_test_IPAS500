@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>經過Z-Score轉換後，該會員的年</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>經過Z-Score轉換後</mark></div>
             <div class="elim-why">Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>不論原始消費資料的分布為何，只要經過</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>不論原始消費資料的分布為何</mark></div>
             <div class="elim-why">標準化只是平移與縮放，不會把任意分佈變成標準常態分配。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>即使完成Z-Score轉換，由於「月</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>即使完成Z-Score轉換</mark></div>
             <div class="elim-why">標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;標準分數定義&#x27;, &#x27;Wikipedia《Standard score》（查核 2026-11-26）&#x27;, &#x27;以平均值與標準差表</div>
+        <div>看到平均值 μ、標準差 σ 與 Z-Score → 直接用 Z＝(x−μ)/σ</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Z-Score 標準化 ↔ μ 與 σ</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Z-Score 標準化 ↔ μ 與 σ</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 計算後該會員的Z-Score值為2</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異</div>
+            <div class="step-math">某零售電商平台計劃建置機器學習模型分析會員行為</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：Z-Score 標準化 / μ 與 σ / 逐步驗算 / 特徵縮放；對照：Min-Max 0–1 正規化</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異較大，可能影響部分機…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「Z-Score 標準化」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">經過Z-Score轉換後，該會員的年消費總額特徵值將被限制於0至1的範圍內，以利模型訓練；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「Z-Score 標準化」原則：計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個標準差</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個標準差，可反映其消費金額相對於整體會員的高低程度；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「經過Z-Score轉換後」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">不論原始消費資料的分布為何，只要經過Z-Score轉換，整組資料一定會轉換為標準常態分配；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「不論原始消費資料的分布為何，只要經過Z-Score轉換」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">即使完成Z-Score轉換，由於「月到訪次數」與「年消費總額」原始計量單位不同，兩項特徵仍不適合同時作為機器學習模型的輸入</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「即使完成Z-Score轉換」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 10 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 3 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Standard_score" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Standard_score</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「經過Z-Score轉換後，該會員的年…」，但請注意：Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。", "C": "你會選 (C) 通常是看到「不論原始消費資料的分布為何，只要經過…」，但請注意：標準化只是平移與縮放，不會把任意分佈變成標準常態分配。", "D": "你會選 (D) 通常是看到「即使完成Z-Score轉換，由於「月…」，但請注意：標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。"}, "correct_why": "(40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。", "correct_keywords": ["Z-Score 標準化", "μ 與 σ", "逐步驗算", "特徵縮放；對照：Min-Max 0–1 正規化"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Z-Score 標準化 ↔ μ 與 σ"}, {"name": "正解結論", "expr": "(B) 計算後該會員的Z-Score值為2，代表其消費金額高於平均值兩個"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某零售電商平台計劃建置機器學習模型分析會員行為。在資料預處理階段，資料科學團隊發現會員的「年消費總額」與「月到訪次數」數值範圍差異", "note": "關鍵線索：Z-Score 標準化 / μ 與 σ / 逐步驗算 / 特徵縮放；對照：Min-Max 0–1 正規化"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "(40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「經過Z-Score轉換後」，但請注意：Z-Score 可為任意實數，並不限制在 0 至 1；0 至 1 是 Min-Max 正規化的特性。", "C": "你會選 (C) 通常是看到「不論原始消費資料的分布為何」，但請注意：標準化只是平移與縮放，不會把任意分佈變成標準常態分配。", "D": "你會選 (D) 通常是看到「即使完成Z-Score轉換」，但請注意：標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。"}, "correct_why": "(40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。", "correct_keywords": ["Z-Score 標準化", "μ 與 σ", "逐步驗算", "特徵縮放；對照：Min-Max 0–1 正規化"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：Z-Score 可為任意實數，並不限制在 0 至 1，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：標準化只是平移與縮放，不會把任意分佈變成標準常態分配。，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：標準化正是用以解決量綱不同、數值範圍差異大的問題，兩項特徵可同時作為輸入。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (A) 才能真正落實「Z-Score 標準化」：(40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Z-Score 標準化 ↔ μ 與 σ"}, {"name": "正解結論", "expr": "(B) 計算後該會員的Z-Score值為2"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某零售電商平台計劃建置機器學習模型分析會員行為", "note": "關鍵線索：Z-Score 標準化 / μ 與 σ / 逐步驗算 / 特徵縮放；對照：Min-Max 0–1 正規化"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "(40,000−30,000)÷5,000＝2，代表高於平均兩個標準差，可反映相對位置。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

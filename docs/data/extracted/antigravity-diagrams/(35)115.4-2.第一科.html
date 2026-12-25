@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型能記住的內容取決於訓練語料，推理</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型能記住的內容取決於訓練語料</mark></div>
             <div class="elim-why">LLM 可在推理時利用提示中的新內容做 in-context learning；問題不是遇到新內容就完全無法應對。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Lost in the Middle&#x27;, &#x27;Liu 等人，*Lost in the Middle: How Language </div>
+        <div>看到長文件＋分散資訊＋準確率下降，想到 context window 與 lost in the middle</div>
       </section>
 
       
@@ -317,25 +317,25 @@
         <span class="badge badge-blue">實景情境＋四選項條文對應</span>
         <h2>實景情境＋四選項法規／治理要件對應</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 35 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">context window・lost in the middle</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (A)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">模型在推理時僅能依賴固定長度的上下文窗口，無法同</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：long context</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 35 題法規治理實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="26" y="34" width="220" height="96" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><text x="136" y="68" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">第一科｜人工智慧基礎概論 合規情境</text><text x="136" y="96" fill="#fde68a" font-size="12.5" text-anchor="middle">context window・lost in the mi</text><line x1="246" y1="82" x2="306" y2="82" stroke="#22c55e" stroke-width="3"/><rect x="306" y="28" width="426" height="108" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="519" y="62" fill="#86efac" font-size="15" font-weight="800" text-anchor="middle">法規／倫理要件對應 → (A)</text><text x="519" y="92" fill="#dcfce7" font-size="13" text-anchor="middle">模型在推理時僅能依賴固定長度的上下文窗口</text><text x="519" y="116" fill="#fde68a" font-size="12" text-anchor="middle">考場判準：long context</text></svg></div>
       <div class="scenario-card">
         <div>某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統Transformer在此情境下的限制？</div>
         <div class="fact-row"><span class="fact-pill">context window</span><span class="fact-pill">lost in the middle</span><span class="fact-pill">long context</span></div>
       </div>
       <div class="law-list"><div class="law-row is-target">
           <div><span class="law-name">選項 (A)</span><span class="law-article">符合題幹要件</span></div>
-          <div>模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊；</div>
+          <div>模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊</div>
           <div><strong>對應選項：</strong>(A) 本題正解！固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (B)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對；</div>
-          <div><strong>對應選項：</strong>(B) LLM 可在推理時利用提示中的新內容做 in-context learning；問題</div>
+          <div>模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對</div>
+          <div><strong>對應選項：</strong>(B) LLM 可在推理時利用提示中的新內容做 in-context learning</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (C)</span><span class="law-article">干擾／不符合要件</span></div>
-          <div>Transformer在長序列處理時效率下降，但仍可完整處理所有輸入內容；</div>
-          <div><strong>對應選項：</strong>(C) 在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，C </div>
+          <div>Transformer在長序列處理時效率下降，但仍可完整處理所有輸入內容</div>
+          <div><strong>對應選項：</strong>(C) 在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降</div>
         </div>
 <div class="law-row ">
           <div><span class="law-name">選項 (D)</span><span class="law-article">干擾／不符合要件</span></div>
@@ -349,23 +349,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「context window」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「每次推理後Transformer都需重新訓練才能記住新的」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「模型能記住的內容取決於訓練語料」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">Transformer在長序列處理時效率下降，但仍可完整處理所有輸入內容；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「Transformer在長序列處理時效率下降」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">每次推理後Transformer都需重新訓練才能記住新的資訊</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「context window」原則：模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -389,14 +389,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 35 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">https://arxiv.org/abs/2307.03172</a></li>
+<li><a href="https://aclanthology.org/2024.tacl-1.9.pdf" target="_blank" rel="noopener">https://aclanthology.org/2024.tacl-1.9.pdf</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「模型能記住的內容取決於訓練語料，推理…」，但請注意：LLM 可在推理時利用提示中的新內容做 in-context learning；問題不是遇到新內容就完全無法應對。", "C": "你會選 (C) 通常是看到「Transformer在長序列處理時…」，但請注意：在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，C 反而說仍完整處理。", "D": "你會選 (D) 通常是看到「每次推理後Transformer都需…」，但請注意：推理不會修改權重，也不需要每次重新訓練。"}, "correct_why": "固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段資訊容易被忽略。惟 A 的『無法同時處理分散於全文的資訊』語意略絕對，應理解為容易忽略而非數學上完全不能。", "correct_keywords": ["context window", "lost in the middle", "long context", "分散資訊"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「LLM 可在推理時利用提示中的新內容做 in-context learning；問題不是遇到新內容就完全無法應對。」，在考場上應優先刪除！", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 35 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">context window・lost in the middle</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (A)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">模型在推理時僅能依賴固定長度的上下文窗口，無法同</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：long context</text></svg>", "scenario_summary": "某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統Transformer在此情境下的限制？", "key_facts": ["context window", "lost in the middle", "long context"], "mappings": [{"law_name": "選項 (A)", "article": "符合題幹要件", "gist": "模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊；", "match": "(A) 本題正解！固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段", "is_target": true}, {"law_name": "選項 (B)", "article": "干擾／不符合要件", "gist": "模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對；", "match": "(B) LLM 可在推理時利用提示中的新內容做 in-context learning；問題", "is_target": false}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "Transformer在長序列處理時效率下降，但仍可完整處理所有輸入內容；", "match": "(C) 在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，C ", "is_target": false}, {"law_name": "選項 (D)", "article": "干擾／不符合要件", "gist": "每次推理後Transformer都需重新訓練才能記住新的資訊", "match": "(D) 推理不會修改權重，也不需要每次重新訓練。", "is_target": false}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「模型能記住的內容取決於訓練語料」，但請注意：LLM 可在推理時利用提示中的新內容做 in-context learning；問題不是遇到新內容就完全無法應對。", "C": "你會選 (C) 通常是看到「Transformer在長序列處理時」，但請注意：在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，C 反而說仍完整處理。", "D": "你會選 (D) 通常是看到「每次推理後Transformer都需」，但請注意：推理不會修改權重，也不需要每次重新訓練。"}, "correct_why": "固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段資訊容易被忽略。惟 A 的『無法同時處理分散於全文的資訊』語意略絕對，應理解為容易忽略而非數學上完全不能。", "correct_keywords": ["context window", "lost in the middle", "long context", "分散資訊"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：推理不會修改權重，也不需要每次重新訓練。，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：LLM 可在推理時利用提示中的新內容做 in-context learning，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (D) 才能真正落實「context window」：固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段資訊容易被忽略。", "q_type": "law_card", "module": {"title": "實景情境＋四選項法規／治理要件對應", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 35 題法規治理實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"34\" width=\"220\" height=\"96\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"136\" y=\"68\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">第一科｜人工智慧基礎概論 合規情境</text><text x=\"136\" y=\"96\" fill=\"#fde68a\" font-size=\"12.5\" text-anchor=\"middle\">context window・lost in the mi</text><line x1=\"246\" y1=\"82\" x2=\"306\" y2=\"82\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"306\" y=\"28\" width=\"426\" height=\"108\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"519\" y=\"62\" fill=\"#86efac\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\">法規／倫理要件對應 → (A)</text><text x=\"519\" y=\"92\" fill=\"#dcfce7\" font-size=\"13\" text-anchor=\"middle\">模型在推理時僅能依賴固定長度的上下文窗口</text><text x=\"519\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">考場判準：long context</text></svg>", "scenario_summary": "某企業導入大型語言模型（LLM）進行長篇法規文件的問答查詢。使用者反映，當問題需整合文件中較不相關的資訊時，模型回答的連貫性與準確性明顯下降。技術團隊認為此現象與模型架構特性有關。下列何者最能說明傳統Transformer在此情境下的限制？", "key_facts": ["context window", "lost in the middle", "long context"], "mappings": [{"law_name": "選項 (A)", "article": "符合題幹要件", "gist": "模型在推理時僅能依賴固定長度的上下文窗口，無法同時處理分散於全文的資訊", "match": "(A) 本題正解！固定窗口是硬限制；Lost in the Middle 研究也證實長脈絡中段", "is_target": true}, {"law_name": "選項 (B)", "article": "干擾／不符合要件", "gist": "模型能記住的內容取決於訓練語料，推理時遇到新內容可能無法應對", "match": "(B) LLM 可在推理時利用提示中的新內容做 in-context learning", "is_target": false}, {"law_name": "選項 (C)", "article": "干擾／不符合要件", "gist": "Transformer在長序列處理時效率下降，但仍可完整處理所有輸入內容", "match": "(C) 在窗口內確實可 attention 到輸入，但題目問的是整合分散資訊的能力下降", "is_target": false}, {"law_name": "選項 (D)", "article": "干擾／不符合要件", "gist": "每次推理後Transformer都需重新訓練才能記住新的資訊", "match": "(D) 推理不會修改權重，也不需要每次重新訓練。", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

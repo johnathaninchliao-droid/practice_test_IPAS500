@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依固定字數切成更短片段，使故障名稱更</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依固定字數切成更短片段</mark></div>
             <div class="elim-why">固定字數切更短反而更易切斷連續條件。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將所有手冊合併成單一大型文件，每次完</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將所有手冊合併成單一大型文件</mark></div>
             <div class="elim-why">合併單一大文件不利檢索且超 context。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>移除處理條件較多的段落，使每個片段只</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>移除處理條件較多的段落</mark></div>
             <div class="elim-why">移除處理條件丟失資訊。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;RAG&#x27;, &#x27;Lewis et al. 2020 Retrieval-Augmented Generation for Kno</div>
+        <div>chunking 依結構/語意 + overlap 保留上下文</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某公司將設備維修手冊建立為RAG知識庫。手冊中的故障處理通常包含「適用機型、故障現象、檢查條件、處理步驟」等連續內容。測試發現，系統常能找到包含故障名…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧製造工廠情境】某智慧製造工廠正在建置「產線即時瑕疵偵測與設備預測維護」，團隊希望落實「RAG」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">依固定字數切成更短片段，使故障名稱更容易單獨被檢索到；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「移除處理條件較多的段落」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「RAG」原則：依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">將所有手冊合併成單一大型文件，每次完整提供給模型進行判斷；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「依固定字數切成更短片段，使故障名稱更容易單獨被檢索到」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">移除處理條件較多的段落，使每個片段只保留主要故障與處理方式</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「將所有手冊合併成單一大型文件」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 12 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 4 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/use-your-data</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「依固定字數切成更短片段，使故障名稱更…」，但請注意：固定字數切更短反而更易切斷連續條件。", "C": "你會選 (C) 通常是看到「將所有手冊合併成單一大型文件，每次完…」，但請注意：合併單一大文件不利檢索且超 context。", "D": "你會選 (D) 通常是看到「移除處理條件較多的段落，使每個片段只…」，但請注意：移除處理條件丟失資訊。"}, "correct_why": "依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。", "correct_keywords": ["RAG", "chunking", "文件結構", "語意單元"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「固定字數切更短反而更易切斷連續條件。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 12 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RAG／chunking</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 文件結構 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">依文件結構與語意單元切分，適度保留相鄰內容及必要</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RAG」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「依固定字數切成更短片段，使故障名稱更容易單獨」即可先刪 (A)：固定字數切更短反而更易切斷連續條件。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「依文件結構與語意單元切分，適度保留相鄰內容及必要的上…」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 合併單一大文件不利檢索且超 context。；(D) 移除處理條件丟失資訊。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。"}}}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「依固定字數切成更短片段」，但請注意：固定字數切更短反而更易切斷連續條件。", "C": "你會選 (C) 通常是看到「將所有手冊合併成單一大型文件」，但請注意：合併單一大文件不利檢索且超 context。", "D": "你會選 (D) 通常是看到「移除處理條件較多的段落」，但請注意：移除處理條件丟失資訊。"}, "correct_why": "依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。", "correct_keywords": ["RAG", "chunking", "文件結構", "語意單元"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：移除處理條件丟失資訊。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：固定字數切更短反而更易切斷連續條件。，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：合併單一大文件不利檢索且超 context。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (B) 才能真正落實「RAG」：依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 12 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RAG／chunking</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 文件結構 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (B)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">依文件結構與語意單元切分</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RAG」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「依固定字數切成更短片段」即可先刪 (A)：固定字數切更短反而更易切斷連續條件。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「依文件結構與語意單元切分」？", "yes_label": "鎖定選項 (B)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 合併單一大文件不利檢索且超 context。；(D) 移除處理條件丟失資訊。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (B)", "desc": "依文件結構與語意單元切分 + 保留相鄰內容與必要上下文。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

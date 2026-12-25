@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型訓練器（Model Traine</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型訓練器</mark></div>
             <div class="elim-why">訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>工具執行器（Tool Executo</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>工具執行器</mark></div>
             <div class="elim-why">執行器負責「實際呼叫工具執行已規劃步驟」，題幹問的是「拆解與決策」，不是執行。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>API閘道器（API Gateway</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>API閘道器</mark></div>
             <div class="elim-why">閘道器管理 API 路由、認證與流量，是基礎設施層，不做任務規劃。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Agentic 架構綜述&#x27;, &#x27;*The Landscape of Emerging AI Agent Architectur</div>
+        <div>看到「任務拆解／分解／排序／決定先後」→ Task Planner</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>任務規劃器（Task Planner／Planner Agent） ↔ 任務分解（task decomposition）</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 任務規劃器（Task Planner）；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>任務規劃器（Task Planner／Planner Agent） ↔ 任務分解（task decomposition）</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) 任務規劃器（Task Planner）</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某物流公司部署Agentic AI系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市</div>
+            <div class="step-math">某物流公司部署Agentic AI系統，用於自動規劃跨縣市配送排程</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：任務規劃器（Task Planner／Planner Agent） / 任務分解（task decomposition） / DAG／子任務排序 / 工具執行器（Tool Executor）負責執行而非規劃</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某物流公司部署Agentic AI系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市」，系統能自動分解任…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「任務規劃器」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">任務規劃器（Task Planner）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「任務規劃器」原則：任務規劃器（Task Planner）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型訓練器（Model Trainer）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「API閘道器（API Gateway）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">工具執行器（Tool Executor）；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「模型訓練器（Model Trainer）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">API閘道器（API Gateway）</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「工具執行器（Tool Executor）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 36 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260604212719.pdf，第 10 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/html/2404.11584" target="_blank" rel="noopener">https://arxiv.org/html/2404.11584</a></li>
+<li><a href="https://arxiv.org/html/2605.13850v1" target="_blank" rel="noopener">https://arxiv.org/html/2605.13850v1</a></li>
+<li><a href="https://medium.com/@jaouadi.mahdi1/separating-ai-agents-into-planner-and-executor-7705b58d79fd" target="_blank" rel="noopener">https://medium.com/@jaouadi.mahdi1/separating-ai-agents-into-planner-and-executor-7705b58d79fd</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「模型訓練器（Model Traine…」，但請注意：訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。", "C": "你會選 (C) 通常是看到「工具執行器（Tool Executo…」，但請注意：執行器負責「實際呼叫工具執行已規劃步驟」，題幹問的是「拆解與決策」，不是執行。", "D": "你會選 (D) 通常是看到「API閘道器（API Gateway…」，但請注意：閘道器管理 API 路由、認證與流量，是基礎設施層，不做任務規劃。"}, "correct_why": "Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具；題幹「自動分解任務、計算路線、產生方案」正是規劃器職責。", "correct_keywords": ["任務規劃器（Task Planner／Planner Agent）", "任務分解（task decomposition）", "DAG／子任務排序", "工具執行器（Tool Executor）負責執行而非規劃"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "任務規劃器（Task Planner／Planner Agent） ↔ 任務分解（task decomposition）"}, {"name": "正解結論", "expr": "(A) 任務規劃器（Task Planner）；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某物流公司部署Agentic AI系統，用於自動規劃跨縣市配送排程。當調度員輸入「明天上午前需將高雄倉庫的冷凍物品送達台北三個門市", "note": "關鍵線索：任務規劃器（Task Planner／Planner Agent） / 任務分解（task decomposition） / DAG／子任務排序 / 工具執行器（Tool Executor）負責執行而非規劃"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具；題幹「自動分解任務、計算路線、產生方案」正是規劃器職責。"}], "threshold_sim": true}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「模型訓練器」，但請注意：訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。", "C": "你會選 (C) 通常是看到「工具執行器」，但請注意：執行器負責「實際呼叫工具執行已規劃步驟」，題幹問的是「拆解與決策」，不是執行。", "D": "你會選 (D) 通常是看到「API閘道器」，但請注意：閘道器管理 API 路由、認證與流量，是基礎設施層，不做任務規劃。"}, "correct_why": "Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具；題幹「自動分解任務、計算路線、產生方案」正是規劃器職責。", "correct_keywords": ["任務規劃器（Task Planner／Planner Agent）", "任務分解（task decomposition）", "DAG／子任務排序", "工具執行器（Tool Executor）負責執行而非規劃"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：閘道器管理 API 路由、認證與流量，是基礎設施層，不做任務規劃。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：訓練器屬模型開發／訓練階段元件，與推理時的任務拆解與決策無關。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：執行器負責「實際呼叫工具執行已規劃步驟」，題幹問的是「拆解與決策」，不是執行。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「任務規劃器」：Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "任務規劃器（Task Planner／Planner Agent） ↔ 任務分解（task decomposition）"}, {"name": "正解結論", "expr": "(A) 任務規劃器（Task Planner）"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某物流公司部署Agentic AI系統，用於自動規劃跨縣市配送排程", "note": "關鍵線索：任務規劃器（Task Planner／Planner Agent） / 任務分解（task decomposition） / DAG／子任務排序 / 工具執行器（Tool Executor）負責執行而非規劃"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "Agentic 架構中，planner 負責把目標拆解為子任務、排序依賴並決定要用哪些工具；題幹「自動分解任務、計算路線、產生方案」正是規劃器職責。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

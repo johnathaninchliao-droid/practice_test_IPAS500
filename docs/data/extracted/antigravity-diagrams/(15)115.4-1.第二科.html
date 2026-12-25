@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>僅依使用者當前輸入指令執行任務，不保</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>僅依使用者當前輸入指令執行任務</mark></div>
             <div class="elim-why">正好與「情境感知」相反。Google Agent Platform Sessions 明確以 session 保存訊息與動作事件、state 保存當次對話資料、memory 保存跨工作階段個人化資訊。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Agent 行為定義&#x27;, &#x27;Anthropic Engineering,《Building effective agents》</div>
+        <div>看到「Context-aware／情境感知」→ 聯想 history／state／memory／task status</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「在生成式AI應用設計中，情境感知代理（Context-aware Agent）的核心特性為何？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「Context-aware Agent」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">能依任務需求即時重新訓練模型參數以優化結果；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「具備跨模態處理能力，可同時理解文字與影像內容」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">僅依使用者當前輸入指令執行任務，不保留歷程資訊；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Context-aware Agent」原則：能利用對話歷史、任務狀態調整行為與決策</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">具備跨模態處理能力，可同時理解文字與影像內容；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「僅依使用者當前輸入指令執行任務，不保留歷程資訊」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">能利用對話歷史、任務狀態調整行為與決策</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「能依任務需求即時重新訓練模型參數以優化結果」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 15 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 4 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/building-effective-agents</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions.md" target="_blank" rel="noopener">https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions.md</a></li>
+<li><a href="https://modelcontextprotocol.io/introduction" target="_blank" rel="noopener">https://modelcontextprotocol.io/introduction</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「能依任務需求即時重新訓練模型參數以優…」，但請注意：Agent 的「感知情境」是透過上下文（prompt／history／state／tools）調整行為，不是即時更新模型權重；即時重新訓練既昂貴也非代理定義。", "B": "你會選 (B) 通常是看到「僅依使用者當前輸入指令執行任務，不保…」，但請注意：正好與「情境感知」相反。Google Agent Platform Sessions 明確以 session 保存訊息與動作事件、state 保存當次對話資料、memory 保存跨工作階段個人化資訊。", "C": "你會選 (C) 通常是看到「具備跨模態處理能力，可同時理解文字與…」，但請注意：跨模態是多模態模型（multimodal）的能力，不是「情境感知代理」的定義；兩者屬不同維度。"}, "correct_why": "Anthropic《Building effective agents》（2024-12-19）把 agent 定義為「模型加上流程與工具、能根據環境回饋持續行動」的系統；Google Agent Platform Sessions 文件直接列出 session／event／state／memory 作為對話歷史與任務狀態的來源，讓代理延續並個人化行為。", "correct_keywords": ["Context-aware Agent", "session／conversation history", "state", "memory"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「Agent 的「感知情境」是透過上下文（prompt／history／state／tools）調整行為，不是即時更新模型權重；即時重新訓練既昂貴也非代理定義。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "能依任務需求即時重新訓練模型參數以優化結果；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Anthropic《Building effective agents》（2024-12-19）把 agent", "exam_phrase": "能利用對話歷史、任務狀態調整行為與決策"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "具備跨模態處理能力，可同時理解文字與影像內容；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「能依任務需求即時重新訓練模型參數以優」，但請注意：Agent 的「感知情境」是透過上下文（prompt／history／state／tools）調整行為，不是即時更新模型權重；即時重新訓練既昂貴也非代理定義。", "B": "你會選 (B) 通常是看到「僅依使用者當前輸入指令執行任務」，但請注意：正好與「情境感知」相反。Google Agent Platform Sessions 明確以 session 保存訊息與動作事件、state 保存當次對話資料、memory 保存跨工作階段個人化資訊。", "C": "你會選 (C) 通常是看到「具備跨模態處理能力，可同時理解文字與」，但請注意：跨模態是多模態模型（multimodal）的能力，不是「情境感知代理」的定義；兩者屬不同維度。"}, "correct_why": "Anthropic《Building effective agents》（2024-12-19）把 agent 定義為「模型加上流程與工具、能根據環境回饋持續行動」的系統；Google Agent Platform Sessions 文件直接列出 session／event／state／memory 作為對話歷史與任務狀態的來源，讓代理延續並個人化行為。", "correct_keywords": ["Context-aware Agent", "session／conversation history", "state", "memory"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：跨模態是多模態模型（multimodal）的能力，不是「情境感知代理」的定義；兩者屬不同維度。，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：正好與「情境感知」相反，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：Agent 的「感知情境」是透過上下文（prompt／history／state／tools）調，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (B) 才能真正落實「Context-aware Agent」：Anthropic《Building effective agents》（2024-12-19）把 agent。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "能依任務需求即時重新訓練模型參數以優化結果"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Anthropic《Building effective agents》（2024-12-19）把 agent", "exam_phrase": "能利用對話歷史、任務狀態調整行為與決策"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "具備跨模態處理能力，可同時理解文字與影像內容"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

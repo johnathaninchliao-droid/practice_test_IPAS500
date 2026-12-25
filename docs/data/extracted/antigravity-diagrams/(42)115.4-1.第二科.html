@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>聯邦學習（Federated Lea</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>聯邦學習</mark></div>
             <div class="elim-why">聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但不保證對密文直接運算；本題另要求「資料集中於安全環境」且「加密狀態下計算」，故不匹配。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>零知識證明（Zero-knowled</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>零知識證明</mark></div>
             <div class="elim-why">ZKP 的目的是「證明某陳述為真而不揭露額外資訊」，屬驗證工具；NIST PEC 將 ZKP 與 FHE 並列為不同的隱私強化密碼學工具，並非用來在密文上訓練模型。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>資料匿名化（Data Anonymi</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>資料匿名化</mark></div>
             <div class="elim-why">匿名化是去除或混淆可識別欄位，計算通常仍在明文上進行，且可能重新識別；不能滿足「資料處於加密狀態仍能計算」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;密文上直接計算的定義&#x27;, &#x27;NIST CSRC《Fully-Homomorphic Encryption》；Homomorph</div>
+        <div>加密資料直接計算／不解密／不需私鑰 → 同態加密；資料留本地、只傳模型更新 → 聯邦學習</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>加密狀態下計算（computation on encrypted data） ↔ 不解密</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 同態加密（Homomorphic Encryption）；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>加密狀態下計算（computation on encrypted data） ↔ 不解密</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 同態加密（Homomorphic Encryption）</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某企業希望利用含敏感資訊的資料進行AI模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理。同時，企業希望在資料使用</div>
+            <div class="step-math">某企業希望利用含敏感資訊的資料進行AI模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：加密狀態下計算（computation on encrypted data） / 不解密 / 不需私鑰 / 密文運算</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業希望利用含敏感資訊的資料進行AI模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理。同時，企業希望在資料使用過程中，即使資料處於…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】金融科技銀行導入「授信風險評估與自動化合規稽核」時面臨「加密狀態下計算」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">聯邦學習（Federated Learning）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「聯邦學習（Federated Learning）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">同態加密（Homomorphic Encryption）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「資料匿名化（Data Anonymization）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">零知識證明（Zero-knowledge Proof）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「零知識證明（Zero-knowledge Proof）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">資料匿名化（Data Anonymization）</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「加密狀態下計算」原則：同態加密（Homomorphic Encryption）</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 42 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://csrc.nist.gov/projects/pec/fhe" target="_blank" rel="noopener">https://csrc.nist.gov/projects/pec/fhe</a></li>
+<li><a href="https://homomorphicencryption.org/introduction" target="_blank" rel="noopener">https://homomorphicencryption.org/introduction</a></li>
+<li><a href="https://www.microsoft.com/en-us/research/project/microsoft-seal" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/project/microsoft-seal</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「聯邦學習（Federated Lea…」，但請注意：聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但不保證對密文直接運算；本題另要求「資料集中於安全環境」且「加密狀態下計算」，故不匹配。", "C": "你會選 (C) 通常是看到「零知識證明（Zero-knowled…」，但請注意：ZKP 的目的是「證明某陳述為真而不揭露額外資訊」，屬驗證工具；NIST PEC 將 ZKP 與 FHE 並列為不同的隱私強化密碼學工具，並非用來在密文上訓練模型。", "D": "你會選 (D) 通常是看到「資料匿名化（Data Anonymi…」，但請注意：匿名化是去除或混淆可識別欄位，計算通常仍在明文上進行，且可能重新識別；不能滿足「資料處於加密狀態仍能計算」。"}, "correct_why": "NIST CSRC 定義 FHE 為「computation of arbitrary functions over encrypted data, without knowing the secret key」；Microsoft SEAL 亦說明可在不解密、不需分享金鑰的情況下直接對加密資料計算。完全對應題目兩個條件。", "correct_keywords": ["加密狀態下計算（computation on encrypted data）", "不解密", "不需私鑰", "密文運算"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但不保證對密文直接運算；本題另要求「資料集中於安全環境」且「加密狀態下計算」，故不匹配。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "加密狀態下計算（computation on encrypted data） ↔ 不解密"}, {"name": "正解結論", "expr": "(B) 同態加密（Homomorphic Encryption）；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業希望利用含敏感資訊的資料進行AI模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理。同時，企業希望在資料使用", "note": "關鍵線索：加密狀態下計算（computation on encrypted data） / 不解密 / 不需私鑰 / 密文運算"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "NIST CSRC 定義 FHE 為「computation of arbitrary functions over encrypted data, without knowing the secret key」；Microsoft SEAL 亦說明可在不解密、不需分享金鑰的情況下直接對加密資料計算。完全對應題目兩個條件。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「聯邦學習」，但請注意：聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但不保證對密文直接運算；本題另要求「資料集中於安全環境」且「加密狀態下計算」，故不匹配。", "C": "你會選 (C) 通常是看到「零知識證明」，但請注意：ZKP 的目的是「證明某陳述為真而不揭露額外資訊」，屬驗證工具；NIST PEC 將 ZKP 與 FHE 並列為不同的隱私強化密碼學工具，並非用來在密文上訓練模型。", "D": "你會選 (D) 通常是看到「資料匿名化」，但請注意：匿名化是去除或混淆可識別欄位，計算通常仍在明文上進行，且可能重新識別；不能滿足「資料處於加密狀態仍能計算」。"}, "correct_why": "NIST CSRC 定義 FHE 為「computation of arbitrary functions over encrypted data, without knowing the secret key」；Microsoft SEAL 亦說明可在不解密、不需分享金鑰的情況下直接對加密資料計算。完全對應題目兩個條件。", "correct_keywords": ["加密狀態下計算（computation on encrypted data）", "不解密", "不需私鑰", "密文運算"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：聯邦學習讓資料留在本地、只傳模型更新／梯度，著重「分散式資料不集中」，但不保證對密文直接運算，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：匿名化是去除或混淆可識別欄位，計算通常仍在明文上進行，且可能重新識別，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：ZKP 的目的是「證明某陳述為真而不揭露額外資訊」，屬驗證工具，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (D) 才能真正落實「加密狀態下計算」：NIST CSRC 定義 FHE 為。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "加密狀態下計算（computation on encrypted data） ↔ 不解密"}, {"name": "正解結論", "expr": "(B) 同態加密（Homomorphic Encryption）"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業希望利用含敏感資訊的資料進行AI模型訓練，但政策要求原始資料不得外洩，且資料可集中於安全環境中處理", "note": "關鍵線索：加密狀態下計算（computation on encrypted data） / 不解密 / 不需私鑰 / 密文運算"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "NIST CSRC 定義 FHE 為「computation of arbitrary functions over encrypted data, without knowing the secret key」；Microsoft SEAL 亦說明可在不解密、不需分享金鑰的情況下直接對加密資料計算。完全對應題目兩個條件。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

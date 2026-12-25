@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>找出與該客戶特徵相近的歷史案例，直接</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>找出與該客戶特徵相近的歷史案例</mark></div>
             <div class="elim-why">這是案例式推理（case-based reasoning），不是 LIME 的「在 prediction 附近學一個局部代理模型」做法。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>分析所有貸款案件的特徵重要性，建立整</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>分析所有貸款案件的特徵重要性</mark></div>
             <div class="elim-why">全局解釋涵蓋所有案件；題幹明確要求單一客戶的局部說明，LIME 的 local 正是其名稱由來。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>直接分析模型內部參數與運算流程，推導</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>直接分析模型內部參數與運算流程</mark></div>
             <div class="elim-why">LIME 是 model-agnostic 的事後方法，不打開模型內部；分析內部參數屬其他可解釋技術。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;LIME 原始論文&#x27;, &#x27;Ribeiro、Singh、Guestrin《Why Should I Trust You?》（20</div>
+        <div>看到「單一預測／單一客戶／local」＋「附近有擾動樣本／近似」→ LIME</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某銀行導入AI模型進行貸款核准判斷，主管要求必須具備可解釋人工智慧（XAI）機制，以便在客戶被拒貸時，能向審查人員說明該客戶被判定拒貸的主要原因。下列…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜大型電商平台情境】某大型電商平台正在建置「商品個人化推薦與智能客服系統」，團隊希望落實「局部解釋」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">找出與該客戶特徵相近的歷史案例，直接以相同案例的核准結果作為拒貸原因說明；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「局部解釋」原則：在該客戶資料附近建立模擬樣本，分析各項特徵對此次預測結果的影響程度</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">分析所有貸款案件的特徵重要性，建立整體模型的全局解釋，並套用至該客戶；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「找出與該客戶特徵相近的歷史案例」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">直接分析模型內部參數與運算流程，推導該客戶被拒貸的原因；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「分析所有貸款案件的特徵重要性，建立整體模型的全局解釋」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">在該客戶資料附近建立模擬樣本，分析各項特徵對此次預測結果的影響程度</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「直接分析模型內部參數與運算流程，推導該客戶被拒貸的原因」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 45 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 13 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1602.04938" target="_blank" rel="noopener">https://arxiv.org/abs/1602.04938</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Explainable_artificial_intelligence" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Explainable_artificial_intelligence</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/machine-learning/how-to-machine-learning-interpretability" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/machine-learning/how-to-machine-learning-interpretability</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「找出與該客戶特徵相近的歷史案例，直接…」，但請注意：這是案例式推理（case-based reasoning），不是 LIME 的「在 prediction 附近學一個局部代理模型」做法。", "B": "你會選 (B) 通常是看到「分析所有貸款案件的特徵重要性，建立整…」，但請注意：全局解釋涵蓋所有案件；題幹明確要求單一客戶的局部說明，LIME 的 local 正是其名稱由來。", "C": "你會選 (C) 通常是看到「直接分析模型內部參數與運算流程，推導…」，但請注意：LIME 是 model-agnostic 的事後方法，不打開模型內部；分析內部參數屬其他可解釋技術。"}, "correct_why": "LIME 論文：在該預測附近學習一個可解釋模型；Wikipedia：LIME 以較簡單模型局部近似模型輸出，即透過擾動樣本觀察特徵影響。", "correct_keywords": ["局部解釋", "在該樣本附近建立擾動／模擬樣本", "用簡單可解釋模型近似；對照關鍵字：歷史案例", "全局解釋"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「這是案例式推理（case-based reasoning），不是 LIME 的「在 prediction 附近學一個局部代理模型」做法。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "找出與該客戶特徵相近的歷史案例，直接以相同案例的核准結果作為拒貸原因說明；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：LIME 論文：在該預測附近學習一個可解釋模型；Wikipedia：LIME 以較簡單模型局部近似模型輸出，即", "exam_phrase": "在該客戶資料附近建立模擬樣本，分析各項特徵對此次預測結果的影響程度"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "直接分析模型內部參數與運算流程，推導該客戶被拒貸的原因；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「找出與該客戶特徵相近的歷史案例」，但請注意：這是案例式推理（case-based reasoning），不是 LIME 的「在 prediction 附近學一個局部代理模型」做法。", "B": "你會選 (B) 通常是看到「分析所有貸款案件的特徵重要性」，但請注意：全局解釋涵蓋所有案件；題幹明確要求單一客戶的局部說明，LIME 的 local 正是其名稱由來。", "C": "你會選 (C) 通常是看到「直接分析模型內部參數與運算流程」，但請注意：LIME 是 model-agnostic 的事後方法，不打開模型內部；分析內部參數屬其他可解釋技術。"}, "correct_why": "LIME 論文：在該預測附近學習一個可解釋模型；Wikipedia：LIME 以較簡單模型局部近似模型輸出，即透過擾動樣本觀察特徵影響。", "correct_keywords": ["局部解釋", "在該樣本附近建立擾動／模擬樣本", "用簡單可解釋模型近似；對照關鍵字：歷史案例", "全局解釋"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：這是案例式推理（case-based reasoning），在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：全局解釋涵蓋所有案件；題幹明確要求單一客戶的局部說明，LIME 的 local 正是其名稱由來。，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：LIME 是 model-agnostic 的事後方法，不打開模型內部，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (A) 才能真正落實「局部解釋」：LIME 論文：在該預測附近學習一個可解釋模型。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "找出與該客戶特徵相近的歷史案例，直接以相同案例的核准結果作為拒貸原因說明"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：LIME 論文：在該預測附近學習一個可解釋模型", "exam_phrase": "在該客戶資料附近建立模擬樣本，分析各項特徵對此次預測結果的影響程度"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "直接分析模型內部參數與運算流程，推導該客戶被拒貸的原因"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>為了提高預測的準確度，特徵與要預測的</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>為了提高預測的準確度</mark></div>
             <div class="elim-why">特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>為了縮短模型推理（Inference</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>為了縮短模型推理</mark></div>
             <div class="elim-why">時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;資料洩漏定義&#x27;, &#x27;Kaufman, Rosset &amp; Perlich（2011）／Wikipedia《Leakage (ma</div>
+        <div>看到「下個月是否消費」這類與目標同時或之後才出現的欄位 → 判為資料洩漏，排除</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某電商平台計劃開發一個機器學習模型，目標是在每個月底自動預測哪些現有會員在下個月可能會流失（不再消費），以便行銷團隊提前發送優惠券進行挽留。若要提升模…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「特徵工程的時間有效性」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">為了提高預測的準確度，特徵與要預測的目標值（是否流失）之間，在統計上不需要具備任何關聯性或因果關係；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「為了縮短模型推理（Inference）的反應時間」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">可以將「會員下個月是否仍有消費紀錄」加入模型特徵，因為該資訊與會員是否流失具有高度關聯性；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「為了提高預測的準確度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">為了縮短模型推理（Inference）的反應時間，特徵所涵蓋的時間範圍越短越好，建議一律只保留前一天的單日行為資料；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「特徵工程的時間有效性」原則：所選取的特徵，必須是在每個月底模型進行預測的當下</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">所選取的特徵，必須是在每個月底模型進行預測的當下，系統就能實際取得且掌握的已知資料</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「可以將「會員下個月是否仍有消費紀錄」加入模型特徵」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 9 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 3 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Leakage_(machine_learning)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Leakage_(machine_learning)</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/common_pitfalls.html</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「為了提高預測的準確度，特徵與要預測的…」，但請注意：特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。", "B": "你會選 (B) 通常是看到「可以將「會員下個月是否仍有消費紀錄」…」，但請注意：「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。", "C": "你會選 (C) 通常是看到「為了縮短模型推理（Inference…」，但請注意：時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。"}, "correct_why": "預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。", "correct_keywords": ["特徵工程的時間有效性", "資料洩漏（Data Leakage）", "目標代理變數", "預測當下可取得；對照：無關特徵"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 9 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">特徵工程的時間有效性／資料洩漏（Data Leakage）</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 目標代理變數 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">所選取的特徵，必須是在每個月底模型進行預測的當下</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「特徵工程的時間有效性」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「為了提高預測的準確度，特徵與要預測的目標值（」即可先刪 (A)：特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「所選取的特徵，必須是在每個月底模型進行預測的當下，系…」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) 「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。；(C) 時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。"}}}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「為了提高預測的準確度」，但請注意：特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。", "B": "你會選 (B) 通常是看到「可以將「會員下個月是否仍有消費紀錄」」，但請注意：「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。", "C": "你會選 (C) 通常是看到「為了縮短模型推理」，但請注意：時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。"}, "correct_why": "預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。", "correct_keywords": ["特徵工程的時間有效性", "資料洩漏（Data Leakage）", "目標代理變數", "預測當下可取得；對照：無關特徵"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「特徵工程的時間有效性」：預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 9 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">特徵工程的時間有效性／資料洩漏</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 目標代理變數 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">所選取的特徵，必須是在每個月底模型進行預測的</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「特徵工程的時間有效性」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「為了提高預測的準確度」即可先刪 (A)：特徵與目標若完全沒有統計關聯或因果脈絡，模型無從學到可用訊號。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「所選取的特徵，必須是在每個月底模型進行預測的當下」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) 「下個月是否仍有消費紀錄」正是要預測的結果，屬目標／未來資訊，會造成目標洩漏。；(C) 時間範圍不是越短越好；只看前一天會丟失整月行為資訊，且與「可取得性」無關。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "預測當下能實際取得的已知資料才可作特徵，避免資料洩漏並貼近上線環境。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>One -Hot Encoding；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>One -Hot Encoding</mark></div>
             <div class="elim-why">One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>Binary Encoding；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>Binary Encoding</mark></div>
             <div class="elim-why">Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單一整數那樣直接製造「序數大小」。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>Target Encoding；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>Target Encoding</mark></div>
             <div class="elim-why">Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fitting），不在「導入假序數關係」。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Label/Ordinal Encoding 序數誤解&#x27;, &#x27;scikit-learn — Preprocessing dat</div>
+        <div>名目（無序）類別＋線性模型 → 用 One-Hot，避免 Label/Ordinal Encoding</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 13 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">Label Encoding</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Label Encoding（整數標籤編碼）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 One-Hot Encoding</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「Binary／Target Encoding」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 13 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">Label Encoding</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Label Encoding</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 One-Hot Encodi</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「Binary／Target」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,22 +325,22 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>One -Hot Encoding；</td>
+          <td>One -Hot Encoding</td>
           <td class="col-diff">One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。</td>
           <td>Label Encoding（整數標籤編碼）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>Binary Encoding；</td>
-          <td class="col-diff">Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單</td>
+          <td>Binary Encoding</td>
+          <td class="col-diff">Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維</td>
           <td>Label Encoding（整數標籤編碼）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>Target Encoding；</td>
-          <td class="col-diff">Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fittin</td>
+          <td>Target Encoding</td>
+          <td class="col-diff">Target Encoding 用目標均值編碼</td>
           <td>Label Encoding（整數標籤編碼）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某銀行建立機器學習模型預測客戶的貸款違約風險。資料集中有一個「職業類別」欄位，包含「工程師、教師、業務、自由業」等類別。工程師計劃將此欄位進行編碼處理…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Label Encoding（整數標籤編碼）」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">One -Hot Encoding；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「Binary Encoding」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">Binary Encoding；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「One -Hot Encoding」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">Target Encoding；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「Label Encoding（整數標籤編碼）」原則：Label Encoding</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">Label Encoding</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「Target Encoding」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 13 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 4 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features</a></li>
+<li><a href="https://en.wikipedia.org/wiki/One-hot" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/One-hot</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「One -Hot Encoding；…」，但請注意：One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。", "B": "你會選 (B) 通常是看到「Binary Encoding；…」，但請注意：Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單一整數那樣直接製造「序數大小」。", "C": "你會選 (C) 通常是看到「Target Encoding；…」，但請注意：Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fitting），不在「導入假序數關係」。"}, "correct_why": "scikit-learn 明文：Ordinal/Label 整數編碼「these expect continuous input, and would interpret the categories as being ordered, which is often not desired」；對無序職業別給 0,1,2,3，線性模型會當成有大小順序，導致錯誤解讀。", "correct_keywords": ["Label Encoding（整數標籤編碼）", "One-Hot Encoding", "Binary／Target Encoding", "名目類別（無序）"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 13 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">Label Encoding</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Label Encoding（整數標籤編碼）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 One-Hot Encoding</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「Binary／Target Encoding」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "One -Hot Encoding；", "key_diff": "One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Binary Encoding；", "key_diff": "Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "Target Encoding；", "key_diff": "Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fittin", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "Label Encoding", "key_diff": "精準符合題幹條件", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「One -Hot Encoding」，但請注意：One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。", "B": "你會選 (B) 通常是看到「Binary Encoding」，但請注意：Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，不像單一整數那樣直接製造「序數大小」。", "C": "你會選 (C) 通常是看到「Target Encoding」，但請注意：Target Encoding 用目標均值編碼，風險在資料洩漏（需 cross-fitting），不在「導入假序數關係」。"}, "correct_why": "scikit-learn 明文：Ordinal/Label 整數編碼「these expect continuous input, and would interpret the categories as being ordered, which is often not desired」；對無序職業別給 0,1,2,3，線性模型會當成有大小順序，導致錯誤解讀。", "correct_keywords": ["Label Encoding（整數標籤編碼）", "One-Hot Encoding", "Binary／Target Encoding", "名目類別（無序）"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：Target Encoding 用目標均值編碼，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「Label Encoding（整數標籤編碼）」：scikit-learn 明文：Ordinal/Label 整數編碼。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 13 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">Label Encoding</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Label Encoding</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 One-Hot Encodi</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「Binary／Target」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "One -Hot Encoding", "key_diff": "One-Hot 將每個類別轉為獨立二元特徵，不引入大小／順序，適合線性模型。", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "Binary Encoding", "key_diff": "Binary Encoding 把類別轉為二進位碼再拆成多欄，雖有位元但主要用於降維", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "Target Encoding", "key_diff": "Target Encoding 用目標均值編碼", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "Label Encoding", "key_diff": "精準符合題幹條件", "scenario": "Label Encoding（整數標籤編碼）", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

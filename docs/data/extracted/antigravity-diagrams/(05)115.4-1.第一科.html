@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>透過隨機刪除部分正常交易資料，以降低</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>透過隨機刪除部分正常交易資料</mark></div>
             <div class="elim-why">刪除多數類樣本屬 under-sampling（欠採樣），不是 SMOTE 的合成過採樣。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>調整模型的損失函數（Loss Fun</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>調整模型的損失函數</mark></div>
             <div class="elim-why">提高誤判少數類懲罰屬 class-weighted learning／cost-sensitive learning，是另一類解法，不是資料合成。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>以交叉驗證（Cross-valida</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>以交叉驗證</mark></div>
             <div class="elim-why">Cross-validation 是評估／分割方法，且分層交叉驗證（stratified K-fold）只是維持比例，不產生新樣本。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;SMOTE 原始論文&#x27;, &#x27;Chawla, Bowyer, Hall &amp; Kegelmeyer, *SMOTE: Synthe</div>
+        <div>看到 SMOTE → 直接聯想</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某銀行建立AI詐欺交易偵測模型。歷史交易資料中，詐欺樣本比例極低，導致模型訓練時偏向預測為「正常交易」。資料科學團隊評估採用SMOTE（Synthet…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「類別失衡（class imbalance）」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">透過隨機刪除部分正常交易資料，以降低類別失衡程度；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「類別失衡（class imbalance）」原則：依據少數類別樣本的特徵空間，合成產生新的少數類別樣本</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">依據少數類別樣本的特徵空間，合成產生新的少數類別樣本；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「透過隨機刪除部分正常交易資料，以降低類別失衡程度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">調整模型的損失函數（Loss Function）權重，使誤判少數類別時的懲罰提高；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「以交叉驗證（Cross-validation）方式重新分」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">以交叉驗證（Cross-validation）方式重新分割資料集，使各折資料類別比例一致</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「調整模型的損失函數（Loss Function）權重」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 5 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 1 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTE.html" target="_blank" rel="noopener">https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTE.html</a></li>
+<li><a href="https://imbalanced-learn.org/stable/over_sampling.html" target="_blank" rel="noopener">https://imbalanced-learn.org/stable/over_sampling.html</a></li>
+<li><a href="https://arxiv.org/abs/1106.1813" target="_blank" rel="noopener">https://arxiv.org/abs/1106.1813</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「透過隨機刪除部分正常交易資料，以降低…」，但請注意：刪除多數類樣本屬 under-sampling（欠採樣），不是 SMOTE 的合成過採樣。", "C": "你會選 (C) 通常是看到「調整模型的損失函數（Loss Fun…」，但請注意：提高誤判少數類懲罰屬 class-weighted learning／cost-sensitive learning，是另一類解法，不是資料合成。", "D": "你會選 (D) 通常是看到「以交叉驗證（Cross-valida…」，但請注意：Cross-validation 是評估／分割方法，且分層交叉驗證（stratified K-fold）只是維持比例，不產生新樣本。"}, "correct_why": "SMOTE 的全名即 Synthetic Minority Over-sampling Technique：在少數類樣本的特徵空間中，於近鄰之間插值合成新樣本（Chawla et al., 2002；imbalanced-learn 官方文件）。", "correct_keywords": ["類別失衡（class imbalance）", "詐欺交易", "SMOTE", "合成少數類別樣本"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「刪除多數類樣本屬 under-sampling（欠採樣），不是 SMOTE 的合成過採樣。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "透過隨機刪除部分正常交易資料，以降低類別失衡程度；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：SMOTE 的全名即 Synthetic Minority Over-sampling Technique：在", "exam_phrase": "依據少數類別樣本的特徵空間，合成產生新的少數類別樣本；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "以交叉驗證（Cross-validation）方式重新分割資料集，使各折資料類別比例一致"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「透過隨機刪除部分正常交易資料」，但請注意：刪除多數類樣本屬 under-sampling（欠採樣），不是 SMOTE 的合成過採樣。", "C": "你會選 (C) 通常是看到「調整模型的損失函數」，但請注意：提高誤判少數類懲罰屬 class-weighted learning／cost-sensitive learning，是另一類解法，不是資料合成。", "D": "你會選 (D) 通常是看到「以交叉驗證」，但請注意：Cross-validation 是評估／分割方法，且分層交叉驗證（stratified K-fold）只是維持比例，不產生新樣本。"}, "correct_why": "SMOTE 的全名即 Synthetic Minority Over-sampling Technique：在少數類樣本的特徵空間中，於近鄰之間插值合成新樣本（Chawla et al., 2002；imbalanced-learn 官方文件）。", "correct_keywords": ["類別失衡（class imbalance）", "詐欺交易", "SMOTE", "合成少數類別樣本"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：刪除多數類樣本屬 under-sampling（欠採樣），不是 SMOTE 的合成過採樣。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Cross-validation 是評估／分割方法，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：提高誤判少數類懲罰屬 class-weighted learning／cost-sensitiv，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (A) 才能真正落實「類別失衡（class imbalance）」：SMOTE 的全名即 Synthetic Minority Over-sampling Technique：在。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "透過隨機刪除部分正常交易資料，以降低類別失衡程度"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：SMOTE 的全名即 Synthetic Minority Over-sampling Technique：在", "exam_phrase": "依據少數類別樣本的特徵空間，合成產生新的少數類別樣本"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "以交叉驗證（Cross-validation）方式重新分割資料集，使各折資料類別比例一致"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

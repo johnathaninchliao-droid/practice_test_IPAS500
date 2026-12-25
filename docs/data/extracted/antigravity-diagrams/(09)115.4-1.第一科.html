@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>Sigmoid函數（Sigmoid </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>Sigmoid函數</mark></div>
             <div class="elim-why">Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>線性函數（Linear Functi</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>線性函數</mark></div>
             <div class="elim-why">線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>ReLU函數（Rectified L</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>ReLU函數</mark></div>
             <div class="elim-why">ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Softmax 定義&#x27;, &#x27;PyTorch torch.nn.functional.softmax（官方文件，查核 2026-</div>
+        <div>「多分類＋互斥＋機率總和 1」→ Softmax；「二元／多標籤＋各類獨立判斷」→ Sigmoid</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某影音串流平台建立神經網路模型，用於預測使用者最可能感興趣的影片類型。模型輸出層需將結果轉換為各類別的機率分佈，以便系統依機率高低推薦內容。下列哪一種…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「多分類」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">Softmax函數（Softmax Function）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「線性函數（Linear Function）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">Sigmoid函數（Sigmoid Function）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「ReLU函數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">線性函數（Linear Function）；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「Sigmoid函數（Sigmoid Function）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">ReLU函數（Rectified Linear Unit Function）</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「多分類」原則：Softmax函數（Softmax Function）</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 9 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 2 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://docs.pytorch.org/docs/main/generated/torch.nn.functional.softmax.html" target="_blank" rel="noopener">https://docs.pytorch.org/docs/main/generated/torch.nn.functional.softmax.html</a></li>
+<li><a href="https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html" target="_blank" rel="noopener">https://docs.pytorch.org/docs/main/generated/torch.nn.CrossEntropyLoss.html</a></li>
+<li><a href="https://www.tensorflow.org/tutorials/quickstart/beginner" target="_blank" rel="noopener">https://www.tensorflow.org/tutorials/quickstart/beginner</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Sigmoid函數（Sigmoid …」，但請注意：Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。", "C": "你會選 (C) 通常是看到「線性函數（Linear Functi…」，但請注意：線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。", "D": "你會選 (D) 通常是看到「ReLU函數（Rectified L…」，但請注意：ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。"}, "correct_why": "PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1，的多分類輸出層標準選擇；CrossEntropyLoss 即結合 log-softmax。", "correct_keywords": ["多分類", "輸出層", "機率分佈", "總和為 1"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 9 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">多分類／輸出層</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 機率分佈 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">Softmax函數（Softmax Functi</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「多分類」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「Sigmoid函數（Sigmoid Func」即可先刪 (B)：Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「Softmax函數（Softmax Function…」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。；(D) ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1，的多分類輸出層標準選擇；CrossEntropyLoss 即結合 log-softmax。"}}}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「Sigmoid函數」，但請注意：Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。", "C": "你會選 (C) 通常是看到「線性函數」，但請注意：線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。", "D": "你會選 (D) 通常是看到「ReLU函數」，但請注意：ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。"}, "correct_why": "PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1，的多分類輸出層標準選擇；CrossEntropyLoss 即結合 log-softmax。", "correct_keywords": ["多分類", "輸出層", "機率分佈", "總和為 1"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (D) 才能真正落實「多分類」：PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 9 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">多分類／輸出層</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 機率分佈 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (A)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">Softmax函數</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「多分類」，是否已經排除明顯相反的干擾項 (B)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「Sigmoid函數」即可先刪 (B)：Sigmoid 逐元素輸出 0–1，適合二元分類或多標籤（multi-label）獨立判斷，但各類機率不會加總為 1，不是「單標籤多分類機率分佈」。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「Softmax函數」？", "yes_label": "鎖定選項 (A)", "no_label": "選其他選項 (C / D)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(C) 線性輸出可為任意實數，未約束在 [0,1] 且不加總為 1，不能直接當機率分佈。；(D) ReLU 輸出非負但無上界、不加總為 1，且常用於隱藏層激活，不適合當多分類輸出機率。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (A)", "desc": "PyTorch／TensorFlow 官方文件：softmax 將一組實數分數轉為各類別機率，總和為 1，的多分類輸出層標準選擇；CrossEntropyLoss 即結合 log-softmax。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>少樣本提示（Few-Shot Pro</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>少樣本提示</mark></div>
             <div class="elim-why">Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非 Few-Shot。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>AI幻覺（Hallucination</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>AI幻覺</mark></div>
             <div class="elim-why">幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏造事實。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;OWASP LLM01:2025 Prompt Injection&#x27;, &#x27;OWASP Gen AI Security Proj</div>
+        <div>看到「多輪追問／情境設計／誘導式提問，逐步偏離限制」→ 越獄；看到「外部檔案／網頁藏指令」→ 間接提示注入</div>
       </section>
 
       
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>少樣本提示（Few-Shot Prompting）；</td>
-          <td class="col-diff">Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非</td>
+          <td>少樣本提示（Few-Shot Prompting）</td>
+          <td class="col-diff">Few-Shot 需要在提示詞中提供若干問答範例</td>
           <td>越獄（Jailbreak）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>AI幻覺（Hallucination）；</td>
-          <td class="col-diff">幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏</td>
+          <td>AI幻覺（Hallucination）</td>
+          <td class="col-diff">幻覺是模型產生看似合理但不實或無依據的內容</td>
           <td>越獄（Jailbreak）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>資料外洩（Data Leakage）；</td>
+          <td>資料外洩（Data Leakage）</td>
           <td class="col-diff">資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。</td>
           <td>越獄（Jailbreak）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某線上教育平台的AI助教系統，其系統提示詞（System Prompt）規定AI僅能回答課程相關問題，不得提供與課程無關的內容。某學生透過多次追問、情…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「越獄（Jailbreak）」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">少樣本提示（Few-Shot Prompting）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「AI幻覺（Hallucination）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">AI幻覺（Hallucination）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「越獄（Jailbreak）」原則：越獄（Jailbreak）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">資料外洩（Data Leakage）；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「少樣本提示（Few-Shot Prompting）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">越獄（Jailbreak）</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「資料外洩（Data Leakage）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 43 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260906220452.pdf，第 13 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">https://genai.owasp.org/llm-top-10/</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">https://csrc.nist.gov/pubs/ai/100/2/e2025/final</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「少樣本提示（Few-Shot Pro…」，但請注意：Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非 Few-Shot。", "B": "你會選 (B) 通常是看到「AI幻覺（Hallucination…」，但請注意：幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏造事實。", "C": "你會選 (C) 通常是看到「資料外洩（Data Leakage）…」，但請注意：資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。"}, "correct_why": "OWASP LLM01:2025 指出 jailbreak 是透過特定輸入繞過模型安全措施的技術，且與 prompt injection 相關但概念上可區分。本題學生僅用對話逐步誘導、未用外部文件，正是典型的越獄（jailbreak），故 D 正確。", "correct_keywords": ["越獄（Jailbreak）", "多輪對話誘導", "繞過安全／系統限制", "OWASP LLM01 與 prompt injection 的關係"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非 Few-Shot。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 43 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">越獄（Jailbreak）</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：越獄（Jailbreak）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 多輪對話誘導</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「繞過安全／系統限制」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "少樣本提示（Few-Shot Prompting）；", "key_diff": "Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "AI幻覺（Hallucination）；", "key_diff": "幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "資料外洩（Data Leakage）；", "key_diff": "資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "越獄（Jailbreak）", "key_diff": "精準符合題幹條件", "scenario": "越獄（Jailbreak）", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「少樣本提示」，但請注意：Few-Shot 需要在提示詞中提供若干問答範例；本題學生只做追問與誘導，沒有提供範例，故非 Few-Shot。", "B": "你會選 (B) 通常是看到「AI幻覺」，但請注意：幻覺是模型產生看似合理但不實或無依據的內容；題幹的重點是「偏離原設定回答課程外問題」，不是捏造事實。", "C": "你會選 (C) 通常是看到「資料外洩（Data Leakage）」，但請注意：資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。"}, "correct_why": "OWASP LLM01:2025 指出 jailbreak 是透過特定輸入繞過模型安全措施的技術，且與 prompt injection 相關但概念上可區分。本題學生僅用對話逐步誘導、未用外部文件，正是典型的越獄（jailbreak），故 D 正確。", "correct_keywords": ["越獄（Jailbreak）", "多輪對話誘導", "繞過安全／系統限制", "OWASP LLM01 與 prompt injection 的關係"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：幻覺是模型產生看似合理但不實或無依據的內容，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：Few-Shot 需要在提示詞中提供若干問答範例，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (B) 才能真正落實「越獄（Jailbreak）」：OWASP LLM01:2025 指出 jailbreak 是透過特定輸入繞過模型安全措施的技術。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 43 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">越獄（Jailbreak）</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：越獄（Jailbreak）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 多輪對話誘導</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「繞過安全／系統限制」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "少樣本提示（Few-Shot Prompting）", "key_diff": "Few-Shot 需要在提示詞中提供若干問答範例", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "AI幻覺（Hallucination）", "key_diff": "幻覺是模型產生看似合理但不實或無依據的內容", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "資料外洩（Data Leakage）", "key_diff": "資料外洩指機密或個資被不當揭露；題幹沒有任何敏感資料被洩漏的敘述。", "scenario": "越獄（Jailbreak）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "越獄（Jailbreak）", "key_diff": "精準符合題幹條件", "scenario": "越獄（Jailbreak）", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

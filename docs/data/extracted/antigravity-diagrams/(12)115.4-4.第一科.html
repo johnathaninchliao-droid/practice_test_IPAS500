@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將多個欄位組合成少數新變數，取代原始</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將多個欄位組合成少數新變數</mark></div>
             <div class="elim-why">這是 Feature Extraction/降維（產生新變數），非 Feature Selection；原欄位意義改變。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將連續感測數值分成高、中、低三類，轉</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將連續感測數值分成高、中、低三類</mark></div>
             <div class="elim-why">離散化/轉型，非選擇欄位子集。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將各感測數值調整到相同尺度，保留全部</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將各感測數值調整到相同尺度</mark></div>
             <div class="elim-why">特徵縮放/正規化，保留全部欄位，非選擇。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Feature selection&#x27;, &#x27;scikit-learn Feature selection；Feature sel</div>
+        <div>Feature Selection=選原始欄位子集、移除不相關/冗餘、保留原意義</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 12 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">選出與故障預測較有關的欄位，移除無關或資訊相似的</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Feature Selection</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 特徵選擇</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「降低維度」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 12 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (C)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">選出與故障預測較有關的欄位</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Feature Select</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 特徵選擇</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「降低維度」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>將多個欄位組合成少數新變數，取代原始感測欄位；</td>
-          <td class="col-diff">這是 Feature Extraction/降維（產生新變數），非 Feature Sele</td>
+          <td>將多個欄位組合成少數新變數，取代原始感測欄位</td>
+          <td class="col-diff">這是 Feature Extraction/降維（產生新變數）</td>
           <td>Feature Selection</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>將連續感測數值分成高、中、低三類，轉為類別欄位；</td>
+          <td>將連續感測數值分成高、中、低三類，轉為類別欄位</td>
           <td class="col-diff">離散化/轉型，非選擇欄位子集。</td>
           <td>Feature Selection</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>選出與故障預測較有關的欄位，移除無關或資訊相似的欄位；</td>
+          <td>選出與故障預測較有關的欄位，移除無關或資訊相似的欄位</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>Feature Selection</td>
           <td class="col-rule">保留選用</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某製造廠建立設備故障預測模型，蒐集數百個感測器欄位。初步分析發現，使用全部欄位會增加運算負擔，且未能改善預測表現。團隊希望降低模型複雜度，同時維持所保…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧醫療院所導入「病患檢驗與影像輔助判讀系統」時面臨「Feature Selection」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">將多個欄位組合成少數新變數，取代原始感測欄位；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「將連續感測數值分成高、中、低三類，轉為類別欄位」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">將連續感測數值分成高、中、低三類，轉為類別欄位；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「將多個欄位組合成少數新變數，取代原始感測欄位」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">選出與故障預測較有關的欄位，移除無關或資訊相似的欄位；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Feature Selection」原則：選出與故障預測較有關的欄位，移除無關或資訊相似的欄位</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">將各感測數值調整到相同尺度，保留全部原始欄位</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「將各感測數值調整到相同尺度，保留全部原始欄位」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 12 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 3 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/feature_selection.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/feature_selection.html</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Feature_selection" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Feature_selection</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/unsupervised_reduction.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/unsupervised_reduction.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「將多個欄位組合成少數新變數，取代原始…」，但請注意：這是 Feature Extraction/降維（產生新變數），非 Feature Selection；原欄位意義改變。", "B": "你會選 (B) 通常是看到「將連續感測數值分成高、中、低三類，轉…」，但請注意：離散化/轉型，非選擇欄位子集。", "D": "你會選 (D) 通常是看到「將各感測數值調整到相同尺度，保留全部…」，但請注意：特徵縮放/正規化，保留全部欄位，非選擇。"}, "correct_why": "Feature Selection 定義：選子集、移除不相關/冗餘，保留原欄位意義。", "correct_keywords": ["Feature Selection", "特徵選擇", "降低維度", "移除無關"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「這是 Feature Extraction/降維（產生新變數），非 Feature Selection；原欄位意義改變。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 12 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">選出與故障預測較有關的欄位，移除無關或資訊相似的</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Feature Selection</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 特徵選擇</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「降低維度」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將多個欄位組合成少數新變數，取代原始感測欄位；", "key_diff": "這是 Feature Extraction/降維（產生新變數），非 Feature Sele", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "將連續感測數值分成高、中、低三類，轉為類別欄位；", "key_diff": "離散化/轉型，非選擇欄位子集。", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "選出與故障預測較有關的欄位，移除無關或資訊相似的欄位；", "key_diff": "精準符合題幹條件", "scenario": "Feature Selection", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "將各感測數值調整到相同尺度，保留全部原始欄位", "key_diff": "特徵縮放/正規化，保留全部欄位，非選擇。", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「將多個欄位組合成少數新變數」，但請注意：這是 Feature Extraction/降維（產生新變數），非 Feature Selection；原欄位意義改變。", "B": "你會選 (B) 通常是看到「將連續感測數值分成高、中、低三類」，但請注意：離散化/轉型，非選擇欄位子集。", "D": "你會選 (D) 通常是看到「將各感測數值調整到相同尺度」，但請注意：特徵縮放/正規化，保留全部欄位，非選擇。"}, "correct_why": "Feature Selection 定義：選子集、移除不相關/冗餘，保留原欄位意義。", "correct_keywords": ["Feature Selection", "特徵選擇", "降低維度", "移除無關"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：離散化/轉型，非選擇欄位子集。，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：這是 Feature Extraction/降維（產生新變數），在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：特徵縮放/正規化，保留全部欄位，非選擇。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (C) 才能真正落實「Feature Selection」：Feature Selection 定義：選子集、移除不相關/冗餘，保留原欄位意義。。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 12 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (C)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">選出與故障預測較有關的欄位</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Feature Select</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 特徵選擇</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「降低維度」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "將多個欄位組合成少數新變數，取代原始感測欄位", "key_diff": "這是 Feature Extraction/降維（產生新變數）", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "將連續感測數值分成高、中、低三類，轉為類別欄位", "key_diff": "離散化/轉型，非選擇欄位子集。", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "本題正解", "definition": "選出與故障預測較有關的欄位，移除無關或資訊相似的欄位", "key_diff": "精準符合題幹條件", "scenario": "Feature Selection", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "將各感測數值調整到相同尺度，保留全部原始欄位", "key_diff": "特徵縮放/正規化，保留全部欄位，非選擇。", "scenario": "Feature Selection", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

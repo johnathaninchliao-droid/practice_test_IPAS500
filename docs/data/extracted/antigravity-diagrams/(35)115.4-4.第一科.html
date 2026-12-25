@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型生成時具有取樣機制，因此數值計算</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型生成時具有取樣機制</mark></div>
             <div class="elim-why">取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型能處理的上下文長度有限，因此數值</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型能處理的上下文長度有限</mark></div>
             <div class="elim-why">簡單利息非上下文過長問題。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Transformer / token prediction&#x27;, &#x27;Vaswani et al. 2017 Attention</div>
+        <div>數值計算要求正確→交給工具/程式/計算器+驗證，不靠 LLM token 預測；流暢≠正確</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>大型語言模型 ↔ Token</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 模型依語境預測後續Token，生成過程不保證依確定性運算規則執行</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>大型語言模型 ↔ Token</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 模型依語境預測後續Token</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因</div>
+            <div class="step-math">某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：大型語言模型 / Token / 語境預測 / 生成原理</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因為何？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】連鎖零售集團導入「跨門市需求預測與庫存調度平台」時面臨「大型語言模型」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型生成時具有取樣機制，因此數值計算的正確性主要取決於取樣溫度設定；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「模型生成時具有取樣機制」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型能處理的上下文長度有限，因此數值計算的正確性主要受輸入長度限制；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「模型透過注意力機制建立Token關聯」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">模型依語境預測後續Token，生成過程不保證依確定性運算規則執行計算；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「大型語言模型」原則：模型依語境預測後續Token，生成過程不保證依確定性運算規則執行計算</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">模型透過注意力機制建立Token關聯，因此數值計算的正確性主要取決於注意力分布</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「模型能處理的上下文長度有限」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 35 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">https://arxiv.org/abs/1706.03762</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Transformer_(deep_learning)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型生成時具有取樣機制，因此數值計算…」，但請注意：取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。", "B": "你會選 (B) 通常是看到「模型能處理的上下文長度有限，因此數值…」，但請注意：簡單利息非上下文過長問題。", "D": "你會選 (D) 通常是看到「模型透過注意力機制建立Token關聯…」，但請注意：注意力非算術保證。"}, "correct_why": "LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。", "correct_keywords": ["大型語言模型", "Token", "語境預測", "生成原理"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "大型語言模型 ↔ Token"}, {"name": "正解結論", "expr": "(C) 模型依語境預測後續Token，生成過程不保證依確定性運算規則執行"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因", "note": "關鍵線索：大型語言模型 / Token / 語境預測 / 生成原理"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型生成時具有取樣機制」，但請注意：取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。", "B": "你會選 (B) 通常是看到「模型能處理的上下文長度有限」，但請注意：簡單利息非上下文過長問題。", "D": "你會選 (D) 通常是看到「模型透過注意力機制建立Token關聯」，但請注意：注意力非算術保證。"}, "correct_why": "LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。", "correct_keywords": ["大型語言模型", "Token", "語境預測", "生成原理"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：取樣溫度影響多樣性，非主因；本題「簡單利息」也可在確定性下出錯。，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：注意力非算術保證。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：簡單利息非上下文過長問題。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (C) 才能真正落實「大型語言模型」：LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "大型語言模型 ↔ Token"}, {"name": "正解結論", "expr": "(C) 模型依語境預測後續Token"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額", "note": "關鍵線索：大型語言模型 / Token / 語境預測 / 生成原理"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "LLM 生成=token 預測，不保證算術正確；流暢輸出≠可靠計算。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

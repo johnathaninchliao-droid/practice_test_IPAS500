@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>強化語言模型的句法與流暢性，確保生成</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>強化語言模型的句法與流暢性</mark></div>
             <div class="elim-why">強化句法/流暢非精準對應圖片。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>調整生成策略（如Beam Searc</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>調整生成策略</mark></div>
             <div class="elim-why">調整 Beam Search/溫度非核心對齊。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>專注於文字序列上下文的建模，只提升文</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>專注於文字序列上下文的建模</mark></div>
             <div class="elim-why">只文字序列上下文忽略影像。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Image Captioning&#x27;, &#x27;沒有單一 inventor，以代表來源呈現：Vinyals et al. Show a</div>
+        <div>image captioning 核心=視覺特徵 + 語言建模結合；非只優化文字</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某新創公司開發一套圖像描述生成系統，能根據輸入的照片自動產生說明文字。為了讓產生的描述文字能與圖片資訊精準對應，下列哪一種設計思路最關鍵？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「Image Captioning」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">強化語言模型的句法與流暢性，確保生成文字更自然易讀；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「調整生成策略（如Beam Search或溫度參數）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「強化語言模型的句法與流暢性，確保生成文字更自然易讀」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">調整生成策略（如Beam Search或溫度參數），以提升輸出文字的合理性；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Image Captioning」原則：在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">專注於文字序列上下文的建模，只提升文字間的連貫性</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「專注於文字序列上下文的建模，只提升文字間的連貫性」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 25 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃(當次試題公告114_20251226000507.pdf，第 7 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1411.4555" target="_blank" rel="noopener">https://arxiv.org/abs/1411.4555</a></li>
+<li><a href="https://arxiv.org/abs/1502.03044" target="_blank" rel="noopener">https://arxiv.org/abs/1502.03044</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「強化語言模型的句法與流暢性，確保生成…」，但請注意：強化句法/流暢非精準對應圖片。", "C": "你會選 (C) 通常是看到「調整生成策略（如Beam Searc…」，但請注意：調整 Beam Search/溫度非核心對齊。", "D": "你會選 (D) 通常是看到「專注於文字序列上下文的建模，只提升文…」，但請注意：只文字序列上下文忽略影像。"}, "correct_why": "在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊。", "correct_keywords": ["Image Captioning", "圖片特徵", "語言建模", "視覺+文字"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「強化句法/流暢非精準對應圖片。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "強化語言模型的句法與流暢性，確保生成文字更自然易讀；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊。", "exam_phrase": "在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "專注於文字序列上下文的建模，只提升文字間的連貫性"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「強化語言模型的句法與流暢性」，但請注意：強化句法/流暢非精準對應圖片。", "C": "你會選 (C) 通常是看到「調整生成策略」，但請注意：調整 Beam Search/溫度非核心對齊。", "D": "你會選 (D) 通常是看到「專注於文字序列上下文的建模」，但請注意：只文字序列上下文忽略影像。"}, "correct_why": "在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊。", "correct_keywords": ["Image Captioning", "圖片特徵", "語言建模", "視覺+文字"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：調整 Beam Search/溫度非核心對齊。，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：強化句法/流暢非精準對應圖片。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：只文字序列上下文忽略影像。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (C) 才能真正落實「Image Captioning」：在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "強化語言模型的句法與流暢性，確保生成文字更自然易讀"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊。", "exam_phrase": "在生成過程中結合圖片特徵與語言建模，讓模型同時利用影像內容與文字資訊"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "專注於文字序列上下文的建模，只提升文字間的連貫性"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

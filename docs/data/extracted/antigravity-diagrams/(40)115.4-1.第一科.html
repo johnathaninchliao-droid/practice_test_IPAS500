@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>均方誤差（Root Mean Squ</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>均方誤差</mark></div>
             <div class="elim-why">RMSE 是迴歸（連續數值目標）的誤差指標，不適用於瑕疵／正常的二元分類</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>準確率（Accuracy）；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>準確率（Accuracy）</mark></div>
             <div class="elim-why">題幹已明說多數預測正常仍有高準確率；不平衡資料下 accuracy 會被多數類主導，正是本題要排除的陷阱</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>判定係數（R², Coefficie</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>判定係數</mark></div>
             <div class="elim-why">R²（判定係數）是迴歸模型的變異解釋比例，不是分類指標</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;F1 / F-measure&#x27;, &#x27;起源可追溯至 C. J. van Rijsbergen，《Information Retr</div>
+        <div>少數類要被找出 → 看 precision／recall 的調和平均 F1；不是看 accuracy，也不是看迴歸指標</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>類別不平衡 ↔ 少數類瑕疵品</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) F1-score；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>類別不平衡 ↔ 少數類瑕疵品</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(A) F1-score</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品。模型測試時發現，即使</div>
+            <div class="step-math">某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：類別不平衡 / 少數類瑕疵品 / F1-score / 精確率（precision）</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品。模型測試時發現，即使模型多數預測為正常品…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】企業內部知識庫導入「文件檢索增強生成（RAG）與流程自動化」時面臨「類別不平衡」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">F1-score；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「均方誤差」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">均方誤差（Root Mean Squared Error, RMSE）；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「判定係數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">準確率（Accuracy）；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化導入「類別不平衡」原則：F1-score</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">判定係數（R², Coefficient of Determination）</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「準確率（Accuracy）」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 40 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/model_evaluation.html</a></li>
+<li><a href="https://dl.acm.org/doi/full/10.1145/3606367" target="_blank" rel="noopener">https://dl.acm.org/doi/full/10.1145/3606367</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「均方誤差（Root Mean Squ…」，但請注意：RMSE 是迴歸（連續數值目標）的誤差指標，不適用於瑕疵／正常的二元分類", "C": "你會選 (C) 通常是看到「準確率（Accuracy）；…」，但請注意：題幹已明說多數預測正常仍有高準確率；不平衡資料下 accuracy 會被多數類主導，正是本題要排除的陷阱", "D": "你會選 (D) 通常是看到「判定係數（R², Coefficie…」，但請注意：R²（判定係數）是迴歸模型的變異解釋比例，不是分類指標"}, "correct_why": "F1 是 precision 與 recall 的調和平均，不包含 TN；不平衡時能同時要求「.predicted positive 可靠」與「實際瑕疵品被找出」，不會被大量正常品稀釋", "correct_keywords": ["類別不平衡", "少數類瑕疵品", "F1-score", "精確率（precision）"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「RMSE 是迴歸（連續數值目標）的誤差指標，不適用於瑕疵／正常的二元分類」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "類別不平衡 ↔ 少數類瑕疵品"}, {"name": "正解結論", "expr": "(A) F1-score；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品。模型測試時發現，即使", "note": "關鍵線索：類別不平衡 / 少數類瑕疵品 / F1-score / 精確率（precision）"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "F1 是 precision 與 recall 的調和平均，不包含 TN；不平衡時能同時要求「.predicted positive 可靠」與「實際瑕疵品被找出」，不會被大量正常品稀釋"}], "threshold_sim": true}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「均方誤差」，但請注意：RMSE 是迴歸（連續數值目標）的誤差指標，不適用於瑕疵／正常的二元分類", "C": "你會選 (C) 通常是看到「準確率（Accuracy）」，但請注意：題幹已明說多數預測正常仍有高準確率；不平衡資料下 accuracy 會被多數類主導，正是本題要排除的陷阱", "D": "你會選 (D) 通常是看到「判定係數」，但請注意：R²（判定係數）是迴歸模型的變異解釋比例，不是分類指標"}, "correct_why": "F1 是 precision 與 recall 的調和平均，不包含 TN；不平衡時能同時要求「.predicted positive 可靠」與「實際瑕疵品被找出」，不會被大量正常品稀釋", "correct_keywords": ["類別不平衡", "少數類瑕疵品", "F1-score", "精確率（precision）"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：RMSE 是迴歸（連續數值目標）的誤差指標，不適用於瑕疵／正常的二元分類，在企業內部知識庫新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：R²（判定係數）是迴歸模型的變異解釋比例，不是分類指標，在企業內部知識庫新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：題幹已明說多數預測正常仍有高準確率，在企業內部知識庫新情境中同樣不適用！"}, "variant_correct_why": "在企業內部知識庫的新情境中，選 (C) 才能真正落實「類別不平衡」：F1 是 precision 與 recall 的調和平均，不包含 TN。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "類別不平衡 ↔ 少數類瑕疵品"}, {"name": "正解結論", "expr": "(A) F1-score"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某製造業公司建置機器學習模型，用於預測產品是否為瑕疵品。實際生產資料中，瑕疵品比例極低，大多數樣本皆為正常品", "note": "關鍵線索：類別不平衡 / 少數類瑕疵品 / F1-score / 精確率（precision）"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "F1 是 precision 與 recall 的調和平均，不包含 TN；不平衡時能同時要求「.predicted positive 可靠」與「實際瑕疵品被找出」，不會被大量正常品稀釋"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

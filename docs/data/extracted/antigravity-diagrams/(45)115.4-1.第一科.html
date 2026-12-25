@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;梯度消失的歷史&#x27;, &#x27;Hochreiter（1991）畢業論文；Bengio, Simard &amp; Frasconi（1994）</div>
+        <div>看到「深層網路＋訓練誤差不降＋參數更新極小＋梯度傳遞」→ 先想 vanishing gradient</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某團隊訓練深層神經網路模型時，發現訓練誤差長時間幾乎未下降，模型參數更新幅度極小，呈現學習停滯現象。若研判問題與梯度傳遞效率有關，下列何者最適合的改善…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「梯度消失」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">延長模型訓練時間，使模型有更多機會調整參數；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「簡化模型結構，以降低模型過度擬合的可能性」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">增加訓練樣本數量，以提升模型學習能力；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「梯度消失」原則：調整模型中的啟動函數設定，以改善訓練過程的穩定性</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">調整模型中的啟動函數設定，以改善訓練過程的穩定性；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「增加訓練樣本數量，以提升模型學習能力」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">簡化模型結構，以降低模型過度擬合的可能性</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「延長模型訓練時間，使模型有更多機會調整參數」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 45 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions</a></li>
+<li><a href="https://mxnet.apache.org/versions/master/api/python/docs/tutorials/packages/gluon/blocks/activations/activations.html" target="_blank" rel="noopener">https://mxnet.apache.org/versions/master/api/python/docs/tutorials/packages/gluon/blocks/activations/activations.html</a></li>
+<li><a href="https://arxiv.org/pdf/1404.7828" target="_blank" rel="noopener">https://arxiv.org/pdf/1404.7828</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「延長模型訓練時間，使模型有更多機會調…」，但請注意：若梯度已接近 0，再多 epoch 也無法有效更新參數；延長時間只增加成本，不解決梯度傳遞效率。", "B": "你會選 (B) 通常是看到「增加訓練樣本數量，以提升模型學習能力…」，但請注意：樣本數不足會影響泛化，但題幹是 training error 也不下降且梯度很小；增加資料無法修復反向傳播中的梯度衰減。", "D": "你會選 (D) 通常是看到「簡化模型結構，以降低模型過度擬合的可…」，但請注意：題幹是欠擬合／訓練停滯，不是過度擬合；簡化模型雖可能縮短梯度傳播路徑，但理由寫「降低過度擬合」與情境不符。"}, "correct_why": "sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失；改用 ReLU 等導數不易飽和的啟動函數，可改善梯度流動與訓練穩定性。", "correct_keywords": ["梯度消失", "gradient vanishing", "參數更新幅度極小", "訓練停滯"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「若梯度已接近 0，再多 epoch 也無法有效更新參數；延長時間只增加成本，不解決梯度傳遞效率。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "延長模型訓練時間，使模型有更多機會調整參數；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失；改用 ReLU 等導數不易飽和的啟動函數，", "exam_phrase": "調整模型中的啟動函數設定，以改善訓練過程的穩定性；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "簡化模型結構，以降低模型過度擬合的可能性"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「延長模型訓練時間，使模型有更多機會調」，但請注意：若梯度已接近 0，再多 epoch 也無法有效更新參數；延長時間只增加成本，不解決梯度傳遞效率。", "B": "你會選 (B) 通常是看到「增加訓練樣本數量，以提升模型學習能力」，但請注意：樣本數不足會影響泛化，但題幹是 training error 也不下降且梯度很小；增加資料無法修復反向傳播中的梯度衰減。", "D": "你會選 (D) 通常是看到「簡化模型結構，以降低模型過度擬合的可」，但請注意：題幹是欠擬合／訓練停滯，不是過度擬合；簡化模型雖可能縮短梯度傳播路徑，但理由寫「降低過度擬合」與情境不符。"}, "correct_why": "sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失；改用 ReLU 等導數不易飽和的啟動函數，可改善梯度流動與訓練穩定性。", "correct_keywords": ["梯度消失", "gradient vanishing", "參數更新幅度極小", "訓練停滯"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：題幹是欠擬合／訓練停滯，不是過度擬合，在大型電商平台新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：樣本數不足會影響泛化，但題幹是 training error 也不下降且梯度很小，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：若梯度已接近 0，再多 epoch 也無法有效更新參數；延長時間只增加成本，不解決梯度傳遞效率。，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (B) 才能真正落實「梯度消失」：sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "延長模型訓練時間，使模型有更多機會調整參數"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：sigmoid／tanh 在飽和區導數接近 0，深層連乘後梯度消失", "exam_phrase": "調整模型中的啟動函數設定，以改善訓練過程的穩定性"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "簡化模型結構，以降低模型過度擬合的可能性"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

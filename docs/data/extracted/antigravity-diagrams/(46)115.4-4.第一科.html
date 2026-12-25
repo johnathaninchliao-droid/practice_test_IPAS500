@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>全參數微調（Full-Paramet</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>全參數微調</mark></div>
             <div class="elim-why">未另建/未更新參數；用提示範例。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>持續預訓練（Continued Pr</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>持續預訓練</mark></div>
             <div class="elim-why">非重新預訓練。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>低秩適應（Low-Rank Adap</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>低秩適應</mark></div>
             <div class="elim-why">LoRA 需訓練參數；本題無訓練、純提示。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;In-context learning&#x27;, &#x27;Brown et al. GPT-3 2020 arXiv:2005.14165</div>
+        <div>提示內範例+不更新參數→In-Context Learning；更新全部→full-param fine-tune</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。團隊未另外建立分類模型，而是在每次輸入新留言時，同時提供數個已標示類別的留言範例；更換提示中…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「In-Context Learning」的概念移轉到智慧醫療院所的「病患檢驗與影像輔助判讀系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">全參數微調（Full-Parameter Fine-Tuning），使用標示資料更新模型原有的全部參數；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「持續預訓練」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">上下文學習（In-Context Learning），模型依當次輸入的範例完成任務而不更新參數；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「In-Context Learning」原則：上下文學習（In-Context Learning）</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">持續預訓練（Continued Pre-training），使用領域資料延續模型原有的預訓練程序；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「低秩適應」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">低秩適應（Low-Rank Adaptation, LoRA），凍結原始權重並訓練少量新增的低秩參數</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「全參數微調」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 46 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">https://arxiv.org/abs/2005.14165</a></li>
+<li><a href="https://en.wikipedia.org/wiki/In-context_learning" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/In-context_learning</a></li>
+<li><a href="https://huggingface.co/docs/transformers/training" target="_blank" rel="noopener">https://huggingface.co/docs/transformers/training</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「全參數微調（Full-Paramet…」，但請注意：未另建/未更新參數；用提示範例。", "C": "你會選 (C) 通常是看到「持續預訓練（Continued Pr…」，但請注意：非重新預訓練。", "D": "你會選 (D) 通常是看到「低秩適應（Low-Rank Adap…」，但請注意：LoRA 需訓練參數；本題無訓練、純提示。"}, "correct_why": "few-shot in-context；改提示範例→結果變；無參數更新。", "correct_keywords": ["In-Context Learning", "ICL", "few-shot", "in-context examples"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「未另建/未更新參數；用提示範例。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "全參數微調（Full-Parameter Fine-Tuning），使用標示資料更新模型原"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：few-shot in-context；改提示範例→結果變；無參數更新。", "exam_phrase": "上下文學習（In-Context Learning），模型依當次輸入的範例完成任務而不更新"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "低秩適應（Low-Rank Adaptation, LoRA），凍結原始權重並訓練少量新增"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「全參數微調」，但請注意：未另建/未更新參數；用提示範例。", "C": "你會選 (C) 通常是看到「持續預訓練」，但請注意：非重新預訓練。", "D": "你會選 (D) 通常是看到「低秩適應」，但請注意：LoRA 需訓練參數；本題無訓練、純提示。"}, "correct_why": "few-shot in-context；改提示範例→結果變；無參數更新。", "correct_keywords": ["In-Context Learning", "ICL", "few-shot", "in-context examples"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：非重新預訓練。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：LoRA 需訓練參數；本題無訓練、純提示。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：未另建/未更新參數；用提示範例。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (B) 才能真正落實「In-Context Learning」：few-shot in-context；改提示範例→結果變；無參數更新。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "全參數微調（Full-Parameter Fine-Tuning）"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：few-shot in-context；改提示範例→結果變；無參數更新。", "exam_phrase": "上下文學習（In-Context Learning）"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "低秩適應（Low-Rank Adaptation, LoRA）"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

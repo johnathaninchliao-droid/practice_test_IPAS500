@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>優先複核模型判定最明確的異常案例，以</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>優先複核模型判定最明確的異常案例</mark></div>
             <div class="elim-why">已確信案例人工價值低；應審不確定+漏判風險高（FN）。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Active learning&#x27;, &#x27;Settles《Active Learning》；scikit-learn&#x27;, &#x27;不確定</div>
+        <div>有限人力+不對稱成本→優先「不確定+高風險/漏判代價」；漏異常嚴重→抑 FN；非已明確/均衡/隨機/時間序</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某食品工廠使用影像分類模型檢查產品封口，而封口異常誤判為正常的後果，遠比將正常品誤判為異常嚴重。模型測試發現對多數產品判斷穩定，但少數邊界案例較難區分…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜企業內部知識庫情境】某企業內部知識庫正在建置「文件檢索增強生成（RAG）與流程自動化」，團隊希望落實「人工複核 human-in-the-loop」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">優先複核模型判定最明確的異常案例，以確認模型在典型案例上的判斷能力；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「從正常與異常判定結果中各抽取相同數量」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">從正常與異常判定結果中各抽取相同數量，使兩類案件獲得相同比例的人工檢查；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「優先複核模型判定最明確的異常案例」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">依每日產品進入產線的時間順序選取案件，使人工複核不受模型判斷結果影響；</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化導入「人工複核 human-in-the-loop」原則：優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件</span>
+          <span class="opt-text">在文件檢索增強生成（RAG）與流程自動化改採「依每日產品進入產線的時間順序選取案件」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 50 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 13 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://burrsettles.com/pub/settles.activelearning.pdf" target="_blank" rel="noopener">https://burrsettles.com/pub/settles.activelearning.pdf</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/classes.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/classes.html</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Confusion_matrix" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Confusion_matrix</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「優先複核模型判定最明確的異常案例，以…」，但請注意：已確信案例人工價值低；應審不確定+漏判風險高（FN）。", "B": "你會選 (B) 通常是看到「從正常與異常判定結果中各抽取相同數量…」，但請注意：無視 FN 代價更高與不確定性；均衡非最優。", "C": "你會選 (C) 通常是看到「依每日產品進入產線的時間順序選取案件…」，但請注意：隨機/時間序忽略風險+不確定；浪費有限人力。"}, "correct_why": "不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。", "correct_keywords": ["人工複核 human-in-the-loop", "false negative", "false positive", "漏判"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「已確信案例人工價值低；應審不確定+漏判風險高（FN）。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "優先複核模型判定最明確的異常案例，以確認模型在典型案例上的判斷能力；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。", "exam_phrase": "優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "依每日產品進入產線的時間順序選取案件，使人工複核不受模型判斷結果影響；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「優先複核模型判定最明確的異常案例」，但請注意：已確信案例人工價值低；應審不確定+漏判風險高（FN）。", "B": "你會選 (B) 通常是看到「從正常與異常判定結果中各抽取相同數量」，但請注意：無視 FN 代價更高與不確定性；均衡非最優。", "C": "你會選 (C) 通常是看到「依每日產品進入產線的時間順序選取案件」，但請注意：隨機/時間序忽略風險+不確定；浪費有限人力。"}, "correct_why": "不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。", "correct_keywords": ["人工複核 human-in-the-loop", "false negative", "false positive", "漏判"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：無視 FN 代價更高與不確定性；均衡非最優。，在企業內部知識庫新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：已確信案例人工價值低；應審不確定+漏判風險高（FN）。，在企業內部知識庫新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：隨機/時間序忽略風險+不確定；浪費有限人力。，在企業內部知識庫新情境中同樣不適用！"}, "variant_correct_why": "在企業內部知識庫的新情境中，選 (C) 才能真正落實「人工複核 human-in-the-loop」：不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "優先複核模型判定最明確的異常案例，以確認模型在典型案例上的判斷能力"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：不確定+高 FN 成本（漏異常嚴重）+人力有限→優先審最具價值。", "exam_phrase": "優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "依每日產品進入產線的時間順序選取案件，使人工複核不受模型判斷結果影響"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

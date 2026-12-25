@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;領域術語辨識改善&#x27;, &#x27;Google Cloud《Improve transcription results with mod</div>
+        <div>畫出資料流管線，從最上游開始找「會讓後面全錯」的瓶頸（此題為 ASR 術語）</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某智慧製造廠導入語音互動AI助理，作業人員可透過語音查詢設備狀態與操作指引。系統流程包含語音轉文字、語言模型生成回覆，以及即時查詢內部系統資料。測試結…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜連鎖零售集團情境】某連鎖零售集團正在建置「跨門市需求預測與庫存調度平台」，團隊希望落實「錯誤率偏高的前端（語音辨識）」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">優化語言模型→強化語音模型→優化系統效能→調整生成參數；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「強化語音模型→優化系統效能→優化語言模型與知識補充→調整」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">強化語音模型→優化語言模型與知識補充→調整生成參數→優化系統效能；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「優化語言模型→強化語音模型→優化系統效能→調整生成參數」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">優化系統效能→強化語音模型→優化語言模型與知識補充→調整生成參數；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「優化系統效能→強化語音模型→優化語言模型與知識補充→調整」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">強化語音模型→優化系統效能→優化語言模型與知識補充→調整生成參數</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「錯誤率偏高的前端（語音辨識）」原則：強化語音模型→優化語言模型與知識補充→調整生成參數→優化系統效能</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 44 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 10 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://docs.cloud.google.com/speech-to-text/docs/adaptation-model" target="_blank" rel="noopener">https://docs.cloud.google.com/speech-to-text/docs/adaptation-model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/custom-speech-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/custom-speech-overview</a></li>
+<li><a href="https://speech.microsoft.com/portal/customspeech" target="_blank" rel="noopener">https://speech.microsoft.com/portal/customspeech</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「優化語言模型→強化語音模型→優化系統…」，但請注意：ASR 是管線入口，術語辨錯會讓後端拿到錯誤指令；Google Cloud 與 Microsoft 官方文件都指出領域專有名詞可用 model adaptation／Custom Speech 改善。源頭未修就先調 LM，不符合「正確執行」。", "C": "你會選 (C) 通常是看到「優化系統效能→強化語音模型→優化語言…」，但請注意：速度已可接受，不是主要瓶頸；把效能排在正確性修正之前，與「優先確保正確執行指令」衝突。", "D": "你會選 (D) 通常是看到「強化語音模型→優化系統效能→優化語言…」，但請注意：前兩步方向對，但把效能插在 LM／知識補充與生成參數之前；在延遲可接受的前提下，應先完成內容正確性相關修正。"}, "correct_why": "依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數（一致性）→ 最後才處理效能，因題目明說速度「略慢但仍在可接受範圍」。", "correct_keywords": ["錯誤率偏高的前端（語音辨識）", "領域術語", "模型適應（model adaptation）", "知識補充"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「ASR 是管線入口，術語辨錯會讓後端拿到錯誤指令；Google Cloud 與 Microsoft 官方文件都指出領域專有名詞可用 model adaptation／Custom Speech 改善。源頭未修就先調 LM，不符合「正確執行」。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "優化語言模型→強化語音模型→優化系統效能→調整生成參數；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數（一致", "exam_phrase": "強化語音模型→優化語言模型與知識補充→調整生成參數→優化系統效能；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "強化語音模型→優化系統效能→優化語言模型與知識補充→調整生成參數"}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「優化語言模型→強化語音模型→優化系統」，但請注意：ASR 是管線入口，術語辨錯會讓後端拿到錯誤指令；Google Cloud 與 Microsoft 官方文件都指出領域專有名詞可用 model adaptation／Custom Speech 改善。源頭未修就先調 LM，不符合「正確執行」。", "C": "你會選 (C) 通常是看到「優化系統效能→強化語音模型→優化語言」，但請注意：速度已可接受，不是主要瓶頸；把效能排在正確性修正之前，與「優先確保正確執行指令」衝突。", "D": "你會選 (D) 通常是看到「強化語音模型→優化系統效能→優化語言」，但請注意：前兩步方向對，但把效能插在 LM／知識補充與生成參數之前；在延遲可接受的前提下，應先完成內容正確性相關修正。"}, "correct_why": "依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數（一致性）→ 最後才處理效能，因題目明說速度「略慢但仍在可接受範圍」。", "correct_keywords": ["錯誤率偏高的前端（語音辨識）", "領域術語", "模型適應（model adaptation）", "知識補充"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：前兩步方向對，但把效能插在 LM／知識補充與生成參數之前，在連鎖零售集團新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：ASR 是管線入口，術語辨錯會讓後端拿到錯誤指令，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：速度已可接受，不是主要瓶頸；把效能排在正確性修正之前，與「優先確保正確執行指令」衝突。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (D) 才能真正落實「錯誤率偏高的前端（語音辨識）」：依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (C) 的極端情境。", "exam_phrase": "優化語言模型→強化語音模型→優化系統效能→調整生成參數"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：依「對正確性的影響程度」排序：先修入口辨識（WER 高）→ 再補模型與知識（回覆不精準）→ 再調生成參數", "exam_phrase": "強化語音模型→優化語言模型與知識補充→調整生成參數→優化系統效能"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "強化語音模型→優化系統效能→優化語言模型與知識補充→調整生成參數"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

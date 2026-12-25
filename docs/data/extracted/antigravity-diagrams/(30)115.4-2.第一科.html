@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>合約中各段落之間的語意相似程度，協助</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>合約中各段落之間的語意相似程度</mark></div>
             <div class="elim-why">語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map 的輸出。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>不同版本合約之間的文字差異，用以標示</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>不同版本合約之間的文字差異</mark></div>
             <div class="elim-why">這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型在訓練資料中學習到的高頻詞彙，反</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型在訓練資料中學習到的高頻詞彙</mark></div>
             <div class="elim-why">高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 local、instance-specific 的解釋。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Saliency map 原型&#x27;, &#x27;Simonyan, Vedaldi &amp; Zisserman, *Deep Inside </div>
+        <div>看到 saliency map → 想「哪個輸入位置最影響這次輸出」；文字就是 token／片段，影像就是像素區域</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 30 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">模型在進行預測時，輸入文字中對結果影響程度較高的</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Saliency Map</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 梯度 attribution</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「單筆預測解釋」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 30 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (B)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">模型在進行預測時，輸入文字中對結果影響程度較</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：Saliency Map</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 梯度 attribution</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「單筆預測解釋」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,21 +325,21 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款；</td>
-          <td class="col-diff">語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map</td>
+          <td>合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款</td>
+          <td class="col-diff">語意相似度要用 embedding 餘弦相似度或文字蘊涵模型</td>
           <td>Saliency Map</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>模型在進行預測時，輸入文字中對結果影響程度較高的文字片段；</td>
+          <td>模型在進行預測時，輸入文字中對結果影響程度較高的文字片段</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>Saliency Map</td>
           <td class="col-rule">保留選用</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>不同版本合約之間的文字差異，用以標示新增或修改的條款位置；</td>
+          <td>不同版本合約之間的文字差異，用以標示新增或修改的條款位置</td>
           <td class="col-diff">這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。</td>
           <td>Saliency Map</td>
           <td class="col-rule">看到關鍵差異即刪</td>
@@ -347,7 +347,7 @@
 <tr class="">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
           <td>模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語</td>
-          <td class="col-diff">高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 l</td>
+          <td class="col-diff">高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」</td>
           <td>Saliency Map</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr></tbody>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某法律科技公司開發一套合約風險審查系統，可自動分析合約內容並標示潛在的高風險條款。律師在使用過程中，希望了解模型做出風險判斷的依據，因此系統導入顯著性…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「Saliency Map」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「Saliency Map」原則：模型在進行預測時，輸入文字中對結果影響程度較高的文字片段</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型在進行預測時，輸入文字中對結果影響程度較高的文字片段；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">不同版本合約之間的文字差異，用以標示新增或修改的條款位置；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「合約中各段落之間的語意相似程度」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「不同版本合約之間的文字差異」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 30 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/1312.6034" target="_blank" rel="noopener">https://arxiv.org/abs/1312.6034</a></li>
+<li><a href="https://pair-code.github.io/lit/tutorials/text-salience/" target="_blank" rel="noopener">https://pair-code.github.io/lit/tutorials/text-salience/</a></li>
+<li><a href="https://arxiv.org/abs/1703.01365" target="_blank" rel="noopener">https://arxiv.org/abs/1703.01365</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「合約中各段落之間的語意相似程度，協助…」，但請注意：語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map 的輸出。", "C": "你會選 (C) 通常是看到「不同版本合約之間的文字差異，用以標示…」，但請注意：這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。", "D": "你會選 (D) 通常是看到「模型在訓練資料中學習到的高頻詞彙，反…」，但請注意：高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 local、instance-specific 的解釋。"}, "correct_why": "Google LIT 官方教學明言：以 salience maps 分析個別文字預測，梯度或黑箱方法可算出每個 token 對該次預測的貢獻並投資料視覺化。", "correct_keywords": ["Saliency Map", "梯度 attribution", "單筆預測解釋", "文字片段重要性"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map 的輸出。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 30 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">模型在進行預測時，輸入文字中對結果影響程度較高的</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Saliency Map</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 梯度 attribution</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「單筆預測解釋」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款；", "key_diff": "語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "模型在進行預測時，輸入文字中對結果影響程度較高的文字片段；", "key_diff": "精準符合題幹條件", "scenario": "Saliency Map", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "不同版本合約之間的文字差異，用以標示新增或修改的條款位置；", "key_diff": "這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語", "key_diff": "高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 l", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「合約中各段落之間的語意相似程度」，但請注意：語意相似度要用 embedding 餘弦相似度或文字蘊涵模型；不是 saliency map 的輸出。", "C": "你會選 (C) 通常是看到「不同版本合約之間的文字差異」，但請注意：這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。", "D": "你會選 (D) 通常是看到「模型在訓練資料中學習到的高頻詞彙」，但請注意：高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」；saliency 是 local、instance-specific 的解釋。"}, "correct_why": "Google LIT 官方教學明言：以 salience maps 分析個別文字預測，梯度或黑箱方法可算出每個 token 對該次預測的貢獻並投資料視覺化。", "correct_keywords": ["Saliency Map", "梯度 attribution", "單筆預測解釋", "文字片段重要性"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：語意相似度要用 embedding 餘弦相似度或文字蘊涵模型，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (A) 才能真正落實「Saliency Map」：Google LIT 官方教學明言：以 salience maps 分析個別文字預測。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 30 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (B)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">模型在進行預測時，輸入文字中對結果影響程度較</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：Saliency Map</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 梯度 attribution</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「單筆預測解釋」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "合約中各段落之間的語意相似程度，協助辨識重複或可能矛盾的條款", "key_diff": "語意相似度要用 embedding 餘弦相似度或文字蘊涵模型", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "本題正解", "definition": "模型在進行預測時，輸入文字中對結果影響程度較高的文字片段", "key_diff": "精準符合題幹條件", "scenario": "Saliency Map", "exam_rule": "保留選用", "is_target": true}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "不同版本合約之間的文字差異，用以標示新增或修改的條款位置", "key_diff": "這是文件 diff／版本比對（如 diff 演算法），與模型解釋無關。", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "干擾錯項", "definition": "模型在訓練資料中學習到的高頻詞彙，反映常見的風險相關用語", "key_diff": "高freq詞是語料統計（TF／詞頻），不是「對本次預測的影響程度」", "scenario": "Saliency Map", "exam_rule": "看到關鍵差異即刪", "is_target": false}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

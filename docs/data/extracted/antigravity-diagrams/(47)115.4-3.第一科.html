@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>採用標準、未經調整的通用輕量化模型，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>採用標準、未經調整的通用輕量化模型</mark></div>
             <div class="elim-why">忽略在地文化與語言特性，不符合第一個需求。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;單一模型涵蓋多語言&#x27;, &#x27;Xue 等《mT5: A massively multilingual pre-trained te</div>
+        <div>看到「共享核心能力＋降低維護成本」→ 單一多語言模型；看到「不同語言／任務特殊性」→ 可搭配 MoE 或語言特定專家</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某跨國企業計劃導入「多語言智慧客服系統」，希望系統既能精準捕捉各國語言的在地化文化與特性，又能共享核心的跨語言語意理解能力，以降低維護多套模型的營運成…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】連鎖零售集團導入「跨門市需求預測與庫存調度平台」時面臨「跨語言參數共享」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">採用具備跨語言參數共享機制的大型多語言模型，必要時搭配多專家混合（MoE）等架構提升不同語言的處理能力；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台導入「跨語言參數共享」原則：採用具備跨語言參數共享機制的大型多語言模型</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">針對每一種目標語言，各自訓練與部署獨立的單語言模型；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「採用標準、未經調整的通用輕量化模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">採用標準、未經調整的通用輕量化模型，在不區分語言差異的情況下統一回應；</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「將所有非主要語言內容先翻譯成單一語言」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">將所有非主要語言內容先翻譯成單一語言，再交由單語言模型處理，不保留原始語言資訊</span>
+          <span class="opt-text">在跨門市需求預測與庫存調度平台改採「針對每一種目標語言，各自訓練與部署獨立的單語言模型」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 47 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 13 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2010.11934" target="_blank" rel="noopener">https://arxiv.org/abs/2010.11934</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Mixture_of_experts" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Mixture_of_experts</a></li>
+<li><a href="https://github.com/openai/openai-cookbook" target="_blank" rel="noopener">https://github.com/openai/openai-cookbook</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「針對每一種目標語言，各自訓練與部署獨…」，但請注意：雖能照顧在地化，但正與「降低維護多套模型成本」相反。", "C": "你會選 (C) 通常是看到「採用標準、未經調整的通用輕量化模型，…」，但請注意：忽略在地文化與語言特性，不符合第一個需求。", "D": "你會選 (D) 通常是看到「將所有非主要語言內容先翻譯成單一語言…」，但請注意：捨棄原始語言資訊，且翻譯鏈會引入延遲與語意流失，無法精準捕捉在地特性。"}, "correct_why": "mT5 以單一模型涵蓋 101 種語言，印證跨語言共享；Wikipedia《Mixture of experts》說明專家與閘門機制可讓不同輸入由不同專家處理，兼顧在地特性。", "correct_keywords": ["跨語言參數共享", "單一多語言模型", "MoE 專家分工；對照關鍵字：各自獨立模型", "不區分語言"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「雖能照顧在地化，但正與「降低維護多套模型成本」相反。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "針對每一種目標語言，各自訓練與部署獨立的單語言模型；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：mT5 以單一模型涵蓋 101 種語言，印證跨語言共享；Wikipedia《Mixture of expert", "exam_phrase": "採用具備跨語言參數共享機制的大型多語言模型，必要時搭配多專家混合（MoE）等架構提升不同語"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "將所有非主要語言內容先翻譯成單一語言，再交由單語言模型處理，不保留原始語言資訊"}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「針對每一種目標語言，各自訓練與部署獨」，但請注意：雖能照顧在地化，但正與「降低維護多套模型成本」相反。", "C": "你會選 (C) 通常是看到「採用標準、未經調整的通用輕量化模型」，但請注意：忽略在地文化與語言特性，不符合第一個需求。", "D": "你會選 (D) 通常是看到「將所有非主要語言內容先翻譯成單一語言」，但請注意：捨棄原始語言資訊，且翻譯鏈會引入延遲與語意流失，無法精準捕捉在地特性。"}, "correct_why": "mT5 以單一模型涵蓋 101 種語言，印證跨語言共享；Wikipedia《Mixture of experts》說明專家與閘門機制可讓不同輸入由不同專家處理，兼顧在地特性。", "correct_keywords": ["跨語言參數共享", "單一多語言模型", "MoE 專家分工；對照關鍵字：各自獨立模型", "不區分語言"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：忽略在地文化與語言特性，不符合第一個需求。，在連鎖零售集團新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：捨棄原始語言資訊，且翻譯鏈會引入延遲與語意流失，無法精準捕捉在地特性。，在連鎖零售集團新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：雖能照顧在地化，但正與「降低維護多套模型成本」相反。，在連鎖零售集團新情境中同樣不適用！"}, "variant_correct_why": "在連鎖零售集團的新情境中，選 (A) 才能真正落實「跨語言參數共享」：mT5 以單一模型涵蓋 101 種語言，印證跨語言共享。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "針對每一種目標語言，各自訓練與部署獨立的單語言模型"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：mT5 以單一模型涵蓋 101 種語言，印證跨語言共享", "exam_phrase": "採用具備跨語言參數共享機制的大型多語言模型"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "將所有非主要語言內容先翻譯成單一語言，再交由單語言模型處理，不保留原始語言資訊"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

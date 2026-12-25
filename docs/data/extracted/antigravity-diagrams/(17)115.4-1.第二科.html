@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>將推論任務改由用戶端設備分擔，以降低</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>將推論任務改由用戶端設備分擔</mark></div>
             <div class="elim-why">用戶端設備能力與可用性不可控，且題幹要求是「API 服務不中斷」；把負載推給用戶端並未解決伺服器端高可用與故障容忍。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>使用FTP協議傳輸請求與回應，以減少</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>使用FTP協議傳輸請求與回應</mark></div>
             <div class="elim-why">FTP 是檔案傳輸協定，不是 API 請求／回應的通訊設計；更與高可用、負載分散無關。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;跨可用區負載平衡推論請求&#x27;, &#x27;AWS Well-Architected, *Generative AI Lens*, GEN</div>
+        <div>看到「不中斷／故障容忍」→ 先排除單一實例；看到「高併發／流量波動」→ 找「多實例＋負載平衡＋自動擴充」</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>高併發 ↔ 流量波動</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 建立多個模型服務實例並透過負載分散機制提供服務；</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>高併發 ↔ 流量波動</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 建立多個模型服務實例並透過負載分散機制提供服務</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某企業提供大型語言模型（LLM）API服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力。若以高可用性與可擴展</div>
+            <div class="step-math">某企業提供大型語言模型（LLM）API服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：高併發 / 流量波動 / 服務不中斷 / 故障容忍</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業提供大型語言模型（LLM）API服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力。若以高可用性與可擴展性為主要設計原則，下…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「高併發」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">採用單一高效能虛擬機（VM）集中部署，以提升資源使用效率；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「將推論任務改由用戶端設備分擔，以降低伺服器負載壓力」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">建立多個模型服務實例並透過負載分散機制提供服務；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「高併發」原則：建立多個模型服務實例並透過負載分散機制提供服務</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">將推論任務改由用戶端設備分擔，以降低伺服器負載壓力；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「採用單一高效能虛擬機（VM）集中部署」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">使用FTP協議傳輸請求與回應，以減少服務通訊負擔</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「使用FTP協議傳輸請求與回應，以減少服務通訊負擔」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 17 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 4 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel05-bp01.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel05-bp01.html</a></li>
+<li><a href="https://aws.amazon.com/blogs/machine-learning/configuring-autoscaling-inference-endpoints-in-amazon-sagemaker/" target="_blank" rel="noopener">https://aws.amazon.com/blogs/machine-learning/configuring-autoscaling-inference-endpoints-in-amazon-sagemaker/</a></li>
+<li><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints-autoscaling.html" target="_blank" rel="noopener">https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints-autoscaling.html</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「採用單一高效能虛擬機（VM）集中部署…」，但請注意：單一實例即單點故障；AWS SageMaker 官方建議正式環境每個端點部署多個實例並分散至不同可用區，以達到高可用。", "C": "你會選 (C) 通常是看到「將推論任務改由用戶端設備分擔，以降低…」，但請注意：用戶端設備能力與可用性不可控，且題幹要求是「API 服務不中斷」；把負載推給用戶端並未解決伺服器端高可用與故障容忍。", "D": "你會選 (D) 通常是看到「使用FTP協議傳輸請求與回應，以減少…」，但請注意：FTP 是檔案傳輸協定，不是 API 請求／回應的通訊設計；更與高可用、負載分散無關。"}, "correct_why": "AWS Well-Architected Generative AI Lens「GENREL05-BP01 Load-balance inference requests」明確指出：以負載平衡與橫向擴展提升可用性，跨區域／可用區分散推論請求，搭配健康檢查與自動容錯移轉。", "correct_keywords": ["高併發", "流量波動", "服務不中斷", "故障容忍"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「單一實例即單點故障；AWS SageMaker 官方建議正式環境每個端點部署多個實例並分散至不同可用區，以達到高可用。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "高併發 ↔ 流量波動"}, {"name": "正解結論", "expr": "(B) 建立多個模型服務實例並透過負載分散機制提供服務；"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業提供大型語言模型（LLM）API服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力。若以高可用性與可擴展", "note": "關鍵線索：高併發 / 流量波動 / 服務不中斷 / 故障容忍"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "AWS Well-Architected Generative AI Lens「GENREL05-BP01 Load-balance inference requests」明確指出：以負載平衡與橫向擴展提升可用性，跨區域／可用區分散推論請求，搭配健康檢查與自動容錯移轉。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「採用單一高效能虛擬機（VM）集中部署」，但請注意：單一實例即單點故障；AWS SageMaker 官方建議正式環境每個端點部署多個實例並分散至不同可用區，以達到高可用。", "C": "你會選 (C) 通常是看到「將推論任務改由用戶端設備分擔」，但請注意：用戶端設備能力與可用性不可控，且題幹要求是「API 服務不中斷」；把負載推給用戶端並未解決伺服器端高可用與故障容忍。", "D": "你會選 (D) 通常是看到「使用FTP協議傳輸請求與回應」，但請注意：FTP 是檔案傳輸協定，不是 API 請求／回應的通訊設計；更與高可用、負載分散無關。"}, "correct_why": "AWS Well-Architected Generative AI Lens「GENREL05-BP01 Load-balance inference requests」明確指出：以負載平衡與橫向擴展提升可用性，跨區域／可用區分散推論請求，搭配健康檢查與自動容錯移轉。", "correct_keywords": ["高併發", "流量波動", "服務不中斷", "故障容忍"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：用戶端設備能力與可用性不可控，且題幹要求是「API 服務不中斷」，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：單一實例即單點故障；AWS SageMaker 官方建議正式環境每個端點部署多個實例並分散至不同，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：FTP 是檔案傳輸協定，不是 API 請求／回應的通訊設計；更與高可用、負載分散無關。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (B) 才能真正落實「高併發」：AWS Well-Architected Generative AI Lens。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "高併發 ↔ 流量波動"}, {"name": "正解結論", "expr": "(B) 建立多個模型服務實例並透過負載分散機制提供服務"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某企業提供大型語言模型（LLM）API服務，需支援高併發請求與流量波動，同時要求服務不中斷並具備故障容忍能力", "note": "關鍵線索：高併發 / 流量波動 / 服務不中斷 / 故障容忍"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "AWS Well-Architected Generative AI Lens「GENREL05-BP01 Load-balance inference requests」明確指出：以負載平衡與橫向擴展提升可用性，跨區域／可用區分散推論請求，搭配健康檢查與自動容錯移轉。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

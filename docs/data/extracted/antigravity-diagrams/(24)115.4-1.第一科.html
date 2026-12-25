@@ -279,7 +279,7 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>透過人工評估方式建立偏好資料，使模型</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>透過人工評估方式建立偏好資料</mark></div>
             <div class="elim-why">Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。</div>
           </div>
         </div>
@@ -293,7 +293,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依據品質評估結果，調整模型生成策略，</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依據品質評估結果，調整模型生成策略</mark></div>
             <div class="elim-why">即 policy optimization：InstructGPT 用 PPO 以 RM 為 reward 微調 GPT-3 policy；ACM CSUR 2025 整理 RLHF 三階段：feedback collection、reward modeling、policy optimization。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;RLHF 三階段流程&#x27;, &#x27;Hugging Face, *Illustrating RLHF*（2022-12）；Lamber</div>
+        <div>看到「最不屬於／最不適合」先畫記，避免選到「正確但題目不要」的選項</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業導入大型語言模型作為客服助理。模型已具備穩定語言能力，但在回覆偏好一致性與組織規範遵循方面仍需優化，團隊因此規劃導入人類反饋強化學習（RLHF）…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「RLHF」的概念移轉到智慧醫療院所的「病患檢驗與影像輔助判讀系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">透過人工評估方式建立偏好資料，使模型的不同候選輸出可反映人類主觀品質差異；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「訓練一個能依據人類偏好判斷輸出品質的模型」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">訓練一個能依據人類偏好判斷輸出品質的模型，作為模型優化過程中的回饋依據；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「依據品質評估結果，調整模型生成策略」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">依據品質評估結果，調整模型生成策略，使其輸出更符合偏好導向的行為表現；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「RLHF」原則：以未標註語料為主進行長週期表示學習訓練，以提升模型基礎語言建模能力</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">以未標註語料為主進行長週期表示學習訓練，以提升模型基礎語言建模能力</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「透過人工評估方式建立偏好資料」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 24 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 6 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">https://huggingface.co/blog/rlhf</a></li>
+<li><a href="https://arxiv.org/html/2307.15217v2" target="_blank" rel="noopener">https://arxiv.org/html/2307.15217v2</a></li>
+<li><a href="https://openai.com/index/instruction-following" target="_blank" rel="noopener">https://openai.com/index/instruction-following</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「透過人工評估方式建立偏好資料，使模型…」，但請注意：Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。", "B": "你會選 (B) 通常是看到「訓練一個能依據人類偏好判斷輸出品質的…」，但請注意：Ouyang et al. 2022：以偏好資料訓練 reward model，將其作為 RL 的獎勵函數；Hugging Face：reward model 輸出 scalar reward 代表人類偏好。", "C": "你會選 (C) 通常是看到「依據品質評估結果，調整模型生成策略，…」，但請注意：即 policy optimization：InstructGPT 用 PPO 以 RM 為 reward 微調 GPT-3 policy；ACM CSUR 2025 整理 RLHF 三階段：feedback collection、reward modeling、policy optimization。"}, "correct_why": "這是預訓練（pretraining）或表示學習的目標，發生在 RLHF 之前；RLHF 是在已預訓練模型上對齊偏好，Ouyang et al. 指出 RLHF 相對 pretraining 只用了不到 2% 的計算與資料，目的不是重建基礎語言能力。", "correct_keywords": ["RLHF", "人類偏好資料", "候選輸出排序", "Reward Model"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 24 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RLHF／人類偏好資料</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 候選輸出排序 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">以未標註語料為主進行長週期表示學習訓練，以提升模</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RLHF」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「透過人工評估方式建立偏好資料，使模型的不同候」即可先刪 (A)：Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「以未標註語料為主進行長週期表示學習訓練，以提升模型基…」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) Ouyang et al. 2022：以偏好資料訓練 reward model，將其作為 RL 的獎勵函數；Hugging Face：reward model 輸出 scalar reward 代表人類偏好。；(C) 即 policy optimization：InstructGPT 用 PPO 以 RM 為 reward 微調 GPT-3 policy；ACM CSUR 2025 整理 RLHF 三階段：feedback collection、reward modeling、policy optimization。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "這是預訓練（pretraining）或表示學習的目標，發生在 RLHF 之前；RLHF 是在已預訓練模型上對齊偏好，Ouyang et al. 指出 RLHF 相對 pretraining 只用了不到 2% 的計算與資料，目的不是重建基礎語言能力。"}}}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「透過人工評估方式建立偏好資料」，但請注意：Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。", "B": "你會選 (B) 通常是看到「訓練一個能依據人類偏好判斷輸出品質的」，但請注意：Ouyang et al. 2022：以偏好資料訓練 reward model，將其作為 RL 的獎勵函數；Hugging Face：reward model 輸出 scalar reward 代表人類偏好。", "C": "你會選 (C) 通常是看到「依據品質評估結果，調整模型生成策略」，但請注意：即 policy optimization：InstructGPT 用 PPO 以 RM 為 reward 微調 GPT-3 policy；ACM CSUR 2025 整理 RLHF 三階段：feedback collection、reward modeling、policy optimization。"}, "correct_why": "這是預訓練（pretraining）或表示學習的目標，發生在 RLHF 之前；RLHF 是在已預訓練模型上對齊偏好，Ouyang et al. 指出 RLHF 相對 pretraining 只用了不到 2% 的計算與資料，目的不是重建基礎語言能力。", "correct_keywords": ["RLHF", "人類偏好資料", "候選輸出排序", "Reward Model"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：Ouyang et al. 2022：以偏好資料訓練 reward model，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：即 policy optimization：InstructGPT 用 PPO 以 RM 為 r，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：Hugging Face RLHF 三步：pretraining → 收集資料並訓練 rewar，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (C) 才能真正落實「RLHF」：這是預訓練（pretraining）或表示學習的目標，發生在 RLHF 之前。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 24 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">RLHF／人類偏好資料</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 候選輸出排序 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">以未標註語料為主進行長週期表示學習訓練</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「RLHF」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「透過人工評估方式建立偏好資料」即可先刪 (A)：Hugging Face RLHF 三步：pretraining → 收集資料並訓練 reward model → RL 微調；OpenAI InstructGPT（2022）明確收集 human-labeled comparisons 比較兩個模型輸出。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「以未標註語料為主進行長週期表示學習訓練」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) Ouyang et al. 2022：以偏好資料訓練 reward model，將其作為 RL 的獎勵函數；Hugging Face：reward model 輸出 scalar reward 代表人類偏好。；(C) 即 policy optimization：InstructGPT 用 PPO 以 RM 為 reward 微調 GPT-3 policy；ACM CSUR 2025 整理 RLHF 三階段：feedback collection、reward modeling、policy optimization。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "這是預訓練（pretraining）或表示學習的目標，發生在 RLHF 之前；RLHF 是在已預訓練模型上對齊偏好，Ouyang et al. 指出 RLHF 相對 pretraining 只用了不到 2% 的計算與資料，目的不是重建基礎語言能力。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

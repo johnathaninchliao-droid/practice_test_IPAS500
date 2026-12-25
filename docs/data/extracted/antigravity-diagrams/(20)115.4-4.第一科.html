@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>保留三類目標，但以1、2、3取代原本</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>保留三類目標，但以1、2</mark></div>
             <div class="elim-why">名目類別碼數字無序無差距意義；輸出仍是類別，不能估分鐘。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>增加配送時間的分類區間數量，使模型能</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>增加配送時間的分類區間數量</mark></div>
             <div class="elim-why">仍是分類近似，不能直接輸出分鐘；非真正迴歸。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Classification vs Regression&#x27;, &#x27;scikit-learn；Statistical classi</div>
+        <div>需「連續數值」輸出→Regression（非把類別碼當數值、非加細分類）；既定類別→Classification</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Classification ↔ Regression</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>Classification ↔ Regression</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(B) 以實際配送分鐘數作為目標值</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力。團隊將歷史配送時間分成「30分鐘內、30～60分鐘、60分鐘以上」</div>
+            <div class="step-math">某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：Classification / Regression / 配送時間 / 連續目標</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力。團隊將歷史配送時間分成「30分鐘內、30～60分鐘、60分鐘以上」三類後訓練分類模型。…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】智慧製造工廠導入「產線即時瑕疵偵測與設備預測維護」時面臨「Classification」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">保留三類目標，但以1、2、3取代原本的類別名稱，使模型輸出可直接進行數值運算；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「Classification」原則：以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「增加配送時間的分類區間數量」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">增加配送時間的分類區間數量，使模型能以更多類別近似實際配送時間；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「保留三類目標，但以1、2、3取代原本的類別名稱」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">移除配送時間標籤，改由模型依訂單特徵形成群組，再以群組編號代表配送時間</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「移除配送時間標籤，改由模型依訂單特徵形成群組」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 20 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20261123162545.pdf，第 5 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/supervised_learning.html</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Regression_analysis" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Regression_analysis</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Statistical_classification" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Statistical_classification</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「保留三類目標，但以1、2、3取代原本…」，但請注意：名目類別碼數字無序無差距意義；輸出仍是類別，不能估分鐘。", "C": "你會選 (C) 通常是看到「增加配送時間的分類區間數量，使模型能…」，但請注意：仍是分類近似，不能直接輸出分鐘；非真正迴歸。", "D": "你會選 (D) 通常是看到「移除配送時間標籤，改由模型依訂單特徵…」，但請注意：非監督分群；群組編號非分鐘；丟失監督資訊。"}, "correct_why": "連續目標→迴歸；輸出分鐘數符合業務。", "correct_keywords": ["Classification", "Regression", "配送時間", "連續目標"], "variant_correct": "A", "variant_diagnostics": {"B": "選項 (B) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「名目類別碼數字無序無差距意義；輸出仍是類別，不能估分鐘。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Classification ↔ Regression"}, {"name": "正解結論", "expr": "(B) 以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力。團隊將歷史配送時間分成「30分鐘內、30～60分鐘、60分鐘以上」", "note": "關鍵線索：Classification / Regression / 配送時間 / 連續目標"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "連續目標→迴歸；輸出分鐘數符合業務。"}], "threshold_sim": true}};
+      var data = {"correct": "B", "diagnostics": {"A": "你會選 (A) 通常是看到「保留三類目標，但以1、2」，但請注意：名目類別碼數字無序無差距意義；輸出仍是類別，不能估分鐘。", "C": "你會選 (C) 通常是看到「增加配送時間的分類區間數量」，但請注意：仍是分類近似，不能直接輸出分鐘；非真正迴歸。", "D": "你會選 (D) 通常是看到「移除配送時間標籤，改由模型依訂單特徵」，但請注意：非監督分群；群組編號非分鐘；丟失監督資訊。"}, "correct_why": "連續目標→迴歸；輸出分鐘數符合業務。", "correct_keywords": ["Classification", "Regression", "配送時間", "連續目標"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：仍是分類近似，不能直接輸出分鐘；非真正迴歸。，在智慧製造工廠新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：名目類別碼數字無序無差距意義；輸出仍是類別，不能估分鐘。，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：非監督分群；群組編號非分鐘；丟失監督資訊。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (A) 才能真正落實「Classification」：連續目標→迴歸；輸出分鐘數符合業務。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "Classification ↔ Regression"}, {"name": "正解結論", "expr": "(B) 以實際配送分鐘數作為目標值"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力", "note": "關鍵線索：Classification / Regression / 配送時間 / 連續目標"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(C)、(D)", "note": "連續目標→迴歸；輸出分鐘數符合業務。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

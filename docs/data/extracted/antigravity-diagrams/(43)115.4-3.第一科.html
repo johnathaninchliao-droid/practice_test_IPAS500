@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>長文本包含較多生僻字，系統偵測到新詞</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>長文本包含較多生僻字</mark></div>
             <div class="elim-why">詞彙表在建置／分詞器階段決定，不會因遇到生僻字就即時暫停重建，也無法解釋平方級成長。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型為了確保長文本的生成品質，會隨輸</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型為了確保長文本的生成品質</mark></div>
             <div class="elim-why">模型參數在訓練後固定，推論時不會隨輸入長度增加；這是對模型本質的誤解。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;自注意力平方成本&#x27;, &#x27;Wikipedia《Transformer (deep learning architecture)》</div>
+        <div>看到「輸入翻倍、成本變四倍」「超長文本成本暴增」→ 想到 O(n²) 自注意力；切記推論時模型參數不變</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業導入大型語言模型處理超長合約文件（數萬字），發現輸入越長，運算時間與資源消耗增加得越快，遠超過文件長度增加的比例。下列何者最能解釋此現象發生的主…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「自注意力 O(n²)」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">長文本包含較多生僻字，系統偵測到新詞時會自動暫停並即時重建底層詞彙表；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「模型為了確保長文本的生成品質」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型為了確保長文本的生成品質，會隨輸入長度自動動態增加模型的參數數量；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「長文本包含較多生僻字」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">自注意力機制在處理文本時，時間複雜度會隨輸入長度呈二次方（平方）快速上升；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「自注意力 O(n²)」原則：自注意力機制在處理文本時</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">隨著合約內容變長，模型內部會自動切換為檢索增強生成（RAG）架構，以提升長文本處理效率</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「隨著合約內容變長，模型內部會自動切換為檢索增強生成」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-3 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 43 題，原始試題 PDF：115年第4-3次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260906220418.pdf，第 12 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">https://arxiv.org/abs/1706.03762</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「長文本包含較多生僻字，系統偵測到新詞…」，但請注意：詞彙表在建置／分詞器階段決定，不會因遇到生僻字就即時暫停重建，也無法解釋平方級成長。", "B": "你會選 (B) 通常是看到「模型為了確保長文本的生成品質，會隨輸…」，但請注意：模型參數在訓練後固定，推論時不會隨輸入長度增加；這是對模型本質的誤解。", "D": "你會選 (D) 通常是看到「隨著合約內容變長，模型內部會自動切換…」，但請注意：RAG 是外部檢索架構，需要事先設計，模型不會因文本變長就自動切換。"}, "correct_why": "Wikipedia：標準自注意力的計算與記憶體成本隨序列長度平方成長；輸入 n 個 token 要計算約 n² 個成對關聯。", "correct_keywords": ["自注意力 O(n²)", "成對關聯數量隨長度平方成長；對照關鍵字：重建詞彙表", "動態增參數", "自動切 RAG"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「詞彙表在建置／分詞器階段決定，不會因遇到生僻字就即時暫停重建，也無法解釋平方級成長。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "長文本包含較多生僻字，系統偵測到新詞時會自動暫停並即時重建底層詞彙表；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Wikipedia：標準自注意力的計算與記憶體成本隨序列長度平方成長；輸入 n 個 token 要計算約 n²", "exam_phrase": "自注意力機制在處理文本時，時間複雜度會隨輸入長度呈二次方（平方）快速上升；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "隨著合約內容變長，模型內部會自動切換為檢索增強生成（RAG）架構，以提升長文本處理效率"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「長文本包含較多生僻字」，但請注意：詞彙表在建置／分詞器階段決定，不會因遇到生僻字就即時暫停重建，也無法解釋平方級成長。", "B": "你會選 (B) 通常是看到「模型為了確保長文本的生成品質」，但請注意：模型參數在訓練後固定，推論時不會隨輸入長度增加；這是對模型本質的誤解。", "D": "你會選 (D) 通常是看到「隨著合約內容變長，模型內部會自動切換」，但請注意：RAG 是外部檢索架構，需要事先設計，模型不會因文本變長就自動切換。"}, "correct_why": "Wikipedia：標準自注意力的計算與記憶體成本隨序列長度平方成長；輸入 n 個 token 要計算約 n² 個成對關聯。", "correct_keywords": ["自注意力 O(n²)", "成對關聯數量隨長度平方成長；對照關鍵字：重建詞彙表", "動態增參數", "自動切 RAG"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：模型參數在訓練後固定，推論時不會隨輸入長度增加；這是對模型本質的誤解。，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：詞彙表在建置／分詞器階段決定，不會因遇到生僻字就即時暫停重建，也無法解釋平方級成長。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：RAG 是外部檢索架構，需要事先設計，模型不會因文本變長就自動切換。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (C) 才能真正落實「自注意力 O(n²)」：Wikipedia：標準自注意力的計算與記憶體成本隨序列長度平方成長。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "長文本包含較多生僻字，系統偵測到新詞時會自動暫停並即時重建底層詞彙表"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：Wikipedia：標準自注意力的計算與記憶體成本隨序列長度平方成長", "exam_phrase": "自注意力機制在處理文本時，時間複雜度會隨輸入長度呈二次方（平方）快速上升"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "隨著合約內容變長，模型內部會自動切換為檢索增強生成（RAG）架構，以提升長文本處理效率"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

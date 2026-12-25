@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>由單一AI代理依序完成各語言的翻譯、</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>由單一AI代理依序完成各語言的翻譯</mark></div>
             <div class="elim-why">單一代理依序，無專業分工+共享狀態。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>依語言分派多個AI代理，各AI代理僅</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>依語言分派多個AI代理</mark></div>
             <div class="elim-why">依語言分開+獨立完成全流程，無跨語言共享+回退編修。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;Multi-agent&#x27;, &#x27;Prompt Engineering Guide (DAIR.AI)；https://www.p</div>
+        <div>multi-agent + 專業資料 + 共享狀態 + routing 回退</div>
       </section>
 
       
@@ -326,23 +326,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某遊戲公司準備將新遊戲同步於多個國家上市，須處理大量角色對話及任務文字。翻譯時須依照角色設定與專有名詞表，完成後再分別檢查當地文化禁忌及遊戲分級規範；…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「Agentic AI」的概念移轉到智慧醫療院所的「病患檢驗與影像輔助判讀系統」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">由單一AI代理依序完成各語言的翻譯、文化審查及分級檢核，再分別產出各國版本；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「分別設置翻譯、文化審查及分級檢核AI代理」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">依語言分派多個AI代理，各AI代理僅使用該語言的共用資料，獨立完成翻譯、文化審查及分級檢核；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「由單一AI代理依序完成各語言的翻譯、文化審查及分級檢核」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">分別設置翻譯、文化審查及分級檢核AI代理，檢核未通過時由該檢核AI代理直接修改內容後輸出；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「依語言分派多個AI代理」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">分別設置翻譯、文化審查及分級檢核AI代理，各自使用專業資料並共享處理狀態，依檢核結果退回適當環節修正</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「Agentic AI」原則：分別設置翻譯、文化審查及分級檢核AI代理</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -366,14 +366,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 42 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 13 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">https://www.promptingguide.ai/</a></li>
+<li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm062025-excessive-agency/</a></li>
+<li><a href="https://github.com/mc6666/AI_Engineering" target="_blank" rel="noopener">https://github.com/mc6666/AI_Engineering</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「由單一AI代理依序完成各語言的翻譯、…」，但請注意：單一代理依序，無專業分工+共享狀態。", "B": "你會選 (B) 通常是看到「依語言分派多個AI代理，各AI代理僅…」，但請注意：依語言分開+獨立完成全流程，無跨語言共享+回退編修。", "C": "你會選 (C) 通常是看到「分別設置翻譯、文化審查及分級檢核AI…」，但請注意：檢核代理直接修改輸出，無退回翻譯/編修。"}, "correct_why": "分別設翻譯/文化/分級代理 + 專業資料 + 共享狀態 + 依結果退回適當環節。", "correct_keywords": ["Agentic AI", "multi-agent", "角色分工", "共享狀態"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「單一代理依序，無專業分工+共享狀態。」，在考場上應優先刪除！", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 42 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">Agentic AI／multi-agent</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 角色分工 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">分別設置翻譯、文化審查及分級檢核AI代理，各自使</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「Agentic AI」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「由單一AI代理依序完成各語言的翻譯、文化審查」即可先刪 (A)：單一代理依序，無專業分工+共享狀態。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「分別設置翻譯、文化審查及分級檢核AI代理，各自使用專…」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) 依語言分開+獨立完成全流程，無跨語言共享+回退編修。；(C) 檢核代理直接修改輸出，無退回翻譯/編修。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "分別設翻譯/文化/分級代理 + 專業資料 + 共享狀態 + 依結果退回適當環節。"}}}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「由單一AI代理依序完成各語言的翻譯」，但請注意：單一代理依序，無專業分工+共享狀態。", "B": "你會選 (B) 通常是看到「依語言分派多個AI代理」，但請注意：依語言分開+獨立完成全流程，無跨語言共享+回退編修。", "C": "你會選 (C) 通常是看到「分別設置翻譯、文化審查及分級檢核AI」，但請注意：檢核代理直接修改輸出，無退回翻譯/編修。"}, "correct_why": "分別設翻譯/文化/分級代理 + 專業資料 + 共享狀態 + 依結果退回適當環節。", "correct_keywords": ["Agentic AI", "multi-agent", "角色分工", "共享狀態"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：檢核代理直接修改輸出，無退回翻譯/編修。，在智慧醫療院所新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：單一代理依序，無專業分工+共享狀態。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：依語言分開+獨立完成全流程，無跨語言共享+回退編修。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (D) 才能真正落實「Agentic AI」：分別設翻譯/文化/分級代理 + 專業資料 + 共享狀態 + 依結果退回適當環節。。", "q_type": "decision_tree", "module": {"title": "自己點選樹狀分支（無劇透），完成後解鎖實景流程圖", "start": "n1", "post_scene_svg": "<svg viewBox=\"0 0 760 175\" role=\"img\" aria-label=\"第 42 題實景流程示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"159\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"26\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"126\" y=\"76\" fill=\"#fff\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">題幹情境輸入</text><text x=\"126\" y=\"102\" fill=\"#bfdbfe\" font-size=\"12.5\" text-anchor=\"middle\">Agentic AI／multi-agent</text><line x1=\"226\" y1=\"86\" x2=\"278\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"278\" y=\"42\" width=\"200\" height=\"88\" rx=\"10\" fill=\"#2e1065\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"378\" y=\"76\" fill=\"#d8b4fe\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">兩步刪去判斷</text><text x=\"378\" y=\"102\" fill=\"#e9d5ff\" font-size=\"12.5\" text-anchor=\"middle\">依 角色分工 排除干擾</text><line x1=\"478\" y1=\"86\" x2=\"530\" y2=\"86\" stroke=\"#22c55e\" stroke-width=\"3\"/><rect x=\"530\" y=\"42\" width=\"204\" height=\"88\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"632\" y=\"74\" fill=\"#86efac\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">鎖定正解 (D)</text><text x=\"632\" y=\"102\" fill=\"#dcfce7\" font-size=\"12\" text-anchor=\"middle\">分別設置翻譯、文化審查及分級檢核AI代理</text></svg>", "nodes": {"n1": {"type": "question", "q": "Step 1：先確認題幹的核心條件「Agentic AI」，是否已經排除明顯相反的干擾項 (A)？", "yes_label": "是，已排除明顯干擾", "no_label": "還沒，先看所有選項", "yes": "n2", "no": "leaf_n1_no"}, "leaf_n1_no": {"type": "leaf", "is_correct": false, "title": "考場時間有限，建議先抓關鍵字刪除！", "desc": "看到「由單一AI代理依序完成各語言的翻譯」即可先刪 (A)：單一代理依序，無專業分工+共享狀態。"}, "n2": {"type": "question", "q": "Step 2：剩下選項中，哪一項完整滿足「分別設置翻譯、文化審查及分級檢核AI代理」？", "yes_label": "鎖定選項 (D)", "no_label": "選其他選項 (B / C)", "yes": "leaf_ok", "no": "leaf_wrong"}, "leaf_wrong": {"type": "leaf", "is_correct": false, "title": "踩到剩餘干擾項陷阱", "desc": "(B) 依語言分開+獨立完成全流程，無跨語言共享+回退編修。；(C) 檢核代理直接修改輸出，無退回翻譯/編修。"}, "leaf_ok": {"type": "leaf", "is_correct": true, "title": "判斷正確！鎖定正解 (D)", "desc": "分別設翻譯/文化/分級代理 + 專業資料 + 共享狀態 + 依結果退回適當環節。"}}}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

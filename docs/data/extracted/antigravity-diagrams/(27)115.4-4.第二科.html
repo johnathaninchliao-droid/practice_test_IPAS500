@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>錯誤資訊主要用來觸發模型重新生成，改</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>錯誤資訊主要用來觸發模型重新生成</mark></div>
             <div class="elim-why">改善來自錯誤內容非純隨機。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;In-context learning&#x27;, &#x27;Brown et al. 2020 Language Models are Fe</div>
+        <div>迭代修正是 in-context，非訓練/記憶</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某團隊使用大型語言模型協助產生程式碼。模型首次產生的內容未通過檢查，團隊便將錯誤資訊加入下一次輸入，請模型重新修正；經過數次調整後，通過檢查的比例提高…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「in-context learning」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">錯誤資訊成為模型下一次生成時的參考內容，引導模型調整輸出，但不會直接改變模型參數；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「模型會將此次對話的修正經驗自動轉化為跨對話的長期記憶」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">錯誤資訊會在對話過程中轉換為訓練資料，使模型參數隨每次修正同步更新；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「錯誤資訊會在對話過程中轉換為訓練資料」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">錯誤資訊主要用來觸發模型重新生成，改善效果來自每次生成的隨機差異，與錯誤內容無關；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「錯誤資訊主要用來觸發模型重新生成」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">模型會將此次對話的修正經驗自動轉化為跨對話的長期記憶，使開啟全新對話時也能直接繼承該修復能力</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「in-context learning」原則：錯誤資訊成為模型下一次生成時的參考內容，引導模型調整輸出</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 27 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">https://arxiv.org/abs/2005.14165</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「錯誤資訊會在對話過程中轉換為訓練資料…」，但請注意：不轉訓練資料、不更新參數。", "C": "你會選 (C) 通常是看到「錯誤資訊主要用來觸發模型重新生成，改…」，但請注意：改善來自錯誤內容非純隨機。", "D": "你會選 (D) 通常是看到「模型會將此次對話的修正經驗自動轉化為…」，但請注意：不自動跨對話長期記憶。"}, "correct_why": "錯誤資訊成為下次生成的參考內容，引導調整輸出，不改模型參數。", "correct_keywords": ["in-context learning", "in-context 反饋", "不更新參數", "不跨對話長期記憶"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「不轉訓練資料、不更新參數。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "錯誤資訊會在對話過程中轉換為訓練資料，使模型參數隨每次修正同步更新；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：錯誤資訊成為下次生成的參考內容，引導調整輸出，不改模型參數。", "exam_phrase": "錯誤資訊成為模型下一次生成時的參考內容，引導模型調整輸出，但不會直接改變模型參數；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "模型會將此次對話的修正經驗自動轉化為跨對話的長期記憶，使開啟全新對話時也能直接繼承該修復能"}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「錯誤資訊會在對話過程中轉換為訓練資料」，但請注意：不轉訓練資料、不更新參數。", "C": "你會選 (C) 通常是看到「錯誤資訊主要用來觸發模型重新生成」，但請注意：改善來自錯誤內容非純隨機。", "D": "你會選 (D) 通常是看到「模型會將此次對話的修正經驗自動轉化為」，但請注意：不自動跨對話長期記憶。"}, "correct_why": "錯誤資訊成為下次生成的參考內容，引導調整輸出，不改模型參數。", "correct_keywords": ["in-context learning", "in-context 反饋", "不更新參數", "不跨對話長期記憶"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：不自動跨對話長期記憶。，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：不轉訓練資料、不更新參數。，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：改善來自錯誤內容非純隨機。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (D) 才能真正落實「in-context learning」：錯誤資訊成為下次生成的參考內容，引導調整輸出，不改模型參數。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "錯誤資訊會在對話過程中轉換為訓練資料，使模型參數隨每次修正同步更新"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：錯誤資訊成為下次生成的參考內容，引導調整輸出，不改模型參數。", "exam_phrase": "錯誤資訊成為模型下一次生成時的參考內容，引導模型調整輸出，但不會直接改變模型參數"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "模型會將此次對話的修正經驗自動轉化為跨對話的長期記憶"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

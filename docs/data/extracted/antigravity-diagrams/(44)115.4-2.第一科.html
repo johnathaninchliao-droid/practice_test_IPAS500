@@ -286,7 +286,7 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>超大型模型無法支援批次處理，在高併發</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>超大型模型無法支援批次處理</mark></div>
             <div class="elim-why">大型模型仍可批次處理，只是需要更多記憶體與調度；說『無法支援』過於絕對。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;推論成本與延遲&#x27;, &#x27;*Towards Energy-Efficient Large Language Model Infer</div>
+        <div>部署大型模型先問三件事：latency、throughput、cost per request</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某金融集團評估將大型語言模型導入客服與風控系統，團隊採用如120B參數等級的超大型語言模型以確保回應品質。請問下列何者最能說明企業在正式環境部署超大型…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧製造工廠情境】某智慧製造工廠正在建置「產線即時瑕疵偵測與設備預測維護」，團隊希望落實「120B」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型參數量龐大，導致每次輸出結果差異極大，難以符合金融業對回應一致性的要求；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「超大型模型無法支援批次處理」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">超大型模型無法支援批次處理，在高併發的客服場景下將造成嚴重的服務瓶頸；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「模型會依任務複雜度自動調整運算資源配置」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">推理延遲較高且運算資源消耗龐大，每次請求成本遠高於小型模型，需在模型效能與營運成本之間審慎權衡；</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護導入「120B」原則：推理延遲較高且運算資源消耗龐大，每次請求成本遠高於小型模型</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">模型會依任務複雜度自動調整運算資源配置，因此不需特別考量推理成本</span>
+          <span class="opt-text">在產線即時瑕疵偵測與設備預測維護改採「模型參數量龐大，導致每次輸出結果差異極大」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-2 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 44 題，原始試題 PDF：115年第4-2次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/abs/2611.18570" target="_blank" rel="noopener">https://arxiv.org/abs/2611.18570</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型參數量龐大，導致每次輸出結果差異…」，但請注意：輸出一致性主要受解碼參數、溫度與提示影響；參數量大不必然造成每次差異極大。", "B": "你會選 (B) 通常是看到「超大型模型無法支援批次處理，在高併發…」，但請注意：大型模型仍可批次處理，只是需要更多記憶體與調度；說『無法支援』過於絕對。", "D": "你會選 (D) 通常是看到「模型會依任務複雜度自動調整運算資源配…」，但請注意：模型不會自動無成本地配置資源；成本與延遲正是部署評估核心。"}, "correct_why": "公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。", "correct_keywords": ["120B", "inference latency", "operational cost", "model deployment"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「輸出一致性主要受解碼參數、溫度與提示影響；參數量大不必然造成每次差異極大。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "模型參數量龐大，導致每次輸出結果差異極大，難以符合金融業對回應一致性的要求；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。", "exam_phrase": "推理延遲較高且運算資源消耗龐大，每次請求成本遠高於小型模型，需在模型效能與營運成本之間審慎"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "模型會依任務複雜度自動調整運算資源配置，因此不需特別考量推理成本"}]}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「模型參數量龐大，導致每次輸出結果差異」，但請注意：輸出一致性主要受解碼參數、溫度與提示影響；參數量大不必然造成每次差異極大。", "B": "你會選 (B) 通常是看到「超大型模型無法支援批次處理」，但請注意：大型模型仍可批次處理，只是需要更多記憶體與調度；說『無法支援』過於絕對。", "D": "你會選 (D) 通常是看到「模型會依任務複雜度自動調整運算資源配」，但請注意：模型不會自動無成本地配置資源；成本與延遲正是部署評估核心。"}, "correct_why": "公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。", "correct_keywords": ["120B", "inference latency", "operational cost", "model deployment"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：大型模型仍可批次處理，只是需要更多記憶體與調度；說『無法支援』過於絕對。，在智慧製造工廠新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：模型不會自動無成本地配置資源；成本與延遲正是部署評估核心。，在智慧製造工廠新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：輸出一致性主要受解碼參數、溫度與提示影響；參數量大不必然造成每次差異極大。，在智慧製造工廠新情境中同樣不適用！"}, "variant_correct_why": "在智慧製造工廠的新情境中，選 (C) 才能真正落實「120B」：公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "模型參數量龐大，導致每次輸出結果差異極大，難以符合金融業對回應一致性的要求"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：公開研究指出 LLM 推理已成為營運成本重要來源，並需在能耗、延遲、準確度之間取捨；模型定價也依模型等級不同。", "exam_phrase": "推理延遲較高且運算資源消耗龐大，每次請求成本遠高於小型模型"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "模型會依任務複雜度自動調整運算資源配置，因此不需特別考量推理成本"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

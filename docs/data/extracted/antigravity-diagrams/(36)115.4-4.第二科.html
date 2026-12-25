@@ -279,14 +279,14 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>採用兩家AI供應商並設定自動切換，輸</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>採用兩家AI供應商並設定自動切換</mark></div>
             <div class="elim-why">自動切換+月底彙整不迅速。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>要求所有AI草稿均經主管核准，服務中</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>要求所有AI草稿均經主管核准</mark></div>
             <div class="elim-why">全人工核准+排隊不符不能停服務/迅速。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;OWASP LLM06 Excessive Agency&#x27;, &#x27;OWASP LLM06:2025 Excessive Agen</div>
+        <div>高可用+風險=門檻+fallback+kill switch+復原測試</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某連鎖旅宿集團完成生成式AI工具試辦，準備導入各分館，用於整理交班紀錄及產生旅客回覆草稿。各分館須即時處理旅客需求，不能因工具中斷而停止服務；若草稿持…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「韌性」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">採用兩家AI供應商並設定自動切換，輸出內容由第一線人員逐筆覆核，再於每月底彙整錯誤類型；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「韌性」原則：訂定異常門檻、通報層級及停用條件，觸發時切回核准範本與人工流程</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">要求所有AI草稿均經主管核准，服務中斷時暫存旅客需求，待工具恢復後再依序產生回覆；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「由各分館備妥各自的人工範本及通報窗口」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">由各分館備妥各自的人工範本及通報窗口，再由分館主管依現場情況自行決定AI的停用與恢復時點；</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「要求所有AI草稿均經主管核准，服務中斷時暫存旅客需求」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">訂定異常門檻、通報層級及停用條件，觸發時切回核准範本與人工流程，經測試確認正常後再恢復AI服務</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統改採「採用兩家AI供應商並設定自動切換」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-4 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 36 題，原始試題 PDF：115年第4-4次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20261123162608.pdf，第 11 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm062025-excessive-agency/</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a></li>
+<li><a href="https://github.com/mc6666/ChatGPT_Book" target="_blank" rel="noopener">https://github.com/mc6666/ChatGPT_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「採用兩家AI供應商並設定自動切換，輸…」，但請注意：自動切換+月底彙整不迅速。", "B": "你會選 (B) 通常是看到「要求所有AI草稿均經主管核准，服務中…」，但請注意：全人工核准+排隊不符不能停服務/迅速。", "C": "你會選 (C) 通常是看到「由各分館備妥各自的人工範本及通報窗口…」，但請注意：各館自行決定不一致。"}, "correct_why": "訂異常門檻/通報/停用 + 切回核准範本+人工 + 測試後恢復。", "correct_keywords": ["韌性", "fallback", "人工升級", "kill switch"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「自動切換+月底彙整不迅速。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "採用兩家AI供應商並設定自動切換，輸出內容由第一線人員逐筆覆核，再於每月底彙整錯誤類型；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：訂異常門檻/通報/停用 + 切回核准範本+人工 + 測試後恢復。", "exam_phrase": "訂定異常門檻、通報層級及停用條件，觸發時切回核准範本與人工流程，經測試確認正常後再恢復AI"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "由各分館備妥各自的人工範本及通報窗口，再由分館主管依現場情況自行決定AI的停用與恢復時點；"}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「採用兩家AI供應商並設定自動切換」，但請注意：自動切換+月底彙整不迅速。", "B": "你會選 (B) 通常是看到「要求所有AI草稿均經主管核准」，但請注意：全人工核准+排隊不符不能停服務/迅速。", "C": "你會選 (C) 通常是看到「由各分館備妥各自的人工範本及通報窗口」，但請注意：各館自行決定不一致。"}, "correct_why": "訂異常門檻/通報/停用 + 切回核准範本+人工 + 測試後恢復。", "correct_keywords": ["韌性", "fallback", "人工升級", "kill switch"], "variant_correct": "A", "variant_diagnostics": {"B": "這個作法對應原題的干擾方向：各館自行決定不一致。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：全人工核准+排隊不符不能停服務/迅速。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：自動切換+月底彙整不迅速。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (A) 才能真正落實「韌性」：訂異常門檻/通報/停用 + 切回核准範本+人工 + 測試後恢復。。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (A) 或 (B) 的極端情境。", "exam_phrase": "採用兩家AI供應商並設定自動切換，輸出內容由第一線人員逐筆覆核，再於每月底彙整錯誤類型"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：訂異常門檻/通報/停用 + 切回核准範本+人工 + 測試後恢復。", "exam_phrase": "訂定異常門檻、通報層級及停用條件，觸發時切回核准範本與人工流程"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (C) 等限制條件。", "exam_phrase": "由各分館備妥各自的人工範本及通報窗口，再由分館主管依現場情況自行決定AI的停用與恢復時點"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

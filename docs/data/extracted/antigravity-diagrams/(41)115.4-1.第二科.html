@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>在推論階段加入輸出過濾規則；</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>在推論階段加入輸出過濾規則</mark></div>
             <div class="elim-why">對模型輸出再加工（post-processing）以符合目標分布，是典型的 Bias Mitigation；BSA 框架把「manipulate the model&#x27;s output predictions to ensure desired distribution」列為 post-processing intervention。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>調整模型決策閾值（Decision </mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>調整模型決策閾值</mark></div>
             <div class="elim-why">調整閾值（含群體別閾值，如 Error-parity）是在結果端矯正錯誤率差異，屬 post-processing mitigation，不是單純檢測。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;以公平性指標量測偏差&#x27;, &#x27;NIST《Towards a Standard for Identifying and Manag</div>
+        <div>這個動作只是在量測、比較、報告嗎？ 是 → Bias Detection</div>
       </section>
 
       
@@ -338,23 +338,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「企業在評估AI決策模型是否存在資料分布偏差時，下列何者最屬於偏見檢測（Bias Detection）而非偏見緩解（Bias Mitigation）措施…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜新場域應用】若將本題「偏見檢測（Bias Detection）」的概念移轉到金融科技銀行的「授信風險評估與自動化合規稽核」專案中，分析師應優先採取下列哪一項設計？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">比較不同資料分布的模型預測結果分布與錯誤率；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「重新加權訓練樣本以平衡資料分布代表性」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">重新加權訓練樣本以平衡資料分布代表性；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「調整模型決策閾值（Decision Threshold）」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">在推論階段加入輸出過濾規則；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「在推論階段加入輸出過濾規則」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">調整模型決策閾值（Decision Threshold）以降低預測差異</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「偏見檢測（Bias Detection）」原則：比較不同資料分布的模型預測結果分布與錯誤率</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -378,14 +378,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第二科｜生成式 AI 應用與規劃 第 41 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題_20260410164328.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://arxiv.org/html/2207.07068" target="_blank" rel="noopener">https://arxiv.org/html/2207.07068</a></li>
+<li><a href="https://dl.acm.org/doi/10.1145/3583561" target="_blank" rel="noopener">https://dl.acm.org/doi/10.1145/3583561</a></li>
+<li><a href="https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0045.pdf" target="_blank" rel="noopener">https://www.nist.gov/system/files/documents/2021/08/23/ai-rmf-rfi-0045.pdf</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「重新加權訓練樣本以平衡資料分布代表性…」，但請注意：重新加權是前處理／訓練中介入（pre-/in-processing mitigation），會改變訓練資料或最佳化目標，屬 Bias Mitigation。IBM AIF360 文件將 reweighting 列為 pre-processing 緩解方法。", "C": "你會選 (C) 通常是看到「在推論階段加入輸出過濾規則；…」，但請注意：對模型輸出再加工（post-processing）以符合目標分布，是典型的 Bias Mitigation；BSA 框架把「manipulate the model's output predictions to ensure desired distribution」列為 post-processing intervention。", "D": "你會選 (D) 通常是看到「調整模型決策閾值（Decision …」，但請注意：調整閾值（含群體別閾值，如 Error-parity）是在結果端矯正錯誤率差異，屬 post-processing mitigation，不是單純檢測。"}, "correct_why": "動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 detection／measurement。BSA 提交 NIST AI RMF 的偏差框架明確要求「examine the model's accuracy and error rates across demographic groups」並以 fairness metrics 做基準；Hort 等人（2022/2023）亦指出 fairness metrics 用於緩解前判斷偏差程度、緩解後評估效果。", "correct_keywords": ["偏見檢測（Bias Detection）", "偏見緩解（Bias Mitigation）", "資料分布偏差", "模型預測結果分布"], "variant_correct": "B", "variant_diagnostics": {"A": "選項 (A) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (B) 因為「重新加權是前處理／訓練中介入（pre-/in-processing mitigation），會改變訓練資料或最佳化目標，屬 Bias Mitigation。IBM AIF360 文件將 reweighting 列為 pre-processing 緩解方法。」，在考場上應優先刪除！", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "重新加權訓練樣本以平衡資料分布代表性；"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 detection／measurement。BS", "exam_phrase": "比較不同資料分布的模型預測結果分布與錯誤率；"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "調整模型決策閾值（Decision Threshold）以降低預測差異"}]}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「重新加權訓練樣本以平衡資料分布代表性」，但請注意：重新加權是前處理／訓練中介入（pre-/in-processing mitigation），會改變訓練資料或最佳化目標，屬 Bias Mitigation。IBM AIF360 文件將 reweighting 列為 pre-processing 緩解方法。", "C": "你會選 (C) 通常是看到「在推論階段加入輸出過濾規則」，但請注意：對模型輸出再加工（post-processing）以符合目標分布，是典型的 Bias Mitigation；BSA 框架把「manipulate the model's output predictions to ensure desired distribution」列為 post-processing intervention。", "D": "你會選 (D) 通常是看到「調整模型決策閾值」，但請注意：調整閾值（含群體別閾值，如 Error-parity）是在結果端矯正錯誤率差異，屬 post-processing mitigation，不是單純檢測。"}, "correct_why": "動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 detection／measurement。BSA 提交 NIST AI RMF 的偏差框架明確要求「examine the model's accuracy and error rates across demographic groups」並以 fairness metrics 做基準；Hort 等人（2022/2023）亦指出 fairness metrics 用於緩解前判斷偏差程度、緩解後評估效果。", "correct_keywords": ["偏見檢測（Bias Detection）", "偏見緩解（Bias Mitigation）", "資料分布偏差", "模型預測結果分布"], "variant_correct": "D", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：重新加權是前處理／訓練中介入（pre-/in-processing mitigation），在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：調整閾值（含群體別閾值，如 Error-parity）是在結果端矯正錯誤率差異，在金融科技銀行新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：對模型輸出再加工（post-processing）以符合目標分布，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (D) 才能真正落實「偏見檢測（Bias Detection）」：動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 detection／measurement。", "q_type": "slider", "module": {"title": "拖動「關鍵參數／程度」滑桿，即時觀察實景判斷變化", "param_label": "情境嚴格度／介入程度", "zones": [{"min": 0, "max": 33, "mode": "out", "name": "低區間（0–33%）", "scene": "保守／低度條件下，易落入 (B) 或 (C) 的極端情境。", "exam_phrase": "重新加權訓練樣本以平衡資料分布代表性"}, {"min": 34, "max": 66, "mode": "over", "name": "核心平衡區間（34–66%）", "scene": "對齊題幹核心條件：動作僅是「比較／統計／報告」，沒有改變資料、模型或輸出，正是 detection／measurement", "exam_phrase": "比較不同資料分布的模型預測結果分布與錯誤率"}, {"min": 67, "max": 100, "mode": "in", "name": "高區間（67–100%）", "scene": "過度嚴格／高度介入條件，通常對應 (D) 等限制條件。", "exam_phrase": "調整模型決策閾值（Decision Threshold）以降低預測差異"}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

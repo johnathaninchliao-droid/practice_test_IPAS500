@@ -286,14 +286,14 @@
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>先分割訓練資料（Training D</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>先分割訓練資料</mark></div>
             <div class="elim-why">測試集各自算自己的統計量，等於讓測試分佈資訊參與前處理，且訓練／測試轉換不一致；正確作法是「同一個由訓練資料得到的轉換」套用到兩邊。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (D)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>僅對訓練資料（Training Da</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>僅對訓練資料</mark></div>
             <div class="elim-why">模型學到的特徵尺度與測試資料尺度不同，預測會失真；正規化必須對兩套資料套用同一轉換。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;資料洩漏防範&#x27;, &#x27;scikit-learn《Common pitfalls and recommended practice</div>
+        <div>先分割（split）→ 再做任何前處理；只在訓練資料 fit（學平均、標準差、最小值／最大值等統計量）</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>正規化／標準化 ↔ 資料洩漏（Data Leakage）</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 先分割訓練資料（Training Data）和測試資料（Test</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>正規化／標準化 ↔ 資料洩漏（Data Leakage）</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(C) 先分割訓練資料（Training Data）和測試資料</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">資料科學團隊在模型訓練前，需對數值特徵進行正規化（Normalization）或標準化（Standardization）。為確保模</div>
+            <div class="step-math">資料科學團隊在模型訓練前，需對數值特徵進行正規化（Normalization）或標準化（Standardization）</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：正規化／標準化 / 資料洩漏（Data Leakage） / 先分割再計算統計量 / 用訓練資料 fit</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「資料科學團隊在模型訓練前，需對數值特徵進行正規化（Normalization）或標準化（Standardization）。為確保模型評估結果具真實性並…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「正規化／標準化」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">於資料分割前，先對完整資料集計算統計量並進行標準化處理；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「僅對訓練資料（Training Data）進行標準化處理」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">先分割訓練資料（Training Data）和測試資料（Test Data），並各自獨立計算統計量後進行標準化；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「於資料分割前，先對完整資料集計算統計量並進行標準化處理」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">先分割訓練資料（Training Data）和測試資料（Test Data），僅以訓練資料計算統計量，再套用至測試資料；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「正規化／標準化」原則：先分割訓練資料（Training Data）和測試資料</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">僅對訓練資料（Training Data）進行標準化處理，測試資料（Test Data）保持原始數值</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「先分割訓練資料（Training Data）和測試資料」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 6 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 2 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/common_pitfalls.html</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/preprocessing.html" target="_blank" rel="noopener">https://scikit-learn.org/stable/modules/preprocessing.html</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「於資料分割前，先對完整資料集計算統計…」，但請注意：scikit-learn《Common pitfalls》明確指出：若在分割前用全部資料計算平均／標準差，測試資訊會流入訓練前處理，評估結果過度樂觀。", "B": "你會選 (B) 通常是看到「先分割訓練資料（Training D…」，但請注意：測試集各自算自己的統計量，等於讓測試分佈資訊參與前處理，且訓練／測試轉換不一致；正確作法是「同一個由訓練資料得到的轉換」套用到兩邊。", "D": "你會選 (D) 通常是看到「僅對訓練資料（Training Da…」，但請注意：模型學到的特徵尺度與測試資料尺度不同，預測會失真；正規化必須對兩套資料套用同一轉換。"}, "correct_why": "scikit-learn 官方建議：先 train_test_split，只在訓練資料 fit scaler，再用同一 scaler transform 訓練與測試資料，避免洩漏且轉換一致。", "correct_keywords": ["正規化／標準化", "資料洩漏（Data Leakage）", "先分割再計算統計量", "用訓練資料 fit"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "選項 (C) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！", "D": "雖然 (D) 也不符合原題，但請對照題目指定的條件再選一次。"}, "variant_correct_why": "沒錯！選項 (A) 因為「scikit-learn《Common pitfalls》明確指出：若在分割前用全部資料計算平均／標準差，測試資訊會流入訓練前處理，評估結果過度樂觀。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "正規化／標準化 ↔ 資料洩漏（Data Leakage）"}, {"name": "正解結論", "expr": "(C) 先分割訓練資料（Training Data）和測試資料（Test"}], "steps": [{"title": "抓出題幹條件與目標", "math": "資料科學團隊在模型訓練前，需對數值特徵進行正規化（Normalization）或標準化（Standardization）。為確保模", "note": "關鍵線索：正規化／標準化 / 資料洩漏（Data Leakage） / 先分割再計算統計量 / 用訓練資料 fit"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "scikit-learn 官方建議：先 train_test_split，只在訓練資料 fit scaler，再用同一 scaler transform 訓練與測試資料，避免洩漏且轉換一致。"}], "threshold_sim": true}};
+      var data = {"correct": "C", "diagnostics": {"A": "你會選 (A) 通常是看到「於資料分割前，先對完整資料集計算統計」，但請注意：scikit-learn《Common pitfalls》明確指出：若在分割前用全部資料計算平均／標準差，測試資訊會流入訓練前處理，評估結果過度樂觀。", "B": "你會選 (B) 通常是看到「先分割訓練資料」，但請注意：測試集各自算自己的統計量，等於讓測試分佈資訊參與前處理，且訓練／測試轉換不一致；正確作法是「同一個由訓練資料得到的轉換」套用到兩邊。", "D": "你會選 (D) 通常是看到「僅對訓練資料」，但請注意：模型學到的特徵尺度與測試資料尺度不同，預測會失真；正規化必須對兩套資料套用同一轉換。"}, "correct_why": "scikit-learn 官方建議：先 train_test_split，只在訓練資料 fit scaler，再用同一 scaler transform 訓練與測試資料，避免洩漏且轉換一致。", "correct_keywords": ["正規化／標準化", "資料洩漏（Data Leakage）", "先分割再計算統計量", "用訓練資料 fit"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：模型學到的特徵尺度與測試資料尺度不同，預測會失真；正規化必須對兩套資料套用同一轉換。，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：scikit-learn《Common pitfalls》明確指出：若在分割前用全部資料計算平均，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：測試集各自算自己的統計量，等於讓測試分佈資訊參與前處理，且訓練／測試轉換不一致，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「正規化／標準化」：scikit-learn 官方建議：先 train_test_split，只在訓練資料 fit scaler。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "正規化／標準化 ↔ 資料洩漏（Data Leakage）"}, {"name": "正解結論", "expr": "(C) 先分割訓練資料（Training Data）和測試資料"}], "steps": [{"title": "抓出題幹條件與目標", "math": "資料科學團隊在模型訓練前，需對數值特徵進行正規化（Normalization）或標準化（Standardization）", "note": "關鍵線索：正規化／標準化 / 資料洩漏（Data Leakage） / 先分割再計算統計量 / 用訓練資料 fit"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(D)", "note": "scikit-learn 官方建議：先 train_test_split，只在訓練資料 fit scaler，再用同一 scaler transform 訓練與測試資料，避免洩漏且轉換一致。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

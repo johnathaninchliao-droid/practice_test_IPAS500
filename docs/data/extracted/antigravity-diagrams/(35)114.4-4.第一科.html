@@ -279,21 +279,21 @@
           <div class="elim-step">
           <span class="elim-badge">第 1 步刪 (A)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型在預測時傾向輸出稀有類別，導致雖</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型在預測時傾向輸出稀有類別</mark></div>
             <div class="elim-why">會偏向多數類別，稀有類別精確率/召回都受影響；非偏向稀有類別高精確低召回。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 2 步刪 (B)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型由於類別分布不均，難以建立有效的</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型由於類別分布不均</mark></div>
             <div class="elim-why">不平衡不一定無法收斂；問題在指標被多數主導。</div>
           </div>
         </div>
 <div class="elim-step">
           <span class="elim-badge">第 3 步刪 (C)</span>
           <div class="elim-body">
-            <div class="elim-kw">看到關鍵字：<mark>模型過度聚焦於稀有類別樣本，導致對多</mark></div>
+            <div class="elim-kw">看到關鍵字：<mark>模型過度聚焦於稀有類別樣本</mark></div>
             <div class="elim-why">不平衡會偏向多數類別，不是過度聚焦稀有類別。</div>
           </div>
         </div>
@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;精確率與召回率 (Precision and recall)&#x27;, &#x27;https://en.wikipedia.org/wiki</div>
+        <div>不平衡→多數主導、稀有類別召回↓</div>
       </section>
 
       
@@ -317,12 +317,12 @@
         <span class="badge badge-orange">公式推論＋即時人數模擬</span>
         <h2>公式推演＋門檻即時人數變化模擬</h2>
       </div>
-      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>類別不平衡 ↔ 召回率</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(D) 模型學到的決策邊界主要由多數類別主導，忽視了稀有類別，造成該類別</code></div></div>
+      <div class="formula-grid"><div class="formula-pill"><span class="f-name">核心指標判準</span><code>類別不平衡 ↔ 召回率</code></div><div class="formula-pill"><span class="f-name">正解結論</span><code>(D) 模型學到的決策邊界主要由多數類別主導，忽視了稀有類別</code></div></div>
       <div class="calc-steps"><div class="calc-step">
           <span class="step-num">Step 1</span>
           <div>
             <div style="font-weight:800; color:#fef3c7;">抓出題幹條件與目標</div>
-            <div class="step-math">某大型零售企業準備將商品推薦模型上線，專案團隊在檢視訓練資料時，發現部分商品類別（例如高價商品）樣本數量極少，而多數樣本集中於低價</div>
+            <div class="step-math">某大型零售企業準備將商品推薦模型上線，專案團隊在檢視訓練資料時，發現部分商品類別（例如高價商品）樣本數量極少</div>
             <div style="font-size:14.5px; color:#cbd5e1;">關鍵線索：類別不平衡 / 召回率 / 精確率 / 多數類別</div>
           </div>
         </div><div class="calc-step">
@@ -352,23 +352,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某大型零售企業準備將商品推薦模型上線，專案團隊在檢視訓練資料時，發現部分商品類別（例如高價商品）樣本數量極少，而多數樣本集中於低價商品。若此不平衡問題…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜金融科技銀行情境】某金融科技銀行正在建置「授信風險評估與自動化合規稽核」，團隊希望落實「類別不平衡」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">模型在預測時傾向輸出稀有類別，導致雖能捕捉到少數樣本，但精確率（Precision）顯著下降；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「模型由於類別分布不均，難以建立有效的線性分離邊界」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">模型由於類別分布不均，難以建立有效的線性分離邊界，進而無法收斂；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「模型過度聚焦於稀有類別樣本」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">模型過度聚焦於稀有類別樣本，導致對多數類別的預測能力下降，整體效能受損；</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核導入「類別不平衡」原則：模型學到的決策邊界主要由多數類別主導，忽視了稀有類別</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">模型學到的決策邊界主要由多數類別主導，忽視了稀有類別，造成該類別的召回率（Recall）大幅降低</span>
+          <span class="opt-text">在授信風險評估與自動化合規稽核改採「模型在預測時傾向輸出稀有類別，導致雖能捕捉到少數樣本」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -392,14 +392,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 35 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 8 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://en.wikipedia.org/wiki/Precision_and_recall" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Precision_and_recall</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Algorithmic_bias" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Algorithmic_bias</a></li>
+<li><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「模型在預測時傾向輸出稀有類別，導致雖…」，但請注意：會偏向多數類別，稀有類別精確率/召回都受影響；非偏向稀有類別高精確低召回。", "B": "你會選 (B) 通常是看到「模型由於類別分布不均，難以建立有效的…」，但請注意：不平衡不一定無法收斂；問題在指標被多數主導。", "C": "你會選 (C) 通常是看到「模型過度聚焦於稀有類別樣本，導致對多…」，但請注意：不平衡會偏向多數類別，不是過度聚焦稀有類別。"}, "correct_why": "決策邊界由多數類別主導、忽視稀有類別，稀有類別召回率大幅降低。", "correct_keywords": ["類別不平衡", "召回率", "精確率", "多數類別"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「會偏向多數類別，稀有類別精確率/召回都受影響；非偏向稀有類別高精確低召回。」，在考場上應優先刪除！", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "類別不平衡 ↔ 召回率"}, {"name": "正解結論", "expr": "(D) 模型學到的決策邊界主要由多數類別主導，忽視了稀有類別，造成該類別"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某大型零售企業準備將商品推薦模型上線，專案團隊在檢視訓練資料時，發現部分商品類別（例如高價商品）樣本數量極少，而多數樣本集中於低價", "note": "關鍵線索：類別不平衡 / 召回率 / 精確率 / 多數類別"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(C)", "note": "決策邊界由多數類別主導、忽視稀有類別，稀有類別召回率大幅降低。"}], "threshold_sim": true}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「模型在預測時傾向輸出稀有類別」，但請注意：會偏向多數類別，稀有類別精確率/召回都受影響；非偏向稀有類別高精確低召回。", "B": "你會選 (B) 通常是看到「模型由於類別分布不均」，但請注意：不平衡不一定無法收斂；問題在指標被多數主導。", "C": "你會選 (C) 通常是看到「模型過度聚焦於稀有類別樣本」，但請注意：不平衡會偏向多數類別，不是過度聚焦稀有類別。"}, "correct_why": "決策邊界由多數類別主導、忽視稀有類別，稀有類別召回率大幅降低。", "correct_keywords": ["類別不平衡", "召回率", "精確率", "多數類別"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：不平衡不一定無法收斂；問題在指標被多數主導。，在金融科技銀行新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：不平衡會偏向多數類別，不是過度聚焦稀有類別。，在金融科技銀行新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：會偏向多數類別，稀有類別精確率/召回都受影響；非偏向稀有類別高精確低召回。，在金融科技銀行新情境中同樣不適用！"}, "variant_correct_why": "在金融科技銀行的新情境中，選 (C) 才能真正落實「類別不平衡」：決策邊界由多數類別主導、忽視稀有類別，稀有類別召回率大幅降低。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "類別不平衡 ↔ 召回率"}, {"name": "正解結論", "expr": "(D) 模型學到的決策邊界主要由多數類別主導，忽視了稀有類別"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某大型零售企業準備將商品推薦模型上線，專案團隊在檢視訓練資料時，發現部分商品類別（例如高價商品）樣本數量極少", "note": "關鍵線索：類別不平衡 / 召回率 / 精確率 / 多數類別"}, {"title": "排除反向或無關選項", "math": "刪除 (A)、(B)、(C)", "note": "決策邊界由多數類別主導、忽視稀有類別，稀有類別召回率大幅降低。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");

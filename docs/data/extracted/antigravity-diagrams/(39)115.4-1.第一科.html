@@ -308,7 +308,7 @@
 
       <section class="mnemonic-box" aria-label="考場口訣">
         <div class="m-label">考場速記口訣</div>
-        <div>[&#x27;監督式／非監督式定義&#x27;, &#x27;NIST CSRC Glossary（NIST AI 100-2e2025, 2025）；scik</div>
+        <div>有沒有人工標註／明確標籤？ 有 → 監督式；沒有 → 非監督式；只有少量標註＋大量未標註？ → 半監督式</div>
       </section>
 
       
@@ -317,7 +317,7 @@
         <span class="badge badge-cyan">實景對照</span>
         <h2>四選項實景與關鍵差異並排對照</h2>
       </div>
-      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 39 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">在股價資料分析中，將歷史價格變動模式劃分為若干趨</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：有無人工標註（label）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 少量標註＋大量未標註</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「歷史標籤」30 秒區隔</text></svg></div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 39 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">在股價資料分析中，將歷史價格變動模式劃分為若</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：有無人工標註（label）</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 少量標註＋大量未標註</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「歷史標籤」30 秒區隔</text></svg></div>
       <div class="table-scroll">
         <table class="cmp-table">
           <thead>
@@ -325,28 +325,28 @@
           </thead>
           <tbody><tr class="">
           <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>在醫療影像分析中，同時運用少量已標註資料與大量未標註影像進行模型訓練—監督式學習（Super</td>
-          <td class="col-diff">此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有；不</td>
+          <td>在醫療影像分析中，同時運用少量已標註資料與大量未標註影像進行模型訓練—監督式學習</td>
+          <td class="col-diff">此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有</td>
           <td>有無人工標註（label）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來偏好—非監督式學習（Unsuperv</td>
-          <td class="col-diff">「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料。NI</td>
+          <td>在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來偏好—非監督式學習</td>
+          <td class="col-diff">「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料</td>
           <td>有無人工標註（label）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="">
           <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
-          <td>在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊號，持續調整策略—監督式學習（Sup</td>
-          <td class="col-diff">以「評量式回饋訊號（evaluative reward/loss）」調整策略、且沒有標準答案</td>
+          <td>在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊號</td>
+          <td class="col-diff">以「評量式回饋訊號（evaluative reward/loss）」調整策略</td>
           <td>有無人工標註（label）</td>
           <td class="col-rule">看到關鍵差異即刪</td>
         </tr>
 <tr class="row-ok">
           <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
-          <td>在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態，且未使用人工標註—非監督式學習（Un</td>
+          <td>在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態</td>
           <td class="col-diff">精準符合題幹條件</td>
           <td>有無人工標註（label）</td>
           <td class="col-rule">保留選用</td>
@@ -360,23 +360,23 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「某企業評估於不同業務場景導入機器學習技術。下列哪一項應用情境與機器學習類型的搭配最為適當？…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜情境轉換】大型電商平台導入「商品個人化推薦與智能客服系統」時面臨「有無人工標註（label）」相關抉擇，以下四種方案中，哪一項能正確解決核心問題？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
-          <span class="opt-text">在醫療影像分析中，同時運用少量已標註資料與大量未標註影像進行模型訓練—監督式學習（Supervised Learning）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「在醫療影像分析中，同時運用少量已標註資料與大量未標註影像」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來偏好—非監督式學習（Unsupervised Learning）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來」作為主要判斷依據</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
-          <span class="opt-text">在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊號，持續調整策略—監督式學習（Supervised Learning）；</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統導入「有無人工標註（label）」原則：在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="D">
           <span class="opt-key">(D)</span>
-          <span class="opt-text">在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態，且未使用人工標註—非監督式學習（Unsupervised Learning）</span>
+          <span class="opt-text">在商品個人化推薦與智能客服系統改採「在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊」作為主要判斷依據</span>
         </button>
         </div>
         <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
@@ -400,14 +400,16 @@
           <h2>題目與概念依據</h2>
         </div>
         <div><strong>題目來源：</strong>115 年第 第 4-1 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 39 題，原始試題 PDF：115年第4-1次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260410164304.pdf，第 9 頁。</div>
-        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"><li><a href="https://csrc.nist.gov/glossary/term/semi_supervised_learning" target="_blank" rel="noopener">https://csrc.nist.gov/glossary/term/semi_supervised_learning</a></li>
+<li><a href="https://www.ibm.com/think/topics/semi-supervised-learning" target="_blank" rel="noopener">https://www.ibm.com/think/topics/semi-supervised-learning</a></li>
+<li><a href="https://csrc.nist.gov/glossary/term/supervised_learning" target="_blank" rel="noopener">https://csrc.nist.gov/glossary/term/supervised_learning</a></li></ul></div>
       </footer>
     </div>
   </main>
 
   <script>
     (function() {
-      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「在醫療影像分析中，同時運用少量已標註…」，但請注意：此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有；不應標為監督式。NIST CSRC 定義：「A type of machine learning in which a small number of training samples are labeled, while the majority are unlabeled.」", "B": "你會選 (B) 通常是看到「在智慧推薦系統中，利用顧客是否點擊的…」，但請注意：「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料。NIST：supervised = 預測 explicit labels；unsupervised = 從 unlabeled data 找結構。", "C": "你會選 (C) 通常是看到「在詐欺交易分析中，模型透過錯誤判斷所…」，但請注意：以「評量式回饋訊號（evaluative reward/loss）」調整策略、且沒有標準答案直接指導，是強化學習（RL），不是監督式。Barto & Dietterich (2003)：RL 的 reward 只評量行動好壞，不像 supervised 的 label 直接告訴正確答案。"}, "correct_why": "「未使用人工標註」＋「將資料劃分為若干型態」＝群集（clustering），屬非監督式學習。scikit-learn：Clustering of unlabeled data；NIST：unsupervised = learns from patterns in unlabeled data, e.g. cluster/group data points。", "correct_keywords": ["有無人工標註（label）", "少量標註＋大量未標註", "歷史標籤", "損失回饋訊號"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有；不應標為監督式。NIST CSRC 定義：「A type of machine learning in which a small number of training samples are labeled, while the majority are unlabeled.」」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 39 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">在股價資料分析中，將歷史價格變動模式劃分為若干趨</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：有無人工標註（label）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 少量標註＋大量未標註</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「歷史標籤」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "在醫療影像分析中，同時運用少量已標註資料與大量未標註影像進行模型訓練—監督式學習（Super", "key_diff": "此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有；不", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來偏好—非監督式學習（Unsuperv", "key_diff": "「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料。NI", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊號，持續調整策略—監督式學習（Sup", "key_diff": "以「評量式回饋訊號（evaluative reward/loss）」調整策略、且沒有標準答案", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態，且未使用人工標註—非監督式學習（Un", "key_diff": "精準符合題幹條件", "scenario": "有無人工標註（label）", "exam_rule": "保留選用", "is_target": true}]}};
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「在醫療影像分析中，同時運用少量已標註」，但請注意：此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有；不應標為監督式。NIST CSRC 定義：「A type of machine learning in which a small number of training samples are labeled, while the majority are unlabeled.」", "B": "你會選 (B) 通常是看到「在智慧推薦系統中，利用顧客是否點擊的」，但請注意：「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料。NIST：supervised = 預測 explicit labels；unsupervised = 從 unlabeled data 找結構。", "C": "你會選 (C) 通常是看到「在詐欺交易分析中，模型透過錯誤判斷所」，但請注意：以「評量式回饋訊號（evaluative reward/loss）」調整策略、且沒有標準答案直接指導，是強化學習（RL），不是監督式。Barto & Dietterich (2003)：RL 的 reward 只評量行動好壞，不像 supervised 的 label 直接告訴正確答案。"}, "correct_why": "「未使用人工標註」＋「將資料劃分為若干型態」＝群集（clustering），屬非監督式學習。scikit-learn：Clustering of unlabeled data；NIST：unsupervised = learns from patterns in unlabeled data, e.g. cluster/group data points。", "correct_keywords": ["有無人工標註（label）", "少量標註＋大量未標註", "歷史標籤", "損失回饋訊號"], "variant_correct": "C", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有，在大型電商平台新情境中同樣不適用！", "B": "這個作法對應原題的干擾方向：「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料，在大型電商平台新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：以「評量式回饋訊號（evaluative reward/loss）」調整策略，在大型電商平台新情境中同樣不適用！"}, "variant_correct_why": "在大型電商平台的新情境中，選 (C) 才能真正落實「有無人工標註（label）」：「未使用人工標註」＋「將資料劃分為若干型態」＝群集（clustering），屬非監督式學習。", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 39 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">在股價資料分析中，將歷史價格變動模式劃分為若</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：有無人工標註（label）</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 少量標註＋大量未標註</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「歷史標籤」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "在醫療影像分析中，同時運用少量已標註資料與大量未標註影像進行模型訓練—監督式學習", "key_diff": "此情境正是半監督式學習（semi-supervised）的定義：少數樣本有標籤、多數沒有", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "在智慧推薦系統中，利用顧客是否點擊的歷史標籤資料預測未來偏好—非監督式學習", "key_diff": "「是否點擊」是明確標籤，用標籤預測未來偏好屬監督式學習；非監督式處理的是沒有標籤的資料", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "在詐欺交易分析中，模型透過錯誤判斷所產生的損失作為回饋訊號", "key_diff": "以「評量式回饋訊號（evaluative reward/loss）」調整策略", "scenario": "有無人工標註（label）", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "在股價資料分析中，將歷史價格變動模式劃分為若干趨勢型態", "key_diff": "精準符合題幹條件", "scenario": "有無人工標註（label）", "exam_rule": "保留選用", "is_target": true}]}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");
