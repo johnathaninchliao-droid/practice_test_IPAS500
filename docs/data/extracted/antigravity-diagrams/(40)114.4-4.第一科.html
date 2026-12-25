@@ -3,707 +3,644 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>初級 114.4-4.第一科.(40) 題目解析與架構圖｜監督式 vs 非監督式目標；6 條敘述選「何者錯誤」</title>
+  <title>Antigravity 互動解題｜114.4-4.第一科 第 40 題</title>
   <style>
     :root {
-      --bg: #eef2f7;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --navy: #173464;
-      --navy-2: #1e4280;
-      --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
-      --green: #047857;
-      --green-bright: #16a34a;
-      --green-bg: #ecfdf5;
-      --red: #b91c1c;
-      --red-bg: #fef2f2;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --amber-border: #f59e0b;
-      --slate-bg: #f8fafc;
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #0f172a;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #283548;
+      --green: #22c55e;
+      --green-bg: #052e16;
+      --red: #ef4444;
+      --red-bg: #450a0a;
+      --orange: #f59e0b;
+      --orange-bg: #451a03;
+      --blue: #3b82f6;
+      --blue-bg: #0f1e3d;
+      --purple: #a855f7;
+      --purple-bg: #2e1065;
+      --cyan: #06b6d4;
+      --cyan-bg: #083344;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 18px 14px 48px;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
     }
-
-    .board {
-      max-width: 1560px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1.5px solid #94a3b8;
-      border-radius: 12px;
+    .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
-
-    .top-banner {
-      background: linear-gradient(95deg, var(--navy), var(--navy-2));
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 13px 20px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .card-blue { border-color: #2563eb; background: #0f1c36; }
+    .card-cyan { border-color: #0891b2; background: #0b1c2c; }
+    .card-purple { border-color: #7e22ce; background: #18112b; }
+    .card-orange { border-color: #d97706; background: #1c160c; }
+    .card-green { border-color: #16a34a; background: #062112; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
     }
+    .badge-brand { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .badge-blue { background: var(--blue-bg); color: #93c5fd; border: 1px solid var(--blue); }
+    .badge-cyan { background: var(--cyan-bg); color: #67e8f9; border: 1px solid var(--cyan); }
+    .badge-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid var(--purple); }
+    .badge-orange { background: var(--orange-bg); color: #fcd34d; border: 1px solid var(--orange); }
+    .badge-green { background: var(--green-bg); color: #86efac; border: 1px solid var(--green); }
+    .badge-red { background: var(--red-bg); color: #fca5a5; border: 1px solid var(--red); }
 
-    .top-banner h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .section-head h2 { margin: 0; font-size: 18px; color: #f8fafc; flex: 1; }
+    h1 { margin: 0 0 14px; font-size: 20px; line-height: 1.5; color: #ffffff; font-weight: 700; }
 
-    .top-meta {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      white-space: nowrap;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns:
-        minmax(0, 1fr) 22px
-        minmax(0, 1.08fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(0, 1fr) 22px
-        minmax(240px, 1.02fr);
-      align-items: stretch;
-      margin-bottom: 16px;
-    }
-
-    .col-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 44px;
-    }
-
-    .stage-col {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .stage-head {
-      border-radius: 7px 7px 0 0;
-      padding: 8px 10px;
-      color: #ffffff;
+    .lock-hint {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px dashed #60a5fa;
+      color: #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      margin-bottom: 12px;
       text-align: center;
     }
 
-    .stage-head h2 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.3;
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-btn, .var-opt-btn {
+      display: flex; gap: 10px; align-items: flex-start; text-align: left;
+      background: var(--surface-2); color: var(--ink); border: 1.5px solid #334155;
+      border-radius: 12px; padding: 13px 14px; font-size: 15.5px; line-height: 1.5;
+      cursor: pointer; min-height: 54px; transition: all 0.15s;
+    }
+    .opt-btn:hover, .var-opt-btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .opt-btn.is-ok, .var-opt-btn.is-ok { border-color: var(--green); background: var(--green-bg); color: #dcfce7; }
+    .opt-btn.is-bad, .var-opt-btn.is-bad { border-color: var(--red); background: var(--red-bg); color: #fee2e2; }
+    .opt-key { font-weight: 900; color: #93c5fd; flex-shrink: 0; }
+
+    .unlocked-area { display: none; flex-direction: column; gap: 16px; }
+    .unlocked-area.show { display: flex; }
+
+    .diag-box {
+      border-radius: 14px; padding: 16px; border: 2px solid;
+    }
+    .diag-box.ok { background: var(--green-bg); border-color: var(--green); }
+    .diag-box.bad { background: var(--red-bg); border-color: var(--red); }
+    .diag-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+
+    /* Elimination order */
+    .elim-list { display: flex; flex-direction: column; gap: 10px; }
+    .elim-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--surface-2); border: 1px solid #334155; border-radius: 12px; padding: 12px;
+    }
+    .elim-badge {
+      background: var(--red-bg); color: #fca5a5; border: 1px solid var(--red);
+      font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .elim-kw mark {
+      background: rgba(245, 158, 11, 0.25); color: #fde68a; padding: 1px 6px; border-radius: 4px; font-weight: 700;
+    }
+    .elim-why { font-size: 14.5px; color: #cbd5e1; margin-top: 4px; }
+    .final-lock {
+      margin-top: 10px; background: var(--green-bg); border: 1.5px solid var(--green);
+      border-radius: 12px; padding: 12px 14px; color: #dcfce7;
+    }
+    .kw-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .kw-pill {
+      background: #14532d; color: #86efac; border: 1px solid #22c55e;
+      padding: 3px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
     }
 
-    .stage-head p {
-      margin: 2px 0 0;
-      font-size: 11px;
-      opacity: 0.9;
+    /* Mnemonic */
+    .mnemonic-box {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #111827; border-radius: 16px; padding: 16px 20px;
+      font-size: 19px; font-weight: 900; text-align: center;
+    }
+    .m-label {
+      display: inline-block; background: #111827; color: #fbbf24;
+      font-size: 12px; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
     }
 
-    .head-navy { background: var(--navy); }
-    .head-green { background: var(--green); }
-    .head-amber { background: #f59e0b; color: #ffffff; }
-
-    .tall-card {
-      flex: 1 1 auto;
-      background: var(--slate-bg);
-      border: 1.8px solid var(--navy);
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .col2-split {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 8px;
-    }
-
-    .box-green {
-      flex: 0.95 1 auto;
-      background: var(--green-bg);
-      border: 2px solid var(--green-bright);
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .box-red {
-      flex: 1.15 1 auto;
-      background: var(--red-bg);
-      border: 2px solid #dc2626;
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 11.8px;
-      overflow-wrap: anywhere;
-    }
-
-    .steps-card {
-      flex: 1 1 auto;
-      background: var(--amber-bg);
-      border: 1.8px solid var(--amber-border);
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      padding: 12px 10px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 36px;
-      gap: 4px;
-      align-items: stretch;
-    }
-
-    .steps-stack {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .step-item {
-      background: #fef3c7;
-      border: 1.3px solid #d97706;
-      border-radius: 6px;
-      padding: 8px 9px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #78350f;
-      text-align: center;
-      line-height: 1.38;
-      overflow-wrap: anywhere;
-    }
-
-    .step-item span {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #92400e;
-      margin-top: 2px;
-    }
-
-    .step-down {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 16px;
-    }
-
-    .loop-rail {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sec-title {
-      margin: 0 0 4px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .box-green .sec-title { color: #065f46; }
-    .box-red .sec-title { color: #991b1b; }
-
-    ul.clean {
-      margin: 0;
-      padding-left: 16px;
-    }
-
-    ul.clean li {
-      margin-bottom: 5px;
-    }
-
-    .kw-mark {
-      background: #fef08a;
-      color: #713f12;
-      padding: 0 4px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-
-    .kw-mark-blue {
-      background: #dbeafe;
-      color: #1e3a8a;
-      padding: 0 4px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-
-    .kw-mark-red {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 0 4px;
-      border-radius: 3px;
-      font-weight: 700;
-    }
-
-    .kw-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e3a8a;
-      border: 1px solid #bfdbfe;
-    }
-
-    .rule-callout {
-      margin-top: 8px;
-      padding: 8px 9px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px dashed #16a34a;
-      font-size: 11.5px;
-      color: #064e3b;
-    }
-
-    .opt-block {
-      margin-bottom: 7px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed #fca5a5;
-    }
-
-    .opt-block:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .opt-tag {
-      font-weight: 800;
-      color: #991b1b;
-    }
-
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-      background: #ffffff;
-      border-radius: 6px;
+    /* SVG Scene Box */
+    .svg-stage {
+      background: #070d19; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 12px;
       overflow: hidden;
     }
+    .svg-stage svg { width: 100%; height: auto; display: block; }
 
-    .mini-table th,
-    .mini-table td {
-      border: 1px solid #cbd5e1;
-      padding: 4px 6px;
-      text-align: left;
-      vertical-align: top;
+    /* Slider */
+    .slider-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 6px; }
+    .slider-readout { font-size: 22px; color: #67e8f9; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; height: 32px; accent-color: var(--cyan); cursor: pointer; }
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .metric-box {
+      background: var(--surface-2); border: 1px solid #334155; border-radius: 10px; padding: 10px; text-align: center;
+    }
+    .metric-val { font-size: 19px; font-weight: 900; color: #67e8f9; }
+    .metric-lbl { font-size: 12.5px; color: var(--muted); }
+    .slider-live-box {
+      background: var(--surface-2); border: 1px solid #0891b2; border-radius: 12px; padding: 14px;
     }
 
-    .mini-table th {
-      background: #e2e8f0;
-      color: #0f172a;
-      font-weight: 800;
+    /* Tree */
+    .mini-btn {
+      background: transparent; border: 1px solid #64748b; color: #cbd5e1; border-radius: 8px;
+      padding: 6px 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; min-height: 38px;
+    }
+    .tree-trail { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .trail-step {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      background: rgba(168, 85, 247, 0.14); border: 1px solid #6b21a8; border-radius: 10px; padding: 9px 12px;
+    }
+    .trail-ans { font-weight: 800; padding: 2px 10px; border-radius: 999px; font-size: 13px; }
+    .trail-ans.yes { background: var(--green-bg); color: #86efac; border: 1px solid var(--green); }
+    .trail-ans.no { background: var(--red-bg); color: #fca5a5; border: 1px solid var(--red); }
+    .tree-current { background: var(--surface-2); border: 1.5px solid var(--purple); border-radius: 12px; padding: 15px; }
+    .tree-q { font-size: 16.5px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+    .tree-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tree-btn { min-height: 46px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; border: 1.5px solid; }
+    .tree-btn.yes { background: var(--green-bg); color: #86efac; border-color: var(--green); }
+    .tree-btn.no { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+    .tree-diag {
+      margin-top: 10px; background: var(--red-bg); border: 1.5px solid var(--red); border-radius: 12px; padding: 14px;
+    }
+    .tree-leaf-ok {
+      background: var(--green-bg); border: 2px solid var(--green); border-radius: 12px; padding: 14px;
     }
 
-    .formula-box {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-left: 3.5px solid var(--navy);
-      border-radius: 5px;
-      padding: 6px 8px;
-      font-size: 11.3px;
-    }
+    /* Compare Table */
+    .table-scroll { overflow-x: auto; }
+    .cmp-table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 14.5px; }
+    .cmp-table th { background: #164e63; color: #ecfeff; text-align: left; padding: 10px; border: 1px solid #0e7490; }
+    .cmp-table td { padding: 10px; border: 1px solid #334155; vertical-align: top; }
+    .cmp-table tr.row-ok { background: rgba(34, 197, 94, 0.14); }
+    .col-diff { color: #fde68a; font-weight: 600; }
+    .col-rule { color: #86efac; }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      align-items: stretch;
+    /* Law Card */
+    .scenario-card { background: var(--surface-2); border: 1px solid #3b82f6; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .fact-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .fact-pill { background: #1e3a8a; color: #bfdbfe; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .law-list { display: flex; flex-direction: column; gap: 10px; }
+    .law-row {
+      background: var(--surface-2); border: 1px solid #334155; border-radius: 12px; padding: 12px;
+      display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 10px;
     }
+    .law-row.is-target { border-color: var(--green); background: rgba(34, 197, 94, 0.1); }
+    .law-name { display: block; font-weight: 800; color: #93c5fd; }
+    .law-article { display: block; font-size: 13px; color: #fde68a; }
 
-    .foot-card {
-      background: var(--slate-bg);
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      font-size: 11.8px;
+    /* Calc Steps */
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .formula-pill { background: var(--surface-2); border: 1px solid var(--orange); border-radius: 10px; padding: 10px 12px; }
+    .f-name { display: block; font-size: 13px; color: #fcd34d; font-weight: 700; margin-bottom: 4px; }
+    .calc-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .calc-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--surface-2); border: 1px solid #475569; border-radius: 12px; padding: 12px;
     }
+    .step-num { background: var(--orange); color: #111; font-weight: 900; padding: 3px 10px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+    .step-math { font-family: Consolas, monospace; color: #93c5fd; margin: 4px 0; }
 
-    .foot-head {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 7px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
+    /* Variant Challenge */
+    .var-feedback { margin-top: 12px; border-radius: 12px; padding: 14px; display: none; border: 1.5px solid; }
+    .var-feedback.show { display: block; }
+    .var-feedback.ok { background: var(--green-bg); border-color: var(--green); }
+    .var-feedback.bad { background: var(--red-bg); border-color: var(--red); }
+    .clear-banner {
+      display: none; margin-top: 12px; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #052e16; font-weight: 900; font-size: 18px; text-align: center; padding: 14px; border-radius: 12px;
     }
+    .clear-banner.show { display: block; }
 
-    .foot-body {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow-wrap: anywhere;
-    }
+    .check-card { border-color: #f59e0b; background: #171411; }
+    .ok-text { color: #4ade80; font-weight: 900; }
+    .src-card { background: var(--surface-2); font-size: 14.5px; color: #cbd5e1; }
+    .src-list { margin: 6px 0 0; padding-left: 18px; }
+    .src-list a { color: #7dd3fc; overflow-wrap: anywhere; word-break: break-word; }
 
-    .foot-body p {
-      margin: 0;
-    }
-
-    .src-item {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 11px;
-    }
-
-    .src-item a {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .src-item a:hover {
-      text-decoration: underline;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .hash-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1e3a8a;
-      background: #dbeafe;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 1240px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .col-arrow {
-        padding-top: 0;
-        transform: rotate(90deg);
-        height: 24px;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .board {
-        box-shadow: none;
-        border: 1px solid #94a3b8;
-      }
+    @media (max-width: 640px) {
+      .opts-grid, .metrics-row, .tree-btns, .law-row { grid-template-columns: 1fr; }
+      h1 { font-size: 18px; }
     }
   </style>
 </head>
 <body>
-  <main class="board">
-    <header class="top-banner">
-      <h1>初級 114.4-4.第一科.(40) 題目解析與架構圖：監督式 vs 非監督式目標；6 條敘述選「何者錯誤」</h1>
-      <span class="top-meta">Antigravity 製作版面｜套用 115.4-1.(08) 標準配置</span>
-    </header>
-
-    <section class="main-grid" aria-label="五階段解析與最優先步驟流程">
-      <article class="stage-col">
-        <header class="stage-head head-navy">
-          <h2>階段 1：場景與需求</h2>
-          <p>（核心情境與關鍵字）</p>
-        </header>
-        <div class="tall-card">
-          <div>
-            <h3 class="sec-title">【業務場景與痛點】</h3>
-            <ul class="clean">
-              <li>監督式 vs 非監督式目標；6 條敘述選「何者錯誤」</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="sec-title">【題目關鍵字（Keywords）】</h3>
-            <div class="kw-pills">
-              <span class="pill">標籤</span>
-              <span class="pill">異常偵測</span>
-              <span class="pill">半監督</span>
-              <span class="pill">完整標註</span>
-              <span class="pill">目標變數</span>
-            </div>
-          </div>
-
-          <div class="formula-box">
-            <strong>題幹重點：</strong>關於監督式學習（Supervised Learning）與非監督式學習（Unsupervised Learning）的目標，下列敘述何者錯誤？ 1.非監督式學習的核心在於發掘資料內在結構，例如分群、關聯規則與降維，而不依賴外部標籤。 2.監督式學習的典型應用為分類與迴歸，通常不適合應用於異常偵測任務。 3.非監督式學習若搭配少量標註資料，即會完全轉化為監督式學習。 4.監督式學習仰賴已標註的資料集，透過最小化輸出與真實標籤之間的差距，學習輸入與目標之間的對應函數。 5.所有監督式學習任務都必須要有大量完整標註資料，否則無法進行任何有效的模型訓練。 6.非監督式學習不需要目標變數，僅透過輸入資料本身的特徵分布進行模式學習。
-          </div>
-        </div>
-      </article>
-
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+  <main class="wrap">
+    <!-- 第一屏：只顯示題目與四個選項，不劇透任何答案／題眼／口訣 -->
+    <section class="card card-blue" aria-label="第一屏：先作答">
+      <div class="meta-row">
+        <span class="badge badge-brand">Antigravity 實戰解題</span>
+        <span class="badge badge-blue">114.4-4.第一科 第 40 題</span>
       </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-green">
-          <h2>階段 2：機制與選型</h2>
-          <p>（選項對比與錯因）</p>
-        </header>
-        <div class="col2-split">
-          <section class="box-green">
-            <h3 class="sec-title">★ 最適正解：正解 (D)</h3>
-            <ul class="clean">
-              <li><strong>(D)</strong> 說 2、3、5 錯誤：②監督式可做異常偵測、③半監督非轉完全監督、⑤非所有監督任務都需大量完整標註。1、4、6 為真。</li>
-            </ul>
-            <div class="rule-callout">
-              <strong>未來如何秒選正解？</strong><br>
-              錯誤敘述=2、3、5；1、4、6 為真
-            </div>
-          </section>
-
-          <section class="box-red">
-            <h3 class="sec-title">【為何其他選項錯誤？（標示關鍵字）】</h3>
-            <div class="opt-block">
-              <span class="opt-tag">(A) 錯項</span>
-              選項 A=說 3、5、6；實際錯誤為 2、3、5。
-            </div>
-            <div class="opt-block">
-              <span class="opt-tag">(B) 錯項</span>
-              選項 B=說 1、4、6；1、4、6 為真，錯誤為 2、3、5。
-            </div>
-            <div class="opt-block">
-              <span class="opt-tag">(C) 錯項</span>
-              選項 C=說 2、4、6；4、6 真、2 假，錯誤為 2、3、5。
-            </div>
-          </section>
-        </div>
-      </article>
-
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <h1>關於監督式學習（Supervised Learning）與非監督式學習（Unsupervised Learning）的目標，下列敘述何者錯誤？ 1.非監督式學習的核心在於發掘資料內在結構，例如分群、關聯規則與降維，而不依賴外部標籤。 2.監督式學習的典型應用為分類與迴歸，通常不適合應用於異常偵測任務。 3.非監督式學習若搭配少量標註資料，即會完全轉化為監督式學習。 4.監督式學習仰賴已標註的資料集，透過最小化輸出與真實標籤之間的差距，學習輸入與目標之間的對應函數。 5.所有監督式學習任務都必須要有大量完整標註資料，否則無法進行任何有效的模型訓練。 6.非監督式學習不需要目標變數，僅透過輸入資料本身的特徵分布進行模式學習。</h1>
+      <div class="lock-hint" id="ag-lock-hint">請先選一個答案，才會解鎖「誤選診斷、30 秒刪去順序、實景互動與變形題」</div>
+      <div class="opts-grid" id="ag-opts-grid">
+        <button type="button" class="opt-btn" data-opt="A">
+          <span class="opt-key">(A)</span>
+          <span class="opt-text">3、5、6；</span>
+        </button>
+<button type="button" class="opt-btn" data-opt="B">
+          <span class="opt-key">(B)</span>
+          <span class="opt-text">1、4、6；</span>
+        </button>
+<button type="button" class="opt-btn" data-opt="C">
+          <span class="opt-key">(C)</span>
+          <span class="opt-text">2、4、6；</span>
+        </button>
+<button type="button" class="opt-btn" data-opt="D">
+          <span class="opt-key">(D)</span>
+          <span class="opt-text">2、3、5</span>
+        </button>
       </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-navy">
-          <h2>階段 3：推論與原理</h2>
-          <p>（網路查證與四選項比較）</p>
-        </header>
-        <div class="tall-card">
-          <div>
-            <h3 class="sec-title">【選答規則】</h3>
-            <div class="formula-box">
-              錯誤敘述=2、3、5；1、4、6 為真
-            </div>
-          </div>
-
-          <div>
-            <h3 class="sec-title">【網路查證後：四方案場景差異比對】</h3>
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>選項</th>
-                  <th>本質定位</th>
-                  <th>適用／失效關鍵</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>監督式</strong></td>
-                  <td>已查證</td>
-                  <td>①④⑤</td>
-                </tr>
-                <tr>
-                  <td><strong>非監督式</strong></td>
-                  <td>已查證</td>
-                  <td>①⑥</td>
-                </tr>
-                <tr>
-                  <td><strong>半監督式</strong></td>
-                  <td>已查證</td>
-                  <td>③</td>
-                </tr>
-                <tr>
-                  <td><strong>異常偵測</strong></td>
-                  <td>已查證</td>
-                  <td>②</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </article>
-
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-navy">
-          <h2>階段 4：營運與交付</h2>
-          <p>（考點與查證結論）</p>
-        </header>
-        <div class="tall-card">
-          <div>
-            <h3 class="sec-title">【系統資料流與落地實踐】</h3>
-            <ul class="clean">
-              <li><strong>監督式</strong>：①④⑤</li>
-              <li><strong>非監督式</strong>：①⑥</li>
-              <li><strong>半監督式</strong>：③</li>
-              <li><strong>異常偵測</strong>：②</li>
-            </ul>
-          </div>
-          <div class="formula-box">
-            錯誤敘述=2、3、5；1、4、6 為真
-          </div>
-        </div>
-      </article>
-
-      <div class="col-arrow" aria-hidden="true">
-        <svg width="22" height="24" viewBox="0 0 22 24">
-          <path d="M2 12 H16 M11 6 L18 12 L11 18" fill="none" stroke="#173464" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <article class="stage-col">
-        <header class="stage-head head-amber">
-          <h2>★ 最優先步驟</h2>
-          <p>（解題步驟與回饋迴路）</p>
-        </header>
-        <div class="steps-card">
-          <div class="steps-stack">
-            <div class="step-item">
-              ①真
-              <span>非監督發掘結構。</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              ②假
-              <span>監督可做異常偵測。</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              ③假
-              <span>少量標註→半監督。</span>
-            </div>
-            <div class="step-down" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M8 1 V13 M4 9 L8 14 L12 9" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="step-item">
-              ④真
-              <span>監督最小化誤差。</span>
-            </div>
-          </div>
-
-          <div class="loop-rail" role="img" aria-label="動態反饋迴路：起點為「④真」，終點回饋至「①真」">
-            <svg width="34" height="360" viewBox="0 0 34 360">
-              <path d="M 2 330 H 22 V 32 H 6" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-              <path d="M 11 27 L 4 32 L 11 37" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="24" y="185" fill="#92400e" font-size="10.5" font-weight="800" text-anchor="middle" writing-mode="tb">反饋迴路：④真 → ①真</text>
-            </svg>
-          </div>
-        </div>
-      </article>
     </section>
 
-    <section class="footer-grid" aria-label="題目評估、出題動機與來源歸屬">
-      <article class="foot-card">
-        <header class="foot-head">初級 114.4-4.第一科.(40) 能力範疇評估</header>
-        <div class="foot-body">
-          <p><strong>考題編號：</strong>初級 114.4-4.第一科.(40)</p>
-          <p><strong>官方答案對照：</strong>(D)</p>
-          <p><strong>評定等級：</strong>初級偏中級</p>
-          <p><strong>評估理由：</strong>多敘述判斷題，屬初級偏中級。</p>
-        </div>
-      </article>
+    <!-- 作答後才依序解鎖 -->
+    <div class="unlocked-area" id="ag-unlocked">
+      <section class="diag-box" id="ag-diag-box" role="status" aria-live="polite"></section>
 
-      <article class="foot-card">
-        <header class="foot-head">題目設計目的說明與確定關鍵字</header>
-        <div class="foot-body">
-          <p><strong>題目設計目的／動機：</strong>考查監督/非監督多敘述判斷；關鍵字：標籤、半監督、異常偵測。</p>
-          <p><strong>確定關鍵字：</strong></p>
-          <div class="tag-row">
-            <span class="hash-tag">標籤</span>
-            <span class="hash-tag">異常偵測</span>
-            <span class="hash-tag">半監督</span>
-            <span class="hash-tag">完整標註</span>
+      <section class="card" aria-label="考場 30 秒刪除順序">
+        <div class="section-head">
+          <span class="badge badge-red">30 秒刪去法</span>
+          <h2>考場刪除順序（先刪誰 → 鎖定正解）</h2>
+        </div>
+        <div class="elim-list">
+          <div class="elim-step">
+          <span class="elim-badge">第 1 步刪 (A)</span>
+          <div class="elim-body">
+            <div class="elim-kw">看到關鍵字：<mark>3、5、6；</mark></div>
+            <div class="elim-why">選項 A=說 3、5、6；實際錯誤為 2、3、5。</div>
           </div>
         </div>
-      </article>
+<div class="elim-step">
+          <span class="elim-badge">第 2 步刪 (B)</span>
+          <div class="elim-body">
+            <div class="elim-kw">看到關鍵字：<mark>1、4、6；</mark></div>
+            <div class="elim-why">選項 B=說 1、4、6；1、4、6 為真，錯誤為 2、3、5。</div>
+          </div>
+        </div>
+<div class="elim-step">
+          <span class="elim-badge">第 3 步刪 (C)</span>
+          <div class="elim-body">
+            <div class="elim-kw">看到關鍵字：<mark>2、4、6；</mark></div>
+            <div class="elim-why">選項 C=說 2、4、6；4、6 真、2 假，錯誤為 2、3、5。</div>
+          </div>
+        </div>
+        </div>
+        <div class="final-lock">
+          <div><strong>最後鎖定正解 (D)：</strong>說 2、3、5 錯誤：②監督式可做異常偵測、③半監督非轉完全監督、⑤非所有監督任務都需大量完整標註。1、4、6 為真。</div>
+          <div class="kw-pills">
+            <span class="kw-pill">標籤</span><span class="kw-pill">異常偵測</span><span class="kw-pill">半監督</span><span class="kw-pill">完整標註</span>
+          </div>
+        </div>
+      </section>
 
-      <article class="foot-card">
-        <header class="foot-head">發明者（年份）、設計目的與來源依據</header>
-        <div class="foot-body">
-          <div class="src-item">
-            <strong>Supervised</strong><br>
-            已查證
-          </div>
-          <div class="src-item">
-            <strong>Unsupervised</strong><br>
-            已查證
-          </div>
-          <div class="src-item">
-            <strong>Semi-supervised</strong><br>
-            已查證
-          </div>
-        </div>
-      </article>
+      <section class="mnemonic-box" aria-label="考場口訣">
+        <div class="m-label">考場速記口訣</div>
+        <div>[&#x27;監督式&#x27;, &#x27;https://en.wikipedia.org/wiki/Supervised_learning&#x27;, &#x27;①④⑤</div>
+      </section>
+
+      
+    <section class="card card-cyan" aria-label="實景對照表">
+      <div class="section-head">
+        <span class="badge badge-cyan">實景對照</span>
+        <h2>四選項實景與關鍵差異並排對照</h2>
+      </div>
+      <div class="svg-stage"><svg viewBox="0 0 760 165" role="img" aria-label="第 40 題概念對照實景示意圖"><rect x="8" y="8" width="744" height="149" rx="12" fill="#0b1324" stroke="#1e293b"/><rect x="28" y="32" width="330" height="100" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/><text x="193" y="64" fill="#86efac" font-size="14.5" font-weight="800" text-anchor="middle">符合題幹條件 (D)</text><text x="193" y="92" fill="#dcfce7" font-size="12.5" text-anchor="middle">2、3、5</text><text x="193" y="116" fill="#fde68a" font-size="12" text-anchor="middle">關鍵字：標籤</text><rect x="398" y="32" width="334" height="100" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="565" y="64" fill="#fca5a5" font-size="14.5" font-weight="800" text-anchor="middle">常見混淆干擾項（其餘選項）</text><text x="565" y="92" fill="#fee2e2" font-size="12.5" text-anchor="middle">概念錯置或缺少 異常偵測</text><text x="565" y="116" fill="#cbd5e1" font-size="12" text-anchor="middle">用「半監督」30 秒區隔</text></svg></div>
+      <div class="table-scroll">
+        <table class="cmp-table">
+          <thead>
+            <tr><th>項目</th><th>定義</th><th>關鍵差異（易混淆處）</th><th>適用情境</th><th>考場判準</th></tr>
+          </thead>
+          <tbody><tr class="">
+          <td><strong>選項 (A)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
+          <td>3、5、6；</td>
+          <td class="col-diff">選項 A=說 3、5、6；實際錯誤為 2、3、5。</td>
+          <td>標籤</td>
+          <td class="col-rule">看到關鍵差異即刪</td>
+        </tr>
+<tr class="">
+          <td><strong>選項 (B)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
+          <td>1、4、6；</td>
+          <td class="col-diff">選項 B=說 1、4、6；1、4、6 為真，錯誤為 2、3、5。</td>
+          <td>標籤</td>
+          <td class="col-rule">看到關鍵差異即刪</td>
+        </tr>
+<tr class="">
+          <td><strong>選項 (C)</strong><div style="font-size:12px; color:#67e8f9;">干擾錯項</div></td>
+          <td>2、4、6；</td>
+          <td class="col-diff">選項 C=說 2、4、6；4、6 真、2 假，錯誤為 2、3、5。</td>
+          <td>標籤</td>
+          <td class="col-rule">看到關鍵差異即刪</td>
+        </tr>
+<tr class="row-ok">
+          <td><strong>選項 (D)</strong><div style="font-size:12px; color:#67e8f9;">本題正解</div></td>
+          <td>2、3、5</td>
+          <td class="col-diff">精準符合題幹條件</td>
+          <td>標籤</td>
+          <td class="col-rule">保留選用</td>
+        </tr></tbody>
+        </table>
+      </div>
     </section>
+
+      <section class="card card-orange" aria-label="變形題實戰">
+        <div class="section-head">
+          <span class="badge badge-orange">變形題通關</span>
+          <h2>換個情境再選一次（答對才算完成）</h2>
+        </div>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜反向檢核】針對同一情境：「關於監督式學習（Supervised Learning）與非監督式學習（Unsupervised Learning）的目標，下列敘述何者錯誤？ 1.非…」若要找出「不符合該題要求（屬於常見干擾錯項）」的敘述，下列哪一項最明顯應優先刪除？</strong></p>
+        <div class="opts-grid" id="ag-var-grid">
+          <button type="button" class="var-opt-btn" data-vopt="A">
+          <span class="opt-key">(A)</span>
+          <span class="opt-text">3、5、6；</span>
+        </button>
+<button type="button" class="var-opt-btn" data-vopt="B">
+          <span class="opt-key">(B)</span>
+          <span class="opt-text">1、4、6；</span>
+        </button>
+<button type="button" class="var-opt-btn" data-vopt="C">
+          <span class="opt-key">(C)</span>
+          <span class="opt-text">2、4、6；</span>
+        </button>
+<button type="button" class="var-opt-btn" data-vopt="D">
+          <span class="opt-key">(D)</span>
+          <span class="opt-text">2、3、5</span>
+        </button>
+        </div>
+        <div class="var-feedback" id="ag-var-feedback" role="status" aria-live="polite"></div>
+        <div class="clear-banner" id="ag-clear-banner">本題＋變形題全部通關完成！</div>
+      </section>
+
+      <section class="card check-card" aria-label="答案查核">
+        <div class="section-head">
+          <span class="badge badge-orange">答案查核</span>
+          <h2>官方基準與網路查證</h2>
+        </div>
+        
+        <div class="check-ok">
+          <strong>官方答案：</strong><span class="ok-text">D</span>（與主流教材及公開技術文件一致，無答案爭議）。
+        </div>
+      </section>
+
+      <footer class="card src-card" aria-label="來源出處">
+        <div class="section-head">
+          <span class="badge badge-brand">來源出處</span>
+          <h2>題目與概念依據</h2>
+        </div>
+        <div><strong>題目來源：</strong>114 年第 第 4-4 次 次初級 AI 應用規劃師 第一科｜人工智慧基礎概論 第 40 題，原始試題 PDF：114年第4-4次初級AI應用規劃師_第一科_人工智慧基礎概論(當次試題公告114_20251226000442.pdf，第 10 頁。</div>
+        <div style="margin-top:8px;"><strong>概念出處：</strong><ul class="src-list"></ul></div>
+      </footer>
+    </div>
   </main>
+
+  <script>
+    (function() {
+      var data = {"correct": "D", "diagnostics": {"A": "你會選 (A) 通常是看到「3、5、6；…」，但請注意：選項 A=說 3、5、6；實際錯誤為 2、3、5。", "B": "你會選 (B) 通常是看到「1、4、6；…」，但請注意：選項 B=說 1、4、6；1、4、6 為真，錯誤為 2、3、5。", "C": "你會選 (C) 通常是看到「2、4、6；…」，但請注意：選項 C=說 2、4、6；4、6 真、2 假，錯誤為 2、3、5。"}, "correct_why": "說 2、3、5 錯誤：②監督式可做異常偵測、③半監督非轉完全監督、⑤非所有監督任務都需大量完整標註。1、4、6 為真。", "correct_keywords": ["標籤", "異常偵測", "半監督", "完整標註"], "variant_correct": "A", "variant_diagnostics": {"B": "雖然 (B) 也不符合原題，但請對照題目指定的條件再選一次。", "C": "雖然 (C) 也不符合原題，但請對照題目指定的條件再選一次。", "D": "選項 (D) 是原題的「正確敘述／正解」，但這題變形題問的是『不符合／錯誤』的那一項！"}, "variant_correct_why": "沒錯！選項 (A) 因為「選項 A=說 3、5、6；實際錯誤為 2、3、5。」，在考場上應優先刪除！", "q_type": "compare_table", "module": {"title": "四選項實景與關鍵差異並排對照", "scene_svg": "<svg viewBox=\"0 0 760 165\" role=\"img\" aria-label=\"第 40 題概念對照實景示意圖\"><rect x=\"8\" y=\"8\" width=\"744\" height=\"149\" rx=\"12\" fill=\"#0b1324\" stroke=\"#1e293b\"/><rect x=\"28\" y=\"32\" width=\"330\" height=\"100\" rx=\"10\" fill=\"#052e16\" stroke=\"#22c55e\" stroke-width=\"2.5\"/><text x=\"193\" y=\"64\" fill=\"#86efac\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">符合題幹條件 (D)</text><text x=\"193\" y=\"92\" fill=\"#dcfce7\" font-size=\"12.5\" text-anchor=\"middle\">2、3、5</text><text x=\"193\" y=\"116\" fill=\"#fde68a\" font-size=\"12\" text-anchor=\"middle\">關鍵字：標籤</text><rect x=\"398\" y=\"32\" width=\"334\" height=\"100\" rx=\"10\" fill=\"#450a0a\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"565\" y=\"64\" fill=\"#fca5a5\" font-size=\"14.5\" font-weight=\"800\" text-anchor=\"middle\">常見混淆干擾項（其餘選項）</text><text x=\"565\" y=\"92\" fill=\"#fee2e2\" font-size=\"12.5\" text-anchor=\"middle\">概念錯置或缺少 異常偵測</text><text x=\"565\" y=\"116\" fill=\"#cbd5e1\" font-size=\"12\" text-anchor=\"middle\">用「半監督」30 秒區隔</text></svg>", "rows": [{"name": "選項 (A)", "tag": "干擾錯項", "definition": "3、5、6；", "key_diff": "選項 A=說 3、5、6；實際錯誤為 2、3、5。", "scenario": "標籤", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (B)", "tag": "干擾錯項", "definition": "1、4、6；", "key_diff": "選項 B=說 1、4、6；1、4、6 為真，錯誤為 2、3、5。", "scenario": "標籤", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (C)", "tag": "干擾錯項", "definition": "2、4、6；", "key_diff": "選項 C=說 2、4、6；4、6 真、2 假，錯誤為 2、3、5。", "scenario": "標籤", "exam_rule": "看到關鍵差異即刪", "is_target": false}, {"name": "選項 (D)", "tag": "本題正解", "definition": "2、3、5", "key_diff": "精準符合題幹條件", "scenario": "標籤", "exam_rule": "保留選用", "is_target": true}]}};
+      var unlocked = document.getElementById("ag-unlocked");
+      var lockHint = document.getElementById("ag-lock-hint");
+      var diagBox = document.getElementById("ag-diag-box");
+      var optBtns = document.querySelectorAll("#ag-opts-grid .opt-btn");
+      var answered = false;
+
+      optBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var picked = btn.getAttribute("data-opt");
+          optBtns.forEach(function(b) {
+            var o = b.getAttribute("data-opt");
+            b.classList.remove("is-ok", "is-bad");
+            if (o === data.correct) b.classList.add("is-ok");
+            else if (o === picked) b.classList.add("is-bad");
+          });
+          var isOk = picked === data.correct;
+          diagBox.className = "diag-box " + (isOk ? "ok" : "bad");
+          if (isOk) {
+            diagBox.innerHTML =
+              '<div class="diag-title">答對了！你選了 (' + picked + ')</div>' +
+              '<div>' + data.correct_why + '</div>';
+          } else {
+            diagBox.innerHTML =
+              '<div class="diag-title">你選了 (' + picked + ')，為什麼會選錯？</div>' +
+              '<div>' + (data.diagnostics[picked] || "") + '</div>';
+          }
+          if (!answered) {
+            answered = true;
+            lockHint.textContent = "已解鎖以下解析與互動模擬，請繼續完成底部的「變形題」才算通關！";
+            unlocked.classList.add("show");
+          }
+          diagBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // Variant question
+      var varBtns = document.querySelectorAll("#ag-var-grid .var-opt-btn");
+      var varFb = document.getElementById("ag-var-feedback");
+      var clearBanner = document.getElementById("ag-clear-banner");
+      var varCleared = false;
+      varBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var vpicked = btn.getAttribute("data-vopt");
+          var ok = vpicked === data.variant_correct;
+          varBtns.forEach(function(b) {
+            var o = b.getAttribute("data-vopt");
+            b.classList.remove("is-ok", "is-bad");
+            if (ok && o === data.variant_correct) b.classList.add("is-ok");
+            else if (!ok && o === vpicked) b.classList.add("is-bad");
+          });
+          varFb.className = "var-feedback show " + (ok ? "ok" : "bad");
+          if (ok) {
+            varFb.innerHTML = '<strong>變形題答對！</strong> ' + data.variant_correct_why;
+            varCleared = true;
+            clearBanner.classList.add("show");
+          } else {
+            varFb.innerHTML = '<strong>再想一下！你選了 (' + vpicked + ')：</strong> ' + (data.variant_diagnostics[vpicked] || "") + '（請重選）';
+          }
+        });
+      });
+
+      if (data.q_type === "slider") {
+        _initSlider(data.module);
+      } else if (data.q_type === "decision_tree") {
+        _initTree(data.module);
+      } else if (data.q_type === "calc_steps" && data.module && data.module.threshold_sim) {
+        _initCalcSlider(data.module.threshold_sim);
+      }
+
+      function _initSlider(mod) {
+        var slider = document.getElementById("ag-slider");
+        var valEl = document.getElementById("ag-slider-val");
+        var mAuto = document.getElementById("ag-m-auto");
+        var mHuman = document.getElementById("ag-m-human");
+        var mDelay = document.getElementById("ag-m-delay");
+        var liveBox = document.getElementById("ag-slider-live");
+        var svgEl = document.getElementById("ag-scene-svg");
+
+        function update() {
+          var v = Number(slider.value);
+          valEl.textContent = v + "%";
+          var autoPct = 100 - v;
+          var humanReviews = Math.round(v * 10);
+          var delaySec = v <= 33 ? "0.2 秒（無人工介入）" : (v <= 66 ? "2 秒（抽查／異常可秒斷）" : "180 秒（逐筆排隊等簽核）");
+          mAuto.textContent = autoPct + "%";
+          mHuman.textContent = humanReviews + " 筆/千筆";
+          mDelay.textContent = delaySec;
+
+          var z = mod.zones[0];
+          for (var i = 0; i < mod.zones.length; i++) {
+            if (v >= mod.zones[i].min && v <= mod.zones[i].max) { z = mod.zones[i]; break; }
+          }
+          liveBox.innerHTML =
+            '<div style="font-weight:800; color:#67e8f9; font-size:16px; margin-bottom:4px;">' + z.name + '</div>' +
+            '<div style="margin-bottom:6px;"><strong>現場情境（以銀行核貸 AI 為例）：</strong>' + z.scene + '</div>' +
+            '<div style="color:#fde68a;"><strong>對應考題寫法：</strong>' + z.exam_phrase + '</div>';
+
+          // Update SVG diagram dynamically
+          var roleX = z.mode === "out" ? 640 : (z.mode === "over" ? 370 : 370);
+          var roleY = z.mode === "out" ? 44 : (z.mode === "over" ? 36 : 134);
+          var gateActive = z.mode === "in";
+          var superActive = z.mode === "over";
+          var outActive = z.mode === "out";
+          svgEl.innerHTML =
+            '<rect x="10" y="10" width="740" height="200" rx="12" fill="#0b1324" stroke="#1e293b"/>' +
+            '<rect x="30" y="115" width="130" height="56" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>' +
+            '<text x="95" y="140" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">資料輸入</text>' +
+            '<text x="95" y="158" fill="#93c5fd" font-size="12" text-anchor="middle">1,000 筆申請</text>' +
+            '<line x1="160" y1="143" x2="210" y2="143" stroke="#60a5fa" stroke-width="3"/>' +
+            '<rect x="210" y="115" width="150" height="56" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>' +
+            '<text x="285" y="140" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">AI 引擎決策</text>' +
+            '<text x="285" y="158" fill="#67e8f9" font-size="12" text-anchor="middle">自動率 ' + autoPct + '%</text>' +
+            (gateActive
+              ? '<line x1="360" y1="143" x2="405" y2="143" stroke="#f59e0b" stroke-width="3"/>' +
+                '<rect x="405" y="110" width="160" height="66" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2.5"/>' +
+                '<text x="485" y="138" fill="#86efac" font-size="14" font-weight="800" text-anchor="middle">人類逐筆把關</text>' +
+                '<text x="485" y="158" fill="#dcfce7" font-size="12" text-anchor="middle">不批准就不執行</text>' +
+                '<line x1="565" y1="143" x2="605" y2="143" stroke="#22c55e" stroke-width="3"/>'
+              : '<line x1="360" y1="143" x2="605" y2="143" stroke="#22c55e" stroke-width="3"/>') +
+            '<rect x="605" y="115" width="125" height="56" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>' +
+            '<text x="667" y="140" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">執行結果</text>' +
+            '<text x="667" y="158" fill="#cbd5e1" font-size="12" text-anchor="middle">延遲 ' + (v<=33?"0.2s":v<=66?"2s":"180s") + '</text>' +
+            (superActive
+              ? '<rect x="245" y="24" width="250" height="54" rx="10" fill="#083344" stroke="#06b6d4" stroke-width="2.5"/>' +
+                '<text x="370" y="47" fill="#67e8f9" font-size="14" font-weight="800" text-anchor="middle">人類在迴圈上方監督</text>' +
+                '<text x="370" y="66" fill="#cffafe" font-size="12" text-anchor="middle">日常監控儀表板・隨時可按暫停修正</text>' +
+                '<path d="M370 78 L370 112" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="5,4"/>'
+              : '') +
+            (outActive
+              ? '<rect x="520" y="24" width="210" height="54" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2.5"/>' +
+                '<text x="625" y="47" fill="#fca5a5" font-size="14" font-weight="800" text-anchor="middle">人類在迴圈外待命</text>' +
+                '<text x="625" y="66" fill="#fee2e2" font-size="12" text-anchor="middle">平時不管・出重大異常才事後接手</text>' +
+                '<path d="M625 78 L667 112" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>'
+              : '');
+        }
+        slider.addEventListener("input", update);
+        update();
+      }
+
+      function _initTree(mod) {
+        var box = document.getElementById("ag-tree-box");
+        var resetBtn = document.getElementById("ag-tree-reset");
+        var history = [];
+
+        function render(cid) {
+          var html = '<div class="tree-trail">';
+          for (var i = 0; i < history.length; i++) {
+            var h = history[i];
+            html += '<div class="trail-step"><span>Step ' + (i + 1) + '：' + h.q + '</span>' +
+              '<span class="trail-ans ' + h.dir + '">' + h.label + '</span></div>';
+          }
+          html += '</div>';
+          var n = mod.nodes[cid];
+          if (n.type === "question") {
+            html += '<div class="tree-current">' +
+              '<div style="font-size:13px; color:#d8b4fe; font-weight:700;">第 ' + (history.length + 1) + ' 步判斷</div>' +
+              '<div class="tree-q">' + n.q + '</div>' +
+              '<div class="tree-btns">' +
+                '<button type="button" class="tree-btn yes" data-dir="yes">' + n.yes_label + '</button>' +
+                '<button type="button" class="tree-btn no" data-dir="no">' + n.no_label + '</button>' +
+              '</div></div>';
+          } else if (n.is_correct) {
+            html += '<div class="tree-leaf-ok">' +
+              '<div style="font-weight:900; font-size:17px; color:#86efac; margin-bottom:6px;">' + n.title + '</div>' +
+              '<div style="margin-bottom:12px;">' + n.desc + '</div>' +
+              (mod.post_scene_svg ? '<div class="svg-stage" style="margin-bottom:0;">' + mod.post_scene_svg + '</div>' : '') +
+              '</div>';
+          } else {
+            html += '<div class="tree-diag">' +
+              '<div style="font-weight:900; font-size:17px; color:#fca5a5; margin-bottom:6px;">走錯分支診斷：' + n.title + '</div>' +
+              '<div style="margin-bottom:10px;">' + n.desc + '</div>' +
+              '<button type="button" class="mini-btn" id="ag-tree-back">退回上一步重選</button>' +
+              '</div>';
+          }
+          box.innerHTML = html;
+          box.querySelectorAll(".tree-btn").forEach(function(b) {
+            b.addEventListener("click", function() {
+              var d = b.getAttribute("data-dir");
+              var lbl = d === "yes" ? n.yes_label : n.no_label;
+              history.push({ cid: cid, q: n.q, dir: d, label: lbl });
+              render(d === "yes" ? n.yes : n.no);
+            });
+          });
+          var backBtn = document.getElementById("ag-tree-back");
+          if (backBtn) {
+            backBtn.addEventListener("click", function() {
+              var prev = history.pop();
+              render(prev ? prev.cid : mod.start);
+            });
+          }
+        }
+        resetBtn.addEventListener("click", function() { history = []; render(mod.start); });
+        render(mod.start);
+      }
+
+      function _initCalcSlider(sim) {
+        var slider = document.getElementById("ag-calc-slider");
+        var valEl = document.getElementById("ag-calc-val");
+        var outBox = document.getElementById("ag-calc-live");
+        var svgEl = document.getElementById("ag-calc-svg");
+        function update() {
+          var th = Number(slider.value) / 100;
+          valEl.textContent = th.toFixed(2);
+          // Simulated cohort: 100 true cancer patients + 900 healthy
+          // Lower threshold -> higher TP, lower FN, higher FP
+          var tp = Math.min(99, Math.max(40, Math.round(96 - (th - 0.1) * 55)));
+          var fn = 100 - tp;
+          var fp = Math.max(1, Math.round(120 * Math.pow(1 - th, 2.2)));
+          var prec = (tp / (tp + fp) * 100).toFixed(1);
+          var rec = (tp / (tp + fn) * 100).toFixed(1);
+          outBox.innerHTML =
+            '<div class="metrics-row">' +
+              '<div class="metric-box"><div class="metric-val" style="color:#4ade80;">' + tp + ' / 100</div><div class="metric-lbl">抓出真罹癌 (TP)</div></div>' +
+              '<div class="metric-box"><div class="metric-val" style="color:#fca5a5;">' + fn + ' 人</div><div class="metric-lbl">漏診放走 (FN)</div></div>' +
+              '<div class="metric-box"><div class="metric-val" style="color:#fde68a;">' + fp + ' 人</div><div class="metric-lbl">後續複檢誤報 (FP)</div></div>' +
+            '</div>' +
+            '<div style="text-align:center; font-weight:800; color:#f8fafc;">Precision = ' + prec + '% ｜ Recall = ' + rec + '%（' + (th < 0.45 ? '門檻調低：Recall 升、漏診減少，複檢人數增加' : (th > 0.55 ? '門檻調高：Precision 升，但漏診變多' : '預設門檻 0.50 基準狀態')) + '）</div>';
+          var tpW = Math.round(tp * 4.2);
+          var fnW = Math.round(fn * 4.2);
+          var fpW = Math.min(420, Math.round(fp * 3.5));
+          svgEl.innerHTML =
+            '<rect x="8" y="8" width="744" height="154" rx="12" fill="#0b1324" stroke="#1e293b"/>' +
+            '<text x="24" y="42" fill="#86efac" font-size="14" font-weight="700">真罹癌被抓出 (TP): ' + tp + ' 人</text>' +
+            '<rect x="240" y="26" width="' + tpW + '" height="22" rx="6" fill="#22c55e"/>' +
+            '<text x="24" y="84" fill="#fca5a5" font-size="14" font-weight="700">真罹癌被漏掉 (FN): ' + fn + ' 人</text>' +
+            '<rect x="240" y="68" width="' + fnW + '" height="22" rx="6" fill="#ef4444"/>' +
+            '<text x="24" y="126" fill="#fde68a" font-size="14" font-weight="700">健康人須複檢 (FP): ' + fp + ' 人</text>' +
+            '<rect x="240" y="110" width="' + fpW + '" height="22" rx="6" fill="#f59e0b"/>';
+        }
+        slider.addEventListener("input", update);
+        update();
+      }
+    })();
+  </script>
 </body>
 </html>
