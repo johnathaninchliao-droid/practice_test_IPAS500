@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -539,8 +526,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -611,21 +597,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
-          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">與 RFT 的設計相反；Microsoft Foundry 文件說明 RFT 以 grader（獎勵函數） scoring 模型回應，不是依賴大量逐筆標準答案。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="C">
-          <span class="diag-mark">C</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 C</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">兩者學習訊號來源不同：SFT 靠標準答案，RFT 靠回饋評分，資料需求不相同。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="D">
-          <span class="diag-mark">D</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 D</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">RFT 需先定義可靠的 grader／評分規則，不能憑空產生「正確標註」，也未完全取代 SFT。</p>

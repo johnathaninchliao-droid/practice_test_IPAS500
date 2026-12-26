@@ -325,7 +325,7 @@ li { margin: 4px 0; }
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px 11px;
   border-radius: 11px;
@@ -334,19 +334,6 @@ li { margin: 4px 0; }
 }
 .diag-item.good { border-color: #8fd9b5; background: var(--green-soft); }
 .diag-item.bad { border-color: var(--line); background: #fbfdff; }
-.diag-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #e8eef7;
-  color: #334763;
-  font-weight: 800;
-  font-size: 0.84rem;
-}
-.diag-item.good .diag-mark { background: #0d8a55; color: #fff; }
 .diag-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .diag-head strong { font-size: 0.93rem; color: #142036; }
 .pill {
@@ -539,8 +526,7 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; }
-  .diag-mark { width: 24px; height: 24px; font-size: 0.78rem; }
+  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -613,21 +599,18 @@ details.more summary {
     </div>
     <div class="diag-list">
         <div class="diag-item bad" data-k="A">
-          <span class="diag-mark">A</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 A</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">雖然少了卡號，但題幹要求「保留跨時間追蹤同一乘客行為能力」；直接刪除後不同時間的搭乘紀錄無法串成同一人，研究目的受損。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="B">
-          <span class="diag-mark">B</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 B</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">保留對照表即保留還原路徑，屬<strong>假名化</strong>而非匿名化。資策會科技法律研究所文章指出，若選擇適用重新識別，「則保留重新識別可能性，應回歸個資法規定保護個資」；法務部函釋也以「無從直接或間接識別」為非個資的門檻。此外 MD5 雜湊對有限的卡號空間可被彩虹表或暴力列舉還原，不是可靠匿名化。</p>
           </div>
         </div>
         <div class="diag-item bad" data-k="C">
-          <span class="diag-mark">C</span>
           <div class="diag-body">
             <div class="diag-head"><strong>選項 C</strong><span class="pill bad">錯項</span></div>
             <p class="diag-why">總數統計雖隱私風險最低，但已把乘客層級紀錄壓縮掉，完全無法追蹤同一乘客的跨時間通勤模式，與題幹需求衝突。</p>
