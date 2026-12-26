@@ -5,7 +5,8 @@ agents提供圖解，分析與推論，不定期逐步更新。
 agents如下:
 Gemini notebook/
 Opencode/
-Antigravity(手機版)/
+Antigravity/
+布丁
 未來會逐步增加.
 
 
