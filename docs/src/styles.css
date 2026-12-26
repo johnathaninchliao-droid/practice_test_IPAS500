@@ -1419,6 +1419,18 @@ h2 {
   gap: 8px;
 }
 
+.stats-breakdowns > .stats-breakdown:last-child {
+  grid-column: 1 / -1;
+}
+
+#scenario-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html[data-view-mode="mobile"] #scenario-stats {
+  grid-template-columns: 1fr;
+}
+
 .stats-row {
   display: flex;
   align-items: center;
