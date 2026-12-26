@@ -1,0 +1,28 @@
+name: unpack-dark-115-4-2-second
+on:
+  push:
+    branches: [pudding/dark-115-4-2-second]
+    paths: ['dark-115-4-2-second.zip.01']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pudding/dark-115-4-2-second
+      - name: Unpack overlay
+        run: |
+          test -f dark-115-4-2-second.zip.00
+          test -f dark-115-4-2-second.zip.01
+          cat dark-115-4-2-second.zip.00 dark-115-4-2-second.zip.01 > /tmp/dark.zip
+          unzip -o /tmp/dark.zip
+          rm -f dark-115-4-2-second.zip.* .github/workflows/unpack-dark-115-4-2-second.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "暗色系 Gemini 圖解 115.4-2第二科50張+115.4-3第二科48-50換版 (WebP q90)"
+          git push
