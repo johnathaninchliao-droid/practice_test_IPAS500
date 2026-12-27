@@ -68,3 +68,9 @@ Notebook Gemini (structured content)
 - Explanation images belong under `data/originals/詳解/`; generated or derived images are also subject to the existing privacy and `.gitignore` decisions. Do not remove ignore rules or publish copyrighted notebook or original diagram assets through the public repository.
 - When explanation JSON, generated image files, or notebook documents still require adjustment, keep them under `data/originals/` for direct source comparison and local-only regeneration. The entire `data/originals/` directory is ignored by Git. The five-step documentation review must include source-supported lower-right attribution, and nothing is final until human review. Only approved answer-framework output belongs in publishable GitHub paths.
 - Each question's diagram flow and structure must be derived from that question's prompt, choices, and reviewed explanation. Existing diagrams may inform visual style, not supply another question's process semantics.
+
+## 解答來源出處分工
+
+- **陳昭明已併入並上線**：四本著作（《Scikit-learn 詳解與企業應用》《AI Engineering 實戰》《ChatGPT 完整解析》《深度學習 2/e》及書附程式碼）2026-12-23 列入 opencode 全部 500 題來源查核；《開發者傳授 PyTorch 秘笈》2026-12-26 再列入 51 題。狀態是「待人工確認（非人工核准）」，等使用者刷題確認，不要改成已核准。
+- **林軒田、李宏毅尚未併入**（是「宏」不是「弘」）：opencode 詳解頁搜尋兩人名字都是 0 檔。是否置入解答來源、是否合併其資料，待使用者後續決定；不要自行併入、不要上傳桌面講義、不要自行決定。
+- **分工**：來源查核只有 OpenCode 做，其他代理不要重複做同一件事，可以彼此驗證。
