@@ -116,27 +116,6 @@ h1 span {
   outline-offset: 3px;
 }
 
-.usage-video {
-  max-width: 720px;
-  margin: 0 0 26px;
-}
-
-.usage-video video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #0f172a;
-  box-shadow: 0 12px 32px rgba(32, 54, 100, 0.08);
-}
-
-.usage-video-caption {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
 .summary {
   display: flex;
   gap: 12px;
