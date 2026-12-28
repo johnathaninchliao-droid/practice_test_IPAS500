@@ -19,6 +19,7 @@ import re
 import sys
 import json
 import argparse
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATE = '2026-12-23'
@@ -142,6 +143,270 @@ PT_ROWS = {
     ('115.4-4.第一科', 29): (PT_TITLE + '第 12 章 12-3 長短期記憶網路(LSTM)（書附程式碼 12_05_LSTM_IMDB_Sentiment_Analysis、12_07_LSTM_Time_Series 對照）', PT_BOOK),
     ('115.4-4.第一科', 40): (PT_TITLE + '第 9 章 9-2 自動編碼器(AutoEncoder)（書附程式碼 09_02_MNIST_VAE 對照）', PT_BOOK),
     ('115.4-4.第一科', 43): (PT_TITLE + '第 12 章 12-8 注意力機制(Attention Mechanism)／12-9 Transformer 架構（書附程式碼 12_11_seq2seq_translation 注意力機制範例對照）', PT_BOOK),
+}
+
+# ---------------------------------------------------------------- course sources
+# 2026-12-26：林軒田《機器學習基石》《機器學習技法》與李宏毅「機器學習 2021 Spring」課程筆記對照表。
+# 僅列逐題核對後，題幹／正解／選項主題確實對應之講次或章節者；
+# 無明確對應章節（如 LSTM、PCA、CLIP、擴散模型、RAG、LoRA、prompt injection 等）不列。
+COURSE_DATE = '2026-12-26'
+COURSE_STATUS = '已列入對照：課程筆記與講義（%s）' % COURSE_DATE
+COURSE_BASE = 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/'
+LIN_FOUND_BASE = COURSE_BASE + 'lin-hsuan-tien-foundations/'
+LIN_TECH_BASE = COURSE_BASE + 'lin-hsuan-tien-techniques/'
+
+LI_CHAPTERS = {
+    '01': '01-機器學習基本概念簡介',
+    '02.1': '02.1-DeepLearning-General Guidance',
+    '02.2': '02.2-DeepLearning-類神經網路優化技巧',
+    '02.3': '02.3-DeepLearning-Loss of Classification',
+    '03': '03-CNN（卷積神經網路）',
+    '04': '04-Self-attention',
+    '05': '05-Transformer',
+    '06': '06-Generative Adversarial Network（GAN）',
+    '07': '07-Self-Supervised Learning（BERT）',
+    '08': '08-Auto-encoder',
+    '10': '10-Explainable ML',
+    '11': '11-Domain Adaptation',
+    '12': '12-Reinforcement Learning（強化學習）',
+    '13': '13-Life Long Learning（終身學習）',
+    '14': '14-Network Compression',
+    '15': '15-Meta Learning（元學習）',
+}
+
+
+def li_url(chap, uid):
+    folder = LI_CHAPTERS[chap]
+    return (COURSE_BASE + 'li-hung-yi-ml2021/' + quote(folder) + '/'
+            + quote(folder + '.html') + '#' + uid)
+
+
+LIN_COURSE_FILES = {
+    'F03': ('林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）',
+           LIN_FOUND_BASE + quote('03-Types-of-Learning.pdf')),
+    'F09': ('林軒田《機器學習基石》第 09 講 Linear Regression（線性迴歸與平方誤差）',
+           LIN_FOUND_BASE + quote('09-Linear-Regression.pdf')),
+    'F10': ('林軒田《機器學習基石》第 10 講 Logistic Regression（以 sigmoid 輸出 0～1 機率的二元分類）',
+           LIN_FOUND_BASE + quote('10-Logistic-Regression.pdf')),
+    'F13': ('林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）',
+           LIN_FOUND_BASE + quote('13-Hazard-of-Overfitting.pdf')),
+    'F14': ('林軒田《機器學習基石》第 14 講 Regularization（L1／L2 正則化與稀疏性）',
+           LIN_FOUND_BASE + quote('14-Regularization.pdf')),
+    'F15': ('林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）',
+           LIN_FOUND_BASE + quote('15-Validation.pdf')),
+    'F16': ('林軒田《機器學習基石》第 16 講 Three Learning Principles（Data Snooping 等資料使用原則）',
+           LIN_FOUND_BASE + quote('16-Three-Learning-Principles.pdf')),
+    'T01': ('林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）',
+           LIN_TECH_BASE + quote('01-Linear-Support-Vector-Machine.pdf')),
+    'T09': ('林軒田《機器學習技法》第 09 講 Decision Tree（修剪 pruned decision tree 與正則化避免過擬合）',
+           LIN_TECH_BASE + quote('09-Decision-Tree.pdf')),
+    'T10': ('林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）',
+           LIN_TECH_BASE + quote('10-Random-Forest.pdf')),
+    'T13': ('林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）',
+           LIN_TECH_BASE + quote('13-Deep-Learning.pdf')),
+}
+
+LI_COURSE_SECTIONS = {
+    'L01_1.1': ('李宏毅「機器學習 2021 Spring」第 01 章 1.1 Regression（迴歸輸出為一個數值）',
+           li_url('01', '975f2bd5-96c2-4974-9f5c-f499134bac41')),
+    'L01_1.3': ('李宏毅「機器學習 2021 Spring」第 01 章 1.3 Structured Learning（機器產生有結構的輸出）',
+           li_url('01', '0f632c10-367f-4c04-88fd-5026ccc990cb')),
+    'L01_step2': ('李宏毅「機器學習 2021 Spring」第 01 章 Step 2：Define Loss from Training Data（MAE、MSE、Cross-entropy 等損失函數）',
+           li_url('01', '17f6d6be-7544-40b1-a533-3f328c1ce5be')),
+    'L01_step3': ('李宏毅「機器學習 2021 Spring」第 01 章 Step 3：Optimization（以梯度下降最小化 loss 並更新參數）',
+           li_url('01', '0f26c415-62a8-4e76-9310-b24b394975ac')),
+    'L01_2.4': ('李宏毅「機器學習 2021 Spring」第 01 章 2.4 ReLU（以 ReLU 作為啟動函數）',
+           li_url('01', '51375c3b-d5f2-4ee5-8387-a936e728c4e9')),
+    'L01_3': ('李宏毅「機器學習 2021 Spring」第 01 章 3. 引入 Deep Learning（多層神經網路自動學習抽象特徵）',
+           li_url('01', 'fcdd40f4-8e31-4d07-88ca-45fed7032df4')),
+    'L02.1_2.2.1': ('李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）',
+           li_url('02.1', '928c829d-044c-4413-b8ac-ee4aa843e049')),
+    'L02.1_2.4': ('李宏毅「機器學習 2021 Spring」第 02.1 章 2.4 Bias-Complexity Trade-off（模型複雜度與偏差／變異的權衡）',
+           li_url('02.1', 'a3ebd3ad-2ff2-435e-8912-7afcca36a9c9')),
+    'L02.1_2.5': ('李宏毅「機器學習 2021 Spring」第 02.1 章 2.5 Cross Validation（以 validation set 選模型，避免在 public testing set 上過擬合）',
+           li_url('02.1', '6893be40-2e43-49ea-8731-c16a2ce2c3eb')),
+    'L02.1_2.6': ('李宏毅「機器學習 2021 Spring」第 02.1 章 2.6 N-fold Cross Validation（切 N 等份輪流驗證）',
+           li_url('02.1', '2b29a96b-9a0d-43f6-bc0f-30427f858771')),
+    'L02.2_3.1': ('李宏毅「機器學習 2021 Spring」第 02.2 章 3.1 方法三：Adam = RMSProp + Momentum（最常用的策略）',
+           li_url('02.2', '9aa3050b-efe2-4420-ae64-95edc7b0b9cd')),
+    'L02.2_4': ('李宏毅「機器學習 2021 Spring」第 02.2 章 4. Batch Normalization（批次正規化）',
+           li_url('02.2', '754a4abe-63ad-4239-81c7-69258e2894f2')),
+    'L02.2_4.1': ('李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）',
+           li_url('02.2', '4627876a-a03a-4b9e-bbf3-e5c09f718c91')),
+    'L02.3_1': ('李宏毅「機器學習 2021 Spring」第 02.3 章 1. Classification as Regression（把類別編號當成迴歸目標的問題）',
+           li_url('02.3', '5ebc602d-907e-43d1-8f8e-f92dcec5e75c')),
+    'L02.3_2.1': ('李宏毅「機器學習 2021 Spring」第 02.3 章 2.1 Classification with softmax（以 softmax 將輸出轉為機率分佈）',
+           li_url('02.3', 'f872fecb-9d4f-4a82-9065-3e61d959347e')),
+    'L03_1': ('李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）',
+           li_url('03', '9700e659-59a4-4391-9998-adfa734d0fe3')),
+    'L04_3': ('李宏毅「機器學習 2021 Spring」第 04 章 3. Self-attention 運作原理（以注意力直接建立序列前後關聯）',
+           li_url('04', 'db84ae0e-ea3a-46eb-b6b3-96b5a8fa7c6c')),
+    'L04_5.2': ('李宏毅「機器學習 2021 Spring」第 04 章 5.2 語音（attention matrix 的計算複雜度隨長度呈平方成長）',
+           li_url('04', 'af1d5b7a-6e71-4221-afc1-b762c008463b')),
+    'L04_5.3.2': ('李宏毅「機器學習 2021 Spring」第 04 章 5.3.2 Self-attention vs RNN（RNN 依序傳遞前一時點輸出的序列處理方式）',
+           li_url('04', '2237571b-2c19-4356-87f2-76a8fdd1af33')),
+    'L05_3': ('李宏毅「機器學習 2021 Spring」第 05 章 3. Transformer 架構（Encoder／Decoder 與自迴歸生成）',
+           li_url('05', '7d26a2d4-95fc-4b84-8587-b2173f441a60')),
+    'L05_3.2': ('李宏毅「機器學習 2021 Spring」第 05 章 3.2 Decoder（自迴歸逐詞生成）',
+           li_url('05', '71559b18-1fb6-490c-9928-631130474c39')),
+    'L06_4.3': ('李宏毅「機器學習 2021 Spring」第 06 章 4.3 Train GAN 的困難之處（對抗訓練不穩定）',
+           li_url('06', 'b6a5d89d-621f-4240-85e0-bb29dbb0fc2f')),
+    'L06_7.2.1': ('李宏毅「機器學習 2021 Spring」第 06 章 7.2.1 Mode Collapse（生成器只反覆產生相似樣本、缺乏多樣性）',
+           li_url('06', '40b8a1a1-c3fa-49d6-935c-5b7b85bacc01')),
+    'L07_5': ('李宏毅「機器學習 2021 Spring」第 07 章 5. Multi-lingual BERT（多語言預訓練與跨語言遷移）',
+           li_url('07', 'c476cede-b6c1-44d2-9630-5c2a0da00587')),
+    'L07_6': ('李宏毅「機器學習 2021 Spring」第 07 章 6. GPT（以 Transformer 架構用已知的詞預測下一個詞的自迴歸模型）',
+           li_url('07', '87da1a39-5b86-472c-acb2-62d3a51b0dd9')),
+    'L08_1.2': ('李宏毅「機器學習 2021 Spring」第 08 章 1.2 主要架構（encoder 壓縮為低維表示、decoder 重建）',
+           li_url('08', 'a317d896-a4ce-4149-842a-dccec5427d15')),
+    'L08_4.1': ('李宏毅「機器學習 2021 Spring」第 08 章 4.1 Generator（decoder 作為 generator 產生圖片）',
+           li_url('08', '4daab126-b4cf-401b-b812-89fb49b0871f')),
+    'L08_4.3': ('李宏毅「機器學習 2021 Spring」第 08 章 4.3 Anomaly Detection（以重建誤差判斷異常，且常只有正常類別資料）',
+           li_url('08', '09a27d1c-0f56-4121-9ec4-c5aa6a265945')),
+    'L10_1': ('李宏毅「機器學習 2021 Spring」第 10 章 1. 什麼是 Explainable ML？（法律、醫療等需說明決策理由的情境）',
+           li_url('10', 'f19ede60-ac49-4838-b21c-87bc52db0636')),
+    'L10_3': ('李宏毅「機器學習 2021 Spring」第 10 章 3. Goal of Explainable ML（好的解釋是人能接受的解釋）',
+           li_url('10', 'e7ad4eb3-3b0a-47ff-9f47-19937bb296d3')),
+    'L10_5': ('李宏毅「機器學習 2021 Spring」第 10 章 5. Outlook（以線性模型模仿黑箱模型局部行為，介紹 LIME）',
+           li_url('10', 'a4462a35-3f03-47de-81e1-bc83f9a0e500')),
+    'L10_4.1.2': ('李宏毅「機器學習 2021 Spring」第 10 章 4.1.2 Saliency Map：計算梯度（標示輸入中對預測影響較大的區域）',
+           li_url('10', '5fbf2af0-0e6f-4fe2-b954-027d78124b53')),
+    'L10_4.1.3': ('李宏毅「機器學習 2021 Spring」第 10 章 4.1.3 Saliency Map 的侷限性：Gradient Saturation',
+           li_url('10', '6bbe9a19-8d6e-47dc-a804-28fad3d251d8')),
+    'L11_2': ('李宏毅「機器學習 2021 Spring」第 11 章 2. Domain Shift（訓練資料與實際輸入分佈不同造成表現下降）',
+           li_url('11', '0e80e3c0-ab25-4608-bebe-29634ac792d5')),
+    'L11_2.1': ('李宏毅「機器學習 2021 Spring」第 11 章 2.1 輸入分佈不同（輸入特徵分佈與訓練時不同）',
+           li_url('11', '60b5aa2d-9c30-48f4-9902-4b9ab6c30621')),
+    'L12_1': ('李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）',
+           li_url('12', '97bfb8c0-6dc5-452c-bf1d-0f710901f74b')),
+    'L12_2.4.2': ('李宏毅「機器學習 2021 Spring」第 12 章 2.4.2 Exploration（增加隨機性探索其他 action）',
+           li_url('12', '3ba7f1fa-3402-4e7c-959c-3f2e5c9ce920')),
+    'L12_5': ('李宏毅「機器學習 2021 Spring」第 12 章 5. To Learn More：DQN（Deep Q Network）',
+           li_url('12', '04097f3b-3abf-4243-8862-a65ccd68fe58')),
+    'L13_1.2': ('李宏毅「機器學習 2021 Spring」第 13 章 1.2 Catastrophic Forgetting（學了新任務就忘了舊任務）',
+           li_url('13', '0a3fb3b7-cfb6-42a5-ac70-a89c8b93300c')),
+    'L13_1.5': ('李宏毅「機器學習 2021 Spring」第 13 章 1.5 Life-long learning vs Transfer Learning（先學任務對新任務的幫助）',
+           li_url('13', 'd8e54fc8-bf68-40e8-924a-6d1970bd33e9')),
+    'L14_2': ('李宏毅「機器學習 2021 Spring」第 14 章 2. Network Pruning（移除重要性較低的權重參數）',
+           li_url('14', 'c3fe7ce6-a106-462a-bd91-eafb658ea6c3')),
+    'L14_3': ('李宏毅「機器學習 2021 Spring」第 14 章 3. Knowledge Distillation（小型模型學習大型模型行為）',
+           li_url('14', 'b685e458-7736-40f8-a29b-dc180426edbd')),
+    'L14_4': ('李宏毅「機器學習 2021 Spring」第 14 章 4. Parameter Quantization（降低參數表示精度以壓縮模型）',
+           li_url('14', '68a6c9e7-5dea-4647-ac9e-0f8f8a9359dd')),
+    'L15_6.1': ('李宏毅「機器學習 2021 Spring」第 15 章 6.1 Few-shot Image Classification（N-ways K-shot 少樣本設定）',
+           li_url('15', 'ca5f59bc-74ae-4183-b609-933055deec1a')),
+}
+
+COURSE_ROWS = {}
+COURSE_ROWS.update(LIN_COURSE_FILES)
+COURSE_ROWS.update(LI_COURSE_SECTIONS)
+
+LX_ROWS = {
+    ('114.4-4.第一科', 4): ['F14'],
+    ('114.4-4.第一科', 6): ['F14'],
+    ('114.4-4.第一科', 11): ['F03'],
+    ('114.4-4.第一科', 13): ['F03'],
+    ('114.4-4.第一科', 17): ['F03'],
+    ('114.4-4.第一科', 19): ['F09'],
+    ('114.4-4.第一科', 20): ['F10'],
+    ('114.4-4.第一科', 21): ['T10'],
+    ('114.4-4.第一科', 40): ['F03'],
+    ('114.4-4.第一科', 44): ['F03'],
+    ('115.4-1.第一科', 3): ['F03'],
+    ('115.4-1.第一科', 6): ['F16'],
+    ('115.4-1.第一科', 30): ['F03'],
+    ('115.4-1.第一科', 31): ['F03'],
+    ('115.4-1.第一科', 39): ['F03'],
+    ('115.4-1.第一科', 43): ['F03'],
+    ('115.4-2.第一科', 2): ['F03'],
+    ('115.4-2.第一科', 21): ['T13'],
+    ('115.4-2.第一科', 22): ['F03'],
+    ('115.4-2.第一科', 23): ['F09'],
+    ('115.4-2.第一科', 26): ['F03'],
+    ('115.4-3.第一科', 1): ['F03'],
+    ('115.4-3.第一科', 2): ['F03'],
+    ('115.4-3.第一科', 20): ['F03'],
+    ('115.4-3.第一科', 22): ['F03'],
+    ('115.4-3.第一科', 25): ['F15'],
+    ('115.4-3.第一科', 28): ['F09'],
+    ('115.4-3.第一科', 31): ['F09'],
+    ('115.4-3.第一科', 36): ['T10'],
+    ('115.4-4.第一科', 2): ['F03'],
+    ('115.4-4.第一科', 18): ['F03'],
+    ('115.4-4.第一科', 19): ['F13', 'F15'],
+    ('115.4-4.第一科', 20): ['F09'],
+    ('115.4-4.第一科', 22): ['F03'],
+    ('115.4-4.第一科', 25): ['F03'],
+    ('115.4-4.第一科', 27): ['T01'],
+    ('115.4-4.第一科', 28): ['T09'],
+}
+
+LH_ROWS = {
+    ('114.4-4.第一科', 5): ['L02.1_2.4'],
+    ('114.4-4.第一科', 17): ['L12_1'],
+    ('114.4-4.第一科', 18): ['L12_5'],
+    ('114.4-4.第一科', 19): ['L01_step2'],
+    ('114.4-4.第一科', 22): ['L08_1.2'],
+    ('114.4-4.第一科', 26): ['L13_1.2'],
+    ('114.4-4.第一科', 27): ['L14_2'],
+    ('114.4-4.第一科', 28): ['L04_5.2'],
+    ('114.4-4.第一科', 29): ['L10_5'],
+    ('114.4-4.第一科', 30): ['L10_3'],
+    ('114.4-4.第一科', 33): ['L08_4.3'],
+    ('114.4-4.第一科', 43): ['L02.2_4.1'],
+    ('114.4-4.第一科', 47): ['L01_2.4'],
+    ('114.4-4.第二科', 37): ['L11_2'],
+    ('114.4-4.第二科', 42): ['L14_3'],
+    ('115.4-1.第一科', 9): ['L02.3_2.1'],
+    ('115.4-1.第一科', 10): ['L08_4.1'],
+    ('115.4-1.第一科', 20): ['L02.1_2.2.1'],
+    ('115.4-1.第一科', 22): ['L08_4.3'],
+    ('115.4-1.第一科', 26): ['L10_5'],
+    ('115.4-1.第一科', 29): ['L10_4.1.2'],
+    ('115.4-1.第一科', 45): ['L01_2.4'],
+    ('115.4-1.第一科', 47): ['L01_1.3'],
+    ('115.4-1.第一科', 48): ['L03_1'],
+    ('115.4-1.第一科', 49): ['L13_1.5'],
+    ('115.4-1.第二科', 5): ['L05_3.2'],
+    ('115.4-1.第二科', 10): ['L14_3'],
+    ('115.4-1.第二科', 30): ['L15_6.1'],
+    ('115.4-1.第二科', 35): ['L05_3', 'L07_6'],
+    ('115.4-1.第二科', 48): ['L11_2'],
+    ('115.4-2.第一科', 21): ['L01_3'],
+    ('115.4-2.第一科', 23): ['L01_step2'],
+    ('115.4-2.第一科', 24): ['L12_2.4.2'],
+    ('115.4-2.第一科', 27): ['L08_4.3'],
+    ('115.4-2.第一科', 28): ['L02.2_4'],
+    ('115.4-2.第一科', 30): ['L10_4.1.2'],
+    ('115.4-2.第一科', 32): ['L10_5'],
+    ('115.4-2.第二科', 27): ['L05_3.2'],
+    ('115.4-2.第二科', 50): ['L10_1'],
+    ('115.4-3.第一科', 8): ['L03_1'],
+    ('115.4-3.第一科', 21): ['L04_5.3.2'],
+    ('115.4-3.第一科', 25): ['L02.1_2.6'],
+    ('115.4-3.第一科', 26): ['L01_step3'],
+    ('115.4-3.第一科', 27): ['L01_1.1'],
+    ('115.4-3.第一科', 28): ['L01_1.1'],
+    ('115.4-3.第一科', 31): ['L01_step2'],
+    ('115.4-3.第一科', 32): ['L04_5.3.2', 'L05_3'],
+    ('115.4-3.第一科', 33): ['L01_step2'],
+    ('115.4-3.第一科', 40): ['L06_7.2.1'],
+    ('115.4-3.第一科', 43): ['L04_5.2'],
+    ('115.4-3.第一科', 44): ['L14_4'],
+    ('115.4-3.第一科', 45): ['L10_5'],
+    ('115.4-3.第一科', 46): ['L10_4.1.2'],
+    ('115.4-3.第一科', 47): ['L07_5'],
+    ('115.4-3.第二科', 35): ['L11_2.1'],
+    ('115.4-4.第一科', 19): ['L02.1_2.5'],
+    ('115.4-4.第一科', 20): ['L01_1.1', 'L02.3_1'],
+    ('115.4-4.第一科', 21): ['L02.2_3.1'],
+    ('115.4-4.第一科', 25): ['L12_1'],
+    ('115.4-4.第一科', 26): ['L02.3_1'],
+    ('115.4-4.第一科', 30): ['L10_5'],
+    ('115.4-4.第一科', 31): ['L10_4.1.3'],
+    ('115.4-4.第一科', 33): ['L14_4'],
+    ('115.4-4.第一科', 36): ['L06_7.2.1', 'L06_4.3'],
+    ('115.4-4.第一科', 43): ['L04_5.2'],
 }
 
 # (regex, entries[(claim, url, kind)], sk_chapter)
@@ -856,10 +1121,10 @@ def strip_code_section(lines):
 
 
 def is_generated_row(line):
-    """Rows emitted by this script on DATE or NEW_DATE (safe to rebuild)."""
+    """Rows emitted by this script on DATE / NEW_DATE / COURSE_DATE (safe to rebuild)."""
     if not line.startswith('|'):
         return False
-    if DATE not in line and NEW_DATE not in line:
+    if DATE not in line and NEW_DATE not in line and COURSE_DATE not in line:
         return False
     return ('延伸知識：' in line or '已列入對照：' in line)
 
@@ -939,6 +1204,12 @@ def process_file(path, set_name, num, dry_run=False):
         if pt_url not in urls:
             pt_status = '已列入對照：書目與程式碼（%s）' % NEW_DATE
             new_rows.append('| %s | %s | %s |' % (pt_claim, pt_url, pt_status))
+    cr_codes = LX_ROWS.get((set_name, num), []) + LH_ROWS.get((set_name, num), [])
+    for code in cr_codes:
+        claim, url = COURSE_ROWS[code]
+        if url not in urls:
+            urls.add(url)
+            new_rows.append('| %s | %s | %s |' % (claim, url, COURSE_STATUS))
     for claim, url, kind in chosen:
         new_rows.append('| %s | %s | %s |' % (claim, url, st(kind)))
     if new_rows:

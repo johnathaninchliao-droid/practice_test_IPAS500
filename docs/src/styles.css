@@ -82,9 +82,38 @@ h1 span {
 }
 
 .intro {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
   color: var(--muted);
   font-size: 1.02rem;
+}
+
+.course-notes-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+
+.course-notes-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid #bfd0f5;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(30, 58, 95, 0.08);
+}
+
+.course-notes-button:hover {
+  background: #eef4ff;
+}
+
+.course-notes-button:focus-visible {
+  outline: 3px solid #315ee8;
+  outline-offset: 3px;
 }
 
 .usage-video {

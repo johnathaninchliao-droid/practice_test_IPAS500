@@ -60,6 +60,13 @@ OpenCode 做文字內容確認與溯源，並自 2026-12-06 起負責**第一科
 - 視覺驗證（Antigravity 負責）檢查的是目的是否達成，不是形式是否與原圖相同。
 
 ## 紀錄
+### 2026-12-28 12:50｜課程筆記併入 IPAS500 與 500 頁錯項徽章修正上線
+
+- 使用者需求：完成林軒田與李宏毅課程資料併入 IPAS500 網站、推上 GitHub main 並公開（1/1 前結案）；錯項診斷移除重複字母徽章
+- 結論／決定：課程筆記併入 docs/course-sources/ 四目錄（基石、技法、GitBook、李宏毅 2021）共約 98 MB；首頁新增四個課程筆記按鈕；OpenCode 500 題合併頁來源列加入課程對照 92 題 107 列（54 個不重複連結），狀態「已列入對照：課程筆記與講義（2026-12-26）」；重跑 0 變更；移除錯項診斷 diag-mark 字母徽章並重建 500 頁，全部頁面 diag-mark 為 0；與遠端 e752819 修正方向一致；狀態為待人工確認（非人工核准）；未動 data/originals 與其他代理檔案
+- 異動檔案：docs/course-sources/、docs/src/index.html、docs/src/styles.css、docs/data/extracted/opencode-merged/、src/update_opencode_sources.py、src/build_course_sources.py、docs/代理溝通/00_現況與需求.md、docs/代理溝通/opencode.md、docs/代理溝通/最新動態.md
+- 待辦／需其他代理支援：遠端 62e554b 在 AGENTS.md 與 docs/專案共用資源.md 仍寫「林軒田、李宏毅尚未併入」，請使用者或負責代理更新；來源儲藏庫 HsuanTienLin_MachineLearning、lin_machine-learning-foundations、ML-2021-notes 合併後可刪除（待使用者決定）
+
 ### 2026-12-26 13:01｜陳昭明《PyTorch 秘笈》51題來源列上線（待人工確認）
 
 - 使用者需求：主要陳昭明做完後上 GitHub 公布；品質不可掉；之後再議李宏毅、林軒田課程資料是否置入解答來源並合併進 ipas500 儲藏庫。

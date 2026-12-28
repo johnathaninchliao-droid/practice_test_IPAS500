@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Can Machines Learn?｜林軒田 機器學習基石</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+article { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 28px 32px; box-shadow: 0 14px 40px rgba(32,54,100,.07); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 14px; }
+h2 { margin-top: 2rem; }
+a { color: #1d4ed8; }
+.topnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill { display: inline-block; padding: 7px 13px; border: 1px solid #bfd0f5; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 600; }
+.course-link { display: block; padding: 14px 18px; margin: 10px 0; border: 1px solid #dbe4f3; border-radius: 14px; background: #fff; text-decoration: none; }
+.course-link strong { display: block; color: #111827; }
+.course-link span { color: #5b6b82; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; }
+img { max-width: 100%; height: auto; }
+.note { color: #5b6b82; font-size: .92rem; }
+footer { margin-top: 22px; color: #64748b; font-size: .88rem; }
+@media (max-width: 640px) { main { width: min(100% - 20px, 920px); padding-top: 18px; } article { padding: 18px 16px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="topnav"><a class="pill" href="../index.html">課程筆記首頁</a><a class="pill" href="../../src/index.html">回到歷屆試題首頁</a></div>
+<article><h1>How Can Machines Learn?</h1><h1>How Can Machines Learn?</h1>
+<p>透過之前的章節, 我們已經瞭解到了機器學習上的一些 運作原理 以及 限制, 這邊做個 Summary, 從一開始的 Learning Model 出發, 假設我們的 input <strong>x</strong>  來自於一個機率函數產生 (inside 與 outside 皆是), 此時我們有了從 Hoeffding's Inequality 延伸推導的 VC bound, 告訴我們機器學習在某些條件底下, 訓練出來的誤差是會有上限的 (這中間使用了許多 union bound 來求出上限的上限, 所以這個 bound 其實是教為寬鬆的), 然後在上一節將目標函數轉為目標機率分佈來產生 output, 表明 VC bound 在存在 noise 的情況下仍可適用 (當然 noise 是會影響機器學習的誤差), 並說明瞭一些量測錯誤的方式 及 應用。</p>
+<p>接下來我們要進一步去介紹其他類型問題使用的 <strong>機器學習演算法</strong>。</p>
+<div class="note">林軒田《機器學習基石》GitBook 筆記（CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations）。</div><div class="topnav" style="margin-top:18px"><a class="pill" href="Chap2/noise_and_error.html">← 上一頁：Noise and Error</a><a class="pill" href="Chap3/linear_regression.html">下一頁：Linear Regression →</a></div></article>
+</main>
+</body>
+</html>

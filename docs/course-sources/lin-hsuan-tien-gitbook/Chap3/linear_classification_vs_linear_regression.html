@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Classification vs. Linear Regression｜林軒田 機器學習基石</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+article { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 28px 32px; box-shadow: 0 14px 40px rgba(32,54,100,.07); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 14px; }
+h2 { margin-top: 2rem; }
+a { color: #1d4ed8; }
+.topnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill { display: inline-block; padding: 7px 13px; border: 1px solid #bfd0f5; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 600; }
+.course-link { display: block; padding: 14px 18px; margin: 10px 0; border: 1px solid #dbe4f3; border-radius: 14px; background: #fff; text-decoration: none; }
+.course-link strong { display: block; color: #111827; }
+.course-link span { color: #5b6b82; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; }
+img { max-width: 100%; height: auto; }
+.note { color: #5b6b82; font-size: .92rem; }
+footer { margin-top: 22px; color: #64748b; font-size: .88rem; }
+@media (max-width: 640px) { main { width: min(100% - 20px, 920px); padding-top: 18px; } article { padding: 18px 16px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="topnav"><a class="pill" href="../index.html">課程筆記首頁</a><a class="pill" href="../../src/index.html">回到歷屆試題首頁</a></div>
+<article><h1>Linear Classification vs. Linear Regression</h1><h1>Linear Classification vs. Linear Regression</h1>
+<p><img src="lc_compare_lr.jpg" alt="" />
+今天 Linear Classification 的問題, 我們在介紹 PLA 的時候有提到是 NP-hard, 但是今天 y output {-1,+1} 也都是 ∈ $$\mathbb{R}$$, 那我們是否能夠拿解 Linear Regression 的演算法來做 Linear Classification 的問題呢?</p>
+<h2>Yes!</h2>
+<p>從兩者錯誤的衡量方式來觀察 $$\color{blue}{err_{0/1} = \left[ sign(w^\intercal x) \ne y \right]}$$ , $$\color{red}{err_{sqr} = (w^\intercal x) - y)^2}$$
+<img src="error_measure_compare.jpg" alt="" />
+左圖所示, 當今天 y = 1 時, 預測的 y 對於兩種錯誤衡量方式計算出的結果, 右圖則是當 y = -1 的 case, 所以今天不論 y 為何 $$\color{blue}{err_{0/1}} &lt; \color{red}{err_{sqr}}$$ 皆成立, 如下式我們知道之前 VC dimension 特性帶給我們的已知
+$$
+\begin{aligned}
+\color{blue}{\text{classification} E_{out}} &amp;\overset{VC}{\le} \color{blue}{\text{classification}\ E_{in}} + \text{Penalty for Model Complexity}\<br />
+&amp;\le \color{red}{\text{regression}\ E_{in}} + \text{Penalty for Model Complexity}
+\end{aligned}
+$$
+所以我們今天只要能保證紅色的 $$\color{red}{E_{in}}$$ 夠小, 就能保證 classification 的問題 $$E_{out} \approx E_{in}$$, 所以我們最後這邊可以用較寬鬆的 bound 但較為好解的方法。</p>
+<h2>Advanced</h2>
+<p>大部分的時候我們使用 Linear Regression 的演算法來解 Binary Classification 都已經夠好, 但如果想要更好的話, 可以使用 $$w_{LIN}$$ (先做到差不多好) 來作為 PLA/pocket 的 initial value, 可以加速 PLA/pocket 的速度。</p>
+<div class="note">林軒田《機器學習基石》GitBook 筆記（CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations）。</div><div class="topnav" style="margin-top:18px"><a class="pill" href="Chap3/linear_regression.html">← 上一頁：Linear Regression</a><a class="pill" href="Chap3/logistic_regression.html">下一頁：Logistic Regression →</a></div></article>
+</main>
+</body>
+</html>

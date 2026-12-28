@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classification｜林軒田 機器學習基石</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+article { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 28px 32px; box-shadow: 0 14px 40px rgba(32,54,100,.07); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 14px; }
+h2 { margin-top: 2rem; }
+a { color: #1d4ed8; }
+.topnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill { display: inline-block; padding: 7px 13px; border: 1px solid #bfd0f5; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 600; }
+.course-link { display: block; padding: 14px 18px; margin: 10px 0; border: 1px solid #dbe4f3; border-radius: 14px; background: #fff; text-decoration: none; }
+.course-link strong { display: block; color: #111827; }
+.course-link span { color: #5b6b82; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; }
+img { max-width: 100%; height: auto; }
+.note { color: #5b6b82; font-size: .92rem; }
+footer { margin-top: 22px; color: #64748b; font-size: .88rem; }
+@media (max-width: 640px) { main { width: min(100% - 20px, 920px); padding-top: 18px; } article { padding: 18px 16px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="topnav"><a class="pill" href="../index.html">課程筆記首頁</a><a class="pill" href="../../src/index.html">回到歷屆試題首頁</a></div>
+<article><h1>Classification</h1><h1>Classification 機器學習的分類</h1>
+<p>在整個學習的 Model 中針對控制變因的種類區分定義其特性。</p>
+<h2>以提供不同 y<sub>n</sub> 形式區分的學習方式</h2>
+<ul>
+<li>Supervised 監督式, 提供匹配的問題與解答來教學 (其他方式的基礎)</li>
+<li>Unsupervised 分群的問題, 不提供 y<sub>n</sub></li>
+<li>Semi-supervised 數量多無法窮舉時, 部分標記剩餘透過機器學習分類</li>
+<li>Reinforcement 單筆單筆的告知系統反應是 好 或是 不好, 不一定精確知道其輸入對應的輸出為何, 但有輔助判定的資訊</li>
+</ul>
+<h2>以提供資料方式區分的種類</h2>
+<ul>
+<li>Batch 成批的資料訓練</li>
+<li>Online, sequentially 一個一個的逐步改善</li>
+<li>Active, sequentially 機器主動的方式來自動挑出盲點 (應用於標記資料需要高成本)</li>
+</ul>
+<h2>以資料內容區分的種類</h2>
+<ul>
+<li>Concrete Features 具體有關聯性的特徵 (需有 domain knowledge)</li>
+<li>Raw Features 通常需要人或機器建立、抽取出具體的特徵, 以避免原始資料對於問題過於抽象</li>
+<li>Abstract Features 輸入資料完全不具任何意義, 同 raw features 一樣需要建立出特徵</li>
+</ul>
+<div class="note">林軒田《機器學習基石》GitBook 筆記（CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations）。</div><div class="topnav" style="margin-top:18px"><a class="pill" href="Chap1/basic_learning_model.html">← 上一頁：Basic Learning Model</a><a class="pill" href="Chap2/why_can_machine_learn.html">下一頁：Why Can Machine Learn? →</a></div></article>
+</main>
+</body>
+</html>

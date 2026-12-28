@@ -324,9 +324,7 @@ li { margin: 4px 0; }
 /* 03 錯項診斷 */
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  display: block;
   padding: 10px 11px;
   border-radius: 11px;
   border: 1px solid var(--line);
@@ -526,7 +524,6 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -630,7 +627,7 @@ details.more summary {
       <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
       <span class="sec-sub">官方答案 (D) 僅供對照，非推論前提</span>
     </div>
-    <p class="verify-line">來源 8 筆：已對照 2 筆、已查證 4 筆、延伸閱讀 2 筆｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 6 頁</p>
+    <p class="verify-line">來源 9 筆：已對照 3 筆、已查證 4 筆、延伸閱讀 2 筆｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 6 頁</p>
     <div class="code-map">
       <div class="code-map-title">程式碼來源（答案＋選項；點連結開啟官網複製範例程式碼，修改資料與參數後即可執行）</div>
       <div class="code-row"><span class="code-tag ans">正解 D</span><span class="code-concept">訓練最佳化</span><a href="https://pytorch.org/docs/stable/optim.html" target="_blank" rel="noopener">PyTorch：最佳化器與訓練文件</a></div>
@@ -660,6 +657,10 @@ details.more summary {
         <div class="src-item">
           <div class="src-head"><span class="src-claim">陳昭明《開發者傳授 PyTorch 秘笈》第 4 章 4-6 優化器(Optimizer)（書附程式碼 04_14_優化器 對照）</span><span class="status status-other">已對照</span></div>
           <div class="src-urls"><a href="https://github.com/mc6666/PyTorch_Book" target="_blank" rel="noopener">https://github.com/mc6666/PyTorch_Book</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">李宏毅「機器學習 2021 Spring」第 02.2 章 3.1 方法三：Adam = RMSProp + Momentum（最常用的策略）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#9aa3050b-efe2-4420-ae64-95edc7b0b9cd" target="_blank" rel="noopener">https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#9aa3050b-efe2-4420-ae64-95edc7b0b9cd</a></div>
         </div>
         <div class="src-item">
           <div class="src-head"><span class="src-claim">PyTorch：最佳化器與訓練文件</span><span class="status status-ext">延伸閱讀</span></div>

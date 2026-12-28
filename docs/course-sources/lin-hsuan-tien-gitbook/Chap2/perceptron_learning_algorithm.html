@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perceptron Learning Algorithm｜林軒田 機器學習基石</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+article { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 28px 32px; box-shadow: 0 14px 40px rgba(32,54,100,.07); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 14px; }
+h2 { margin-top: 2rem; }
+a { color: #1d4ed8; }
+.topnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill { display: inline-block; padding: 7px 13px; border: 1px solid #bfd0f5; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 600; }
+.course-link { display: block; padding: 14px 18px; margin: 10px 0; border: 1px solid #dbe4f3; border-radius: 14px; background: #fff; text-decoration: none; }
+.course-link strong { display: block; color: #111827; }
+.course-link span { color: #5b6b82; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; }
+img { max-width: 100%; height: auto; }
+.note { color: #5b6b82; font-size: .92rem; }
+footer { margin-top: 22px; color: #64748b; font-size: .88rem; }
+@media (max-width: 640px) { main { width: min(100% - 20px, 920px); padding-top: 18px; } article { padding: 18px 16px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="topnav"><a class="pill" href="../index.html">課程筆記首頁</a><a class="pill" href="../../src/index.html">回到歷屆試題首頁</a></div>
+<article><h1>Perceptron Learning Algorithm</h1><h1>Perceptron Learning Algorithm</h1>
+<p>在開始用數學工具幫助我們理解為何可以學習前, 這裡先介紹一種簡單的機器學習演算法, 並在後續透過這個例子來加入數學工具分析 Machine Learning 的限制。</p>
+<p>首先介紹一組 Hypothesis Set 的定義方式稱作 <strong>Perceptron</strong> 來求一個是非題的解, 數學上的符號如下</p>
+<p>(令 <strong>x</strong> 為 d 維度的 input, <strong>w</strong> 為 d 維度的權重值)</p>
+<p><strong>H</strong>ypothesis Set = {<strong>w</strong><sub>1</sub>, <strong>w</strong><sub>2</sub>, ... <strong>w</strong><sub>∞</sub>}</p>
+<p>Σ <sub>(i=1~d)</sub> w<sub>i</sub>x<sub>i</sub> (再定義出一個 threshold 來二分這是非題的結果, y = {+1 , -1})</p>
+<p>h(x) = sign ( Σ <sub>(i=1~d)</sub> w<sub>i</sub>x<sub>i</sub> - threshold )</p>
+<p>令 w<sub>0</sub> 為 -threshold、x<sub>0</sub> 為 1, 則化簡如下</p>
+<p>h(x) = sign ( Σ <sub>(i=0~d)</sub> w<sub>i</sub>x<sub>i</sub> ) = sign (<strong>w</strong><sup>T</sup><strong>x</strong>)</p>
+<blockquote>
+<p>相當於取 w 與 x 兩個 d+1 維, 向量內積的正負值。</p>
+</blockquote>
+<p>目標是從 <strong>H</strong>ypothesis Set 中挑選出最接近 f 的 g, 而這最接近的定義為在已經看過的資料中可以產出愈相同的 output , 但實際上整個 H 是一個無限大的集合, 所以 <strong>PLA</strong> (Perceptron Learning Algorithm) 的想法是嘗試先從中挑選出第一個 g<sub>0</sub> (或稱 <strong>w</strong><sub>0</sub>), 並不斷的在錯誤中修正。</p>
+<h2>演算法</h2>
+<ul>
+<li>Step1. If, sign (<strong>w</strong><sup>T</sup><strong>x</strong><sub>n(t)</sub>) ≠ y<sub>n(t)</sub></li>
+</ul>
+<blockquote>
+<p>hypothesis 計算的結果與資料中的不符, y<sub>n(t)</sub> = {+1,-1}</p>
+</blockquote>
+<ul>
+<li>Step2. Let, <strong>w</strong><sub>t+1</sub> = <strong>w</strong><sub>t</sub> + y<sub>n(t)</sub> <strong>x</strong><sub>n(t)</sub></li>
+</ul>
+<blockquote>
+<p>如果預期結果是正時, 因內積的兩個向量夾角過大才會是負, 所以修正方式是要往 <strong>x</strong> 方向靠近, 反之則要遠離 <strong>x</strong></p>
+</blockquote>
+<ul>
+<li>Step3. Until no more mistakes.</li>
+</ul>
+<p><img src="2DPLA.jpg" width="237" height="218"/></p>
+<p>(以二維(2D)的 input 為例做想像)</p>
+<blockquote>
+<p>sign (<strong>w</strong><sup>T</sup><strong>x</strong>) 中, <strong>w</strong><sup>T</sup><strong>x</strong> = 0 在二維中是一條法相量為 <strong>w</strong> 的直線二分其結果 y, 在高維度時劃分結果 y 的則是法相量 <strong>w</strong> 的高維平面。</p>
+</blockquote>
+<h2>是否會終止 ?</h2>
+<h4>Linear Separability 線性可分</h4>
+<p>PLA 會終止的條件在於可以找到一個 <strong>w</strong>, 使得所有 sign (<strong>w</strong><sup>T</sup><strong>x</strong><sub>n(t)</sub>) = y<sub>n(t)</sub>, 所以最根本的條件, 在於存在需一條分割線/平面可以將所有 input <strong>x</strong> 根據 ouput y 劃分開來, 此特性稱作線性可分。</p>
+<p>同時 y<sub>n(t)</sub> <strong>w</strong><sub>f</sub><sup>T</sup><strong>x</strong><sub>n(t)</sub> (所有 input 包含發生錯誤的點) ≥ min( y<sub>n</sub> <strong>w</strong><sub>f</sub><sup>T</sup><strong>x</strong><sub>n</sub> ) &gt; 0</p>
+<h4>PLA 在線性可分的情況下, 每次的修正是否有朝更好的方向前進</h4>
+<p><strong>w</strong><sub>f</sub><sup>T</sup> <strong>w</strong><sub>t+1</sub> = <strong>w</strong><sub>f</sub><sup>T</sup> (<strong>w</strong><sub>t</sub> + y<sub>n(t)</sub> <strong>x</strong><sub>n(t)</sub>) &gt;= <strong>w</strong><sub>f</sub><sup>T</sup> <strong>w</strong><sub>t</sub> + min( y<sub>n</sub> <strong>w</strong><sub>f</sub><sup>T</sup><strong>x</strong><sub>n</sub> ) &gt; <strong>w</strong><sub>f</sub><sup>T</sup> <strong>w</strong><sub>t</sub></p>
+<blockquote>
+<p>上式僅證明瞭一半, 因為內積愈大有可能是因為 <strong>角度愈靠近</strong>, 卻也有可能是因為 <strong>向量長度</strong> 所造成</p>
+</blockquote>
+<p>$$
+\begin{equation}
+\begin{split}
+w_f^Tw_T &amp;\geq w_f^Tw_{T-1} + min\ {y_nw_f^Tx_n} \<br />
+&amp;\geq ... \<br />
+&amp;\geq w_f^Tw_0 + T\cdot min\ {y_nw_f^Tx_n} = T\cdot min\ {y_nw_f^Tx_n}
+\end{split}
+\end{equation}
+$$
+透過前式, 我們可以一路推導做了 T 次修正後如上的結果</p>
+<p>$$
+\begin{equation}
+\begin{split}
+||w_{t+1}||^2 &amp;=    ||w_t + y_{n(t)}x_{n(t)}||^2 \<br />
+&amp;=    ||w_t||^2 + 2y_{n(t)}w_t^Tx_{n(t)} + ||y_{n(t)}x_{n(t)}||^2\<br />
+&amp;\leq ||w_t||^2 + 0 + ||y_{n(t)}x_{n(t)}||^2 \<br />
+&amp;\leq ||w_t||^2 + max\ {||x_n||^2}
+\end{split}
+\end{equation}
+$$
+因為我們僅在錯誤的時候做修正, 所以中間項的乘積會 &lt; 0, 上式就是我們得到的向量長度 Upper bound</p>
+<p>$$
+\begin{equation}
+\begin{split}
+||w_T||^2 &amp;\leq ||w_{T-1}||^2 + max\ {||x_n||^2} \<br />
+&amp;\leq ... \<br />
+&amp;\leq ||w_0||^2 + T\cdot max\ {||x_n||^2} = T\cdot max\ {||x_n||^2}
+\end{split}
+\end{equation}
+$$
+接著一樣透過前式, 我們可以一路推導做了 T 次修正後如上的結果</p>
+<p>$$
+\begin{equation}<br />
+\begin{split}<br />
+cosθ &amp;\geq \frac{w_f^Tw_T}{||w_f||||w_T||} &amp;\geq \frac{T\cdot min\ y_nw_f^Tx_n}{||w_f||||w_T||} \ &amp;\geq \frac{T\cdot min\ y_nw_f^Tx_n}{||w_f||\cdot \sqrt{T}\cdot max\ {||x_n||^2}}  = \frac {\sqrt{T}\rho}{R}<br />
+\end{split}<br />
+\end{equation}
+$$</p>
+<blockquote>
+<p>最後可以求出 cos θ 經過 T 次迭代後的開根號成正比的收斂式子 (ρ 與 R 皆是我們導出的常數), 因此我們可知當今天的資料是 Linear Separability 時, PLA 確實可修正 <strong>W</strong><sub>t</sub> 使其更加靠近 <strong>W</strong><sub>f</sub> 並中止。</p>
+</blockquote>
+<p>得到以上的結果後, 對於 PLA 還是存在一些疑問, 包括瞭如何知道資料是線性可分 (<strong>W</strong><sub>f</sub> 存在), 如果這是已知那實際上我們也就不需要做 PLA, 所以這部分通常是未知, 另一個問題是怎麼知道要做多久才會結束?</p>
+<h2>Pocket Algorithm</h2>
+<p>基於有效的挑選出完美的 g 其實是一個 NP-Hard 的問題, 所以這邊舉了另一個簡單的改進演算法, 演算法的精神是建立在 PLA 不停地挑選犯錯更少的 <strong>W</strong><sub>t+1</sub> 出來, 直到夠多的迭代後以最終的結果為回傳值, 相較於 PLA 除了比對當前資料是否造成錯誤結果之外, Pocket Algorithm 要去計算所有資料的結果, 所以當今天資料是線性可分時, Pocket Algorithm 會比 PLA 慢, 但好處是能確保有終止條件 即便 <strong>線性不可分</strong>。</p>
+<div class="note">林軒田《機器學習基石》GitBook 筆記（CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations）。</div><div class="topnav" style="margin-top:18px"><a class="pill" href="Chap2/why_can_machine_learn.html">← 上一頁：Why Can Machine Learn?</a><a class="pill" href="Chap2/is_learning_feasible.html">下一頁：Is Learning Feasible? →</a></div></article>
+</main>
+</body>
+</html>

@@ -324,9 +324,7 @@ li { margin: 4px 0; }
 /* 03 錯項診斷 */
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  display: block;
   padding: 10px 11px;
   border-radius: 11px;
   border: 1px solid var(--line);
@@ -526,7 +524,6 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -632,7 +629,7 @@ details.more summary {
       <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
       <span class="sec-sub">官方答案 (A) 僅供對照，非推論前提</span>
     </div>
-    <p class="verify-line">來源 8 筆：一致 4 筆、已對照 2 筆、延伸閱讀 2 筆｜查核日期 2026-11-26｜題目來源：考卷 PDF 第 6–7 頁</p>
+    <p class="verify-line">來源 9 筆：一致 4 筆、已對照 3 筆、延伸閱讀 2 筆｜查核日期 2026-11-26｜題目來源：考卷 PDF 第 6–7 頁</p>
     <div class="code-map">
       <div class="code-map-title">程式碼來源（答案＋選項；點連結開啟官網複製範例程式碼，修改資料與參數後即可執行）</div>
       <div class="code-row"><span class="code-tag ans">正解 A</span><span class="code-concept">微調</span><a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener">Hugging Face PEFT：參數高效微調</a></div>
@@ -663,6 +660,10 @@ details.more summary {
         <div class="src-item">
           <div class="src-head"><span class="src-claim">陳昭明《開發者傳授 PyTorch 秘笈》第 15 章 15-1 強化學習的基礎（ε-greedy 探索與利用；書附程式碼 RL_15_17_SARSA、RL_15_18_Q_learning 對照）</span><span class="status status-other">已對照</span></div>
           <div class="src-urls"><a href="https://github.com/mc6666/PyTorch_Book" target="_blank" rel="noopener">https://github.com/mc6666/PyTorch_Book</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">李宏毅「機器學習 2021 Spring」第 12 章 2.4.2 Exploration（增加隨機性探索其他 action）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#3ba7f1fa-3402-4e7c-959c-3f2e5c9ce920" target="_blank" rel="noopener">https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#3ba7f1fa-3402-4e7c-959c-3f2e5c9ce920</a></div>
         </div>
         <div class="src-item">
           <div class="src-head"><span class="src-claim">scikit-learn：過擬合／欠擬合與偏差變異示例</span><span class="status status-ext">延伸閱讀</span></div>

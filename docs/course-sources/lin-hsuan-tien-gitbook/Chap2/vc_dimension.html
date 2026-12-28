@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Dimension｜林軒田 機器學習基石</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 64px; }
+article { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 28px 32px; box-shadow: 0 14px 40px rgba(32,54,100,.07); }
+h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 14px; }
+h2 { margin-top: 2rem; }
+a { color: #1d4ed8; }
+.topnav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.pill { display: inline-block; padding: 7px 13px; border: 1px solid #bfd0f5; border-radius: 999px; background: #fff; text-decoration: none; font-weight: 600; }
+.course-link { display: block; padding: 14px 18px; margin: 10px 0; border: 1px solid #dbe4f3; border-radius: 14px; background: #fff; text-decoration: none; }
+.course-link strong { display: block; color: #111827; }
+.course-link span { color: #5b6b82; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dde4ef; padding: 8px 10px; text-align: left; }
+img { max-width: 100%; height: auto; }
+.note { color: #5b6b82; font-size: .92rem; }
+footer { margin-top: 22px; color: #64748b; font-size: .88rem; }
+@media (max-width: 640px) { main { width: min(100% - 20px, 920px); padding-top: 18px; } article { padding: 18px 16px; } h1 { font-size: 1.55rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="topnav"><a class="pill" href="../index.html">課程筆記首頁</a><a class="pill" href="../../src/index.html">回到歷屆試題首頁</a></div>
+<article><h1>VC Dimension</h1><h1>VC Dimension</h1>
+<p>VC Dimension ($$V_{dc}$$) = 'minimum K' -1</p>
+<p><img src="dc_dimension.jpg" alt="" />
+$$
+\begin{aligned}
+\m_{\mathcal{H}}(N)\leq \sum_{i=0}^{d_{vc}}\binom {N}{i}\leq N^{d_{vc}} \<br />
+\textit{( for }N\geq 2, d_{vc}\geq 2\textit{ )}
+\end{aligned}
+$$
+透過上圖可以簡化我們的式子
+$$
+\begin{aligned}
+&amp;;;;,\mathbb{P}[|E_{in}(g) - E_{out}(g)\gt \epsilon|] \<br />
+&amp;\leq \mathbb{P}[BAD]\<br />
+&amp;= \mathbb{P}[\exists h \in \mathcal{H}\text{ s.t. } |E_{in}(h)-E_{out}(h)|\gt \epsilon] \<br />
+&amp;\leq 4m_{\mathcal{H}}(2N)exp(-\frac{1}{8}\epsilon^2N) \<br />
+&amp;\leq 4(2N)^{d_{vc}}exp(-\frac{1}{8}\epsilon^2N) \<br />
+&amp;\textit{( if }d_{vc}\textit{ is finite = k is exists)}
+\end{aligned}
+$$</p>
+<h2>機器學習的條件</h2>
+<ul>
+<li>Good Hypothesis Set (有 Break Point)</li>
+<li>Good Data (N 夠大)</li>
+<li>Good Algorithm (可以挑到夠小 $$E_{in}$$ 的 Hypothesis)</li>
+<li>Good Luck</li>
+</ul>
+<h2>VC Dimension for d-D Perceptron</h2>
+<ul>
+<li>1-D perceptron: $$d{vc} = 2$$</li>
+<li>2-D perceptron: $$d{vc} = 3$$</li>
+<li>d-D perceptron: $$d{vc} =^? d + 1$$</li>
+</ul>
+<h3>Proof</h3>
+<h5>Step 1. 證明 $$d_{vc} \ge d+1$$</h5>
+<blockquote>
+<p>證明的方式就是要證明當 <strong>x</strong> 為 d 維度時, d + 1 個 output 可以被 shattered</p>
+</blockquote>
+<p>設計一個特殊矩陣, 表示將 d+1 個 input 組成一個 <strong>X</strong> 矩陣 (<strong>X</strong> 反矩陣存在 <strong>invertible</strong>)
+$$
+X =
+\left[
+\begin{matrix}</p>
+<ul>
+<li>x_1^T - \</li>
+<li>x_2^T - \</li>
+<li>x_3^T - \
+: \</li>
+<li><h1>x_{d+1}^T -
+\end{matrix}
+\right]</h1>
+\left[
+\begin{matrix}
+1&amp;0&amp;0&amp;...&amp;0 \
+1&amp;1&amp;0&amp;...&amp;0 \
+1&amp;0&amp;1&amp;...&amp;0 \
+&amp;&amp;:&amp;&amp; \
+1&amp;0&amp;0&amp;...&amp;1 \
+\end{matrix}
+\right]
+$$
+根據定義</li>
+</ul>
+<p>For any <strong>y</strong>, sign (<strong>Xw</strong>) = <strong>y</strong>, 那我們試著找一個 <strong>w</strong> 使得 <strong>Xw</strong> = <strong>y</strong> (假設存在這麼剛好的 <strong>X</strong>)</p>
+<p>由前提知設計出的<strong>X</strong> 反矩陣存在, 所以 <strong>w</strong> = <strong>X<sup>-1</sup>y</strong> 也會存在, 得證存在某個 hypothesis <strong>w</strong> 使得任意 <strong>y</strong> 都可以被產生出來 (Shattered)。</p>
+<h5>Step 2. 證明 $$d_{vc} \le d+1$$</h5>
+<blockquote>
+<p>證明的方式就是要證明當 <strong>x</strong> 為 d 維度時, d + 2 個以上的 output 都不能被 shattered</p>
+</blockquote>
+<p>將之前設計的矩陣加入第 d+2 筆的 input
+$$
+X =
+\left[
+\begin{matrix}</p>
+<ul>
+<li>x_1^T - \</li>
+<li>x_2^T - \</li>
+<li>x_3^T - \
+: \</li>
+<li>x_{d+1}^T - \</li>
+<li>x_{d+2}^T -
+\end{matrix}
+\right]
+$$
+則 因為線性相依的關係 (d+1 維, 且 前 d+1 筆資料是線性獨立, 第 d+2 筆肯定能由前 d+1 筆向量組合而成)</li>
+</ul>
+<p>$$x_{d+2} = a_1x_1 + a_2x_2 + ... + a_{d+1}x_{d+1}$$</p>
+<p>假設 d+2 種 output 都能被 shattered 的話, 那麼 d+1 種的 output 也要能被 shattered, 所以此時我們假設存在 <strong>w</strong> 可以使得 $$sign(a_n) = sign(w^Tx_n)$$, 因為與係數同向也僅是其中一種 output y (Shatter 理應要存在)</p>
+<p>$$w^Tx_{d+2} = a_1w^Tx_1 + a_2w^Tx_2 + ... + a_{d+1}w^Tx_{d+1} \gt 0$$ (恆成立)</p>
+<p>所以至少有一種是無法被產生出來的 output, 那就是以上的 case 搭配上 $$y_{d+2}$$ &lt; 0 (反證法得證)。</p>
+<h3>Degrees of Freedom (自由度)</h3>
+<p><img src="degrees_freedom.jpg" alt="" />
+VC dimension 代表的意思是 Hypothesis Set 裡的自由度, 雖然上面這些可控制的旋鈕 (假設是類比) 有無限多種組合, 但 $$D_{vc}$$ 是著眼真正有效的 (Effective Number of Lines) 種類有多少 (意涵對相同 input 可產生出不同結果)。</p>
+<h3>複雜度評估</h3>
+<p>$$
+\begin{aligned}
+\mathbb{P}[BAD] &amp;= \mathbb{P}[\exists h \in \mathcal{H}\text{ s.t. } |E_{in}(h)-E_{out}(h)|\gt \epsilon] \<br />
+&amp;\leq 4(2N)^{d_{vc}}exp(-\frac{1}{8}\epsilon^2N)
+\end{aligned}
+$$將右式定義為 $$\delta$$, 移項可得 $$\epsilon = \sqrt{\frac{8}{N}ln(\frac{4(2N)^{d_{vc}}}{\delta})}$$</p>
+<p>$$E_{in}(g)-\sqrt{\frac{8}{N}ln(\frac{4(2N)^{d_{vc}}}{\delta})} \leq E_{out}(g) \leq E_{in}(g)+\sqrt{\frac{8}{N}ln(\frac{4(2N)^{d_{vc}}}{\delta})}$$</p>
+<p>重新定義 $$\Omega (N,\mathcal{H},\delta) = 上式的\ \sqrt{...}\ 項$$, 稱作 Penalty for Model Complexity (Model 是指 hypothesis, 而這個 penalty 就是指在我們要有多強的 Hypothesis Set 時, 所需付出的代價)</p>
+<blockquote>
+<p>筆者按：筆者的理解, 是說今天這個不等式觀察的角度如果將重心放中, 目標希望 $$\delta$$ 發生壞事情的機率降低到某個門檻, 此時 Learning Model 的 $$E_{in}$$ 與 $$E_{out}$$ 的距離關係。(只是將不等式鎖定的變量代換而已)</p>
+</blockquote>
+<p><img src="model_complexity_curve.png" alt="" /></p>
+<ul>
+<li>$$d_{vc} \uparrow: E_{in} \downarrow but\ \Omega\uparrow$$</li>
+<li>$$d_{vc} \downarrow: E_{in} \uparrow but\ \Omega\downarrow$$</li>
+<li>best $$d^*_{vc} in the middle$$</li>
+</ul>
+<p>透過上式可以瞭解, 並非一昧地追求 VC dimesion 愈大愈好, 而另一個使用 VC bound 的方式, 是用來侷限資料量 稱 Sample Complexity, 當今天目標鎖定了 $$\epsilon, \delta, d_{vc}$$ 我們究竟需要多少的 input 才能達到符合 $$\lt \delta$$ 的目標。</p>
+<blockquote>
+<p>$$\epsilon = 0.1$$, $$\delta = 0.1, $$ $$d_{vc} = 3$$, 迭代不同的 $$d_{vc}$$ 所求出的關係式 $$N\approx 10,000d_{vc}$$</p>
+<p>但是通常 $$N\approx 10d_{vc}$$ 實務上已足夠。(也隱含著 VC Bound 實際上是相當寬鬆不精準的上限)</p>
+</blockquote>
+<h2>Summary</h2>
+<p>目前透過數學工具的推導, 我們瞭解到了兩件事情</p>
+<h4>第一件事</h4>
+<p>Linearly Separable <strong>D</strong>ata</p>
+<p>$$\downarrow$$</p>
+<p>PLA can converge (推導出 $$cos\theta$$ 與 迭代次數 $$\sqrt{T}$$ 成正比)</p>
+<p>$$\downarrow$$ if T enough large</p>
+<p>$$E_{in}(g) = 0$$</p>
+<h4>第二件事</h4>
+<p>with <strong>x</strong><sub>n</sub> ~ P and y<sub>n</sub> = f (<strong>x</strong><sub>n</sub>)</p>
+<p>$$\downarrow$$</p>
+<p>$$\mathbb{P}[|E_{in}(g) - E_{out}(g)\gt \epsilon|] \le ...$$ by $$d_{vc}$$ is finite (此章節推廣至 d-D perceptron 也成立)</p>
+<p>$$\downarrow$$  if N enough large</p>
+<p>$$E_{in}(g) \approx E_{out}(g)$$</p>
+<h4>綜合以上兩件事</h4>
+<p>$$E_{out}(g) \approx 0$$</p>
+<h2>Homework 補充</h2>
+<p><a href="http://beader.me/mlnotebook/section2/vc-dimension-three.html">證明參考</a></p>
+<p>$$d_{vc}(\cup_{k=1}^{K}\mathcal{H}<em>k) = d</em>{vc}(\mathcal{H}<em>1)+d</em>{vc}(\mathcal{H}_2)+ K - 1$$</p>
+<div class="note">林軒田《機器學習基石》GitBook 筆記（CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations）。</div><div class="topnav" style="margin-top:18px"><a class="pill" href="Chap2/vapnik-chervonenkis_vc_bound.html">← 上一頁：Vapnik-Chervonenkis (VC) bound</a><a class="pill" href="Chap2/noise_and_error.html">下一頁：Noise and Error →</a></div></article>
+</main>
+</body>
+</html>

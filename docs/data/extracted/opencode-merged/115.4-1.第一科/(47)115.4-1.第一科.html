@@ -324,9 +324,7 @@ li { margin: 4px 0; }
 /* 03 錯項診斷 */
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  display: block;
   padding: 10px 11px;
   border-radius: 11px;
   border: 1px solid var(--line);
@@ -526,7 +524,6 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -631,7 +628,7 @@ details.more summary {
       <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
       <span class="sec-sub">官方答案 (D) 僅供對照，非推論前提</span>
     </div>
-    <p class="verify-line">來源 5 筆：一致 3 筆、已對照 1 筆、延伸閱讀 1 筆｜查核日期 2026-11-26｜題目來源：考卷 PDF 第 11 頁</p>
+    <p class="verify-line">來源 6 筆：一致 3 筆、已對照 2 筆、延伸閱讀 1 筆｜查核日期 2026-11-26｜題目來源：考卷 PDF 第 11 頁</p>
     <div class="code-map">
       <div class="code-map-title">程式碼來源（答案＋選項；點連結開啟官網複製範例程式碼，修改資料與參數後即可執行）</div>
       <div class="code-row"><span class="code-tag ans">正解 D</span><span class="code-concept">資料結構</span><a href="https://pandas.pydata.org/docs/user_guide/dsintro.html" target="_blank" rel="noopener">pandas：資料結構入門</a></div>
@@ -653,6 +650,10 @@ details.more summary {
         <div class="src-item">
           <div class="src-head"><span class="src-claim">陳昭明《Scikit-learn 詳解與企業應用》第 1 章 入門（書附程式碼對照）</span><span class="status status-other">已對照</span></div>
           <div class="src-urls"><a href="https://github.com/mc6666/Scikit_learn_Book" target="_blank" rel="noopener">https://github.com/mc6666/Scikit_learn_Book</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">李宏毅「機器學習 2021 Spring」第 01 章 1.3 Structured Learning（機器產生有結構的輸出）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#0f632c10-367f-4c04-88fd-5026ccc990cb" target="_blank" rel="noopener">https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#0f632c10-367f-4c04-88fd-5026ccc990cb</a></div>
         </div>
         <div class="src-item">
           <div class="src-head"><span class="src-claim">pandas：資料結構入門</span><span class="status status-ext">延伸閱讀</span></div>

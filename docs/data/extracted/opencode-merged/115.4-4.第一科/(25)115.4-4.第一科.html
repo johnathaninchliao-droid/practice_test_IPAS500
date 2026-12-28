@@ -324,9 +324,7 @@ li { margin: 4px 0; }
 /* 03 錯項診斷 */
 .diag-list { display: grid; gap: 8px; }
 .diag-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  display: block;
   padding: 10px 11px;
   border-radius: 11px;
   border: 1px solid var(--line);
@@ -526,7 +524,6 @@ details.more summary {
   .top h1 { font-size: 1.1rem; }
   .view-grid { grid-template-columns: 1fr; }
   .choice { padding: 9px 10px; }
-  .diag-item { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .practice-count { margin-left: 0; }
 }
 @media print {
@@ -631,7 +628,7 @@ details.more summary {
       <span class="step-no">05</span><span class="sec-name">公開來源查核</span>
       <span class="sec-sub">官方答案 (D) 僅供對照，非推論前提</span>
     </div>
-    <p class="verify-line">來源 6 筆：已對照 2 筆、已查證 4 筆｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 7 頁</p>
+    <p class="verify-line">來源 8 筆：已對照 4 筆、已查證 4 筆｜查核日期 2026-12-04｜題目來源：考卷 PDF 第 7 頁</p>
     <div class="code-map">
       <div class="code-map-title">程式碼來源（答案＋選項；點連結開啟官網複製範例程式碼，修改資料與參數後即可執行）</div>
       <div class="code-row"><span class="code-tag ans">正解 D</span><span class="code-concept">強化學習</span><a href="https://gymnasium.farama.org/" target="_blank" rel="noopener">Gymnasium：強化學習環境文件</a></div>
@@ -661,6 +658,14 @@ details.more summary {
         <div class="src-item">
           <div class="src-head"><span class="src-claim">陳昭明《開發者傳授 PyTorch 秘笈》第 15 章 15-1 強化學習的基礎（書附程式碼 RL_15_03_simple_game_with_state_value 對照）</span><span class="status status-other">已對照</span></div>
           <div class="src-urls"><a href="https://github.com/mc6666/PyTorch_Book" target="_blank" rel="noopener">https://github.com/mc6666/PyTorch_Book</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/lin-hsuan-tien-foundations/03-Types-of-Learning.pdf" target="_blank" rel="noopener">https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/lin-hsuan-tien-foundations/03-Types-of-Learning.pdf</a></div>
+        </div>
+        <div class="src-item">
+          <div class="src-head"><span class="src-claim">李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）</span><span class="status status-other">已對照</span></div>
+          <div class="src-urls"><a href="https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b" target="_blank" rel="noopener">https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b</a></div>
         </div>
     </div>
     <details class="more">
