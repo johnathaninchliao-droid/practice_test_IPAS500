@@ -352,7 +352,7 @@
           <span class="badge badge-orange">變形題通關</span>
           <h2>換個情境再選一次（答對才算完成）</h2>
         </div>
-        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊希望落實「批次」的正確原則。下列哪一項實務作法最符合要求？</strong></p>
+        <p style="font-size:16.5px; color:#fef3c7; margin:0 0 12px;"><strong>【變形實戰｜智慧醫療院所情境】某智慧醫療院所正在建置「病患檢驗與影像輔助判讀系統」，團隊要辨認不符合原則的作法，落實「批次」的正確原則。下列哪一項實務作法最不符合要求（不屬於／不正確）？</strong></p>
         <div class="opts-grid" id="ag-var-grid">
           <button type="button" class="var-opt-btn" data-vopt="A">
           <span class="opt-key">(A)</span>
@@ -360,7 +360,7 @@
         </button>
 <button type="button" class="var-opt-btn" data-vopt="B">
           <span class="opt-key">(B)</span>
-          <span class="opt-text">在病患檢驗與影像輔助判讀系統導入「批次」原則：如何確保訓練語料的涵蓋性與標註品質，以避免模型偏差影響輸出</span>
+          <span class="opt-text">在病患檢驗與影像輔助判讀系統不符合原則的一項：如何確保訓練語料的涵蓋性與標註品質，以避免模型偏差影響輸出</span>
         </button>
 <button type="button" class="var-opt-btn" data-vopt="C">
           <span class="opt-key">(C)</span>
@@ -401,7 +401,7 @@
 
   <script>
     (function() {
-      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「當批次規模增大時，如何降低推論延遲並」，但請注意：批次增大如何降延遲保即時→批次推論挑戰。", "C": "你會選 (C) 通常是看到「在推論過程中，有效管理與分配龐大的輸」，但請注意：管理龐大輸入資料避免資源壅塞→批次推論挑戰。", "D": "你會選 (D) 通常是看到「在叢集環境中精確安排推論任務」，但請注意：叢集精確排程提升 GPU/TPU 利用率→批次推論挑戰。"}, "correct_why": "訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。", "correct_keywords": ["批次", "延遲", "資料量", "GPU/TPU"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法對應原題的干擾方向：批次增大如何降延遲保即時→批次推論挑戰。，在智慧醫療院所新情境中同樣不適用！", "C": "這個作法對應原題的干擾方向：管理龐大輸入資料避免資源壅塞→批次推論挑戰。，在智慧醫療院所新情境中同樣不適用！", "D": "這個作法對應原題的干擾方向：叢集精確排程提升 GPU/TPU 利用率→批次推論挑戰。，在智慧醫療院所新情境中同樣不適用！"}, "variant_correct_why": "在智慧醫療院所的新情境中，選 (B) 才能真正落實「批次」：訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "批次 ↔ 延遲"}, {"name": "正解結論", "expr": "(A) 如何確保訓練語料的涵蓋性與標註品質，以避免模型偏差影響輸出"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某雲端服務公司計畫將大型語言模型部署於線上系統，並以批次推論（Batch Inference）方式處理每日上百萬筆用戶請求", "note": "關鍵線索：批次 / 延遲 / 資料量 / GPU/TPU"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。"}], "threshold_sim": true}};
+      var data = {"correct": "A", "diagnostics": {"B": "你會選 (B) 通常是看到「當批次規模增大時，如何降低推論延遲並」，但請注意：批次增大如何降延遲保即時→批次推論挑戰。", "C": "你會選 (C) 通常是看到「在推論過程中，有效管理與分配龐大的輸」，但請注意：管理龐大輸入資料避免資源壅塞→批次推論挑戰。", "D": "你會選 (D) 通常是看到「在叢集環境中精確安排推論任務」，但請注意：叢集精確排程提升 GPU/TPU 利用率→批次推論挑戰。"}, "correct_why": "訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。", "correct_keywords": ["批次", "延遲", "資料量", "GPU/TPU"], "variant_correct": "B", "variant_diagnostics": {"A": "這個作法本身符合原則，但變形題問的是最不符合／不屬於的那一項，所以不能選它。原題診斷：批次增大如何降延遲保即時→批次推論挑戰。", "C": "這個作法本身符合原則，但變形題問的是最不符合／不屬於的那一項，所以不能選它。原題診斷：管理龐大輸入資料避免資源壅塞→批次推論挑戰。", "D": "這個作法本身符合原則，但變形題問的是最不符合／不屬於的那一項，所以不能選它。原題診斷：叢集精確排程提升 GPU/TPU 利用率→批次推論挑戰。"}, "variant_correct_why": "變形題問的是最不符合／不屬於的那一項，選 (B) 才對：訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。。", "q_type": "calc_steps", "module": {"title": "公式推演＋門檻即時人數變化模擬", "formulas": [{"name": "核心指標判準", "expr": "批次 ↔ 延遲"}, {"name": "正解結論", "expr": "(A) 如何確保訓練語料的涵蓋性與標註品質，以避免模型偏差影響輸出"}], "steps": [{"title": "抓出題幹條件與目標", "math": "某雲端服務公司計畫將大型語言模型部署於線上系統，並以批次推論（Batch Inference）方式處理每日上百萬筆用戶請求", "note": "關鍵線索：批次 / 延遲 / 資料量 / GPU/TPU"}, {"title": "排除反向或無關選項", "math": "刪除 (B)、(C)、(D)", "note": "訓練語料涵蓋性/標註品質是訓練階段問題，不是批次推論階段主要難題；官方答案 A。"}], "threshold_sim": true}};
       var unlocked = document.getElementById("ag-unlocked");
       var lockHint = document.getElementById("ag-lock-hint");
       var diagBox = document.getElementById("ag-diag-box");
