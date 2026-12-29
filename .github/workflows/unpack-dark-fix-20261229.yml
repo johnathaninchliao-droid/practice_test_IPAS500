@@ -1,0 +1,26 @@
+name: unpack-dark-fix-20261229
+on:
+  push:
+    branches: [pudding/dark-fix-20261229]
+    paths: ['dark-fix-20261229.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pudding/dark-fix-20261229
+      - name: Unpack overlay
+        run: |
+          test -f dark-fix-20261229.zip
+          unzip -o dark-fix-20261229.zip
+          rm -f dark-fix-20261229.zip .github/workflows/unpack-dark-fix-20261229.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "暗色系修正28張: 115.4-4第一科14題補齊 + 115.4-1第二科37-50版面重做 (WebP q90)"
+          git push
