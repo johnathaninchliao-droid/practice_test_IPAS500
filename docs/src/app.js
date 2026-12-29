@@ -670,7 +670,7 @@ function addGeminiDesktopExplanations(question) {
       (images.length === 1
         ? "Gemini Notebook圖解"
         : `Gemini Notebook圖解 ${index + 1}`) +
-      (isSupportPart ? "（支援部分）" : "");
+      (isSupportPart ? "（布丁支援圖解）" : "");
     const preview = document.createElement("img");
     preview.src = new URL(
       `../${image.path
