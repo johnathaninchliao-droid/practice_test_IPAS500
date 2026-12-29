@@ -659,10 +659,14 @@ function addGeminiDesktopExplanations(question) {
       ? "gemini-desktop-explanation has-mobile-version"
       : "gemini-desktop-explanation";
     const summary = document.createElement("summary");
+    const isSupportPart =
+      /^\((01|02|03|04|05|06|07|08|10|12|13|14|15|18)\)115\.4-4\.第一科\.webp$/.test(image.label) ||
+      /^\((37|38|39|40|41|42|43|44|45|46|47|48|49|50)\)115\.4-1\.第二科\.webp$/.test(image.label);
     summary.textContent =
-      images.length === 1
+      (images.length === 1
         ? "Gemini Notebook圖解"
-        : `Gemini Notebook圖解 ${index + 1}`;
+        : `Gemini Notebook圖解 ${index + 1}`) +
+      (isSupportPart ? "（支援部分）" : "");
     const preview = document.createElement("img");
     preview.src = new URL(
       `../${image.path
