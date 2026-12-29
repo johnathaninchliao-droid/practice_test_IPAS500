@@ -205,6 +205,48 @@ LIN_COURSE_FILES = {
            LIN_MOOC_BASE + '210_handout.pdf'),
     'T13': ('林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）',
            LIN_MOOC_BASE + '213_handout.pdf'),
+    'F01': ('林軒田《機器學習基石》第 01 講 The Learning Problem（學習問題的組成）',
+           LIN_MOOC_BASE + '01_handout.pdf'),
+    'F02': ('林軒田《機器學習基石》第 02 講 Learning to Answer Yes/No（感知機 PLA）',
+           LIN_MOOC_BASE + '02_handout.pdf'),
+    'F04': ('林軒田《機器學習基石》第 04 講 Feasibility of Learning（學習可行性）',
+           LIN_MOOC_BASE + '04_handout.pdf'),
+    'F05': ('林軒田《機器學習基石》第 05 講 Training versus Testing（訓練與測試分佈）',
+           LIN_MOOC_BASE + '05_handout.pdf'),
+    'F06': ('林軒田《機器學習基石》第 06 講 Theory of Generalization（泛化理論）',
+           LIN_MOOC_BASE + '06_handout.pdf'),
+    'F07': ('林軒田《機器學習基石》第 07 講 The VC Dimension',
+           LIN_MOOC_BASE + '07_handout.pdf'),
+    'F08': ('林軒田《機器學習基石》第 08 講 Noise and Error（雜訊與錯誤衡量）',
+           LIN_MOOC_BASE + '08_handout.pdf'),
+    'F11': ('林軒田《機器學習基石》第 11 講 Linear Models for Classification（線性分類模型與 softmax）',
+           LIN_MOOC_BASE + '11_handout.pdf'),
+    'F12': ('林軒田《機器學習基石》第 12 講 Nonlinear Transformation（非線性特徵轉換）',
+           LIN_MOOC_BASE + '12_handout.pdf'),
+    'T02': ('林軒田《機器學習技法》第 02 講 Dual Support Vector Machine',
+           LIN_MOOC_BASE + '202_handout.pdf'),
+    'T03': ('林軒田《機器學習技法》第 03 講 Kernel Support Vector Machine（核函數）',
+           LIN_MOOC_BASE + '203_handout.pdf'),
+    'T04': ('林軒田《機器學習技法》第 04 講 Soft-Margin Support Vector Machine',
+           LIN_MOOC_BASE + '204_handout.pdf'),
+    'T05': ('林軒田《機器學習技法》第 05 講 Kernel Logistic Regression',
+           LIN_MOOC_BASE + '205_handout.pdf'),
+    'T06': ('林軒田《機器學習技法》第 06 講 Support Vector Regression',
+           LIN_MOOC_BASE + '206_handout.pdf'),
+    'T07': ('林軒田《機器學習技法》第 07 講 Blending and Bagging（bootstrap aggregating）',
+           LIN_MOOC_BASE + '207_handout.pdf'),
+    'T08': ('林軒田《機器學習技法》第 08 講 Adaptive Boosting（AdaBoost）',
+           LIN_MOOC_BASE + '208_handout.pdf'),
+    'T11': ('林軒田《機器學習技法》第 11 講 Gradient Boosted Decision Tree（梯度提升樹）',
+           LIN_MOOC_BASE + '211_handout.pdf'),
+    'T12': ('林軒田《機器學習技法》第 12 講 Neural Network（神經網路與反向傳播訓練）',
+           LIN_MOOC_BASE + '212_handout.pdf'),
+    'T14': ('林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）',
+           LIN_MOOC_BASE + '214_handout.pdf'),
+    'T15': ('林軒田《機器學習技法》第 15 講 Matrix Factorization（矩陣分解與推薦系統、類別特徵編碼）',
+           LIN_MOOC_BASE + '215_handout.pdf'),
+    'T16': ('林軒田《機器學習技法》第 16 講 Finale（機器學習技法總結）',
+           LIN_MOOC_BASE + '216_handout.pdf'),
 }
 
 LI_COURSE_SECTIONS = {
@@ -447,6 +489,588 @@ LH_ROWS = {
     ('115.4-4.第一科', 43): ['L04_5.2'],
 }
 
+# 2026-12-29 布丁稽核補充（待人工確認）：第一科 250 題全量對照林軒田／李宏毅，
+# 含題幹／正解與選項概念（選項列 claim 以「選項X概念對照」標明用途，不與正解來源混列）；
+# 站內課程章節無對應者，補官方網路課程頁／講義（claim 標網路補充與查閱日 2026-12-29）。
+# 每筆 (claim, url, category)；category=site 為站內課程列、web 為網路補充列。
+EXTRA_COURSE_ROWS = {
+    ('114.4-4.第一科', 2): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 12 講 Nonlinear Transformation（二次特徵轉換含特徵交互項）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2. Class as one-hot vector（以 one-hot 向量表示類別）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#13dba6f3-9734-42a8-8bcf-55e25c9011e6', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項A概念對照：林軒田《機器學習技法》第 15 講 Matrix Factorization（類別特徵的 one-hot／binary vector encoding）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 5): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（模型複雜度、雜訊與資料量造成的過擬合／欠擬合）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 7): [
+        ('題幹／正解對照：李宏毅「機器學習 2017 Spring」ML Lecture 4: Classification（Generative Model 與 Naive Bayes Classifier）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+    ],
+    ('114.4-4.第一科', 8): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 07 章 6. GPT（以 Transformer 用已知詞預測下一個詞的自迴歸語言模型）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html#87da1a39-5b86-472c-acb2-62d3a51b0dd9', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 12 章 5. To Learn More：DQN（Deep Q Network）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#04097f3b-3abf-4243-8862-a65ccd68fe58', 'site'),
+        ('選項A概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹分類）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 11): [
+        ('題幹／正解對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（Clustering 與 Dimension Reduction）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+    ],
+    ('114.4-4.第一科', 13): [
+        ('題幹／正解對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（Clustering 與 Dimension Reduction）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('114.4-4.第一科', 15): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/214_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 16): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 12 講 Neural Network（反向傳播與梯度傳遞）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 17): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 13 章 1.5 Life-long learning vs Transfer Learning（先學任務對新任務的幫助）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89.html#d8e54fc8-bf68-40e8-924a-6d1970bd33e9', 'site'),
+    ],
+    ('114.4-4.第一科', 18): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 19): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 08 章 Auto-encoder（VAE 以 KL 散度約束潛在分布接近單位高斯）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html', 'site'),
+        ('選項B概念對照：林軒田《機器學習基石》第 10 講 Logistic Regression（cross-entropy 誤差）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/10_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（hinge／最大間隔誤差設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 20): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2.1 Classification with softmax（以 softmax 將輸出轉為機率分佈）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#f872fecb-9d4f-4a82-9065-3e61d959347e', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（K-means Clustering）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+        ('選項B概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹分類）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/214_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 21): [
+        ('選項A概念對照：林軒田《機器學習基石》第 10 講 Logistic Regression（以 sigmoid 輸出 0～1 機率的二元分類）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/10_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹分類）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 22): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 08 章 Auto-encoder（VAE：編碼為潛在分布、解碼重建並可生成）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 24): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 07 章 6. GPT（以 Transformer 架構用已知的詞預測下一個詞的自迴歸模型）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html#87da1a39-5b86-472c-acb2-62d3a51b0dd9', 'site'),
+        ('題幹／正解對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 25): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 General Guidance（Overfitting 解法含 Regularization）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 14 講 Regularization（L1／L2 正則化與稀疏性）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/14_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 26): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 07 章 Self-Supervised Learning（BERT 預訓練後 fine-tune 下游任務）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html', 'site'),
+    ],
+    ('114.4-4.第一科', 28): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 05 章 3. Transformer 架構（Encoder／Decoder 與自迴歸生成）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/05-Transformer/05-Transformer.html#7d26a2d4-95fc-4b84-8587-b2173f441a60', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2.1 Classification with softmax（以 softmax 將輸出轉為機率分佈）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#f872fecb-9d4f-4a82-9065-3e61d959347e', 'site'),
+    ],
+    ('114.4-4.第一科', 33): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 04 章 5.3.2 Self-attention vs RNN（RNN 依序傳遞前一時點輸出的序列處理方式）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/04-Self-attention/04-Self-attention.html#2237571b-2c19-4356-87f2-76a8fdd1af33', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 34): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2. Class as one-hot vector（以 one-hot 向量表示類別）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#13dba6f3-9734-42a8-8bcf-55e25c9011e6', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 11 講 Gradient Boosted Decision Tree（梯度提升樹）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/211_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 15 講 Matrix Factorization（類別特徵的 one-hot／binary vector encoding）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 35): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 08 講 Noise and Error（Weighted Classification：不同類別錯誤給不同權重）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 36): [
+        ('選項B概念對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（K-means Clustering）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+        ('選項A概念對照：林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/214_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 37): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.1 章 General Guidance（Mismatch：訓練與測試資料分布不同）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html', 'site'),
+        ('題幹／正解對照：林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/15_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 38): [
+        ('題幹／正解對照：李宏毅「生成式 AI 導論 2024」（Retrieval Augmented Generation，RAG）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('114.4-4.第一科', 39): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 09 講 Linear Regression（線性迴歸與平方誤差）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/09_handout.pdf', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.5 Cross Validation（以 validation set 選模型）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#6893be40-2e43-49ea-8731-c16a2ce2c3eb', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項B概念對照：林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/15_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 40): [
+        ('題幹／正解對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（Clustering 與 Dimension Reduction）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+    ],
+    ('114.4-4.第一科', 41): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 15 講 Matrix Factorization（類別特徵的 one-hot／binary vector encoding）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+    ],
+    ('114.4-4.第一科', 42): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.6 N-fold Cross Validation（切 N 等份輪流驗證）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#2b29a96b-9a0d-43f6-bc0f-30427f858771', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/15_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 43): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 01 章 Step 3：Optimization（以梯度下降最小化 loss 並更新參數）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#0f26c415-62a8-4e76-9310-b24b394975ac', 'site'),
+        ('題幹／正解對照：林軒田《機器學習基石》第 10 講 Logistic Regression（以梯度下降學出機率模型）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/10_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2. Class as one-hot vector（以 one-hot 向量表示類別）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#13dba6f3-9734-42a8-8bcf-55e25c9011e6', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 15 講 Matrix Factorization（類別特徵的 one-hot／binary vector encoding）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 44): [
+        ('題幹／正解對照：李宏毅「機器學習 2017 Spring」ML Lecture 13: Unsupervised Learning（Clustering）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-spring.php', 'web'),
+    ],
+    ('114.4-4.第一科', 45): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項B概念對照：林軒田《機器學習基石》第 12 講 Nonlinear Transformation（非線性特徵轉換）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 46): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 14 講 Regularization（L1 正則化產生稀疏解、篩選特徵）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/14_handout.pdf', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 08 章 Auto-encoder（Dimension Reduction 與 PCA 等非深度降維方法）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 10 講 Random Forest（permutation feature importance）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+    ],
+    ('114.4-4.第一科', 47): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 12 講 Neural Network（神經網路結構與反向傳播）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+    ],
+    ('115.4-1.第一科', 3): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Spring 課程頁：Unsupervised Learning（無標籤資料學習潛在結構）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+    ],
+    ('115.4-1.第一科', 4): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2. Class as one-hot vector（以 one-hot 向量表示類別）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#13dba6f3-9734-42a8-8bcf-55e25c9011e6', 'site'),
+    ],
+    ('115.4-1.第一科', 5): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.6 N-fold Cross Validation（切 N 等份輪流驗證）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#2b29a96b-9a0d-43f6-bc0f-30427f858771', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/15_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習基石》第 08 講 Noise and Error（Weighted Classification：不同錯誤給不同權重／成本）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 6): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('題幹／正解對照：林軒田《機器學習基石》第 05 講 Training vs Testing（以訓練資料學習、以測試資料評估泛化）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/05_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 7): [
+        ('選項A概念對照：林軒田《機器學習基石》第 03 講 Types of Learning（非監督式學習的分群等任務）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 8): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 01 章 1.1 Regression（迴歸輸出為一個數值）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#975f2bd5-96c2-4974-9f5c-f499134bac41', 'site'),
+        ('選項A概念對照：林軒田《機器學習基石》第 09 講 Linear Regression（線性迴歸與平方誤差）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/09_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹與修剪）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 9): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 11 講 Linear Models for Classification（多類別分類與softmax機率輸出）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/11_handout.pdf', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 01 章 2.4 ReLU（以 ReLU 作為啟動函數）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#51375c3b-d5f2-4ee5-8387-a936e728c4e9', 'site'),
+        ('選項B概念對照：林軒田《機器學習基石》第 10 講 Logistic Regression（以 sigmoid 輸出 0～1 機率的二元分類）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/10_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 10): [
+        ('選項B概念對照：林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 12): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項A概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹與修剪）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 19): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 20): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 21): [
+        ('題幹／正解對照：李宏毅《生成式人工智慧導論》2024「生成的策略」講義：Diffusion Model（由雜訊逐步去噪生成影像）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring-course-data/0517/0517_strategy.pdf', 'web'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項A概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹與修剪）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 22): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項A概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（決策樹與修剪）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 24): [
+        ('題幹／正解對照：李宏毅《生成式人工智慧導論》2024「大型語言模型學習三部曲」講義：Pre-train／Instruction Fine-tuning／RLHF（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring-course-data/0322/0322_LLMtraining_part1.pdf', 'web'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 07 章 Self-Supervised Learning（BERT／GPT 以未標註語料預訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html', 'site'),
+    ],
+    ('115.4-1.第一科', 30): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 01 章 Classification（從預先設定類別中選一的分類任務）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html', 'site'),
+    ],
+    ('115.4-1.第一科', 31): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Spring 課程頁：Semi-supervised Learning（少量標註加大量未標註資料）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+    ],
+    ('115.4-1.第一科', 32): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+    ],
+    ('115.4-1.第一科', 33): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Spring 課程頁：Recurrent Neural Network（RNN／LSTM序列建模）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 08 章 1.2 主要架構（encoder 壓縮為低維表示、decoder 重建）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html#a317d896-a4ce-4149-842a-dccec5427d15', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 12 講 Neural Network（多層神經元與backpropagation）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 38): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 15 講 Matrix Factorization（以矩陣分解做推薦／評分預測）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 39): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Spring 課程頁：Unsupervised Learning（無標註資料找潛在結構）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+    ],
+    ('115.4-1.第一科', 40): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 08 講 Noise and Error（Weighted Classification：不同錯誤給不同權重／成本）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 01 章 Step 2：Define Loss from Training Data（MAE、MSE、Cross-entropy 等損失函數）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#17f6d6be-7544-40b1-a533-3f328c1ce5be', 'site'),
+    ],
+    ('115.4-1.第一科', 41): [
+        ('題幹／正解對照：李宏毅《機器學習》2026 Spring「加快語言模型生成速度」講義：Flash Attention（減少HBM／SRAM資料搬運）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/inference.pdf', 'web'),
+    ],
+    ('115.4-1.第一科', 42): [
+        ('題幹／正解對照：李宏毅《生成式人工智慧與機器學習導論》2025 Fall 課程頁：作業二實作 RAG 系統（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php', 'web'),
+    ],
+    ('115.4-1.第一科', 43): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 07 章 Self-Supervised Learning（BERT／GPT 以資料本身產生訓練目標）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html', 'site'),
+    ],
+    ('115.4-1.第一科', 44): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 12 講 Nonlinear Transformation（非線性特徵轉換）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.3 章 2. Class as one-hot vector（以 one-hot 向量表示類別）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#13dba6f3-9734-42a8-8bcf-55e25c9011e6', 'site'),
+    ],
+    ('115.4-1.第一科', 45): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.2 章 類神經網路優化技巧（梯度與啟動函數等訓練問題）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html', 'site'),
+        ('題幹／正解對照：林軒田《機器學習技法》第 13 講 Deep Learning（深層神經網路與訓練／正則化技巧）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 47): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（輸出空間含結構化輸出等學習類型）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-1.第一科', 49): [
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+    ],
+    ('115.4-1.第一科', 50): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 08 講 Noise and Error（false accept／false reject 與 Weighted Classification）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 1): [
+        ('選項D概念對照：林軒田《機器學習技法》第15講 Matrix Factorization（以評分矩陣學使用者/物品特徵的推薦系統）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 2): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-2.第一科', 3): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 08 章 4.3 Anomaly Detection（以重建誤差判斷異常，且常只有正常類別資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html#09a27d1c-0f56-4121-9ec4-c5aa6a265945', 'site'),
+        ('選項C概念對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 4): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第15講 Matrix Factorization（推薦系統）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 13): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.3 章 1. Classification as Regression（把類別編號當成迴歸目標的問題）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.3-DeepLearning-Loss%20of%20Classification/02.3-DeepLearning-Loss%20of%20Classification.html#5ebc602d-907e-43d1-8f8e-f92dcec5e75c', 'site'),
+        ('題幹／正解對照：林軒田《機器學習技法》第15講 Matrix Factorization（類別特徵須編碼為數值、binary vector encoding）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/215_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 15): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項A概念對照：林軒田《機器學習基石》第 09 講 Linear Regression（線性迴歸與平方誤差）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/09_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 16): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 22): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-2.第一科', 24): [
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.4 Bias-Complexity Trade-off（模型複雜度與偏差／變異的權衡）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#a3ebd3ad-2ff2-435e-8912-7afcca36a9c9', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 25): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+    ],
+    ('115.4-2.第一科', 26): [
+        ('題幹／正解對照：李宏毅 ML 2017 Fall：Semi-supervised Learning（少量標註加大量未標註資料）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2017-fall.php', 'web'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-2.第一科', 27): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 29): [
+        ('題幹／正解對照：李宏毅2025第七講深度思考Reasoning：以結果為導向的強化學習打造推理模型（DeepSeek-R1）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/ml2025-course-data/reasoning.pdf', 'web'),
+    ],
+    ('115.4-2.第一科', 33): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 05 章 3. Transformer 架構（Encoder／Decoder 與自迴歸生成）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/05-Transformer/05-Transformer.html#7d26a2d4-95fc-4b84-8587-b2173f441a60', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+    ],
+    ('115.4-2.第一科', 34): [
+        ('題幹／正解對照：李宏毅 Self-supervised Learning for Speech and Image：影像自監督與contrastive learning（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/ml2022-course-data/SSL_speech_image%20%28v9%29.pdf', 'web'),
+    ],
+    ('115.4-2.第一科', 35): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 05 章 3. Transformer 架構（Encoder／Decoder 與自迴歸生成）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/05-Transformer/05-Transformer.html#7d26a2d4-95fc-4b84-8587-b2173f441a60', 'site'),
+    ],
+    ('115.4-2.第一科', 36): [
+        ('題幹／正解對照：林軒田《機器學習技法》第12講 Neural Network（backpropagation計算梯度供gradient descent更新權重）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 38): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 39): [
+        ('題幹／正解對照：李宏毅 Structured Learning: Sequence Labeling（HMM、Conditional Random Field、Structured Perceptron/SVM）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17_2.html', 'web'),
+    ],
+    ('115.4-2.第一科', 40): [
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 08 章 1.2 主要架構（encoder 壓縮為低維表示、decoder 重建）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html#a317d896-a4ce-4149-842a-dccec5427d15', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 45): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 04 章 5.3.2 Self-attention vs RNN（RNN 依序傳遞前一時點輸出的序列處理方式）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/04-Self-attention/04-Self-attention.html#2237571b-2c19-4356-87f2-76a8fdd1af33', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第12講 Neural Network（多層神經網路）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 47): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項A概念對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 48): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項C概念對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-2.第一科', 49): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+    ],
+    ('115.4-2.第一科', 50): [
+        ('題幹／正解對照：李宏毅2025秋生成式AI與機器學習導論：第2講Context Engineering/AI Agent，HW2 Build a Basic RAG System（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php', 'web'),
+        ('選項A概念對照：李宏毅ML2021第07章Self-Supervised Learning (BERT)：預訓練後以少量標註資料fine-tune下游任務（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/ml2021-course-data/bert_v8.pdf', 'web'),
+    ],
+    ('115.4-3.第一科', 1): [
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-3.第一科', 8): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）；正解 CNN 為深度學習架構，技法第13講 Deep Learning 直接對應；現頁只有李宏毅 CNN', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+        ('選項C概念對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（Clustering、K-means、PCA）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+        ('選項A概念對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）；錯項A強化學習、C分群皆基石第03講 Types of Learning 範疇，同章只列一次', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（修剪與正則化避免過擬合）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 9): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 16 講 Three Learning Principles（Data Snooping 等資料使用原則）；正解要求特徵須為預測當下已知，B用未來資訊屬資料洩漏，基石第16講 Three Learning Principles 的 data snooping 直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/16_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 14): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning: Principal Component Analysis（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+        ('題幹／正解對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）；技法第13講 Deep Learning 含 Principal Component Analysis 小節，線性降維直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅「機器學習 2021 Spring」第 02.2 章 4.1 Feature Normalization（對不同特徵的同一維度標準化）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 08 章 4.3 Anomaly Detection（以重建誤差判斷異常，且常只有正常類別資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html#09a27d1c-0f56-4121-9ec4-c5aa6a265945', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 17): [
+        ('選項D概念對照：林軒田《機器學習基石》第 16 講 Three Learning Principles（Data Snooping 等資料使用原則）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/16_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 20): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（Clustering、K-means）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 01 章 1.1 Regression（迴歸輸出為一個數值）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#975f2bd5-96c2-4974-9f5c-f499134bac41', 'site'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-3.第一科', 21): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 12 講 Neural Network（神經網路與反向傳播訓練）；錯項具名前饋神經網路，技法第12講 Neural Network', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 22): [
+        ('題幹／正解對照：李宏毅《機器學習》2017 Semi-supervised Learning 講次（課程頁）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+        ('選項C概念對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（Clustering、K-means）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+    ],
+    ('115.4-3.第一科', 23): [
+        ('題幹／正解對照：李宏毅 Neural Network with Memory（RNN 與 Long Short-term Memory）講義（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/MLDS_2015_2/Lecture/RNN (v4).pdf', 'web'),
+    ],
+    ('115.4-3.第一科', 24): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 08 講 Noise and Error（雜訊與錯誤衡量）；題幹以 Precision/Recall 門檻取捨為核心，基石第08講 Noise and Error 的 error measure 直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 25): [
+        ('選項A概念對照：林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 07 講 Blending and Bagging（bootstrap aggregating）；錯項具名 Bootstrapping，技法第07講 Blending and Bagging 以 bootstrap aggregating 為核心', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/207_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 26): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 12 講 Neural Network（神經網路與反向傳播訓練）；題幹深度學習以損失梯度更新參數，技法第12講 Neural Network 的訓練直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/212_handout.pdf', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 01 章 2.4 ReLU（以 ReLU 作為啟動函數）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#51375c3b-d5f2-4ee5-8387-a936e728c4e9', 'site'),
+    ],
+    ('115.4-3.第一科', 27): [
+        ('題幹／正解對照：林軒田《機器學習技法》第 11 講 Gradient Boosted Decision Tree（梯度提升樹）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/211_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（K-means）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+        ('選項B概念對照：林軒田《機器學習技法》第 09 講 Decision Tree（修剪與正則化避免過擬合）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/214_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 08 講 Noise and Error（雜訊與錯誤衡量）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 28): [
+        ('選項A概念對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（K-means）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 12 章 1. 甚麼是 RL？（透過與環境互動的獎勵訊號調整策略）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+        ('選項D概念對照：李宏毅《機器學習》2017 Support Vector Machine 講次（課程頁）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses_ML17.html', 'web'),
+        ('選項A概念對照：林軒田《機器學習技法》第 14 講 Radial Basis Function Network（含 k-means clustering）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/214_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）；錯項具名強化學習與 Q-learning，基石第03講 Types of Learning', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）；錯項具名 SVC，技法第01講 Linear SVM 直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/201_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 30): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 08 章 4.3 Anomaly Detection（以重建誤差判斷異常，且常只有正常類別資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/08-Auto-encoder/08-Auto-encoder.html#09a27d1c-0f56-4121-9ec4-c5aa6a265945', 'site'),
+        ('題幹／正解對照：林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅《機器學習》2017 Lecture 13 Unsupervised Learning（Clustering、K-means）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/ML_2017/Lecture/PCA%20(v3).pdf', 'web'),
+    ],
+    ('115.4-3.第一科', 31): [
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項D概念對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）；錯項具名過擬合，基石第13講 Hazard of Overfitting', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 32): [
+        ('選項A概念對照：李宏毅 Neural Network with Memory（RNN 與 Long Short-term Memory）講義（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~tlkagk/courses/MLDS_2015_2/Lecture/RNN (v4).pdf', 'web'),
+        ('選項D概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項D概念對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）；錯項具名 CNN，技法第13講 Deep Learning', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 33): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 08 講 Noise and Error（雜訊與錯誤衡量）；正解損失函數量化預測落差，基石第08講 Noise and Error 的誤差衡量直接對應', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅 ML2021 第 02.2 章 Deep Learning 類神經網路優化技巧（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 34): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》第1講：生成式AI是什麼？（課程頁）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 35): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項A概念對照：林軒田《機器學習基石》第 06 講 Theory of Generalization（泛化理論）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/06_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 36): [
+        ('題幹／正解對照：李宏毅「機器學習 2021 Spring」第 10 章 4.3 Global Explanation（模型整體決策機制與行為模式）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/10-Explainable%20ML/10-Explainable%20ML.html#4e53b32b-7020-4540-ab5d-9583704998b2', 'site'),
+    ],
+    ('115.4-3.第一科', 37): [
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+    ],
+    ('115.4-3.第一科', 39): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》第18講：經典影像生成方法（VAE, Flow, Diffusion, GAN）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 06 章 2. Generative Adversarial Network（GAN 生成器與判別器的對抗訓練）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項B概念對照：李宏毅「機器學習 2021 Spring」第 03 章 1. Image Classification（卷積神經網路處理影像分類）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項B概念對照：林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）；錯項具名 CNN，技法第13講 Deep Learning', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/213_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 40): [
+        ('選項A概念對照：李宏毅「機器學習 2021 Spring」第 02.1 章 2.2.1 Overfitting（以 Data Augmentation 等方式增加訓練資料）', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項C概念對照：李宏毅 ML2021 第 02.2 章 Deep Learning 類神經網路優化技巧（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+        ('選項A概念對照：林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-3.第一科', 42): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》大型語言模型訓練（Pre-train／Fine-tune／RLHF，課程頁）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 43): [
+        ('選項D概念對照：李宏毅《生成式AI導論 2024》第4講：拆解問題與使用工具（RAG）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 48): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》第4講：拆解問題與使用工具（RAG）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項C概念對照：李宏毅 ML2021 第 07 章 Self-Supervised Learning（BERT 預訓練與 Fine-tune）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 49): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》第1講：生成式AI是什麼？（課程頁）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-3.第一科', 50): [
+        ('題幹／正解對照：李宏毅《生成式AI導論 2024》第4講：拆解問題與使用工具（RAG）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項A概念對照：李宏毅 ML2021 第 07 章 Self-Supervised Learning（BERT 預訓練與 Fine-tune）（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 2): [
+        ('題幹／正解對照：李宏毅 ML2021 第01章基本概念：分類輸出類別、迴歸輸出數值（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 5): [
+        ('題幹／正解對照：李宏毅 ML2021 第11章 Domain Shift：訓練與實際輸入分佈不同造成表現下降', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/11-Domain%20Adaptation/11-Domain%20Adaptation.html#0e80e3c0-ab25-4608-bebe-29634ac792d5', 'site'),
+        ('題幹／正解對照：林軒田基石F05 Training vs Testing：訓練與測試資料分佈假設', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/05_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 9): [
+        ('題幹／正解對照：林軒田基石F12 Nonlinear Transformation：特徵轉換改變表示維度', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 10): [
+        ('題幹／正解對照：林軒田基石F08 Noise and Error：雜訊與真實訊號對學習的影響', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/08_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 12): [
+        ('題幹／正解對照：林軒田基石F14 Regularization：L1稀疏解只保留少數特徵', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/14_handout.pdf', 'site'),
+        ('選項D概念對照：李宏毅 ML2021 第02.2章 Feature Normalization：特徵標準化至相近尺度', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+        ('選項B概念對照：林軒田基石F12 Nonlinear Transformation：特徵轉換／離散化', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 13): [
+        ('題幹／正解對照：林軒田基石F16 Three Learning Principles：Data Snooping資料使用原則', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/16_handout.pdf', 'site'),
+        ('選項A概念對照：李宏毅 ML2021 第02.1章 Overfitting', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('選項A概念對照：林軒田基石F13 Hazard of Overfitting', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田基石F05 Training vs Testing：抽樣與分佈假設', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/05_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 14): [
+        ('題幹／正解對照：林軒田基石F12 Nonlinear Transformation', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/12_handout.pdf', 'site'),
+        ('選項C概念對照：李宏毅 ML2021 第02.2章 Feature Normalization', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7/02.2-DeepLearning-%E9%A1%9E%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E5%84%AA%E5%8C%96%E6%8A%80%E5%B7%A7.html#4627876a-a03a-4b9e-bbf3-e5c09f718c91', 'site'),
+    ],
+    ('115.4-4.第一科', 18): [
+        ('題幹／正解對照：李宏毅 ML2021 第01章基本概念：分類任務（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+        ('選項C概念對照：李宏毅 ML2021 第12章 RL：獎勵訊號調整策略', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89/12-Reinforcement%20Learning%EF%BC%88%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%EF%BC%89.html#97bfb8c0-6dc5-452c-bf1d-0f710901f74b', 'site'),
+    ],
+    ('115.4-4.第一科', 19): [
+        ('題幹／正解對照：林軒田《機器學習基石》第 06 講 Theory of Generalization（泛化理論）', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/06_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 20): [
+        ('題幹／正解對照：林軒田基石F03 Types of Learning：迴歸輸出數值、分類輸出類別', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 22): [
+        ('題幹／正解對照：李宏毅 ML2021 第01章 Regression：輸出一個數值', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#975f2bd5-96c2-4974-9f5c-f499134bac41', 'site'),
+    ],
+    ('115.4-4.第一科', 23): [
+        ('題幹／正解對照：李宏毅 ML2021 第11章 Domain Shift', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/11-Domain%20Adaptation/11-Domain%20Adaptation.html#0e80e3c0-ab25-4608-bebe-29634ac792d5', 'site'),
+        ('題幹／正解對照：李宏毅 ML2021 第13章 Catastrophic Forgetting', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89.html#0a3fb3b7-cfb6-42a5-ac70-a89c8b93300c', 'site'),
+        ('題幹／正解對照：林軒田基石F05 Training vs Testing：分佈假設', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/05_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 24): [
+        ('題幹／正解對照：李宏毅 ML2021 第02.3章 Classification：分類結果評估（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 26): [
+        ('選項A概念對照：林軒田基石F09 Linear Regression', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/09_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田基石F10 Logistic Regression：sigmoid機率二元分類', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/10_handout.pdf', 'site'),
+        ('選項C概念對照：林軒田技法T09 Decision Tree', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田技法T10 Random Forest', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/210_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 28): [
+        ('題幹／正解對照：李宏毅 ML2021 第02.1章 Overfitting', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#928c829d-044c-4413-b8ac-ee4aa843e049', 'site'),
+        ('題幹／正解對照：林軒田基石F13 Hazard of Overfitting', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/13_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 29): [
+        ('題幹／正解對照：李宏毅 ML2021 第04章 Self-attention vs RNN：RNN依序傳遞序列資訊', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/04-Self-attention/04-Self-attention.html#2237571b-2c19-4356-87f2-76a8fdd1af33', 'site'),
+        ('選項B概念對照：李宏毅 ML2021 第01章 Regression', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B/01-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%B0%A1%E4%BB%8B.html#975f2bd5-96c2-4974-9f5c-f499134bac41', 'site'),
+        ('選項A概念對照：林軒田基石F03 Types of Learning：非監督分群', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/03_handout.pdf', 'site'),
+        ('選項B概念對照：林軒田基石F09 Linear Regression', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/09_handout.pdf', 'site'),
+        ('選項D概念對照：林軒田技法T09 Decision Tree', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/209_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 32): [
+        ('題幹／正解對照：李宏毅 ML2021 第10章 Global Explanation：整體決策行為', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/10-Explainable%20ML/10-Explainable%20ML.html#4e53b32b-7020-4540-ab5d-9583704998b2', 'site'),
+    ],
+    ('115.4-4.第一科', 34): [
+        ('選項B概念對照：李宏毅生成式AI導論2024：RAG以檢索文件輔助生成（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項C概念對照：李宏毅 ML2021 第05章 Transformer架構', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/05-Transformer/05-Transformer.html#7d26a2d4-95fc-4b84-8587-b2173f441a60', 'site'),
+    ],
+    ('115.4-4.第一科', 35): [
+        ('題幹／正解對照：李宏毅 ML2021 第07章 GPT：以已知詞預測下一個詞', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html#87da1a39-5b86-472c-acb2-62d3a51b0dd9', 'site'),
+        ('選項D概念對照：李宏毅 ML2021 第04章 Self-attention運作原理', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/04-Self-attention/04-Self-attention.html#db84ae0e-ea3a-46eb-b6b3-96b5a8fa7c6c', 'site'),
+    ],
+    ('115.4-4.第一科', 36): [
+        ('選項D概念對照：李宏毅生成式AI導論2024第18講：VAE、Flow、Diffusion、GAN影像生成方法（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 38): [
+        ('題幹／正解對照：李宏毅 GenAI-ML 2025 Context Engineering：上下文內容管理（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall-course-data/Agent.pdf', 'web'),
+        ('選項D概念對照：李宏毅 ML2021 第13章 Catastrophic Forgetting', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89/13-Life%20Long%20Learning%EF%BC%88%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%EF%BC%89.html#0a3fb3b7-cfb6-42a5-ac70-a89c8b93300c', 'site'),
+    ],
+    ('115.4-4.第一科', 40): [
+        ('選項A概念對照：李宏毅 ML2021 第03章 CNN Image Classification', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89/03-CNN%EF%BC%88%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%EF%BC%89.html#9700e659-59a4-4391-9998-adfa734d0fe3', 'site'),
+        ('選項B概念對照：李宏毅 ML2021 第06章 GAN生成器與判別器對抗訓練', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+        ('選項C概念對照：李宏毅生成式AI導論2024第18講：Diffusion影像生成（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 41): [
+        ('題幹／正解對照：李宏毅生成式AI導論2024：RAG檢索文件後生成（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('題幹／正解對照：李宏毅 ML2021 第07章 GPT：預測下一個詞', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89/07-Self-Supervised%20Learning%EF%BC%88BERT%EF%BC%89.html#87da1a39-5b86-472c-acb2-62d3a51b0dd9', 'site'),
+    ],
+    ('115.4-4.第一科', 42): [
+        ('題幹／正解對照：李宏毅 ML2021 第02.1章 Cross Validation：以validation set評估', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/02.1-DeepLearning-General%20Guidance/02.1-DeepLearning-General%20Guidance.html#6893be40-2e43-49ea-8731-c16a2ce2c3eb', 'site'),
+        ('題幹／正解對照：林軒田基石F15 Validation：驗證集評估未來表現', 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/15_handout.pdf', 'site'),
+    ],
+    ('115.4-4.第一科', 43): [
+        ('題幹／正解對照：李宏毅 ML2021 第05章 Transformer架構', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/05-Transformer/05-Transformer.html#7d26a2d4-95fc-4b84-8587-b2173f441a60', 'site'),
+    ],
+    ('115.4-4.第一科', 45): [
+        ('題幹／正解對照：李宏毅生成式AI導論2024：微調與Adapter少量調整參數（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項C概念對照：李宏毅生成式AI導論2024：提供範例的In-context Learning（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 46): [
+        ('題幹／正解對照：李宏毅生成式AI導論2024：In-context Learning依範例完成任務（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項C概念對照：李宏毅生成式AI導論2024第6講：大型語言模型自我學習預訓練（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+        ('選項D概念對照：李宏毅生成式AI導論2024：LoRA凍結原權重訓練低秩參數（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+    ('115.4-4.第一科', 47): [
+        ('題幹／正解對照：李宏毅 ML2021 第06章 GAN：判別器判斷生成結果', 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/li-hung-yi-ml2021/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89/06-Generative%20Adversarial%20Network%EF%BC%88GAN%EF%BC%89.html#80372bef-4cff-4ace-ac49-78f9a0136956', 'site'),
+    ],
+    ('115.4-4.第一科', 48): [
+        ('題幹／正解對照：李宏毅生成式AI導論2024第9講：以大型語言模型打造AI Agent（網路補充：官方課程頁／講義，查閱 2026-12-29）', 'https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php', 'web'),
+    ],
+}
 # (regex, entries[(claim, url, kind)], sk_chapter)
 RULES = [
     # ---------- classical ML / scikit-learn ----------
@@ -1248,6 +1872,13 @@ def process_file(path, set_name, num, dry_run=False):
         if url not in urls:
             urls.add(url)
             new_rows.append('| %s | %s | %s |' % (claim, url, COURSE_STATUS))
+    existing_claims = '\n'.join(lines)
+    for claim, url, category in EXTRA_COURSE_ROWS.get((set_name, num), []):
+        if claim in existing_claims:
+            continue
+        status = ('已列入對照：課程筆記與講義（2026-12-29 稽核補充）' if category == 'site'
+                  else '延伸知識：官方課程頁／講義網路補充（查閱 2026-12-29）')
+        new_rows.append('| %s | %s | %s |' % (claim, url, status))
     for claim, url, kind in chosen:
         new_rows.append('| %s | %s | %s |' % (claim, url, st(kind)))
     if new_rows:
