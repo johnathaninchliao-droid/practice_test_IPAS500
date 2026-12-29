@@ -149,11 +149,12 @@ PT_ROWS = {
 # 2026-12-26：林軒田《機器學習基石》《機器學習技法》與李宏毅「機器學習 2021 Spring」課程筆記對照表。
 # 僅列逐題核對後，題幹／正解／選項主題確實對應之講次或章節者；
 # 無明確對應章節（如 LSTM、PCA、CLIP、擴散模型、RAG、LoRA、prompt injection 等）不列。
+# 2026-12-29：依使用者指示，林軒田、李宏毅為第一科出題老師，課程對照列只列於第一科題目，
+# 作為第一科出處對照；第二科不列。林軒田講義改連官方 MOOC 投影片，本站不儲存 PDF 副本。
 COURSE_DATE = '2026-12-26'
 COURSE_STATUS = '已列入對照：課程筆記與講義（%s）' % COURSE_DATE
 COURSE_BASE = 'https://johnathaninchliao-droid.github.io/practice_test_IPAS500/course-sources/'
-LIN_FOUND_BASE = COURSE_BASE + 'lin-hsuan-tien-foundations/'
-LIN_TECH_BASE = COURSE_BASE + 'lin-hsuan-tien-techniques/'
+LIN_MOOC_BASE = 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/'
 
 LI_CHAPTERS = {
     '01': '01-機器學習基本概念簡介',
@@ -183,27 +184,27 @@ def li_url(chap, uid):
 
 LIN_COURSE_FILES = {
     'F03': ('林軒田《機器學習基石》第 03 講 Types of Learning（監督式／非監督式／半監督式／強化式學習）',
-           LIN_FOUND_BASE + quote('03-Types-of-Learning.pdf')),
+           LIN_MOOC_BASE + '03_handout.pdf'),
     'F09': ('林軒田《機器學習基石》第 09 講 Linear Regression（線性迴歸與平方誤差）',
-           LIN_FOUND_BASE + quote('09-Linear-Regression.pdf')),
+           LIN_MOOC_BASE + '09_handout.pdf'),
     'F10': ('林軒田《機器學習基石》第 10 講 Logistic Regression（以 sigmoid 輸出 0～1 機率的二元分類）',
-           LIN_FOUND_BASE + quote('10-Logistic-Regression.pdf')),
+           LIN_MOOC_BASE + '10_handout.pdf'),
     'F13': ('林軒田《機器學習基石》第 13 講 Hazard of Overfitting（過擬合與泛化風險）',
-           LIN_FOUND_BASE + quote('13-Hazard-of-Overfitting.pdf')),
+           LIN_MOOC_BASE + '13_handout.pdf'),
     'F14': ('林軒田《機器學習基石》第 14 講 Regularization（L1／L2 正則化與稀疏性）',
-           LIN_FOUND_BASE + quote('14-Regularization.pdf')),
+           LIN_MOOC_BASE + '14_handout.pdf'),
     'F15': ('林軒田《機器學習基石》第 15 講 Validation（驗證集與交叉驗證）',
-           LIN_FOUND_BASE + quote('15-Validation.pdf')),
+           LIN_MOOC_BASE + '15_handout.pdf'),
     'F16': ('林軒田《機器學習基石》第 16 講 Three Learning Principles（Data Snooping 等資料使用原則）',
-           LIN_FOUND_BASE + quote('16-Three-Learning-Principles.pdf')),
+           LIN_MOOC_BASE + '16_handout.pdf'),
     'T01': ('林軒田《機器學習技法》第 01 講 Linear Support Vector Machine（最大間隔 margin 設計）',
-           LIN_TECH_BASE + quote('01-Linear-Support-Vector-Machine.pdf')),
+           LIN_MOOC_BASE + '201_handout.pdf'),
     'T09': ('林軒田《機器學習技法》第 09 講 Decision Tree（修剪 pruned decision tree 與正則化避免過擬合）',
-           LIN_TECH_BASE + quote('09-Decision-Tree.pdf')),
+           LIN_MOOC_BASE + '209_handout.pdf'),
     'T10': ('林軒田《機器學習技法》第 10 講 Random Forest（隨機森林與 permutation feature importance）',
-           LIN_TECH_BASE + quote('10-Random-Forest.pdf')),
+           LIN_MOOC_BASE + '210_handout.pdf'),
     'T13': ('林軒田《機器學習技法》第 13 講 Deep Learning（多層神經網路逐層抽取特徵）',
-           LIN_TECH_BASE + quote('13-Deep-Learning.pdf')),
+           LIN_MOOC_BASE + '213_handout.pdf'),
 }
 
 LI_COURSE_SECTIONS = {
@@ -355,8 +356,6 @@ LH_ROWS = {
     ('114.4-4.第一科', 33): ['L08_4.3'],
     ('114.4-4.第一科', 43): ['L02.2_4.1'],
     ('114.4-4.第一科', 47): ['L01_2.4'],
-    ('114.4-4.第二科', 37): ['L11_2'],
-    ('114.4-4.第二科', 42): ['L14_3'],
     ('115.4-1.第一科', 9): ['L02.3_2.1'],
     ('115.4-1.第一科', 10): ['L08_4.1'],
     ('115.4-1.第一科', 20): ['L02.1_2.2.1'],
@@ -367,11 +366,6 @@ LH_ROWS = {
     ('115.4-1.第一科', 47): ['L01_1.3'],
     ('115.4-1.第一科', 48): ['L03_1'],
     ('115.4-1.第一科', 49): ['L13_1.5'],
-    ('115.4-1.第二科', 5): ['L05_3.2'],
-    ('115.4-1.第二科', 10): ['L14_3'],
-    ('115.4-1.第二科', 30): ['L15_6.1'],
-    ('115.4-1.第二科', 35): ['L05_3', 'L07_6'],
-    ('115.4-1.第二科', 48): ['L11_2'],
     ('115.4-2.第一科', 21): ['L01_3'],
     ('115.4-2.第一科', 23): ['L01_step2'],
     ('115.4-2.第一科', 24): ['L12_2.4.2'],
@@ -379,8 +373,6 @@ LH_ROWS = {
     ('115.4-2.第一科', 28): ['L02.2_4'],
     ('115.4-2.第一科', 30): ['L10_4.1.2'],
     ('115.4-2.第一科', 32): ['L10_5'],
-    ('115.4-2.第二科', 27): ['L05_3.2'],
-    ('115.4-2.第二科', 50): ['L10_1'],
     ('115.4-3.第一科', 8): ['L03_1'],
     ('115.4-3.第一科', 21): ['L04_5.3.2'],
     ('115.4-3.第一科', 25): ['L02.1_2.6'],
@@ -396,7 +388,6 @@ LH_ROWS = {
     ('115.4-3.第一科', 45): ['L10_5'],
     ('115.4-3.第一科', 46): ['L10_4.1.2'],
     ('115.4-3.第一科', 47): ['L07_5'],
-    ('115.4-3.第二科', 35): ['L11_2.1'],
     ('115.4-4.第一科', 19): ['L02.1_2.5'],
     ('115.4-4.第一科', 20): ['L01_1.1', 'L02.3_1'],
     ('115.4-4.第一科', 21): ['L02.2_3.1'],

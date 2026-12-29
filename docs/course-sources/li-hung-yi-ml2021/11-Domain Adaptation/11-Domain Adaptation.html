@@ -980,36 +980,36 @@
 			<h1 id="0e80e3c0-ab25-4608-bebe-29634ac792d5" class="">2. Domain Shift</h1>
 			<p id="5c924a2a-5f93-4cd5-839a-5326cb4a3d3c" class="">domain shift
 				意思為訓練資料跟測試資料的分布不一樣，在訓練資料上訓練出來的模型，在測試資料上可能表現不好</p>
-			<figure id="daadb2e8-7cae-49eb-8192-1ab3e273c412" class="image"><a href="11-Domain%20Adaptation/0.png"><img
-						style="width:528px" src="11-Domain%20Adaptation/0.png" /></a></figure>
+			<figure id="daadb2e8-7cae-49eb-8192-1ab3e273c412" class="image"><a href="11-Domain%20Adaptation/0.webp"><img
+						style="width:528px" src="11-Domain%20Adaptation/0.webp" /></a></figure>
 			<ul id="ed31e484-baaf-4b52-bd93-059ffb6cacf7" class="bulleted-list">
 				<li style="list-style-type:disc"><strong>Source Domain：</strong>訓練資料</li>
 			</ul>
 			<ul id="d9f3416d-7f0e-406d-bad7-11fa9aebd545" class="bulleted-list">
 				<li style="list-style-type:disc"><strong>Target Domain：</strong>測試資料</li>
 			</ul>
-			<figure id="29ba2d4c-b8cc-40f2-b735-17ab6cfd8f3e" class="image"><a href="11-Domain%20Adaptation/1.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/1.png" /></a></figure>
+			<figure id="29ba2d4c-b8cc-40f2-b735-17ab6cfd8f3e" class="image"><a href="11-Domain%20Adaptation/1.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/1.webp" /></a></figure>
 			<h2 id="60b5aa2d-9c30-48f4-9902-4b9ab6c30621" class="">2.1. 輸入分布不同</h2>
 			<p id="5d8b752c-01a7-4843-93e1-0104714a4eb2" class="">
 				訓練資料的數字是<strong>黑白的</strong>，但測試資料是<strong>彩色的</strong>，那麽正確率會下降</p>
-			<figure id="8320e582-dbd3-423c-9b15-3bcf9fe5a47d" class="image"><a href="11-Domain%20Adaptation/2.png"><img
-						style="width:480px" src="11-Domain%20Adaptation/2.png" /></a></figure>
+			<figure id="8320e582-dbd3-423c-9b15-3bcf9fe5a47d" class="image"><a href="11-Domain%20Adaptation/2.webp"><img
+						style="width:480px" src="11-Domain%20Adaptation/2.webp" /></a></figure>
 			<h2 id="a5da5b6c-873f-44eb-9393-614dfb8260e8" class="">2.2 輸出分布不同</h2>
 			<p id="e7ec72f9-1282-4d83-ad0d-e98592d2f073" class="">
 				訓練資料每一個數字它出現的機率都一樣；但在測試資料中，每一個輸出的機率是不一樣的，有可能某一個數字的輸出機率特別大</p>
-			<figure id="5ed982c4-2203-469d-9e8a-66dccc1a23ee" class="image"><a href="11-Domain%20Adaptation/3.png"><img
-						style="width:528px" src="11-Domain%20Adaptation/3.png" /></a></figure>
+			<figure id="5ed982c4-2203-469d-9e8a-66dccc1a23ee" class="image"><a href="11-Domain%20Adaptation/3.webp"><img
+						style="width:528px" src="11-Domain%20Adaptation/3.webp" /></a></figure>
 			<h2 id="498602cd-9b08-4cda-bb44-ca9a11a87e3d" class="">2.3 輸入輸出的關係發生變化</h2>
 			<p id="108f7888-ca5a-497a-9997-da97fa2d076c" class="">舉例而言，左圖的訓練資料代表 0，但有可能在測試資料中是代表 1。較罕見</p>
-			<figure id="3403477f-39e5-4927-84aa-a9da9a1b8111" class="image"><a href="11-Domain%20Adaptation/4.png"><img
-						style="width:520.9722290039062px" src="11-Domain%20Adaptation/4.png" /></a></figure>
+			<figure id="3403477f-39e5-4927-84aa-a9da9a1b8111" class="image"><a href="11-Domain%20Adaptation/4.webp"><img
+						style="width:520.9722290039062px" src="11-Domain%20Adaptation/4.webp" /></a></figure>
 			<p id="fa95af82-3a42-40fb-b2c6-e195d14c223d" class="">
 			</p>
 			<h1 id="ecae4737-7750-40cc-836e-c11ba176bf8f" class="">3. <strong>Domain Adaptation</strong></h1>
 			<p id="7ecf64e5-c981-4ac9-b443-9fbadb791a6c" class="">根據 target domain 中資料的情況，由右至左可分為：</p>
-			<figure id="a23ea650-0285-4c5c-b002-5e208e2f0a4b" class="image"><a href="11-Domain%20Adaptation/5.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/5.png" /></a></figure>
+			<figure id="a23ea650-0285-4c5c-b002-5e208e2f0a4b" class="image"><a href="11-Domain%20Adaptation/5.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/5.webp" /></a></figure>
 			<ul id="3ee15537-65e4-41eb-9c94-7fbe6ecdd6ea" class="bulleted-list">
 				<li style="list-style-type:disc"><a
 						href="https://www.notion.so/11-Domain-Adaptation-3517a984643f46069ff838bb2f630523?pvs=21">少量有標註的資料</a>（Little
@@ -1034,8 +1034,8 @@
 			</h2>
 			<p id="f3e952c5-461f-4c8e-883f-f57d11d06e76" class="">target domain 為<strong>少量有標註的資料</strong>，可以用 target
 				domain 的資料 <strong>fine-tune </strong>用 source domain 訓練出來的模型</p>
-			<figure id="9b4cb4a4-9d8e-4fc2-9ce0-b7bffec58ab5" class="image"><a href="11-Domain%20Adaptation/6.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/6.png" /></a></figure>
+			<figure id="9b4cb4a4-9d8e-4fc2-9ce0-b7bffec58ab5" class="image"><a href="11-Domain%20Adaptation/6.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/6.webp" /></a></figure>
 			<p id="3d655771-c71f-4599-874d-f3e75bf38cd5" class=""><strong>方法：</strong></p>
 			<p id="92977aff-71bf-4240-92e0-6e0ad554d279" class="">微調方式與 BERT 相似。已經有一個在 source domain 上訓練好的 model，拿
 				target domain 的資料丟進模型跑個二至三個 epoch 即可</p>
@@ -1045,14 +1045,14 @@
 			<h2 id="1228e75b-9434-4a84-9887-f53fa2c35a94" class="">3.2 大量無標註的資料（Large amount of unlabeled data）</h2>
 			<p id="bd8b405a-0f93-4a0d-aa3b-fb1f7adbf629" class="">訓練一個 network：<strong>feature extractor</strong>，source
 				domain 跟 target domain 的圖片看起來不一樣，可以藉由 feature extractor 把不一樣的部分拿掉，只抽取出共同的部分，讓輸出具有相同的分布</p>
-			<figure id="e05d0001-37e2-4a01-8084-6689ded19c98" class="image"><a href="11-Domain%20Adaptation/7.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/7.png" /></a></figure>
+			<figure id="e05d0001-37e2-4a01-8084-6689ded19c98" class="image"><a href="11-Domain%20Adaptation/7.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/7.webp" /></a></figure>
 			<h3 id="9ea91d5e-4fbd-41ab-a3f7-2d0a1938be4b" class="">3.2.1 Feature Extractor</h3>
 			<p id="a3a6a6b9-4c2d-4363-b689-5b3b2400aff2" class="">把一般的 classifier 分成 <strong>feature extractor</strong>
 				及 <strong>label predictor</strong> 兩個部分，例如將前 5 層算是 feature extractor，後 5 層算是 label
 				predictor。層數為須自行調整的<strong>超參數</strong></p>
-			<figure id="204f105a-b64b-475d-a436-a320cc651f8c" class="image"><a href="11-Domain%20Adaptation/8.png"><img
-						style="width:480px" src="11-Domain%20Adaptation/8.png" /></a></figure>
+			<figure id="204f105a-b64b-475d-a436-a320cc651f8c" class="image"><a href="11-Domain%20Adaptation/8.webp"><img
+						style="width:480px" src="11-Domain%20Adaptation/8.webp" /></a></figure>
 			<p id="0bcb7d83-4be0-4fa7-9b7d-215e3fc4b66e" class="">將 source domain 和 target domain 的圖片輸入進 image
 				classifier，希望 feature extractor 針對兩個 domain 的資料的輸出要看起來沒有差異</p>
 			<h3 id="de26eb0d-7dcf-4124-a38e-cc4c42561de6" class="">3.2.2 <strong>Domain Adversarial Training</strong>
@@ -1062,8 +1062,8 @@
 					href="https://www.notion.so/06-Generative-Adversarial-Network-GAN-3eef1d4d34384ea596d6be37eb429a25?pvs=21">GAN</a>，新增一個
 				<strong>domain classifier 作為 discriminator</strong>，判斷輸入來自哪個 domain，<strong>feature extractor 如同
 					generator</strong>，要想辦法騙過 domain classifier</p>
-			<figure id="6bf86835-ec2e-4050-820a-861ea5aa8a76" class="image"><a href="11-Domain%20Adaptation/9.png"><img
-						style="width:528px" src="11-Domain%20Adaptation/9.png" /></a></figure>
+			<figure id="6bf86835-ec2e-4050-820a-861ea5aa8a76" class="image"><a href="11-Domain%20Adaptation/9.webp"><img
+						style="width:528px" src="11-Domain%20Adaptation/9.webp" /></a></figure>
 			<p id="bc008b5e-6b55-4ca7-9095-8138b80d461d" class=""><strong>符號：</strong></p>
 			<p id="afaa0df8-c5ca-4c9c-ad52-80cf965b4495" class="">
 				<style>
@@ -1465,13 +1465,13 @@
 			<h3 id="f9ad95ff-c8c5-4eaf-8f04-d024cd9df83c" class="">3.2.3 Boundary</h3>
 			<p id="a509eacb-0ce5-4f65-af7b-5243529811ac" class="">希望兩個 domain 的分布更加接近，也就是讓 target domain 的資料盡量避開 source
 				domain 中得到的 boundary，離 boundary 越遠越好</p>
-			<figure id="901ace35-3c5f-4124-a767-006a2cce1575" class="image"><a href="11-Domain%20Adaptation/10.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/10.png" /></a></figure>
+			<figure id="901ace35-3c5f-4124-a767-006a2cce1575" class="image"><a href="11-Domain%20Adaptation/10.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/10.webp" /></a></figure>
 			<p id="c522e85f-4228-4daa-8575-88d4fc3a2a16" class=""><strong>方法：</strong></p>
 			<ol type="1" id="4a0e8b93-1448-4df8-8798-3fccd281a779" class="numbered-list" start="1">
 				<li>讓不同類別之間的輸出差異盡可能地大，盡可能地集中在某一類別上<figure id="a681f0f9-eb0a-40d0-a702-a80059aa35ce" class="image"
-						style="text-align:left"><a href="11-Domain%20Adaptation/11.png"><img style="width:384px"
-								src="11-Domain%20Adaptation/11.png" /></a></figure>
+						style="text-align:left"><a href="11-Domain%20Adaptation/11.webp"><img style="width:384px"
+								src="11-Domain%20Adaptation/11.webp" /></a></figure>
 				</li>
 			</ol>
 			<ol type="1" id="a6eb9b13-809f-41c9-9080-4160347b8a0c" class="numbered-list" start="2">
@@ -1484,8 +1484,8 @@
 			</ol>
 			<h3 id="c9c90493-712a-4905-bcd5-0af5978a0baf" class="">3.2.4 Universal domain adaptation</h3>
 			<p id="f2d62b28-eff7-46bd-af7e-31dc9f7c9c33" class="">實線圈代表 source domain 中有的類別，虛線圈代表 target domain 中的類別</p>
-			<figure id="14f12133-b3b9-49d3-a857-6ae12f719130" class="image"><a href="11-Domain%20Adaptation/12.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/12.png" /></a></figure>
+			<figure id="14f12133-b3b9-49d3-a857-6ae12f719130" class="image"><a href="11-Domain%20Adaptation/12.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/12.webp" /></a></figure>
 			<p id="fd565cf1-484b-4178-8529-729251854855" class="">兩個 domain 的類別不一定都完全相同，有<strong>另外三種可能</strong>：</p>
 			<ol type="1" id="db9b6bf1-b31b-4468-900b-ae869d5cadb1" class="numbered-list" start="1">
 				<li>source domain 的類別比較多，而 target domain 的類別比較少</li>
@@ -1511,8 +1511,8 @@
 					Training（TTT）</a></p>
 			<h2 id="06fc1913-386e-484c-a8f1-039de0cf4781" class="">3.4 對 Target Domain 一無所知</h2>
 			<p id="b016d55a-0574-4ad4-84db-9091e5a0ffc0" class="">期望模型有 <strong>Domain Generalization</strong> 能力</p>
-			<figure id="3037b0f6-65b3-4f76-afa4-5469ebd5365a" class="image"><a href="11-Domain%20Adaptation/13.png"><img
-						style="width:432px" src="11-Domain%20Adaptation/13.png" /></a></figure>
+			<figure id="3037b0f6-65b3-4f76-afa4-5469ebd5365a" class="image"><a href="11-Domain%20Adaptation/13.webp"><img
+						style="width:432px" src="11-Domain%20Adaptation/13.webp" /></a></figure>
 			<p id="b5e796df-6fab-4ce0-af84-53edeb129a45" class=""><strong>狀況：</strong></p>
 			<ol type="1" id="53f931f3-1d38-4bc5-8bf0-42cde37b7ae8" class="numbered-list" start="1">
 				<li>訓練資料非常豐富，具有各式各樣不同的 domain<p id="c9d7a0f0-b72e-487f-a90a-26873329a057" class="">期待因為訓練資料有<strong>多個

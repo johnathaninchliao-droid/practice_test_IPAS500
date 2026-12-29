@@ -2,13 +2,15 @@
 """Build docs/course-sources/ (林軒田、李宏毅課程筆記) for the IPAS500 study site.
 
 Sources (local, read-only):
-- 林軒田 16 篇《機器學習基石》與 16 篇《機器學習技法》課程筆記 PDF（來源：
-  johnathaninchliao-droid/HsuanTienLin_MachineLearning）
+- 林軒田 16 篇《機器學習基石》與 16 篇《機器學習技法》課程講義：外部連結至
+  林軒田教授官方 MOOC 課程網站 https://www.csie.ntu.edu.tw/~htlin/mooc/
+  （本站不另儲存 PDF 副本）
 - 林軒田《機器學習基石》GitBook 筆記 Markdown（來源：
   johnathaninchliao-droid/lin_machine-learning-foundations，原著
   captainvincent/machine-learning-foundations，CC BY-NC-SA 4.0）
 - 李宏毅「機器學習 2021 Spring」課程筆記 HTML（來源：
   johnathaninchliao-droid/ML-2021-notes，原始整理 chsiang426/ML-2021-notes）
+  PNG 圖片在建置時轉為 WebP 以減少體積。
 
 Usage (from repository root):
   python src/build_course_sources.py
@@ -25,6 +27,10 @@ from urllib.parse import quote
 
 import mistune
 from opencc import OpenCC
+from PIL import Image
+
+LIN_MOOC_BASE = 'https://www.csie.ntu.edu.tw/~htlin/mooc/doc/'
+LIN_MOOC_PAGE = 'https://www.csie.ntu.edu.tw/~htlin/mooc/'
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CC = OpenCC('s2tw')
@@ -133,23 +139,32 @@ def write(path, text):
         f.write(text)
 
 
-def build_lin_pdf(src_dir, dst_dir, course_title, titles):
-    if not os.path.isdir(src_dir):
-        raise SystemExit('missing Lin PDF source folder: ' + src_dir)
+def build_lin_links(dst_dir, course_title, titles, kind):
+    """List Lin's lecture slides as external links to his official MOOC site.
+
+    No PDF copies are stored in the website repository, to keep the repository
+    small and to point readers to the authoritative source.
+    """
     if os.path.isdir(dst_dir):
         shutil.rmtree(dst_dir)
     os.makedirs(dst_dir, exist_ok=True)
     items = []
-    for fn, title in titles:
-        s = os.path.join(src_dir, fn)
-        if not os.path.isfile(s):
-            raise SystemExit('missing Lin PDF: ' + s)
-        shutil.copyfile(s, os.path.join(dst_dir, fn))
-        items.append('<li><a href="%s">%s</a></li>' % (quote(fn), esc(title)))
+    for i, (fn, title) in enumerate(titles, 1):
+        if kind == 'foundations':
+            official = '%02d_handout.pdf' % i
+        elif kind == 'techniques':
+            official = '%d_handout.pdf' % (200 + i)
+        else:
+            raise ValueError(kind)
+        url = LIN_MOOC_BASE + official
+        items.append('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                     % (esc(url), esc(title)))
     body = ('<article><h1>%s</h1>'
-            '<p class="note">共 16 篇課程筆記 PDF。點選講次即可在瀏覽器閱讀；'
-            '原始出處為使用者 GitHub 儲藏庫 <code>johnathaninchliao-droid/HsuanTienLin_MachineLearning</code>。</p>'
-            '<ol>%s</ol></article>' % (esc(course_title), '\n'.join(items)))
+            '<p class="note">共 16 篇課程講義 PDF；點選講次即另開新分頁前往林軒田教授官方 MOOC 課程網站'
+            '（<a href="%s" target="_blank" rel="noopener">%s</a>）閱讀投影片，本站不另儲存 PDF 副本。'
+            '依課程網站說明，投影片採 CC BY-NC 3.0 授權，圖表等素材版權屬原權利人。</p>'
+            '<ol>%s</ol></article>'
+            % (esc(course_title), esc(LIN_MOOC_PAGE), esc(LIN_MOOC_PAGE), '\n'.join(items)))
     write(os.path.join(dst_dir, 'index.html'),
           PAGE_HEAD.format(title=esc(course_title), body=body))
 
@@ -254,12 +269,48 @@ def build_lin_gitbook(src_dir, dst_dir):
           PAGE_HEAD.format(title='林軒田《機器學習基石》GitBook 筆記', body=body))
 
 
+def convert_pngs_to_webp(root, quality=90):
+    """Convert PNG images under root to WebP in place and update HTML refs."""
+    n = 0
+    before = after = 0
+    for dp, dns, fns in os.walk(root):
+        for fn in sorted(fns):
+            if not fn.lower().endswith('.png'):
+                continue
+            p = os.path.join(dp, fn)
+            out = p[:-4] + '.webp'
+            im = Image.open(p)
+            if im.mode not in ('RGB', 'RGBA'):
+                im = im.convert('RGBA')
+            im.save(out, 'WEBP', quality=quality, method=6)
+            before += os.path.getsize(p)
+            after += os.path.getsize(out)
+            im.close()
+            os.remove(p)
+            n += 1
+    if n:
+        for dp, dns, fns in os.walk(root):
+            for fn in fns:
+                if not fn.lower().endswith(('.html', '.htm')):
+                    continue
+                p = os.path.join(dp, fn)
+                t = open(p, encoding='utf-8').read()
+                if '.png' in t:
+                    t = t.replace('.png"', '.webp"').replace(".png'", ".webp'")
+                    with open(p, 'w', encoding='utf-8', newline='\n') as f:
+                        f.write(t)
+    return n, before, after
+
+
 def build_li(src_dir, dst_dir):
     if not os.path.isdir(src_dir):
         raise SystemExit('missing Li Hung-Yi notes source folder: ' + src_dir)
     if os.path.isdir(dst_dir):
         shutil.rmtree(dst_dir)
     shutil.copytree(src_dir, dst_dir)
+    n, before, after = convert_pngs_to_webp(dst_dir)
+    if n:
+        print('converted %d PNG -> WebP: %.2f -> %.2f MiB' % (n, before / 1048576, after / 1048576))
     # Add a small navigation banner on every top-level HTML page (index + chapter pages).
     def add_banner(rel_home, rel_exam):
         return ('<div class="course-sources-banner" style="max-width:960px;margin:18px auto 0;'
@@ -293,18 +344,19 @@ def build_top_index(dst_root):
 <article>
 <h1>課程筆記</h1>
 <p class="note">本站整理的機器學習課程筆記，供搭配 IPAS AI 應用規劃師歷屆試題詳解閱讀。
+林軒田、李宏毅兩位老師為第一科出題老師；本站僅於第一科題目的來源列以兩位老師的課程教材作為出處對照，第二科不列課程來源列。
 用於各題來源列時，均標示為「已列入對照：課程筆記與講義（2026-12-26）」，表示題目概念可對應到課程章節，不代表官方答案或整題內容源自課程。</p>
 <h2>林軒田（台大）</h2>
-<a class="course-link" href="lin-hsuan-tien-foundations/index.html"><strong>《機器學習基石》課程筆記 PDF（16 篇）</strong><span>The Learning Problem ～ Three Learning Principles</span></a>
-<a class="course-link" href="lin-hsuan-tien-techniques/index.html"><strong>《機器學習技法》課程筆記 PDF（16 篇）</strong><span>Linear SVM ～ Finale</span></a>
+<a class="course-link" href="lin-hsuan-tien-foundations/index.html"><strong>《機器學習基石》課程講義 PDF（16 篇，官方外部連結）</strong><span>The Learning Problem ～ Three Learning Principles</span></a>
+<a class="course-link" href="lin-hsuan-tien-techniques/index.html"><strong>《機器學習技法》課程講義 PDF（16 篇，官方外部連結）</strong><span>Linear SVM ～ Finale</span></a>
 <a class="course-link" href="lin-hsuan-tien-gitbook/index.html"><strong>《機器學習基石》GitBook 筆記（網頁版）</strong><span>CC BY-NC-SA 4.0；原著 captainvincent/machine-learning-foundations</span></a>
 <h2>李宏毅（台大）</h2>
 <a class="course-link" href="li-hung-yi-ml2021/index.html"><strong>「機器學習 2021 Spring」課程筆記（17 章網頁版）</strong><span>01 機器學習基本概念簡介 ～ 15 Meta Learning；原始整理 chsiang426/ML-2021-notes</span></a>
 <h2>來源與授權說明</h2>
 <ul>
-<li>林軒田《機器學習基石》《機器學習技法》課程筆記 PDF：取自使用者 GitHub 儲藏庫 <code>johnathaninchliao-droid/HsuanTienLin_MachineLearning</code>，版權歸原作者所有。</li>
+<li>林軒田《機器學習基石》《機器學習技法》課程講義 PDF：外部連結至林軒田教授官方 MOOC 課程網站 <a href="https://www.csie.ntu.edu.tw/~htlin/mooc/">https://www.csie.ntu.edu.tw/~htlin/mooc/</a>，本站不另儲存 PDF 副本。依課程網站說明，投影片採 CC BY-NC 3.0 授權，圖表等素材版權屬原權利人。</li>
 <li>林軒田《機器學習基石》GitBook 筆記：取自 <code>johnathaninchliao-droid/lin_machine-learning-foundations</code>，原著 <code>captainvincent/machine-learning-foundations</code>，採 CC BY-NC-SA 4.0 授權。</li>
-<li>李宏毅「機器學習 2021 Spring」課程筆記：取自使用者 GitHub 儲藏庫 <code>johnathaninchliao-droid/ML-2021-notes</code>，原始整理為 <code>chsiang426/ML-2021-notes</code>；課程網站 <a href="https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php">https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php</a>。</li>
+<li>李宏毅「機器學習 2021 Spring」課程筆記：取自使用者 GitHub 儲藏庫 <code>johnathaninchliao-droid/ML-2021-notes</code>，原始整理為 <code>chsiang426/ML-2021-notes</code>；課程網站 <a href="https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php">https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php</a>。站內章節頁面之 PNG 圖片已轉為 WebP 以減少體積。</li>
 <li>本站僅作學習對照用途；不同課程之章節取捨各異，未列於來源列之題目不一定沒有相關概念，只是未逐題列入對照。</li>
 </ul>
 </article>'''
@@ -319,8 +371,6 @@ def build_top_index(dst_root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'course-sources'))
-    ap.add_argument('--lin-pdf-src',
-                    default=os.environ.get('LIN_PDF_SRC', r'C:\Users\User\AppData\Local\Temp\opencode\lin_pdfs'))
     ap.add_argument('--lin-gitbook-src',
                     default=os.environ.get('LIN_GITBOOK_SRC', r'C:\Users\User\AppData\Local\Temp\opencode\lin_notes'))
     ap.add_argument('--li-src',
@@ -328,12 +378,10 @@ def main():
     args = ap.parse_args()
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
-    build_lin_pdf(os.path.join(args.lin_pdf_src, 'foundations'),
-                  os.path.join(out, 'lin-hsuan-tien-foundations'),
-                  '林軒田《機器學習基石》課程筆記 PDF', LIN_FOUND_TITLES)
-    build_lin_pdf(os.path.join(args.lin_pdf_src, 'techniques'),
-                  os.path.join(out, 'lin-hsuan-tien-techniques'),
-                  '林軒田《機器學習技法》課程筆記 PDF', LIN_TECH_TITLES)
+    build_lin_links(os.path.join(out, 'lin-hsuan-tien-foundations'),
+                    '林軒田《機器學習基石》課程講義 PDF', LIN_FOUND_TITLES, 'foundations')
+    build_lin_links(os.path.join(out, 'lin-hsuan-tien-techniques'),
+                    '林軒田《機器學習技法》課程講義 PDF', LIN_TECH_TITLES, 'techniques')
     build_lin_gitbook(args.lin_gitbook_src, os.path.join(out, 'lin-hsuan-tien-gitbook'))
     build_li(args.li_src, os.path.join(out, 'li-hung-yi-ml2021'))
     build_top_index(out)
