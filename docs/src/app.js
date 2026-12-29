@@ -440,7 +440,7 @@ function renderPapers() {
   const matchingPapers = papers.filter((paper) => {
     const searchableText = `${paper.year} ${paper.session} ${paper.subjectLabel}`.toLocaleLowerCase();
     return (
-      (!searchTerm || searchableText.includes(searchTerm)) &&
+      (!searchTerm || numberMatch || searchableText.includes(searchTerm)) &&
       (!selectedYear || paper.year === selectedYear) &&
       (!selectedSubject || paper.subject === selectedSubject)
     );
@@ -494,7 +494,11 @@ function getFilteredQuestions() {
   const selectedScenario = practiceScenario.value;
   const selectedPaper = practicePaper ? practicePaper.value : "";
 
+  const numberMatch = searchTerm.match(/^(?:第\s*)?(\d{1,2})(?:\s*題)?$/);
   return questions.filter((question) => {
+    if (numberMatch) {
+      if (question.number !== Number(numberMatch[1])) return false;
+    }
     const searchableText = [
       question.year,
       question.session,
@@ -505,7 +509,7 @@ function getFilteredQuestions() {
     ].join(" ").toLocaleLowerCase();
 
     return (
-      (!searchTerm || searchableText.includes(searchTerm)) &&
+      (!searchTerm || numberMatch || searchableText.includes(searchTerm)) &&
       (!selectedYear || question.year === selectedYear) &&
       (!selectedSubject || question.subject === selectedSubject) &&
       (!selectedPaper ||
